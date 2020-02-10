@@ -1,0 +1,450 @@
+<div class="input-group search">
+    <span class="input-group-text" id="addon-wrapping"><img class="half-opacity" src="assets/img/search.png"></span>
+    <input class="form-control search-form" type="text" placeholder="Search by products or order ID">
+</div>
+<nav style="margin-top: 30px;">
+    <div class="nav nav-tabs nav-fill" id="nav-tab" role="tablist">
+        <a class="nav-item nav-link" id="nav-unpaid-tab" [class.active]="activeTab == 'unpaid'" (click)="changeTab('unpaid')" data-toggle="tab" href="#profile-unpaid" role="tab" aria-controls="nav-unpaid" aria-selected="true">UNPAID</a>
+        <a class="nav-item nav-link" id="nav-packing-tab" [class.active]="activeTab == 'packing'" (click)="changeTab('packing')" data-toggle="tab" href="#profile-packing" role="tab" aria-controls="nav-packing" aria-selected="true">PACKING</a>
+        <a class="nav-item nav-link" id="nav-shipping-tab" [class.active]="activeTab == 'shipping'" (click)="changeTab('shipping')" data-toggle="tab" href="#profile-shipping" role="tab" aria-controls="nav-shipping" aria-selected="true">SHIPPING</a>
+        <a class="nav-item nav-link" id="nav-delivered-tab" [class.active]="activeTab == 'delivered'" (click)="changeTab('delivered')" data-toggle="tab" href="#profile-delivered" role="tab" aria-controls="nav-delivered" aria-selected="true">DELIVERED</a>
+        <a class="nav-item nav-link" id="nav-cancelled-tab" [class.active]="activeTab == 'cancelled'" (click)="changeTab('cancelled')" data-toggle="tab" href="#profile-cancelled" role="tab" aria-controls="nav-cancelled" aria-selected="true">CANCELLED</a>
+    </div>
+</nav>
+<div class="tab-content mt-30 scrollable" id="nav-tabContent">
+    <div class="tab-pane fade show" [class.active]="activeTab == 'unpaid'" id="profile-unpaid" role="tabpanel" aria-labelledby="nav-unpaid-tab">
+      <div class="table-responsive" *ngIf="unpaid.length > 0" style="overflow-x: hidden !important;">
+        <table class="table table-hover product-table separated">
+          <tbody>
+            <tr *ngFor="let ou of unpaid">
+              <td>
+                <ul class="list-recent-order">
+                  <li>
+                    <div class="media">
+                      <div>
+                        <h4>Order Number:</h4>
+                      </div>
+                      <br>
+                      <div class="media-body ml-3 product-box row">
+                        <h4 class="d-flex col-12 col-sm-6 col-lg-6" style="padding-left: 0px;">{{ou.order_number}}</h4>
+                        <h4 class="col-12 col-sm-6  col-lg-6 orderdate" style="padding-left: 0px;"><span class="ml-auto">{{ou.order_date_string | date:'longDate'}}</span></h4>
+                      </div>
+                    </div>
+                  </li>
+                  <li *ngFor="let seller of ou.sellers">
+                    <div class="media" *ngFor="let item of seller.items">
+                      <div>
+                        <h4></h4>
+                        <a class="thumbnail pull-left" href="#"><img class="media-object" src="{{item.image_url}}" style="width: 100px; height: 100px;"></a>
+                      </div>
+                      <div class="media-body ml-3 product-box">
+                        <h3 class="mt-3">{{item.product_name}} (Color: {{item.color}} - Size: {{item.size}})</h3>
+                        <h4 class="d-flex align-items-center">{{item.price_display | currency:'IDR':'symbol'}}<span class="detail-product-text mt-0 ml-auto qty">{{item.quantity}}</span></h4>
+                        <h5 class="d-flex align-items-center"><span>{{item.price | currency:'IDR':'symbol'}}</span></h5>
+                      </div>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="media">
+                      <div class="media-body ml-3 product-box">
+                        <hr class="product-divider">
+                        <h6 class="text-right mt-3">Total Price : {{ou.total | currency:'IDR':'symbol'}}</h6>
+                      </div>
+                    </div>
+                  </li>
+                </ul>
+                <div class="d-flex align-items-end justify-content-end mt-3">
+                  <button type="button" class="btn btn-outline button-style-view d-flex align-items-center justify-content-center float-none" data-toggle="modal" data-target="#order-detail" (click)="setDetailOrder(ou.order_number, 'unpaid')"><img class="w-auto mr-2" style="height: 20px;" src="assets/img/search.png">VIEW</button>
+                  <button type="button" class="btn btn-dark button-style-pay float-none ml-2" (click)="payment(ou.midtrans_info)">PAY NOW</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div *ngIf="unpaid.length == 0">
+        <img class="center-page img-fluid w-auto" src="assets/img/box.png">
+        <h4 class="text-center mt-3 mb-4">You haven't placed any order yet</h4>
+        <button type="button" class="btn btn-dark button-style-shop">SHOP NOW</button>
+      </div>
+    </div>
+    <div class="tab-pane fade show" [class.active]="activeTab == 'packing'" id="profile-packing" role="tabpanel" aria-labelledby="nav-packing-tab">
+      <div class="table-responsive" *ngIf="packing.length > 0" style="overflow-x: hidden !important;">
+        <table class="table table-hover product-table separated">
+          <tbody>
+            <tr *ngFor="let ou of packing">
+              <td>
+                <ul class="list-recent-order">
+                  <li>
+                    <div class="media">
+                      <div>
+                        <h4>Order Number</h4>
+                      </div>
+                      <div class="media-body ml-3 product-box row">
+                        <h4 class="d-flex col-12 col-sm-6 col-lg-6" style="padding-left: 0px;">{{ou.order_number}}</h4>
+                        <h4 class="col-12 col-sm-6  col-lg-6 orderdate" style="padding-left: 0px;"><span class="ml-auto">{{ou.sdate | date:'longDate'}}</span></h4>
+                      </div>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="media" *ngFor="let item of ou.items">
+                      <div>
+                        <h4></h4>
+                        <a class="thumbnail pull-left" href="#"><img class="media-object" src="{{item.image_url}}" style="width: 100px; height: 100px;"></a>
+                      </div>
+                      <div class="media-body ml-3 product-box">
+                        <h3 class="mt-3">{{item.product_name}} (Color: {{item.color}} - Size: {{item.size}})</h3>
+                        <h4 class="d-flex align-items-center">{{item.price_display | currency:'IDR':'symbol'}}<span class="detail-product-text mt-0 ml-auto qty">{{item.quantity}}</span></h4>
+                        <h5 class="d-flex align-items-center"><span>{{item.price | currency:'IDR':'symbol'}}</span></h5>
+                      </div>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="media">
+                      <div class="media-body ml-3 product-box">
+                        <hr class="product-divider">
+                        <h6 class="text-right mt-3">Total Price : {{ou.total | currency:'IDR':'symbol'}}</h6>
+                      </div>
+                    </div>
+                  </li>
+                </ul>
+                <div class="d-flex align-items-end justify-content-end mt-3">
+                  <button type="button" class="btn btn-outline button-style-view d-flex align-items-center justify-content-center float-none" data-toggle="modal" data-target="#order-detail" (click)="setDetailOrder(ou.order_number, 'packing')"><img class="w-auto mr-2" style="height: 20px;" src="assets/img/search.png">VIEW</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div *ngIf="packing.length == 0">
+        <img class="center-page img-fluid w-auto" src="assets/img/box.png">
+        <h4 class="text-center mt-3 mb-4">You haven't placed any order yet</h4>
+        <button type="button" class="btn btn-dark button-style-shop">SHOP NOW</button>
+      </div>
+    </div>
+    <div class="tab-pane fade show" [class.active]="activeTab == 'shipping'" id="profile-shipping" role="tabpanel" aria-labelledby="nav-shipping-tab">
+      <div class="table-responsive" *ngIf="shipping.length > 0" style="overflow-x: hidden !important;">
+        <table class="table table-hover product-table separated">
+          <tbody>
+            <tr *ngFor="let ou of shipping">
+              <td>
+                <ul class="list-recent-order">
+                  <li>
+                    <div class="media">
+                      <div>
+                        <h4>Order Number</h4>
+                      </div>
+                      <div class="media-body ml-3 product-box row">
+                        <h4 class="d-flex col-12 col-sm-6 col-lg-6" style="padding-left: 0px;">{{ou.order_number}}</h4>
+                        <h4 class="col-12 col-sm-6  col-lg-6 orderdate" style="padding-left: 0px;"><span class="ml-auto">{{ou.sdate | date:'longDate'}}</span></h4>
+                      </div>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="media" *ngFor="let item of ou.items">
+                      <div>
+                        <h4></h4>
+                        <a class="thumbnail pull-left" href="#"><img class="media-object" src="{{item.image_url}}" style="width: 100px; height: 100px;"></a>
+                      </div>
+                      <div class="media-body ml-3 product-box">
+                        <h3 class="mt-3">{{item.product_name}} (Color: {{item.color}} - Size: {{item.size}})</h3>
+                        <h4 class="d-flex align-items-center">{{item.price_display | currency:'IDR':'symbol'}}<span class="detail-product-text mt-0 ml-auto qty">{{item.quantity}}</span></h4>
+                        <h5 class="d-flex align-items-center"><span>{{item.price | currency:'IDR':'symbol'}}</span></h5>
+                      </div>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="media">
+                      <div class="media-body ml-3 product-box">
+                        <hr class="product-divider">
+                        <h6 class="text-right mt-3">Total Price : {{ou.total | currency:'IDR':'symbol'}}</h6>
+                      </div>
+                    </div>
+                  </li>
+                </ul>
+                <div class="d-flex align-items-end justify-content-end mt-3">
+                  <button type="button" class="btn btn-outline button-style-view d-flex align-items-center justify-content-center float-none" data-toggle="modal" data-target="#order-detail" (click)="setDetailOrder(ou.order_number, 'shipping')"><img class="w-auto mr-2" style="height: 20px;" src="assets/img/search.png">VIEW</button>
+                  <!-- <button type="button" class="btn btn-dark button-style-pay float-none ml-2" *ngIf="ou.tracking_number" data-toggle="modal" data-target="#tracking-number" (click)="setTrackingNumber(ou.tracking_number, ou.courier_name)">TRACK YOUR ORDER</button> -->
+                   <button type="button" class="btn btn-dark button-style-pay float-none ml-2" (click)="receivedOrder(ou.id, 'shipping')">ORDER RECIEVED</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div *ngIf="shipping.length == 0">
+        <img class="center-page img-fluid w-auto" src="assets/img/box.png">
+        <h4 class="text-center mt-3 mb-4">You haven't placed any order yet</h4>
+        <button type="button" class="btn btn-dark button-style-shop">SHOP NOW</button>
+      </div>
+    </div>
+    <div class="tab-pane fade show" [class.active]="activeTab == 'delivered'" id="profile-delivered" role="tabpanel" aria-labelledby="nav-delivered-tab">
+      <div class="table-responsive" *ngIf="delivered.length > 0" style="overflow-x: hidden !important;">
+        <table class="table table-hover product-table separated">
+          <tbody>
+            <tr *ngFor="let ou of delivered">
+              <td>
+                <ul class="list-recent-order">
+                  <li>
+                    <div class="media">
+                      <div>
+                        <h4>Order Number</h4>
+                      </div>
+                      <div class="media-body ml-3 product-box row">
+                        <h4 class="d-flex col-12 col-sm-6 col-lg-6" style="padding-left: 0px;">{{ou.order_number}}</h4>
+                        <h4 class="col-12 col-sm-6  col-lg-6 orderdate" style="padding-left: 0px;"><span class="ml-auto">{{ou.sdate | date:'longDate'}}</span></h4>
+                      </div>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="media" *ngFor="let item of ou.items">
+                      <div>
+                        <h4></h4>
+                        <a class="thumbnail pull-left" href="#"><img class="media-object" src="{{item.image_url}}" style="width: 100px; height: 100px;"></a>
+                      </div>
+                      <div class="media-body ml-3 product-box">
+                        <h3 class="mt-3">{{item.product_name}} (Color: {{item.color}} - Size: {{item.size}})</h3>
+                        <h4 class="d-flex align-items-center">{{item.price_display | currency:'IDR':'symbol'}}<span class="detail-product-text mt-0 ml-auto qty">{{item.quantity}}</span></h4>
+                        <h5 class="d-flex align-items-center"><span>{{item.price | currency:'IDR':'symbol'}}</span></h5>
+                      </div>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="media">
+                      <div class="media-body ml-3 product-box">
+                        <hr class="product-divider">
+                        <h6 class="text-right mt-3">Total Price : {{ou.total | currency:'IDR':'symbol'}}</h6>
+                      </div>
+                    </div>
+                  </li>
+                </ul>
+                <div class="d-flex align-items-end justify-content-end mt-3">
+                  <button type="button" class="btn btn-outline button-style-view d-flex align-items-center justify-content-center float-none" data-toggle="modal" data-target="#order-detail" (click)="setDetailOrder(ou.order_number, 'delivered')"><img class="w-auto mr-2" style="height: 20px;" src="assets/img/search.png">VIEW</button>
+                  <button type="button" class="btn btn-dark button-style-pay float-none ml-2" data-toggle="modal" data-target="#review" (click)="setDataReview(ou.order_number)">REVIEW</button>
+                  <!-- <button type="button" class="btn btn-dark button-style-pay float-none ml-2">REFUND</button> -->
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div *ngIf="delivered.length == 0">
+        <img class="center-page img-fluid w-auto" src="assets/img/box.png">
+        <h4 class="text-center mt-3 mb-4">You haven't placed any order yet</h4>
+        <button type="button" class="btn btn-dark button-style-shop">SHOP NOW</button>
+      </div>
+    </div>
+    <div class="tab-pane fade show" [class.active]="activeTab == 'cancelled'" id="profile-cancelled" role="tabpanel" aria-labelledby="nav-cancelled-tab">
+      <div class="table-responsive" *ngIf="cancelled.length > 0" style="overflow-x: hidden !important;">
+        <table class="table table-hover product-table separated">
+          <tbody>
+            <tr *ngFor="let ou of cancelled">
+              <td>
+                <ul class="list-recent-order">
+                  <li>
+                    <div class="media">
+                      <div>
+                        <h4>Order Number:</h4>
+                      </div>
+                      <br>
+                      <div class="media-body ml-3 product-box row">
+                        <h4 class="d-flex col-12 col-sm-6 col-lg-6" style="padding-left: 0px;">{{ou.order_number}}</h4>
+                        <h4 class="col-12 col-sm-6  col-lg-6 orderdate" style="padding-left: 0px;"><span class="ml-auto">{{ou.sdate | date:'longDate'}}</span></h4>
+                      </div>
+                    </div>
+                  </li>
+                  <li *ngFor="let seller of ou.sellers">
+                    <div class="media" *ngFor="let item of seller.items">
+                      <div>
+                        <h4></h4>
+                        <a class="thumbnail pull-left" href="#"><img class="media-object" src="{{item.image_url}}" style="width: 100px; height: 100px;"></a>
+                      </div>
+                      <div class="media-body ml-3 product-box">
+                        <h3 class="mt-3">{{item.product_name}} (Color: {{item.color}} - Size: {{item.size}})</h3>
+                        <h4 class="d-flex align-items-center">{{item.price_display | currency:'IDR':'symbol'}}<span class="detail-product-text mt-0 ml-auto qty">{{item.quantity}}</span></h4>
+                        <h5 class="d-flex align-items-center"><span>{{item.price | currency:'IDR':'symbol'}}</span></h5>
+                      </div>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="media">
+                      <div class="media-body ml-3 product-box">
+                        <hr class="product-divider">
+                        <h6 class="text-right mt-3">Total Price : {{ou.total | currency:'IDR':'symbol'}}</h6>
+                      </div>
+                    </div>
+                  </li>
+                </ul>
+                <div class="d-flex align-items-end justify-content-end mt-3">
+                  <button type="button" class="btn btn-outline button-style-view d-flex align-items-center justify-content-center float-none" data-toggle="modal" data-target="#order-detail" (click)="setDetailOrder(ou.order_number, 'cancelled')"><img class="w-auto mr-2" style="height: 20px;" src="assets/img/search.png">VIEW</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div *ngIf="cancelled.length == 0">
+        <img class="center-page img-fluid w-auto" src="assets/img/box.png">
+        <h4 class="text-center mt-3 mb-4">You haven't placed any order yet</h4>
+        <button type="button" class="btn btn-dark button-style-shop">SHOP NOW</button>
+      </div>
+    </div>
+</div>
+
+<div class="modal" id="review">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-body">
+        <div class="container">
+          <h5>Review</h5>
+          <hr class="product-divider">
+          <div class="row" *ngFor="let item of dataReview">
+            <div class="col-md-6">
+              <div class="media">
+                <div>
+                  <h4></h4>
+                  <a class="thumbnail pull-left" href="#"><img class="media-object" src="{{item.image_url}}" style="width: 100px; height: 100px;"></a>
+                </div>
+                <div class="media-body ml-3 product-box">
+                  <h3 class="mt-3">{{item.product_name}}</h3>
+                  <h4 class="d-flex align-items-center">{{item.price_display | currency:'IDR':'symbol'}}</h4>
+                  <h5 class="d-flex align-items-center"><span>{{item.price | currency:'IDR':'symbol'}}</span></h5>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group" style="width: 100%; padding-left: 10px; padding-right: 10px;">
+                <div style="display:inline-block; margin-bottom: 10px;" [id]="'rate'+item.product_id"></div>
+                <textarea class="form-control" [name]="item.product_id" [id]="item.product_id" style="width: inherit !important; height: 100px;"></textarea>
+                <button type="button" class="btn btn-dark mt-1" (click)="submitReview(item.product_id)">Submit Review</button>
+              </div>
+            </div>
+            <br>
+            <hr class="product-divider">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="order-detail">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="container" *ngIf="detailOrder != undefined">
+                    <h5>Order Number &nbsp; &nbsp; &nbsp; &nbsp; #{{detailOrder[0].order_number}}</h5>
+                    <hr class="product-divider">
+                    <br>
+                    <div class="row">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-4">
+                          <h6>Billing & Shipping Address</h6>
+                          <hr class="product-divider">
+                          {{user.full_name}} <br>
+                          {{user.phone}} <br><br>
+                          <table *ngIf="detailOrder[0].billing_address != undefined">
+                            <tr>
+                              <td>{{detailOrder[0].billing_address['name']}}</td>
+                            </tr>
+                            <tr>
+                              <td>{{detailOrder[0].billing_address['address']}}</td>
+                            </tr>
+                            <tr>
+                              <td>{{detailOrder[0].billing_address['regions']}}</td>
+                            </tr>
+                            <tr>
+                              <td>{{detailOrder[0].billing_address['districts']}}</td>
+                            </tr>
+                            <tr>
+                              <td>{{detailOrder[0].billing_address['city']}}</td>
+                            </tr>
+                            <tr>
+                              <td>{{detailOrder[0].billing_address['postal_code']}}</td>
+                            </tr>
+                          </table>
+                          <br>
+                          <br>
+                        </div>
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-4">
+                            <h6>Product Detail</h6>
+                            <hr class="product-divider">
+                            <div *ngIf="activeTab == 'unpaid' ? true : activeTab == 'cancelled' ? true : false">
+                              <div *ngFor="let seller of detailOrder[0].sellers">
+                                <p style="font-weight: bold;">{{seller.seller_name}}</p>
+                                <table>
+                                  <tr *ngFor="let item of seller.items">
+                                    <td><img src="{{item.image_url}}" alt="{{item.product_name}}" style="width: 50px; height: 50px; object-fit: cover;"></td>
+                                    <td>{{item.product_name}} (Color: {{item.color}} - Size: {{item.size}}) <br> {{item.price | currency:'IDR':'symbol'}} <br> x{{item.quantity}}</td>
+                                  </tr>
+                                </table>
+                              </div>
+                            </div>
+                            <div *ngIf="activeTab != 'unpaid' ? true : activeTab != 'cancelled' ? true : false">
+                              <div>
+                                <p style="font-weight: bold;">{{detailOrder[0].seller_name}}</p>
+                                <table>
+                                  <tr *ngFor="let item of detailOrder[0].items">
+                                    <td><img src="{{item.image_url}}" alt="{{item.product_name}}" style="width: 50px; height: 50px; object-fit: cover;"></td>
+                                    <td>{{item.product_name}} (Color: {{item.color}} - Size: {{item.size}}) <br> {{item.price | currency:'IDR':'symbol'}} <br> x{{item.quantity}}</td>
+                                  </tr>
+                                </table>
+                              </div>
+                            </div>
+                            <br>
+                            <br>
+                        </div>
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-4">
+                            <h6>Order Summary:</h6>
+                            <hr class="product-divider">
+                            <table cellpadding="5">
+                              <tr>
+                                <td style="font-weight: bold;">Payment Method</td>
+                                <td>:</td>
+                                <td style="text-align: right;">{{detailOrder[0].payment_method}}</td>
+                              </tr>
+                              <tr>
+                                <td style="font-weight: bold">Subtotal</td>
+                                <td>:</td>
+                                <td style="text-align: right">{{detailOrder[0].sub_total | currency:'IDR':'symbol'}}</td>
+                              </tr>
+                              <tr>
+                                <td style="font-weight: bold">Shipping</td>
+                                <td>:</td>
+                                <td style="text-align: right">{{detailOrder[0].shipping | currency:'IDR':'symbol'}}</td>
+                              </tr>
+                              <tr>
+                                <td style="font-weight: bold">Discount</td>
+                                <td>:</td>
+                                <td style="text-align: right">{{detailOrder[0].discount | currency:'IDR':'symbol'}}</td>
+                              </tr>
+                              <tr>
+                                <td style="font-weight: bold">Voucher</td>
+                                <td>:</td>
+                                <td style="text-align: right">{{detailOrder[0].voucher | currency:'IDR':'symbol'}}</td>
+                              </tr>
+                              <tr>
+                                <td style="font-weight: bold">Total</td>
+                                <td>:</td>
+                                <td style="text-align: right">{{detailOrder[0].total | currency:'IDR':'symbol'}}</td>
+                              </tr>
+                            </table>
+                            <br>
+                            <br>
+                        </div>
+                    </div>
+                    <hr class="product-divider">
+                    <div class="row" *ngIf="activeTab == 'shipping' || activeTab == 'delivered'" style="display: contents;">
+                      <h6 *ngIf="detailOrder[0].tracking_number">Tracking Number: {{detailOrder[0].tracking_number}} ({{detailOrder[0].courier_name}})</h6>
+                      <ul *ngIf="detailOrder[0].tracking_number">
+                        <li *ngIf="detailOrder[0].courier_name.trim() == 'JNE'"><a target="_blank" href="https://www.jne.co.id/en/tracking/trace">https://www.jne.co.id/en/tracking/trace</a></li>
+                        <li *ngIf="detailOrder[0].courier_name.trim() == 'JET'"><a target="_blank" href="https://www.jet.co.id/track">https://www.jet.co.id/track</a></li>
+                        <li *ngIf="detailOrder[0].courier_name.trim() == 'TIKI'"><a target="_blank" href="https://www.tiki.id/id/tracking">https://www.tiki.id/id/tracking</a></li>
+                        <li *ngIf="detailOrder[0].courier_name.trim() == 'POS Indonesia'"><a target="_blank" href="https://www.posindonesia.co.id/id/tracking">https://www.posindonesia.co.id/id/tracking</a></li>
+                        <li *ngIf="detailOrder[0].courier_name.trim() == 'RPX'"><a target="_blank" href="https://www.rpx.co.id/en/your-assistant/domestic-tracking/">https://www.rpx.co.id/en/your-assistant/domestic-tracking/</a></li>
+                      </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+  </div>

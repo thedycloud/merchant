@@ -1,0 +1,112 @@
+<div id="header">
+    <div class="wrapper-header">
+        <div id="top-bar" class="pt-3 pb-3">
+            <div class="container clearfix">
+                <h1 class="text-center m-0">INDONESIA BIGGEST JEWELLERY ONLINE PLATFORM</h1>
+            </div>
+        </div>
+        <div id="middle-bar" class="pt-3 pb-3">
+            <div class="container-fluid">
+                <div class="row align-items-center">
+                    <div class="col-md-4">
+                        <form (keypress)="search($event)">
+                            <div class="input-group flex-nowrap search-header autocomplete">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" id="addon-wrapping">
+                                        <div class="sprite search-image"></div>
+                                    </span>
+                                </div>
+                                <input id="autocomplete" class="effect-1 form-control" type="text"
+                                    placeholder="Search products, brands, or merchants" name="searchText" [(ngModel)]="searchText" (keyup)="fastSearch($event)">
+                                <span class="focus-border"></span>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="col-md-4"><a href="javascript:void(0)" routerLink="/"
+                            class="d-block text-center logo"><img src="assets/img/logo.png"></a></div>
+                    <div class="col-md-4">
+                        <ul class="navbar-nav ml-auto d-flex align-items-center flex-row justify-content-end">
+                            <li class="nav-item">
+                                <a class="nav-link" href="javascript:void(0)"
+                                    [routerLink]="drp ? '/profile/edit-profile' : '/login'">
+                                    <div class="sprite login-image"></div>
+                                </a>
+                            </li>
+                            <li class="nav-item ml-4">
+                                <a class="nav-link" href="javascript:void(0)" [routerLink]="drp ? '/products/wishlist' : '/login'">
+                                    <div class="sprite love-image"></div>    
+                                    <span class="notify-badge-wishlist" id="wishlistCount"></span>
+                                </a>
+                            </li>
+                            <li class="nav-item ml-4">
+                                <a class="nav-link" href="javascript:void(0)" [routerLink]="['/shopping-bag']">
+                                    <div class="sprite cart-image"></div>    
+                                    <span class="notify-badge-cart" id="cartCount"></span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Header Slide -->
+        <!-- <div id="bottom-bar" class="pt-3 pb-3">
+            <div class="container clearfix menu-slide">
+                <ul class="navbar-nav ml-auto d-lg-flex align-items-center flex-row justify-content-end">
+                    <li class="nav-item">
+                        <a href="javascript:void(0)" class="nav-link" routerLink="/products/new-in">NEW IN</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="javascript:void(0)" class="nav-link" routerLink="/category">CATEGORY</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="javascript:void(0)" class="nav-link" routerLink="/shop-by-brands">SHOP BY BRANDS</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="javascript:void(0)" class="nav-link" routerLink="/products/logam-mulia">LOGAM MULIA</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="javascript:void(0)" class="nav-link" routerLink="/liz-style">LIZ-STYLE</a>
+                    </li>
+                    <li class="nav-item" *ngFor="let adt of adtCategory">
+                        <a href="javascript:void(0)" class="nav-link" routerLink="/products/{{adt.slug}}" [ngStyle]="{'color': (adt.color==null?'#000000':adt.color)}">{{adt.name | uppercase}}</a>
+                    </li>
+                </ul>
+            </div>
+        </div> -->
+
+        <div id="bottom-bar" class="pt-3 pb-3" (mouseover)="showSlickButton = true" (mouseleave)="showSlickButton = false">
+            <button class="btn btn-sm" id="prev" aria-label="Previous" role="button" style="position: absolute; left: 5%; text-align: center; padding: 0px; margin: -3px 0px 0px 0px; z-index: 1;">
+                <img src="assets/img/slick-arrow-left.png" alt="prev" style="width: 30px; height: 30px;">
+            </button>
+            <button class="btn btn-sm" id="next" aria-label="Previous" role="button" style="position: absolute; right: 5%; text-align: center; padding: 0px; margin: -3px 0px 0px 0px; z-index: 1;">
+                <img src="assets/img/slick-arrow-right.png" alt="next" style="width: 30px; height: 30px;">
+            </button>
+            <div class="container clearfix menu-slide">
+                <div class="menu-slider">
+                    <div class="slider_item_menu">
+                        <a href="javascript:void(0)" routerLink="/products/new-in">NEW IN</a>
+                    </div>
+                    <div class="slider_item_menu">
+                        <a href="javascript:void(0)" routerLink="/category">CATEGORY</a>
+                    </div>
+                    <div class="slider_item_menu">
+                        <a href="javascript:void(0)"  routerLink="/shop-by-brands">SHOP BY BRANDS</a>                    
+                    </div>
+                    <div class="slider_item_menu">
+                        <a href="javascript:void(0)" routerLink="/products/logam-mulia">LOGAM MULIA</a>
+                    </div>
+                    <div class="slider_item_menu">
+                        <a href="javascript:void(0)" routerLink="/liz-style">LIZ-STYLE</a>
+                    </div>
+                    <div class="slider_item_menu" *ngFor="let adt of adtCategory">
+                        <a href="javascript:void(0)" routerLink="/products/{{adt.slug}}" [ngStyle]="{'color': (adt.color==null?'#000000':adt.color)}">{{adt.name | uppercase}}</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="menu-overlay"></div>

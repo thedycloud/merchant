@@ -1,0 +1,108 @@
+<header></header>
+
+
+<section>
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-3 mt-50">
+          <div class="d-flex mb-4 align-items-center">
+            <img class="profile-image img-fluid" [src]="user.gender == 'm' ? 'assets/img/male.png' : 'assets/img/female.png'" />
+            <div class="profile-content ml-2">
+              <h5 class="name">{{user.full_name}}</h5>
+              <h5 class="email mb-0">{{user.email}}</h5>
+            </div>
+          </div>
+          <ul class="side-menu pl-0 mb-0 pt-4 pb-5 list-unstyled">
+            <li>
+              <a routerLink="/profile/whizliz-point" routerLinkActive="active" class="d-flex align-items-center">
+              <img class="idle" src="assets/img/point.png">
+              <img class="act" src="assets/img/point-merah-02.png">
+              <span class="side-menu-item">Whizliz Point</span>
+              </a>
+            </li>
+            <li>
+              <a routerLink="/profile/recent-order" routerLinkActive="active" class="d-flex align-items-center">
+              <img class="idle" src="assets/img/recent.png">
+              <img class="act" src="assets/img/recent-merah.png">
+              <span class="side-menu-item">Recent Order</span>
+              </a>
+            </li>
+            <li>
+              <a routerLink="/profile/my-address" routerLinkActive="active" class="d-flex align-items-center">
+              <img class="idle" src="assets/img/address.png">
+              <img class="act" src="assets/img/address-merah.png">
+              <span class="side-menu-item">My Address</span>
+              </a>
+            </li>
+            <li>
+              <a routerLink="/profile/edit-profile" routerLinkActive="active"  class="d-flex align-items-center ">
+              <img class="idle" src="assets/img/edit.png">
+              <img class="act" src="assets/img/edit-merah.png">
+              <span class="side-menu-item">Edit Profile</span>
+              </a>
+            </li>
+            <li>
+              <a routerLink="/profile/change-password" routerLinkActive="active" class="d-flex align-items-center">
+              <img class="idle" src="assets/img/password.png">
+              <img class="act" src="assets/img/password-merah.png">
+              <span class="side-menu-item">Change Password</span>
+              </a>
+            </li>
+            <li>
+              <a href="#logoutPop" data-toggle="modal" class="d-flex align-items-center">
+              <img class="idle" src="assets/img/logout.png">
+              <img class="act" src="assets/img/logout-merah.png">
+              <span class="side-menu-item">Logout</span>
+              </a>
+            </li>
+          </ul>
+          <!-- <div class="modal fade" id="logout" tabindex="-1" role="dialog" aria-labelledby="logout" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h3 class="modal-title" id="review">Logout</h3>
+                  <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+                  </button>
+                </div>
+                <div class="modal-body">
+                  <h3>Are you sure want to logout?</h3>
+                  <button type="button" class="btn btn-dark button-style-pay" style="width: 150px;">YES</button>
+                  <button type="button" class="btn btn-outline button-style-view">NO</button>
+                </div>
+              </div>
+            </div>
+          </div> -->
+        </div>
+        
+        <div class="col-lg-9 mt-20" style="background-color: #f9f9f9; margin-bottom: 20px;">
+          <router-outlet></router-outlet>
+        </div>
+       
+
+      </div>
+    </div>
+  </section>
+
+  <div class="modal" id="logoutPop">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="container">
+                    <p class="mt-5 mb-5" style="font-family: 'brandon_bold'; text-align: center;">ARE YOUE SURE WANT TO LOGOUT?</p>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <button id="logoutPopClose" data-dismiss="modal" class="btn btn-outline-dark w-100" style="padding: 6px 12px;">CANCEL</button>
+                        </div>
+                        <div class="col-md-6">
+                            <button (click)="logout()" class="btn btn-dark w-100" style="font-size: 14px;">OK</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+  </div>
+
+
+<footer></footer>

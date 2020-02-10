@@ -1,0 +1,8 @@
+<div class="home-banner">
+    <div class="container-fluid p-0">
+        <div class="single-item">
+            <div *ngIf="banners == ''"><a href="javascript:void(0)"><img src="assets/img/main_banner.png" alt="" class="img-fluid"></a></div>
+            <div *ngFor="let banner of banners"><a href="javascript:void(0)" (click)="redirect(banner.slug, banner.open_new_tab, banner.link_url, banner.flashSale)"><img class="img-fluid" [attr.data-lazy]="banner.image_url"></a></div>
+        </div>
+     </div>
+</div>

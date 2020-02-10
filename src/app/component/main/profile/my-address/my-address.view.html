@@ -1,0 +1,198 @@
+<h4 class="mt-20">MY ADDRESS
+    <button type="button" class="btn btn-dark button-style-address" data-toggle="modal"
+        (click)="ShowModalAddress('add', null)">ADD
+        NEW ADDRESS</button>
+</h4>
+<hr class="mt-30">
+<div class="table-responsive" *ngIf="myAddress != ''">
+    <table class="table table-hover product-table">
+        <tbody>
+            <tr>
+                <td>
+                    <div class="media">
+                        <div class="media-body ml-3 address-box">
+                            <h4>Name : <span>{{sPrimaryAddress.name}}</span><span class="detail-address-text"><u
+                                        (click)="ShowModalAddress('edit', sPrimaryAddress.id)">Change</u>
+                                    <!-- &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<u>Delete</u> -->
+                                </span>
+                            </h4>
+                            <h4>Phone : <span>+62{{sPrimaryAddress.phone}}</span> <button type="button"
+                                    class="btn btn-dark button-style-address pink">MAIN ADDRESS</button></h4>
+                            <h4>Address : <span>{{sPrimaryAddress.address}} <br> {{sPrimaryAddress.city}} <br> {{sPrimaryAddress.districts}} - {{sPrimaryAddress.regions}} - {{sPrimaryAddress.postal_code}}</span></h4>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+            <tr *ngFor="let altAddress of sAltAddress">
+                <td>
+                    <div class="media">
+                        <div class="media-body ml-3 address-box">
+                            <h4>Name : <span>{{altAddress.name}}</span><span class="detail-address-text"><u
+                                        (click)="ShowModalAddress('edit', altAddress.id)">Change</u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<u
+                                        data-toggle="modal" data-target="#deleteAddress">Delete</u></span>
+                            </h4>
+                            <div class="modal" id="deleteAddress">
+                                <div class="modal-dialog modal-dialog-centered">
+                                    <div class="modal-content">
+                                        <div class="modal-body">
+                                            <div class="container">
+                                                <p class="mt-5 mb-5"
+                                                    style="font-family: 'brandon_bold'; text-align: center;">ARE YOUE
+                                                    SURE WANT TO DELETE THIS ADDRESS?</p>
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <button id="logoutPopClose" data-dismiss="modal"
+                                                            class="btn btn-outline-dark w-100"
+                                                            style="padding: 6px 12px;">CANCEL</button>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <button (click)="deleteAddress(altAddress.id)"
+                                                            class="btn btn-dark w-100"
+                                                            style="font-size: 14px;">OK</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <h4>Phone : <span>+62{{altAddress.phone}}</span> <button type="button"
+                                    class="btn btn-dark button-style-address"
+                                    (click)="makeAsMainAddress(altAddress.id)">MAKE AS MAIN ADDRESS</button></h4>
+                            <h4>Address : <span>{{altAddress.address}} <br> {{altAddress.city}} <br> {{altAddress.districts}} - {{altAddress.regions}} - {{altAddress.postal_code}}</span></h4>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<h4 class="mt-50" *ngIf="myAddress == ''" style="text-align: center;">You haven't any address</h4>
+
+<div class="modal fade" id="AddNewAddress" tabindex="-1" role="dialog" aria-labelledby="AddNewAddress"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalTitle">Add New Address</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body login min-vh-0">
+                <form [formGroup]="addNewAddress" novalidate>
+                    <div class="form-group">
+                        <label for="name">Address Name *</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="name" name="name" formControlName="name"
+                                required placeholder="Your Address Name">
+                        </div>
+                        <div class=""
+                            *ngIf="addNewAddress.controls['name'].invalid && addNewAddress.controls['name'].touched">
+                            <p style="text-align: left;" class="text-danger"
+                                *ngIf="addNewAddress.controls['name'].errors.required"><small>Name cannot be
+                                    empty</small></p>
+                            <p style="text-align: left;" class="text-danger"
+                                *ngIf="addNewAddress.controls['name'].errors.pattern"><small>Are you sure that is your
+                                    name?</small></p>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <div class="input-group-text ped">+62</div>
+                            </div>
+                            <input type="text" class="form-control form-control-phone" id="phone" name="phone"
+                                formControlName="phone" required placeholder="Your Phone Number">
+                        </div>
+                        <div class=""
+                            *ngIf="addNewAddress.controls['phone'].invalid && addNewAddress.controls['phone'].touched">
+                            <p style="text-align: left; margin-left: 11.5%;" class="text-danger"
+                                *ngIf="addNewAddress.controls['phone'].errors.required"><small>Phone Number cannot be
+                                    empty</small></p>
+                            <p style="text-align: left;" class="text-danger"
+                                *ngIf="addNewAddress.controls['phone'].errors.pattern"><small>Phone number not valid
+                                    (E.g: 8xxxxxxxxxx)</small></p>
+                            <p style="text-align: left;" class="text-danger"
+                                *ngIf="addNewAddress.controls['phone'].hasError('minlength')"><small>Phone number too
+                                    short</small></p>
+                            <p style="text-align: left;" class="text-danger"
+                                *ngIf="addNewAddress.controls['phone'].hasError('maxlength')"><small>Phone number too
+                                    long</small></p>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Address *</label>
+                        <textarea class="form-control" id="" placeholder="Your Address" formControlName="address"
+                            required></textarea>
+                        <div class=""
+                            *ngIf="addNewAddress.controls['address'].invalid && addNewAddress.controls['address'].touched">
+                            <p style="text-align: left;" class="text-danger"
+                                *ngIf="addNewAddress.controls['address'].errors.required"><small>Address cannot be
+                                    empty</small></p>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="region">Province *</label>
+                        <select name="region" class="form-control" id="region" formControlName="regions"
+                            (change)="resetRegion()" required>
+                            <option [value]='null' selected>Select Province</option>
+                            <option *ngFor="let region of regionsAll" [value]="region.id" change>{{region.name}}</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="province">City *</label>
+                        <select name="province" class="form-control" id="province" formControlName="districts"
+                            (change)="resetProvince()"  required disabled>
+                            <option [value]='null' selected>Select City</option>
+                            <option *ngFor="let province of provinces" [value]="province.id" change>{{province.name}}
+                            </option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="province">Sub District *</label>
+                        <select name="city" class="form-control" id="city" formControlName="city" required disabled>
+                            <option [value]='null' selected>Select Sub District</option>
+                            <option *ngFor="let city of cities" [value]="city.id" change>{{city.name}}</option>
+                        </select>
+                    </div>
+                    <!-- <div class="form-group">
+                        <select name="village" class="form-control" id="village" formControlName="villages"
+                            (change)="resetVillage()" required disabled>
+                            <option [value]='null' selected>Select Village</option>
+                            <option *ngFor="let village of villageAll" [value]="village.id" change>{{village.name}}</option>
+                        </select>
+                    </div> -->
+                    <div class="form-group">
+                        <label for="province">Postal Code *</label>
+                        <input type="text" class="form-control" id="" placeholder="Your Postal Code"
+                            formControlName="postal_code" required
+                            oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');"
+                            maxlength="5" minlength="5">
+                        <div class=""
+                            *ngIf="addNewAddress.controls['postal_code'].invalid && addNewAddress.controls['postal_code'].touched">
+                            <p style="text-align: left;" class="text-danger"
+                                *ngIf="addNewAddress.controls['postal_code'].errors.required"><small>Postal Code cannot
+                                    be
+                                    empty</small></p>
+                            <p style="text-align: left;" class="text-danger"
+                                *ngIf="addNewAddress.controls['postal_code'].hasError('minlength')"><small>Postal Code too
+                                    short</small></p>
+                        </div>
+                    </div>
+                    <!-- <div class="custom-control custom-checkbox" (click)="changePrimary()">
+                        <input type="checkbox" class="custom-control-input" id="customControlInline"
+                            formControlName="is_primary">
+                        <label class="custom-control-label" for="customControlInline">Make this main Address</label>
+                    </div> -->
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-dark" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-dark" id="buttonModalAddress"
+                    (click)="submitNewAddress(buttonAddress)" [disabled]="!addNewAddress.valid">Add Address</button>
+            </div>
+        </div>
+    </div>
+</div>

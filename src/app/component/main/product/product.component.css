@@ -1,0 +1,12 @@
+.fix-width-slider{
+    width : 400px !important;
+    height: 450px !important;
+}
+.fa{
+    font-size: 12px;
+}
+input[type=number]::-webkit-inner-spin-button, 
+input[type=number]::-webkit-outer-spin-button { 
+  -webkit-appearance: none; 
+  margin: 0; 
+}

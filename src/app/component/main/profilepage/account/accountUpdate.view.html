@@ -1,0 +1,60 @@
+<toaster-container ></toaster-container>
+<h2>Profile<label>Required fill *</label></h2>
+<div class="row clearfix">
+    <form class="profile-update col-md-6" [formGroup]="registerForm" (ngSubmit)="submitRegisters(registerForm)">
+        <div class="form-group">
+            <label for="Fullname">Fullname *</label>
+            <input type="text" formControlName="full_name" class="form-control" id="Fullname" readonly value="Antonio William">
+        </div>
+        <div class="form-group">
+            <label for="Birthday">Birthday *</label>
+            <div class="input-group">
+                <input type="text" formControlName="birth_date" id="datepicker-my" class="form-control box-date" placeholder="Select Date" value="12/12/1212" />
+                <span class="input-group-addon" id="btn-datepicker" style="cursor:pointer;"><img src="assets/img/icon-calendar.png"></span>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="Phone-Number">Phone Number *</label>
+            <input type="text" formControlName="phone" class="form-control" id="Phone-Number" value="+62 84384343434">
+            <span class="exmp">Ex: +62 84384343434</span>
+        </div>
+        <div class="form-group">
+            <label for="Fullname">Gender *</label>
+            <div class="clearfix">
+                <div class="pull-left radio">
+                    <input id="radio-men" formControlName="gender" type="radio" name="gender" value="M" checked>
+                    <label for="radio-men"><span><span></span></span>Men</label>
+                </div>
+                <div class="pull-left radio">
+                    <input id="radio-women" formControlName="gender" type="radio" name="gender" value="F">
+                    <label for="radio-women"><span><span></span></span>Women</label>
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="email">Email address *</label>
+            <input type="email" formControlName="email" class="form-control" id="email" value="willy_am@gmail.com">
+            <div class="clearfix">
+                <div class="checkbox">
+                    <input id="checkbox-promo" formControlName="newsletter" type="checkbox" name="newsletter">
+                    <label for="checkbox-promo" class="no-padding-left"><span><span></span></span>Send <a href="">Hladal</a>'s offers and Special Promotion  to my mail.</label>
+                </div>
+            </div>
+        </div>
+        <!--<div class="form-group">
+            <label for="">Option</label>
+            <a href="" class="change-pwd">Change my password</a>
+        </div>-->
+        <div class="form-group">
+            <div class="row clearfix">
+                <div class="col-md-6">
+                    <button type="submit" class="btn blue-btn full-width" [routerLink]=" ['/profile/my-account'] ">Cancel</button>
+                </div>
+                <div class="col-md-6">
+                    <button type="submit" class="btn yellow-btn" >Save Setting</button>
+                </div>
+            </div>
+        </div>
+
+    </form>
+</div>

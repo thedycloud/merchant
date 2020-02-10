@@ -1,0 +1,28 @@
+<header></header>
+
+<div class="list-of-product pt-4 pb-4">
+    <div class="product-title mb-5"><span>CATEGORY</span></div>
+    <div class="container">
+        <div class="row row-eq-height">
+            <div class="col-md-12 right-filter">
+                <div class="show-filter mt2 mb-4" *ngFor="let subCat of categoryLvl2">
+                    <h1 class="title mb-4 d-flex align-items-center">{{subCat.name}}</h1>
+                    <ul class="list-unstyled category row">
+                        <li class="col-md-2" *ngFor="let subSubCat of subCat.sub_category">
+                            <a href="javascript:void(0)" routerLink="{{subCat.slug}}/{{subSubCat.id}}" class="">
+                                <div class="box-top">
+                                    <img src="{{subSubCat.image_url}}" alt="img" class="img-fluid">
+                                </div>
+                                <div class="box-bottom p-3 text-center">
+                                    <h3 class="text-capitalize">{{subSubCat.name}}</h3>
+                                </div>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer></footer>

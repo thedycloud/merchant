@@ -1,0 +1,98 @@
+<header></header>
+<div id="cart" *ngIf="cart.length > 0">
+    <div class="wrap cf">
+        <div class="heading cf">
+            <h1>SHOPPING BAG</h1>
+        </div>
+        <div class="cart">
+            <ul class="cartWrap">
+                <li class="items">
+                    <div style="display:flex">
+                        <div class="login general-checkbox">
+                            <div class="custom-control custom-checkbox pr-2">
+                                <input type="checkbox" id="checkall" name="checkall" class="custom-control-input" [checked]="allCheck" (click)="checkAll($event)">
+                                <label class="custom-control-label" for="checkall"></label>
+                            </div>
+                        </div>
+                        Select All 
+                    </div>
+                </li>
+                <li class="items" *ngFor="let item of cart">
+                    <span class="removeWrap right"><a (click)="deleteOnBag(item.product_detail.id)"
+                            class="remove">x</a></span>
+                    <div class="infoWrap">
+                        <div class="cartSection clearfix">
+                            <div class="login general-checkbox">
+                                <div class="custom-control custom-checkbox pr-2">
+                                    <input type="checkbox" class="custom-control-input"
+                                        id="checked_{{item.product_detail.id}}" [checked]="item.checked"
+                                        (click)="checked(item.product_detail.id)">
+                                    <label class="custom-control-label"
+                                        for="checked_{{item.product_detail.id}}"></label>
+                                </div>
+                            </div>
+                            <!-- <input class="form-control qty" type="checkbox" id="checked_{{item.product_detail.id}}" [checked]="item.checked" (click)="checked(item.product_detail.id)"> -->
+                            <img routerLink="/{{item.slug}}" src="{{item.product_images[0].thumbnail_image_url}}"
+                                class="itemImg" />
+                            <div class="clearfix">
+                                <h3><a href="javascript:void(0)" routerLink="/{{item.slug}}"
+                                        style="text-decoration: none; color: #000;">{{item.name}} - {{item.brand_name}}
+                                        (color : {{item.product_detail.color.name}} - size : {{item.product_detail.size.international}}) </a></h3>
+                                <h4 class="mt-2">{{item.price_display | currency:'IDR':'symbol'}}</h4>
+                                <h5 *ngIf="item.price_display < item.price" style="font-size: 14px;">{{item.price | currency: 'IDR':'symbol'}}</h5>
+                                <h3 class="stockStatus mt-4" *ngIf="item.product_detail.total_stock != 0"> In Stock
+                                    ({{item.product_detail.total_stock}}) </h3>
+                                <h3 class="stockStatus out mt-4" *ngIf="item.product_detail.total_stock <= 0"> Out of
+                                    Stock</h3>
+                            </div>
+                            <div class="qtyButton" style="margin-left: auto; margin-right: 0;">
+                                <input type="button" value="+" class="form-control qty right button-plus"
+                                    style="margin: 0 !important;" (click)="qtyPlus($event, item.product_detail.id)">
+                                <input type="number" max="???" min="???" value="{{item.qty}}"
+                                    name="quantity_{{item.product_detail.id}}"
+                                    class="form-control quantity-field qty right"
+                                    id="quantity_{{item.product_detail.id}}"
+                                    style="margin: 0 !important; width: 75px;"
+                                    (keyup)="handleZero(item.product_detail.id)"
+                                    onkeypress="return event.charCode != 45"
+                                    (focusout)="focusOutFunction(item.product_detail.id)">
+                                <input type="button" value="-" class="form-control qty right button-minus"
+                                    style="margin: 0 !important;"
+                                    (click)="qtyMinus($event, item.product_detail.id)">
+                            </div>
+                        </div>
+                        
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <div class="subtotal cf">
+            <ul>
+                <li class="totalRow"><span class="label">Subtotal</span><span
+                        class="value">{{subtotal|currency:'IDR':'symbol'}}</span></li>
+                <li class="totalRow"><a href="javascript:void(0)" class="btn continue" id="buttonCheckout"
+                        [routerLink]="drp ? '/checkout/billing-shipping' : '/login'"
+                        [style.pointer-events]="checkout == true ? 'auto' : 'none'">CHECKOUT</a></li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<section *ngIf="cart.length <= 0">
+    <div class="list-of-product pt-4 pb-4">
+
+        <div class="empty-search text-center">
+            <div class="container">
+                <img src="assets/img/cart-empty.png" class="img-fluid">
+                <p class="mb-0 mt-5">Whoops.. Nothing in here<span class="d-block">Explore around to add items in your
+                        shopping bag</span></p>
+                <div class="row login" style="min-height: 0">
+                    <a href="" class="btn btn-dark col-md-4 offset-md-4 mt-5">EXPLORE</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer></footer>

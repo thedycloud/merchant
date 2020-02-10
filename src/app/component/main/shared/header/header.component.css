@@ -1,0 +1,40 @@
+ul {
+    overflow: auto;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* .notify-badge-cart{
+    position: absolute;
+    right:5px;
+    bottom:22px;
+    font-weight: bold;
+    background:#ED8180;
+    text-align: center;
+    display: inline-block;
+    color:white !important;
+    line-height: 23px;
+    vertical-align: middle;
+    width: 25px;
+    height: 25px;
+    font-size:11px !important;
+    border-radius: 50% !important;
+    border:1px solid #fff;
+}
+
+.notify-badge-wishlist{
+    position: absolute;
+    right:50px;
+    bottom:22px;
+    font-weight: bold;
+    background:#ED8180;
+    text-align: center;
+    color:white !important;
+    line-height: 23px;
+    vertical-align: middle;
+    width: 25px;
+    height: 25px;
+    font-size:11px !important;
+    border-radius: 50% !important;
+    border:1px solid #fff;
+} */

@@ -1,0 +1,329 @@
+<header></header>
+
+
+<section>
+    <div class="step p-3">
+        <ul class="mb-0 pl-0 d-flex align-items-center justify-content-center">
+            <li>
+                <a class="active">
+                    <span class="bullet">1</span>
+                    <span class="text">BILLING AND SHIPPING</span>
+                </a>
+            </li>
+            <li>
+                <a class="">
+                    <span class="bullet">2</span>
+                    <span class="text">PAYMENT</span>
+                </a>
+            </li>
+            <li>
+                <a class="">
+                    <span class="bullet">3</span>
+                    <span class="text">CONFRIMATION</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+    <div class="pt-4 pb-4">
+
+        <div class="container checkout-page">
+            <form class="row">
+                <div class="col-md-7 mt-5 billing">
+                    <h4 class="pl-0 pr-0 mb-4">BILLING AND SHIPPING</h4>
+                    <!-- <div class="form-group">
+                        <label>Address</label>
+                        <div class="styled-select w-100">
+                            <select class="form-control" id="myAddress">
+                                <option value="" selected>--Select Address--</option>
+                                <option *ngFor="let address of myAddress" value="{{address.id}}">{{address.address}} - {{address.districts}} - {{address.regions}}
+                                </option>
+                                <option value="new">Add new address</option>
+                            </select>
+                        </div>
+                    </div> -->
+                    <div class="box-payment desc p-3">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <h2 class="mb-4">SHIPPING ADDRESS</h2>
+                                <h5 *ngIf="selectedAddress == undefined">There is no address yet, please add atleast one address</h5>
+                                <h5 *ngIf="selectedAddress == undefined">Click Select Address then choose add new address.</h5>
+                                <h5 *ngIf="selectedAddress != undefined">{{selectedAddress.name}}</h5>
+                                <p class="mb-3" *ngIf="selectedAddress != undefined">+62 {{selectedAddress.phone}}</p>
+                                <p class="mb-0" *ngIf="selectedAddress != undefined">{{selectedAddress.address}}<br>{{selectedAddress.city}}<br>{{selectedAddress.districts}} - {{selectedAddress.regions}}</p>
+                            </div>
+                            <div class="col-md-4 d-flex align-items-end">
+                                <div class="styled-select w-100">
+                                    <select class="form-control btn btn-dark-refund button-style-view mt-0" id="myAddress" (change)="changeSelectedAddress($event)">
+                                        <option disabled>Select Address</option>
+                                        <option *ngFor="let address of myAddress" value="{{address.id}}" [selected]="address.is_primary == true">{{address.name}}</option>
+                                        <option value="new">Add new address</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="box-payment desc p-3 mt-4" *ngFor="let seller of listSeller">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <h2 class="mb-1">{{seller.name}}</h2>
+                                <h1 class="mb-1">{{seller.subdistrict_name}}</h1>
+                                <h1 class="mb-4">{{seller.district_name}} - {{seller.region_name}}</h1>
+                                <div class="table-responsive">
+                                    <table class="table product-table sumary-order">
+                                        <tbody>
+                                            <tr *ngFor="let item of orderHistory">
+                                                <td *ngIf="item.seller.code == seller.code">
+                                                    <div class="media">
+                                                        <a class="thumbnail pull-left" href="#"><img class="media-object" src="{{item.product_images[0].thumbnail_image_url}}" style="width: 80px; height: 80px;"></a>
+                                                        <div class="media-body ml-3 product-detail-refund">
+                                                            <h3>{{item.name}} - {{item.brand_name}}
+                                                                (color : {{item.product_detail.color.name}} - size : {{item.product_detail.size.international}})</h3>
+                                                            <h3>QTY : <span class="detail-product-refund">{{item.qty}}</span></h3>
+                                                            <h3>Subtotal : <span
+                                                                class="detail-product-refund">{{item.price_display * item.qty | currency:'IDR' : 'symbol'}}<span
+                                                                    class="d-block normal-price"
+                                                                    *ngIf="item.price > item.price_display">{{item.price * item.qty | currency:'IDR' : 'symbol'}}</span></span>
+                                                            </h3>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="col-md-4 d-flex align-items-start mt-5">
+                                <div class="col p-0">
+                                    <div class="styled-select w-100">
+                                        <select class="form-control btn btn-dark-refund button-style-view mt-0 mb-2" id="shippingList-{{seller.code}}" (change)="changeCourier($event, seller.code, seller.subdistrict_id)" [disabled]="(selectedAddress == undefined) == true">
+                                            <option value="" selected="selected" disabled>SHIPPING</option>
+                                            <option *ngFor="let courier of seller.courier_list"  value="{{courier.name}},{{courier.code}}">{{courier.name}}</option>
+                                            <!-- <option value="">JNT</option> -->
+                                        </select>
+                                    </div>
+                                    <div *ngFor="let sc of serviceCourier">
+                                        <div *ngIf="sc.code == seller.code">
+                                            <div class="styled-select w-100" *ngIf="sc.services.length > 0">
+                                                <select class="form-control btn btn-dark-refund button-style-view mt-0 mb-2" style="padding-right: 3rem;" id="typeShippingList" *ngIf="sc.code == seller.code" (change)="changeServiceCourier($event)">
+                                                    <option value="" selected="selected" disabled>DURATION</option>
+                                                    <option *ngFor="let service of sc.services" value="{{seller.code}},{{service.cost[0].value}}, {{sc.name}}, {{sc.courier_code}}, {{service.description}}, {{service.service}}, {{service.cost[0].etd}}">{{service.cost[0].etd | uppercase}} (DAY) - {{service.service}} - {{service.cost[0].value | currency:'IDR' : 'symbol'}}</option>
+                                                </select>
+                                            </div>
+                                            <h5 *ngIf="sc.services.length == 0" style="color: #f00;">Sorry, Courier is not available.</h5>
+                                        </div>
+                                    </div>
+                                    <div *ngFor="let shipCost of shippingCost">
+                                        <h5 *ngIf="shipCost.code == seller.code">Shipping : <span class="detail-product-refund">{{shipCost.value | currency:'IDR':'symbol'}}</span></h5>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-5 mt-5">
+                    <h4 class="pl-0 pr-0 mb-4">ORDER SUMMARY</h4>
+                    <div class="table-responsive">
+                        <table class="table table-hover product-table sumary-order">
+                            <tbody>
+                                <!-- <tr *ngFor="let item of orderHistory">
+                                    <td>
+                                        <div class="media">
+                                            <a class="thumbnail pull-left" href="#"><img class="media-object"
+                                                    src="{{item.product_images[0].thumbnail_image_url}}"
+                                                    style="width: 100px; height: 100px;"></a>
+                                            <div class="media-body ml-3 product-detail-refund">
+                                                <h3>{{item.name}} - {{item.brand_name}}
+                                                    ({{item.product_detail.color.name}} -
+                                                    {{item.product_detail.size.international}})</h3>
+                                                <h3>QTY : <span class="detail-product-refund">{{item.qty}}</span></h3>
+                                                <h3>Subtotal : <span
+                                                        class="detail-product-refund">{{item.price_display * item.qty | currency:'IDR' : 'symbol'}}<span
+                                                            class="d-block normal-price"
+                                                            *ngIf="item.price > item.price_display">{{item.price * item.qty | currency:'IDR' : 'symbol'}}</span></span>
+                                                </h3>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr> -->
+                                <tr>
+                                    <td>
+                                        <label class="d-flex align-items-center">
+                                            Subtotal :<span
+                                                class="ml-auto">{{subtotal | currency:'IDR' : 'symbol'}}</span>
+                                        </label>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <label class="d-flex align-items-center">
+                                            Shipping :
+                                            <span class="ml-auto" [ngStyle]="{'text-decoration': (shippingDiscount > 0) ? 'line-through' : ''}">{{totalShippingCost | currency:'IDR' : 'symbol'}}</span> &nbsp; 
+                                            <span *ngIf="shippingDiscount > 0">({{ (shippingDiscount == totalShippingCost) ? 'FREE' : totalShippingCost - shippingDiscount | currency:'IDR':'symbol' }})</span>
+                                        </label>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="input-group apply-coupon">
+                                            <input type="text" class="form-control" placeholder="" aria-label=""
+                                                aria-describedby="basic-addon2" [(ngModel)]="voucher" name="voucher" id="voucher">
+                                            <div class="input-group-append">
+                                                <button class="input-group-text" id="basic-addon2" (click)="applyVoucher()">APPLY COUPON</button>
+                                            </div>
+                                        </div>
+                                        <p class="coupon-applied mt-3" *ngFor="let vl of voucherListShow">{{vl.voucher_code}} APPLIED! ( {{vl.voucher_amount | currency:'IDR':'symbol'}} ) <a href="javascript:void(0)" style="position: absolute; right: 50px;" (click)="deleteVoucher(vl.voucher_code)">X</a></p>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <label class="d-flex align-items-center">
+                                            Discount :<span class="ml-auto">{{discountAmount | currency:'IDR' : 'symbol'}}</span>
+                                        </label>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <label class="d-flex align-items-center">
+                                            Total :<span class="ml-auto">{{(((subtotal + totalShippingCost) - discountAmount) - shippingDiscount) | currency:'IDR' : 'symbol'}}</span>
+                                        </label>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <button type="button" class="btn btn-dark-refund button-style-view mt-0"
+                                            (click)="payment()">CHOOSE
+                                            PAYMENT METHOD</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+
+<div class="modal fade" id="AddNewAddress" tabindex="-1" role="dialog" aria-labelledby="AddNewAddress"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalTitle">Add New Address</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body login min-vh-0">
+                <form [formGroup]="addNewAddress">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="name" name="name" formControlName="name"
+                                required placeholder="Name *">
+                        </div>
+                        <div class=""
+                            *ngIf="addNewAddress.controls['name'].invalid && addNewAddress.controls['name'].touched">
+                            <p style="text-align: left;" class="text-danger"
+                                *ngIf="addNewAddress.controls['name'].errors.required"><small>Name cannot be
+                                    empty</small></p>
+                            <p style="text-align: left;" class="text-danger"
+                                *ngIf="addNewAddress.controls['name'].errors.pattern"><small>Are you sure that is your
+                                    name?</small></p>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <div class="input-group-text ped">+62</div>
+                            </div>
+                            <input type="text" class="form-control form-control-phone" id="phone" name="phone"
+                                formControlName="phone" required placeholder="Phone *">
+                        </div>
+                        <div class=""
+                            *ngIf="addNewAddress.controls['phone'].invalid && addNewAddress.controls['phone'].touched">
+                            <p style="text-align: left; margin-left: 11.5%;" class="text-danger"
+                                *ngIf="addNewAddress.controls['phone'].errors.required"><small>Phone Number cannot be
+                                    empty</small></p>
+                            <p style="text-align: left;" class="text-danger"
+                                *ngIf="addNewAddress.controls['phone'].errors.pattern"><small>Phone number not valid
+                                    (E.g: 8xxxxxxxxxx)</small></p>
+                            <p style="text-align: left;" class="text-danger"
+                                *ngIf="addNewAddress.controls['phone'].hasError('minlength')"><small>Phone number too
+                                    short</small></p>
+                            <p style="text-align: left;" class="text-danger"
+                                *ngIf="addNewAddress.controls['phone'].hasError('maxlength')"><small>Phone number too
+                                    long</small></p>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <textarea class="form-control" id="" placeholder="Address" formControlName="address"
+                            required></textarea>
+                        <div class=""
+                            *ngIf="addNewAddress.controls['address'].invalid && addNewAddress.controls['address'].touched">
+                            <p style="text-align: left;" class="text-danger"
+                                *ngIf="addNewAddress.controls['address'].errors.required"><small>Address cannot be
+                                    empty</small></p>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <select name="region" class="form-control" id="region" formControlName="regions"
+                            (change)="resetRegion()" required>
+                            <option [value]='null' selected>Select Region</option>
+                            <option *ngFor="let region of regionsAll" [value]="region.id" change>{{region.name}}</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <select name="province" class="form-control" id="province" formControlName="districts"
+                            (change)="resetProvince()"  required disabled>
+                            <option [value]='null' selected>Select Province</option>
+                            <option *ngFor="let province of provinces" [value]="province.id" change>{{province.name}}
+                            </option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <select name="city" class="form-control" id="city" formControlName="city" required disabled>
+                            <option [value]='null' selected>Select City</option>
+                            <option *ngFor="let city of cities" [value]="city.id" change>{{city.name}}</option>
+                        </select>
+                    </div>
+                    <!-- <div class="form-group">
+                        <select name="village" class="form-control" id="village" formControlName="villages"
+                            (change)="resetVillage()" required disabled>
+                            <option [value]='null' selected>Select Village</option>
+                            <option *ngFor="let village of villageAll" [value]="village.id" change>{{village.name}}</option>
+                        </select>
+                    </div> -->
+                    <div class="form-group">
+                        <input type="text" class="form-control" id="" placeholder="Postal Code"
+                            formControlName="postal_code" required
+                            oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');"
+                            maxlength="5" minlength="5">
+                        <div class=""
+                            *ngIf="addNewAddress.controls['postal_code'].invalid && addNewAddress.controls['postal_code'].touched">
+                            <p style="text-align: left;" class="text-danger"
+                                *ngIf="addNewAddress.controls['postal_code'].errors.required"><small>Postal Code cannot
+                                    be
+                                    empty</small></p>
+                            <p style="text-align: left;" class="text-danger"
+                                *ngIf="addNewAddress.controls['postal_code'].hasError('minlength')"><small>Postal Code too
+                                    short</small></p>
+                        </div>
+                    </div>
+                    <!-- <div class="custom-control custom-checkbox" (click)="changePrimary()">
+                        <input type="checkbox" class="custom-control-input" id="customControlInline"
+                            formControlName="is_primary">
+                        <label class="custom-control-label" for="customControlInline">Make this main Address</label>
+                    </div> -->
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-dark" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-dark" id="buttonModalAddress"
+                    (click)="submitNewAddress()" [disabled]="!addNewAddress.valid">Add Address</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer></footer>

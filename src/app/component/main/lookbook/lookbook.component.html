@@ -1,0 +1,79 @@
+<header></header>
+
+<div class="home-banner">
+    <div class="container-fluid p-0">
+        <div class="product-title mb-15"><span>{{catalog.name | uppercase}}</span></div>
+        <div><a href="javascript:void(0)"><img class="img-fluid" src="{{catalog.image}}"></a></div>
+    </div>
+</div>
+
+<div class="container-fluid">
+    <div class="row" *ngFor="let prod of product">
+    <!-- <div class="col-lg-6 lookbook">
+        <h1>Ring</h1>
+        <h2>Farrel Gold Ring</h2>
+        <h3>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cum inventore dolores itaque hic quo, quod quas similique nobis pariatur temporibus esse odit dolorem excepturi accusamus veniam doloribus perferendis tempore molestias!</h3>
+        <img src="assets/img/jew-01.png" style="width: 200px;">
+        <h2 class="mt-2">Rp 1.345.000</h2>
+        <button type="button" class="btn btn-dark-lookbook mt-4">ADD TO BAG</button>
+    </div>
+    <div class="col-lg-6">
+        <img src="assets/img/1-kanan.png" style="width: 100%;">
+    </div>
+    <div class="col-lg-6">
+        <img src="assets/img/2-kiri.png" style="width: 100%;">
+    </div>
+    <div class="col-lg-6 lookbook">
+        <h1>Ring</h1>
+        <h2>Farrel Gold Ring</h2>
+        <h3>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cum inventore dolores itaque hic quo, quod quas similique nobis pariatur temporibus esse odit dolorem excepturi accusamus veniam doloribus perferendis tempore molestias!</h3>
+        <img src="assets/img/jew-01.png" style="width: 200px;">
+        <h2 class="mt-2">Rp 1.345.000</h2>
+        <button type="button" class="btn btn-dark-lookbook mt-4">ADD TO BAG</button>
+    </div>
+    <div class="col-lg-6 lookbook">
+        <h1>Ring</h1>
+        <h2>Farrel Gold Ring</h2>
+        <h3>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cum inventore dolores itaque hic quo, quod quas similique nobis pariatur temporibus esse odit dolorem excepturi accusamus veniam doloribus perferendis tempore molestias!</h3>
+        <img src="assets/img/jew-01.png" style="width: 200px;">
+        <h2 class="mt-2">Rp 1.345.000</h2>
+        <button type="button" class="btn btn-dark-lookbook mt-4">ADD TO BAG</button>
+    </div>
+    <div class="col-lg-6">
+        <img src="assets/img/3-kanan.png" style="width: 100%;">
+    </div>
+    <div class="col-lg-6">
+        <img src="assets/img/4-kiri.png" style="width: 100%;">
+    </div>
+    <div class="col-lg-6 lookbook">
+        <h1>Ring</h1>
+        <h2>Farrel Gold Ring</h2>
+        <h3>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cum inventore dolores itaque hic quo, quod quas similique nobis pariatur temporibus esse odit dolorem excepturi accusamus veniam doloribus perferendis tempore molestias!</h3>
+        <img src="assets/img/jew-01.png" style="width: 200px;">
+        <h2 class="mt-2">Rp 1.345.000</h2>
+        <button type="button" class="btn btn-dark-lookbook mt-4">ADD TO BAG</button>
+    </div> -->
+        <div class="col-lg-6" [ngClass]="{'lookbook': prod.position == false}">
+            <h1 *ngIf="!prod.position">{{prod.category_level_3_name}}</h1>
+            <h2 *ngIf="!prod.position">{{prod.name}}</h2 >
+            <h3 *ngIf="!prod.position">{{prod.short_description}}</h3 >
+            <img *ngIf="!prod.position" src="{{prod.image_url}}" style="width: 200px;">
+            <h2 *ngIf="!prod.position" class="mt-2">{{prod.price_display | currency:'IDR':'symbol'}}</h2 >
+            <button *ngIf="!prod.position" type="button" [routerLink]="['/product/'+prod.slug]" class="btn btn-dark-lookbook mt-4">GO TO DETAIL</button >
+
+            <img *ngIf="prod.position" src="{{prod.banner_image_url}}" style="width: 100%;">
+        </div>
+        <div class="col-lg-6" [ngClass]="{'lookbook': prod.position == true}">
+            <h1 *ngIf="prod.position">{{prod.category_level_3_name}}</h1 >
+            <h2 *ngIf="prod.position">{{prod.name}}</h2 >
+            <h3 *ngIf="prod.position">{{prod.short_description}}</h3 >
+            <img *ngIf="prod.position" src="{{prod.image_url}}" style="width: 200px;">
+            <h2 *ngIf="prod.position" class="mt-2">{{prod.price_display | currency:'IDR':'symbol'}}</h2 >
+            <button *ngIf="prod.position" type="button" [routerLink]="['/product/'+prod.slug]" class="btn btn-dark-lookbook mt-4">GO TO DETAIL</button >
+
+            <img *ngIf="!prod.position" src="{{prod.banner_image_url}}" style="width: 100%;">
+        </div>
+    </div>
+</div>
+
+<footer></footer>

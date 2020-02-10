@@ -1,0 +1,371 @@
+<header></header>
+
+<section>
+    <div class="review-page pt-5 pb-5">
+        <div class="container">
+            <div class="top-review pt-2 pb-2 row m-0">
+                <div class="col-md-4">
+                    <h4>{{product.brand_name}}</h4>
+                    <h2>{{product.name}}</h2>
+                    <h3 class="mb-0">{{product.price_display|currency:'IDR':'symbol'}}</h3>
+                </div>
+                <div class="col-md-3">
+                    <h2>{{productRating.average}}/5</h2>
+                    <div class="rating">
+                        <div class="stars">
+                                <span *ngFor="let stars of [0,1,2,3,4]; let i = index"
+                                class="fa fa-star"
+                                [ngClass]="{checked: ( i+1 <= productRating.average)}"></span>
+                        </div>
+                    </div>
+                    <h6 class="mb-0">{{productReview.length}} Reviews</h6>
+                </div>
+                <div class="col-md-5">
+                    <ul class="rating-total">
+                        <li>
+                            <div class="rating mb-0">
+                                <div class="stars">
+                                    <span class="fa fa-star checked"></span>
+                                    <span class="fa fa-star checked"></span>
+                                    <span class="fa fa-star checked"></span>
+                                    <span class="fa fa-star checked"></span>
+                                    <span class="fa fa-star checked"></span>
+                                </div>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" [style.width.%]="((productRating.bintang_5/productRating.count)*100)"></div>
+                            </div>
+                            <p class="mb-0">{{productRating.bintang_5}}</p>
+                        </li>
+                        <li>
+                            <div class="rating mb-0">
+                                <div class="stars">
+                                    <span class="fa fa-star checked"></span>
+                                    <span class="fa fa-star checked"></span>
+                                    <span class="fa fa-star checked"></span>
+                                    <span class="fa fa-star checked"></span>
+                                    <span class="fa fa-star"></span>
+                                </div>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" [style.width.%]="((productRating.bintang_4/productRating.count)*100)"></div>
+                            </div>
+                            <p class="mb-0">{{productRating.bintang_4}}</p>
+                        </li>
+                        <li>
+                            <div class="rating mb-0">
+                                <div class="stars">
+                                    <span class="fa fa-star checked"></span>
+                                    <span class="fa fa-star checked"></span>
+                                    <span class="fa fa-star checked"></span>
+                                    <span class="fa fa-star"></span>
+                                    <span class="fa fa-star"></span>
+                                </div>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" [style.width.%]="((productRating.bintang_3/productRating.count)*100)"></div>
+                            </div>
+                            <p class="mb-0">{{productRating.bintang_3}}</p>
+                        </li>
+                        <li>
+                            <div class="rating mb-0">
+                                <div class="stars">
+                                    <span class="fa fa-star checked"></span>
+                                    <span class="fa fa-star checked"></span>
+                                    <span class="fa fa-star"></span>
+                                    <span class="fa fa-star"></span>
+                                    <span class="fa fa-star"></span>
+                                </div>
+                            </div>
+                            <div class="progress">
+                                    <div class="progress-bar" role="progressbar" [style.width.%]="((productRating.bintang_2/productRating.count)*100)"></div>
+                                </div>
+                                <p class="mb-0">{{productRating.bintang_2}}</p>
+                        </li>
+                        <li>
+                            <div class="rating mb-0">
+                                <div class="stars">
+                                    <span class="fa fa-star checked"></span>
+                                    <span class="fa fa-star"></span>
+                                    <span class="fa fa-star"></span>
+                                    <span class="fa fa-star"></span>
+                                    <span class="fa fa-star"></span>
+                                </div>
+                            </div>
+                            <div class="progress">
+                                    <div class="progress-bar" role="progressbar" [style.width.%]="((productRating.bintang_1/productRating.count)*100)"></div>
+                                </div>
+                                <p class="mb-0">{{productRating.bintang_1}}</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bottom-review mt-5">
+                <ul class="nav nav-tabs row mb-5" id="myTab" role="tablist">
+                    <li class="nav-item col-md-2">
+                        <a class="nav-link active" id="home-tab" data-toggle="tab" href="#all" role="tab"
+                            aria-controls="" aria-selected="true">Semua</a>
+                    </li>
+                    <li class="nav-item col-md-2">
+                        <a class="nav-link" id="profile-tab" data-toggle="tab" href="#five" role="tab" aria-controls=""
+                            aria-selected="false">5 <span class="fa fa-star checked"></span></a>
+                    </li>
+                    <li class="nav-item col-md-2">
+                        <a class="nav-link" id="contact-tab" data-toggle="tab" href="#four" role="tab" aria-controls=""
+                            aria-selected="false">4 <span class="fa fa-star checked"></span></a>
+                    </li>
+                    <li class="nav-item col-md-2">
+                        <a class="nav-link" id="contact-tab" data-toggle="tab" href="#three" role="tab" aria-controls=""
+                            aria-selected="false">3 <span class="fa fa-star checked"></span></a>
+                    </li>
+                    <li class="nav-item col-md-2">
+                        <a class="nav-link" id="contact-tab" data-toggle="tab" href="#two" role="tab" aria-controls=""
+                            aria-selected="false">2 <span class="fa fa-star checked"></span></a>
+                    </li>
+                    <li class="nav-item col-md-2">
+                        <a class="nav-link" id="contact-tab" data-toggle="tab" href="#one" role="tab" aria-controls=""
+                            aria-selected="false">1 <span class="fa fa-star checked"></span></a>
+                    </li>
+                </ul>
+                <div class="tab-content" id="myTabContent">
+                    <div class="tab-pane fade show active" id="all" role="tabpanel" aria-labelledby="">
+                        <ul class="list-of-reviews p-0 mb-0" *ngIf="productReview">
+                            <li class="p-3" *ngFor="let reviews of productReview">
+                                <div class="reviews">
+                                    <div class="row blockquote review-item">
+                                        <div class="col-auto text-center">
+                                            <img class="reviewer" src="assets/img/johndoe.png">
+                                        </div>
+                                        <div class="col-auto">
+                                            <div class="caption">
+                                                <a href="#joe">{{reviews.reviewer_name}}</a>
+                                            </div>
+                                            <h4>{{reviews.created_at | date: 'dd MMMM yyyy'}}</h4>
+                                            <div class="rating float-none">
+                                                <div class="stars">
+                                                    <span *ngFor="let stars of [0,1,2,3,4]; let i = index"
+                                                        class="fa fa-star"
+                                                        [ngClass]="{checked: ( i+1 <= reviews.rating)}"></span>
+                                                </div>
+                                            </div>
+                                            <p class="review-text">{{reviews.comment}}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                        <ul class="list-of-reviews p-0 mb-0" *ngIf="productReview == null">
+                            <div class="empty-search text-center">
+                                <div class="container">
+                                    <img src="assets/img/cart-empty.png" class="img-fluid">
+                                    <p class="mb-0 mt-5">Whoops.. Nothing in here<span class="d-block">Review on your
+                                            Product</span></p>
+                                    <div class="row login" style="min-height: 0">
+                                        <a href="" class="btn btn-dark col-md-4 offset-md-4 mt-5">REVIEW</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </ul>
+                        <ul class="list-of-reviews p-0 mb-0" *ngIf="productReview.length == 0">
+                            <li class="p-3 text-center">
+                                <div class="reviews">
+                                    <div class="col-auto">
+                                        <p>Your Product doesn't have Review in this section</p>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="tab-pane fade" id="five" role="tabpanel" aria-labelledby="">
+                        <ul class="list-of-reviews p-0 mb-0" *ngIf="reviewRating_5">
+                            <li class="p-3" *ngFor="let reviewRating5 of reviewRating_5">
+                                <div class="reviews">
+                                    <div class="row blockquote review-item">
+                                        <div class="col-auto text-center">
+                                            <img class="reviewer" src="assets/img/johndoe.png">
+                                        </div>
+                                        <div class="col-auto">
+                                            <div class="caption">
+                                                <a href="#joe">{{reviewRating5.reviewer_name}}</a>
+                                            </div>
+                                            <h4>{{reviewRating5.created_at | date: 'dd MMMM yyyy'}}</h4>
+                                            <div class="rating float-none">
+                                                <div class="stars">
+                                                    <span *ngFor="let stars of [0,1,2,3,4]; let i = index"
+                                                        class="fa fa-star"
+                                                        [ngClass]="{checked: ( i+1 <= reviewRating5.rating)}"></span>
+                                                </div>
+                                            </div>
+                                            <p class="review-text">{{reviewRating5.comment}}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                        <ul class="list-of-reviews p-0 mb-0" *ngIf="reviewRating_5.length == 0">
+                            <li class="p-3 text-center">
+                                <div class="reviews">
+                                    <div class="col-auto">
+                                        <p>Your Product doesn't have Review in this section</p>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="tab-pane fade" id="four" role="tabpanel" aria-labelledby="">
+                        <ul class="list-of-reviews p-0 mb-0" *ngIf="reviewRating_4">
+                            <li class="p-3" *ngFor="let reviewRating4 of reviewRating_4">
+                                <div class="reviews">
+                                    <div class="row blockquote review-item">
+                                        <div class="col-auto text-center">
+                                            <img class="reviewer" src="assets/img/johndoe.png">
+                                        </div>
+                                        <div class="col-auto">
+                                            <div class="caption">
+                                                <a href="#joe">{{reviewRating4.reviewer_name}}</a>
+                                            </div>
+                                            <h4>{{reviewRating4.created_at | date: 'dd MMMM yyyy'}}</h4>
+                                            <div class="rating float-none">
+                                                <div class="stars">
+                                                    <span *ngFor="let stars of [0,1,2,3,4]; let i = index"
+                                                        class="fa fa-star"
+                                                        [ngClass]="{checked: ( i+1 <= reviewRating4.rating)}"></span>
+                                                </div>
+                                            </div>
+                                            <p class="review-text">{{reviewRating4.comment}}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                        <ul class="list-of-reviews p-0 mb-0" *ngIf="reviewRating_4.length == 0">
+                            <li class="p-3 text-center">
+                                <div class="reviews">
+                                    <div class="col-auto">
+                                        <p>Your Product doesn't have Review in this section</p>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="tab-pane fade" id="three" role="tabpanel" aria-labelledby="">
+                        <ul class="list-of-reviews p-0 mb-0" *ngIf="reviewRating_3">
+                            <li class="p-3" *ngFor="let reviewRating3 of reviewRating_3">
+                                <div class="reviews">
+                                    <div class="row blockquote review-item">
+                                        <div class="col-auto text-center">
+                                            <img class="reviewer" src="assets/img/johndoe.png">
+                                        </div>
+                                        <div class="col-auto">
+                                            <div class="caption">
+                                                <a href="#joe">{{reviewRating3.reviewer_name}}</a>
+                                            </div>
+                                            <h4>{{reviewRating3.created_at | date: 'dd MMMM yyyy'}}</h4>
+                                            <div class="rating float-none">
+                                                <div class="stars">
+                                                    <span *ngFor="let stars of [0,1,2,3,4]; let i = index"
+                                                        class="fa fa-star"
+                                                        [ngClass]="{checked: ( i+1 <= reviewRating3.rating)}"></span>
+                                                </div>
+                                            </div>
+                                            <p class="review-text">{{reviewRating3.comment}}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                        <ul class="list-of-reviews p-0 mb-0" *ngIf="reviewRating_3.length == 0">
+                            <li class="p-3 text-center">
+                                <div class="reviews">
+                                    <div class="col-auto">
+                                        <p>Your Product doesn't have Review in this section</p>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="tab-pane fade" id="two" role="tabpanel" aria-labelledby="">
+                        <ul class="list-of-reviews p-0 mb-0" *ngIf="reviewRating_2">
+                            <li class="p-3" *ngFor="let reviewRating2 of reviewRating_2">
+                                <div class="reviews">
+                                    <div class="row blockquote review-item">
+                                        <div class="col-auto text-center">
+                                            <img class="reviewer" src="assets/img/johndoe.png">
+                                        </div>
+                                        <div class="col-auto">
+                                            <div class="caption">
+                                                <a href="#joe">{{reviewRating2.reviewer_name}}</a>
+                                            </div>
+                                            <h4>{{reviewRating2.created_at | date: 'dd MMMM yyyy'}}</h4>
+                                            <div class="rating float-none">
+                                                <div class="stars">
+                                                    <span *ngFor="let stars of [0,1,2,3,4]; let i = index"
+                                                        class="fa fa-star"
+                                                        [ngClass]="{checked: ( i+1 <= reviewRating2.rating)}"></span>
+                                                </div>
+                                            </div>
+                                            <p class="review-text">{{reviewRating2.comment}}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                        <ul class="list-of-reviews p-0 mb-0" *ngIf="reviewRating_2.length == 0">
+                            <li class="p-3 text-center">
+                                <div class="reviews">
+                                    <div class="col-auto">
+                                        <p>Your Product doesn't have Review in this section</p>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="tab-pane fade" id="one" role="tabpanel" aria-labelledby="">
+                        <ul class="list-of-reviews p-0 mb-0" *ngIf="reviewRating_1">
+                            <li class="p-3" *ngFor="let reviewRating1 of reviewRating_1">
+                                <div class="reviews">
+                                    <div class="row blockquote review-item">
+                                        <div class="col-auto text-center">
+                                            <img class="reviewer" src="assets/img/johndoe.png">
+                                        </div>
+                                        <div class="col-auto">
+                                            <div class="caption">
+                                                <a href="#joe">{{reviewRating1.reviewer_name}}</a>
+                                            </div>
+                                            <h4>{{reviewRating1.created_at | date: 'dd MMMM yyyy'}}</h4>
+                                            <div class="rating float-none">
+                                                <div class="stars">
+                                                    <span *ngFor="let stars of [0,1,2,3,4]; let i = index"
+                                                        class="fa fa-star"
+                                                        [ngClass]="{checked: ( i+1 <= reviewRating1.rating)}"></span>
+                                                </div>
+                                            </div>
+                                            <p class="review-text">{{reviewRating1.comment}}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                        <ul class="list-of-reviews p-0 mb-0" *ngIf="reviewRating_1.length == 0">
+                            <li class="p-3 text-center">
+                                <div class="reviews">
+                                    <div class="col-auto">
+                                        <p>Your Product doesn't have Review in this section</p>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer></footer>

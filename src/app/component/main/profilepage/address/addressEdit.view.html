@@ -1,0 +1,59 @@
+<toaster-container ></toaster-container>
+<h2>My Address Book<label>Change Address</label></h2>
+<div class="row clearfix">
+    <form class="profile-update col-md-6">
+        <div class="form-group">
+            <label for="Fullname">Fullname *</label>
+            <input type="text" class="form-control" autofocus="true" id="Fullname" value="Ikhsan" name="fullName" [(ngModel)]="fullName">
+        </div>
+        <div class="form-group">
+            <label for="">Address *</label>
+            <textarea class="form-control" id="paddress" value="" [(ngModel)]="address" name="paddress">Jalan Belimbing No. 7 Bandung</textarea>
+        </div>
+        <!--<div class="form-group">
+            <label for="">Region *</label>
+            <select class="form-control" name="region" [(ngModel)]="region" (change)="setProvince($event.target)">
+                <option *ngFor="let c of arrRegion" [value]="c.id" >{{c.name}}</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="">District *</label>
+            <select class="form-control" [(ngModel)]="province" name="province" (change)="setCity($event.target.value)">
+                <option *ngFor="let c of arrProvince" [value]="c.id">{{c.name}}</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="">City *</label>
+            <select class="form-control" [(ngModel)]="city" name="city" (change)="setVillage($event.target.value)">
+                <option *ngFor="let c of arrCity" [value]="c.id">{{c.name}}</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="">Village *</label>
+            <select class="form-control" [(ngModel)]="village" name="village">
+                <option *ngFor="let c of arrVillage" [value]="c.id">{{c.name}}</option>
+            </select>
+        </div>-->
+        <div class="form-group">
+            <label for="">Township *</label>
+            <select class="form-control" [(ngModel)]="township" name="township">
+                <option *ngFor="let c of arrTownship" [value]="c.id">{{c.name}}</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="">Phone Number *</label>
+            <input type="text" class="form-control" name="phoneNumber" id="pPhonenumber" value="+62 8122 8465 07" [(ngModel)]="phoneNumber">
+        </div>
+        <div class="form-group">
+            <div class="row clearfix">
+                <div class="col-md-6">
+                    <button type="submit" class="btn cancel-btn full-width" [routerLink]=" ['/profile/address-book'] ">Cancel</button>
+                </div>
+                <div class="col-md-6">
+                    <button type="submit" class="btn yellow-btn full-width" (click)="saveAddress()">Save Setting</button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

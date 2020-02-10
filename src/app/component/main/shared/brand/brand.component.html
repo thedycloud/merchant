@@ -1,0 +1,13 @@
+<div class="featured-brand mt-5 mb-5" *ngIf="brands">
+    <div class="container">
+        <h2 class="title mb-4 d-flex align-items-center">FEATURED BRAND <a [routerLink]="['/brands']" class="ml-auto see-more">See More</a></h2>
+        <div class="featured-slider hidden-arrow">
+            <div class="box" *ngIf="brands == ''">
+                <a href="javascript:void(0)"><img class="img-fluid" src="/assets/img/brand_default_image.png"></a>
+            </div>
+            <div class="box" *ngFor="let brand of brands | slice:0:6">
+                <a href="javascript:void(0)" [routerLink]="['/shop-by-brands/'+brand.slug+'-'+brand.id]"><img class="img-fluid" src="{{brand.image_url}}"></a>
+            </div>
+        </div>
+    </div>
+</div>

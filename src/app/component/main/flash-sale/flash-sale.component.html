@@ -1,0 +1,90 @@
+<header></header>
+
+<section>
+    <div class="list-of-product pt-4 pb-4">
+        <div class="container">
+            <div class="row flash-sale">
+                <div class="col-md-12 mt-5 mb-5"><img src="{{banner.image_url}}" class="img-fluid"></div>
+                <div class="col-md-12">
+                    <!-- <ul class="list-unstyled row time-flash mb-5">
+                        <li class="col-md-4">
+                            <a href="">
+                                previous<span class="d-block">12.00 WIB</span>
+                            </a>
+                        </li>
+                        <li class="col-md-4">
+                            <a href="" class="current">
+                                Going on<span class="d-block"></span>
+                            </a>
+                        </li>
+                        <li class="col-md-4">
+                            <a href="">
+                                next<span class="d-block">17.00 WIB</span>
+                            </a>
+                        </li>
+                    </ul> -->
+                    <div class="box-top-filter">
+                        <h4 class="d-flex align-items-center mb-5">
+                            Ends in 
+                            <div class="flipper ml-2" attr.data-reverse="{{dataReverse}}" [attr.data-datetime]="dataDatetime"
+                                attr.data-template="{{dataTemplate}}" attr.data-labels="{{dataLabels}}" id="myFlipper">
+                            </div>
+                        </h4>
+                    </div>
+                    <div class="show-filter on-hover">
+                        <ul class="list-unstyled row">
+                            <!-- <li class="col-md-3" *ngFor="let fsProd of flashSaleProduct">
+                                <div class="wishlist">
+                                </div>
+                                <a [routerLink]="['/product/'+fsProd.product_slug]" class="box">
+                                    <div class="box-top">
+                                        <img src="{{fsProd.image_main}}" alt="img" class="img-fluid">
+                                        <div *ngIf="fsProd.is_discount && (fsProd.pDType == '%')" class="btn btn-info position-absolute">{{fsProd.discount}}% OFF</div>
+                                        <div *ngIf="fsProd.is_discount && (fsProd.pDType == '')" class="btn btn-info position-absolute">{{fsProd.discount | currency:'IDR':'symbol'}} OFF</div>
+                                    </div>
+                                    <div class="box-bottom p-3 text-center">
+                                        <h2>{{fsProd.seller_name | uppercase}}</h2>
+                                        <h3>{{fsProd.product_name | uppercase}}</h3>
+                                        <h4 [ngClass]="{'normal-price': fsProd.is_discount == false}" style="text-decoration: none;">{{fsProd.pDisplay | currency:'IDR':'symbol'}}</h4>
+                                        <h5 *ngIf="fsProd.is_discount" style="text-decoration: line-through;">{{fsProd.price | currency:'IDR':'symbol'}}</h5>
+                                        <h5 *ngIf="!fsProd.is_discount"></h5>
+                                        <h6 class="mb-0 mt-4">{{fsProd.pDisplay/12 | currency:'IDR':'symbol'}}/ 12 Months</h6>
+                                    </div>
+                                </a>
+                                <a [routerLink]="['/product/'+fsProd.product_slug]" class="img-hover position-absolute">
+                                    <img src="{{fsProd.image_main}}" class="img-fluid">
+                                </a>
+                            </li> -->
+                            <li class="col-md-3" *ngFor="let fsProd of flashSaleProduct">
+                                <div class="wishlist">
+                                </div>
+                                <a [routerLink]="['/product/'+fsProd.product_slug]" class="box">
+                                    <div class="box-top">
+                                        <img src="{{fsProd.image_main}}" alt="img" class="img-fluid">
+                                        <div *ngIf="fsProd.total_stock == 0" class="btn btn-info btn-out-stock position-absolute text-uppercase">Out of Stock</div>
+                                        <div *ngIf="(fsProd.is_discount && (fsProd.pDType == '%')) && (fsProd.total_stock != 0)" class="btn btn-info position-absolute">{{fsProd.discount}}% OFF</div>
+                                        <div *ngIf="(fsProd.is_discount && (fsProd.pDType == '')) && (fsProd.total_stock != 0)" class="btn btn-info position-absolute">{{fsProd.discount | currency:'IDR':'symbol'} OFF</div>
+                                    </div>
+                                    <div class="box-bottom p-3 text-center">
+                                        <h2>{{fsProd.seller_name | uppercase}}</h2>
+                                        <h3>{{fsProd.product_name | uppercase}} ({{fsProd.total_stock}})</h3>
+                                        <h4 [ngClass]="{'normal-price': fsProd.is_discount == false}" style="text-decoration: none;">{{fsProd.pDisplay | currency:'IDR':'symbol'}}</h4>
+                                        <h5 *ngIf="fsProd.is_discount" style="text-decoration: line-through;">{{fsProd.price | currency:'IDR':'symbol'}}</h5>
+                                        <h5 *ngIf="!fsProd.is_discount"></h5>
+                                        <h6 class="mb-0 mt-4">{{fsProd.pDisplay/12 | currency:'IDR':'symbol'}}/ 12 Months</h6>
+                                    </div>
+                                </a>
+                                <a [routerLink]="['/product/'+fsProd.product_slug]" class="img-hover position-absolute">
+                                    <img src="{{fsProd.image_secondary}}" class="img-fluid">
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<footer></footer>

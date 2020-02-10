@@ -1,0 +1,61 @@
+<h4 class="mt-20">EDIT PROFILE</h4>
+<hr class="mt-30">
+<form class="edit-profile" [formGroup]="updateProfileForm">
+<div class="row mb-2">
+    <div class="col-md-2 pl-3" style="vertical-align: middle; padding: 5px 0;">
+        <span>Email</span> 
+    </div>
+    <div class="col-md-10">
+        <input type="text"  class="form-control" id="email" placeholder="Email" formControlName="email" disabled>
+    </div>
+</div>
+<div class="row mb-2">
+    <div class="col-md-2 pl-3" style="vertical-align: middle; padding: 5px 0;">
+        <span>Username</span> 
+    </div>
+    <div class="col-md-10">
+        <input type="text" class="form-control" id="username" placeholder="Username" formControlName="username" disabled>
+    </div>
+</div>
+<div class="row mb-2">
+    <div class="col-md-2 pl-3" style="vertical-align: middle; padding: 5px 0;">
+        <span>Fullname</span> 
+    </div>
+    <div class="col-md-10">
+        <input type="text" class="form-control" id="full_name" placeholder="Name" formControlName="full_name">
+    </div>
+</div>
+<div class="row mb-2">
+    <div class="col-md-2 pl-3" style="vertical-align: middle; padding: 5px 0;">
+        <span>Phone</span> 
+    </div>
+    <div class="col-md-10">
+        <div class="input-group">
+            <div class="input-group-prepend">
+                <div class="input-group-text ped" style="background-color: lightgray;">+62</div>
+            </div>
+            <input type="text" class="form-control" id="phone" placeholder="Phone" formControlName="phone">
+        </div>
+    </div>
+</div>
+<div class="row mb-2">
+    <div class="col-md-2 pl-3" style="vertical-align: middle; padding: 5px 0;">
+        <span>Birth Date</span> 
+    </div>
+    <div class="col-md-10">
+        <input type="text" class="form-control datepicker" id="" placeholder="Birthday" formControlName="birth_date">
+    </div>
+</div>
+<div class="row mb-2">
+    <div class="col-md-2 pl-3" style="vertical-align: middle; padding: 5px 0;">
+        <span>Gender</span> 
+    </div>
+    <div class="col-md-10">
+        <select type="text" class="form-control" id="gender" name="gender" formControlName="gender">
+            <option value="" selected disabled>Gender</option>
+            <option value="{{gender.key}}" [selected]="gender.selected == true" *ngFor="let gender of genders">{{gender.value}}</option>
+        </select>
+    </div>
+</div>
+<button type="button" (click)="submitEdit()" class="btn btn-dark button-style-address mb-30">EDIT PROFILE</button>
+</form>

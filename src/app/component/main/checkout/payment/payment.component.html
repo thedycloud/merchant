@@ -1,0 +1,251 @@
+<header></header>
+
+<section>
+    <div class="step p-3">
+        <ul class="mb-0 pl-0 d-flex align-items-center justify-content-center">
+            <li>
+                <a class="">
+                    <span class="bullet">1</span>
+                    <span class="text">BILLING AND SHIPPING</span>
+                </a>
+            </li>
+            <li>
+                <a class="active">
+                    <span class="bullet">2</span>
+                    <span class="text">PAYMENT</span>
+                </a>
+            </li>
+            <li>
+                <a class="">
+                    <span class="bullet">3</span>
+                    <span class="text">CONFRIMATION</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+    <div class="pt-4 pb-4">
+
+        <div class="container">
+            <form class="row">
+                <div class="col-md-6 mt-5 billing">
+                    <h4 class="pl-0 pr-0 mb-4">PAYMENT METHOD</h4>
+                    <div class="box-payment p-3">
+                        <ul class="radio-option pl-0 mb-0">
+                            <li>
+                                <input type="radio" id="kredivo" name="payment" value="kredivo" (click)="paymentMethod = 'kredivo'">
+                                <label for="kredivo" class="d-flex align-items-center">
+                                    KREDIVO PAYMENT GATEWAY
+                                    <ul class="mb-0 bank d-flex align-items-center">
+                                        <li><img src="assets/img/kredivo.png" class="d-block"></li>
+                                    </ul>
+                                </label>
+
+                                <div class="check">
+                                    <div class="inside"></div>
+                                </div>
+                            </li>
+
+                            <!-- <li>
+                                <input type="radio" id="doku" name="payment" value="doku" (click)="choosePayment($event)">
+                                <label for="doku" class="d-flex align-items-center">
+                                    DOKU PAYMENT GATEWAY
+                                    <ul class="mb-0 bank d-flex align-items-center">
+                                        <li><img src="assets/img/doku.png" class="d-block"></li>
+                                    </ul>
+                                </label>
+
+                                <div class="check">
+                                    <div class="inside"></div>
+                                </div>
+                            </li> -->
+
+                            <li >
+                                <input type="radio" id="midtrans" name="payment" value="midtrans" (click)="paymentMethod = 'midtrans'">
+                                <label for="midtrans">
+                                    <div class="d-flex align-items-center">
+                                        ONLINE PAYMENT
+                                        <ul class="mb-0 bank d-flex align-items-center">
+                                            <li><img src="assets/img/onlinepayment.png" class="d-block"></li>
+                                        </ul>
+                                    </div>
+                                    <p class="mt-2">Metode pembayaran paling cepat, Tidak perlu konfrimasi pembayaran.
+                                        Sistem akan otomatis mengenali pembayaran anda, sehingga proses langsung ke
+                                        tahap selanjutnya. Menjadikan transaksi anda lebih cepat dan mudah</p>
+                                    <!-- <div class="w-100">
+                                        <select class="form-control vodiapicker">
+                                            <option value="en" class="test" data-thumbnail="assets/img/visa.png">VISA
+                                            </option>
+                                            <option value="au" data-thumbnail="assets/img/jcb.png">JCB</option>
+                                            <option value="uk" data-thumbnail="assets/img/mc.png">MASTER CARD</option>
+                                            <option value="cn" data-thumbnail="assets/img/gopay.png">GOPAY</option>
+                                            <option value="de" data-thumbnail="assets/img/ae.png">AMERICAN EXPRESS
+                                            </option>
+                                            <option value="dk" data-thumbnail="assets/img/bca.png">BCA CARD</option>
+                                        </select>
+
+                                        <div class="lang-select">
+                                            <button class="btn-select" value=""></button>
+                                            <div class="b">
+                                                <ul id="a"></ul>
+                                            </div>
+                                        </div>
+                                    </div> -->
+                                </label>
+
+                                <div class="check">
+                                    <div class="inside"></div>
+                                </div>
+                            </li >
+
+                            <!-- <li>
+                                <input type="radio" id="cicilan" name="payment" (click)="choosePayment($event)" value="cicilan">
+                                <label for="v-option" class="d-flex align-items-center">
+                                    CICILAN 0%
+                                    <ul class="mb-0 bank d-flex align-items-center">
+                                        <li><img src="assets/img/Installment.png" class="d-block"></li>
+                                    </ul>
+                                </label>
+
+                                <div class="check">
+                                    <div class="inside"></div>
+                                </div>
+                            </li> -->
+                        </ul>
+                    </div>
+
+                    <div id="Selector2" class="desc box-payment p-3 mt-4">
+                        <!-- <h2 class="mb-5">BANK TRANSFER BCA</h2> -->
+                        <ul class="mt-3 mb-5 text-center pl-0 list-unstyled">
+                            <li>
+                                <h3>Pay due in Time</h3>
+                                <div id="countdown">
+                                    <p class="well">
+                                        <span id="days" class="timer"></span>
+                                        <span class="separator">:</span>
+                                        <span id="hour" class="timer"></span>
+                                        <span class="separator">:</span>
+                                        <span id="min" class="timer"></span>
+                                        <span class="separator">:</span>
+                                        <span id="sec" class="timer"></span>
+                                    </p>
+                                </div>
+                            </li>
+                            <li>
+                                <h3>Total must be paid</h3>
+                                <p>{{(((orderSummary['subtotal'] + orderSummary['shipping']) - orderSummary['discount']) - orderSummary['shippingDiscount']) | currency:'IDR' : 'symbol'}}</p>
+                            </li>
+                            <li>
+                                <!-- <h3>Account number</h3>
+                                <p>2780431669</p> -->
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- <div id="Selector3" class="desc box-payment p-3 mt-4" style="display: none;">
+                        <h2 class="mb-2">ONLINE PAYMENT VISA/JCB/MASTERCARD</h2>
+                        <h3>*Ketentuan pembayaran dengan kartu Visa/JCB/Mastercard</h3>
+
+                        <div class="mt-4">
+                            <div class="form-group">
+                                <label>Card Number</label>
+                                <input type="text" class="form-control bg-transparent" id="" placeholder="Card Number">
+                            </div>
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <label>Expire</label>
+                                        <div class="styled-select w-100">
+                                            <select class="form-control bg-transparent">
+                                                <option>Month</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label>&nbsp;</label>
+                                        <div class="styled-select w-100">
+                                            <select class="form-control bg-transparent">
+                                                <option>Year</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label>CVV <i class="fas fa-info-circle"></i></label>
+                                        <input type="text" class="form-control bg-transparent" id=""
+                                            placeholder="Card Number">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Payment Type</label>
+                                <div class="styled-select w-100">
+                                    <select class="form-control bg-transparent">
+                                        <option>Pilih tipe pembayaran/cicilan</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div> -->
+                </div>
+
+                <div class="col-md-6 mt-5">
+                    <h4 class="pl-0 pr-0 mb-4">ORDER SUMMARY</h4>
+                    <div class="table-responsive">
+                        <table class="table table-hover product-table sumary-order">
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <label class="d-flex align-items-center">
+                                            Subtotal :<span class="ml-auto">{{orderSummary['subtotal'] | currency:'IDR' : 'symbol'}}</span>
+                                        </label>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <label class="d-flex align-items-center">
+                                            Shipping :
+                                            <span class="ml-auto" [ngStyle]="{'text-decoration': (orderSummary['shippingDiscount'] > 0) ? 'line-through' : ''}">{{orderSummary['shipping'] | currency:'IDR' : 'symbol'}}</span> &nbsp;
+                                            <span *ngIf="orderSummary['shippingDiscount'] > 0">({{ (orderSummary['shippingDiscount'] == orderSummary['shipping']) ? 'FREE' : orderSummary['shipping'] - orderSummary['shippingDiscount'] | currency:'IDR':'symbol' }})</span>
+                                        </label>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <!-- <div class="input-group apply-coupon">
+                                            <input type="text" class="form-control" placeholder="" aria-label=""
+                                                aria-describedby="basic-addon2" value="GRATISONGKIR">
+                                            <div class="input-group-append">
+                                                <button class="input-group-text" id="basic-addon2">APPLY COUPON</button>
+                                            </div>
+                                        </div> -->
+                                        <p class="coupon-applied mt-3" *ngFor="let voucher of orderSummary['voucher']">{{voucher.voucher_code}} APPLIED! ( {{voucher.voucher_amount | currency:'IDR':'symbol'}} )</p>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <label class="d-flex align-items-center">
+                                            Discount :<span class="ml-auto">{{orderSummary['discount'] | currency:'IDR' : 'symbol'}}</span>
+                                        </label>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <label class="d-flex align-items-center">
+                                            Total :<span class="ml-auto">{{(((orderSummary['subtotal'] + orderSummary['shipping']) - orderSummary['discount']) - orderSummary['shippingDiscount']) | currency:'IDR' : 'symbol'}}</span>
+                                        </label>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <button type="button" class="btn btn-dark-refund button-style-view mt-0" (click)="choosePayment()">CONFIRM
+                                            PAYMENT</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<footer></footer>

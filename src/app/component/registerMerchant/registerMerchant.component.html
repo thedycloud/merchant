@@ -1,0 +1,303 @@
+<div class="login pt-5 pb-5 d-flex align-items-center justify-content-center">
+  <img src="assets/img/login-left.png" class="login-left">
+  <img src="assets/img/login-right.png" class="login-right">
+  <img src="assets/img/pattern-top.png" class="pattern-top">
+  <img src="assets/img/pattern-bottom.png" class="pattern-bottom">
+
+  <div class="container text-center">
+    <h1 class="mb-4"><a href=""><img src="assets/img/logo-slashscreen.png"></a></h1>
+    <h2 class="mb-4">REGISTER MERCHANT</h2>
+    <form [formGroup]="registerForm" class="col-md-6 offset-md-3" autocomplete="off" novalidate>
+      <div class="form-group mt-4">
+        <div class="input-group">
+          <div class="input-group-prepend">
+            <div class="input-group-text"><img src="assets/img/icon-username.png"></div>
+          </div>
+          <input type="text" class="form-control" id="name" name="name" formControlName="name" required placeholder="Store Name *">
+        </div>
+        <div class="" *ngIf="registerForm.controls['name'].invalid && registerForm.controls['name'].touched">
+          <p style="text-align: left; margin-left: 11.5%;" class="text-danger"
+            *ngIf="registerForm.controls['name'].errors.required"><small>Store Name cannot be empty</small></p>
+        </div>
+      </div>
+      <div class="form-group mt-4">
+        <div class="input-group">
+          <div class="input-group-prepend">
+            <div class="input-group-text"><img src="assets/img/icon-username.png"></div>
+          </div>
+          <input type="text" class="form-control" id="url" name="url" formControlName="url" required placeholder="Merchant URL *">
+        </div>
+        <div class="" *ngIf="registerForm.controls['url'].invalid && registerForm.controls['url'].touched">
+          <p style="text-align: left; margin-left: 11.5%;" class="text-danger"
+            *ngIf="registerForm.controls['url'].errors.required"><small>Merchant URL cannot be empty</small></p>
+        </div>
+      </div>
+      <div class="form-group mt-4">
+        <div class="input-group">
+          <div class="input-group-prepend">
+            <div class="input-group-text"><img src="assets/img/icon-name.png"></div>
+          </div>
+          <input type="text" class="form-control" id="full_name" name="full_name" formControlName="full_name" required
+            placeholder="Full Name *">
+        </div>
+        <div class="" *ngIf="registerForm.controls['full_name'].invalid && registerForm.controls['full_name'].touched">
+          <p style="text-align: left; margin-left: 11.5%;" class="text-danger"
+            *ngIf="registerForm.controls['full_name'].errors.required"><small>Name cannot be empty</small></p>
+          <p style="text-align: left; margin-left: 11.5%;" class="text-danger"
+            *ngIf="registerForm.controls['full_name'].errors.pattern"><small>Are you sure that is your name?</small></p>
+        </div>
+      </div>
+      <div class="form-group mt-4">
+        <div class="input-group">
+          <div class="input-group-prepend">
+            <div class="input-group-text"><img src="assets/img/icon-email.png"></div>
+          </div>
+          <input type="text" class="form-control" id="email" name="email" formControlName="email" required
+            placeholder="Email *">
+        </div>
+        <div class="" *ngIf="registerForm.controls['email'].invalid && registerForm.controls['email'].touched">
+          <p style="text-align: left; margin-left: 11.5%;" class="text-danger"
+            *ngIf="registerForm.controls['email'].errors.required"><small>Email cannot be empty</small></p>
+          <p style="text-align: left; margin-left: 11.5%;" class="text-danger"
+            *ngIf="registerForm.controls['email'].errors.pattern"><small>Email not valid (must contains E.g:
+              @gmail.com)</small></p>
+        </div>
+      </div>
+      <!-- <div class="form-group mt-4">
+        <div class="input-group">
+          <div class="input-group-prepend">
+            <div class="input-group-text"><img src="assets/img/icon-username.png"></div>
+          </div>
+          <input type="text" class="form-control" id="username" name="username" formControlName="username" required
+            placeholder="Username *">
+        </div>
+        <div *ngIf="registerForm.controls['username'].invalid && registerForm.controls['username'].touched">
+          <p style="text-align: left; margin-left: 11.5%;" class="text-danger"
+            *ngIf="registerForm.controls['username'].errors.required"><small>Username cannot be empty</small></p>
+          <p style="text-align: left; margin-left: 11.5%;" class="text-danger"
+            *ngIf="registerForm.controls['username'].errors.pattern"><small>Username not valid (Username cannot contains
+              special character, except dot (.) between word)</small></p>
+          <p style="text-align: left; margin-left: 11.5%;" class="text-danger"
+            *ngIf="registerForm.controls['username'].hasError('minlength')"><small>Username too short</small></p>
+          <p style="text-align: left; margin-left: 11.5%;" class="text-danger"
+            *ngIf="registerForm.controls['username'].hasError('maxlength')"><small>Username too long</small></p>
+        </div>
+      </div> -->
+
+      <div class="row">
+        <div class="col-md-6">
+          <div class="form-group mt-2">
+            <div class="input-group">
+              <div class="input-group-prepend">
+                <div class="input-group-text"><img src="assets/img/icon-password.png"></div>
+              </div>
+              <input [type]="showPassword ? 'text' : 'password'" class="form-control" id="password"
+                formControlName="password" required placeholder="Password *">
+              <div class="input-group-prepend" (click)="clickShowPass()">
+                <a role="button" class="input-group-text position-absolute"><img src="/assets/img/icon-eye-hide.png"
+                    alt="" *ngIf="!showPassword"><img src="/assets/img/icon-eye-show.png" alt=""
+                    *ngIf="showPassword"></a>
+              </div>
+            </div>
+            <div class=""
+              *ngIf="registerForm.controls['password'].invalid && registerForm.controls['password'].touched">
+              <p style="text-align: left; margin-left: 23.5%;" class="text-danger"
+                *ngIf="registerForm.controls['password'].errors.required"><small>Password cannot be empty</small></p>
+              <p style="text-align: left; margin-left: 23.5%;" class="text-danger"
+                *ngIf="registerForm.controls['password'].errors.pattern"><small>Password not valid (atleast contains 1
+                  letter, 1 number, and 1 special character)</small></p>
+              <p style="text-align: left; margin-left: 23.5%;" class="text-danger"
+                *ngIf="registerForm.controls['password'].hasError('minlength')"><small>Password too short</small></p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="form-group mt-2">
+            <div class="input-group">
+              <div class="input-group-prepend">
+                <div class="input-group-text"><img src="assets/img/icon-password.png"></div>
+              </div>
+              <input [type]="showConfirmPassword ? 'text' : 'password'" class="form-control" id="confirm_password"
+                formControlName="confirm_password" required placeholder="Confirm Password *">
+              <div class="input-group-prepend" (click)="clickShowConfirmPass()">
+                <a role="button" class="input-group-text position-absolute"><img src="/assets/img/icon-eye-hide.png"
+                    alt="" *ngIf="!showConfirmPassword"><img src="/assets/img/icon-eye-show.png" alt=""
+                    *ngIf="showConfirmPassword"></a>
+              </div>
+            </div>
+            <div class=""
+              *ngIf="registerForm.controls['confirm_password'].invalid && registerForm.controls['confirm_password'].touched">
+              <p style="text-align: left; margin-left: 23.5%;" class="text-danger"
+                *ngIf="registerForm.controls['confirm_password'].errors.required"><small>Confirm Password cannot be
+                  empty</small></p>
+              <p style="text-align: left; margin-left: 23.5%;" class="text-danger"
+                *ngIf="registerForm.controls['confirm_password'].errors.pattern"><small>Confirm Password not valid
+                  (atleast contains 1 letter, 1 number, and 1 special character)</small></p>
+              <p style="text-align: left; margin-left: 23.5%;" class="text-danger"
+                *ngIf="registerForm.controls['confirm_password'].hasError('minlength')"><small>Confirm Password too
+                  short</small></p>
+            </div>
+          </div>
+        </div>
+        <div style="width: 100%;"
+          *ngIf="registerForm.controls['password'].value != registerForm.controls['confirm_password'].value">
+          <p class="text-danger"><small>Password and Confirmation Password mismatch</small></p>
+        </div>
+      </div>
+      <div class="form-group mt-2">
+        <div class="input-group">
+          <div class="input-group-prepend">
+            <div class="input-group-text"><img src="assets/img/icon-phone.png"></div>
+            <div class="input-group-text ped">+62</div>
+          </div>
+          <input type="text" class="form-control form-control-phone" id="phone" name="phone" formControlName="phone"
+            required placeholder="Phone *">
+        </div>
+        <div class="" *ngIf="registerForm.controls['phone'].invalid && registerForm.controls['phone'].touched">
+          <p style="text-align: left; margin-left: 11.5%;" class="text-danger"
+            *ngIf="registerForm.controls['phone'].errors.required"><small>Phone Number cannot be empty</small></p>
+          <p style="text-align: left; margin-left: 11.5%;" class="text-danger"
+            *ngIf="registerForm.controls['phone'].errors.pattern"><small>Phone number not valid (E.g:
+              8xxxxxxxxxx)</small></p>
+          <p style="text-align: left; margin-left: 11.5%;" class="text-danger"
+            *ngIf="registerForm.controls['phone'].hasError('minlength')"><small>Phone number too short</small></p>
+          <p style="text-align: left; margin-left: 11.5%;" class="text-danger"
+            *ngIf="registerForm.controls['phone'].hasError('maxlength')"><small>Phone number too long</small></p>
+        </div>
+      </div>
+      <div class="form-group mt-4">
+        <div class="input-group">
+          <div class="input-group-prepend">
+            <div class="input-group-text"><img src="assets/img/icon-calendar.png"></div>
+          </div>
+          <input type="text" class="form-control datepicker" id="birth_date" name="birth_date"
+            formControlName="birth_date" required placeholder="Birthday">
+        </div>
+      </div>
+      <div class="form-group mt-4">
+        <div class="input-group">
+          <div class="input-group-prepend">
+            <div class="input-group-text"><img src="assets/img/icon-gender.png"></div>
+          </div>
+          <select type="text" class="form-control" id="gender" name="gender" formControlName="gender" required>
+            <option value="">Gender</option>
+            <option value="m">Male</option>
+            <option value="f">Female</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group mt-4">
+        <div class="input-group">
+          <div class="input-group-prepend">
+            <div class="input-group-text"><img src="assets/img/icon-username.png"></div>
+          </div>
+          <textarea class="form-control" id="address" name="address" formControlName="address" required placeholder="Merchant Address *"> </textarea>
+        </div>
+        <div class="" *ngIf="registerForm.controls['address'].invalid && registerForm.controls['address'].touched">
+          <p style="text-align: left; margin-left: 11.5%;" class="text-danger"
+            *ngIf="registerForm.controls['address'].errors.required"><small>Address Merchant cannot be empty</small></p>
+        </div>
+      </div>
+      <div class="form-group mt-4">
+        <div class="input-group">
+          <div class="input-group-prepend">
+            <div class="input-group-text"><img src="assets/img/icon-gender.png"></div>
+          </div>
+          <select name="region" class="form-control" id="region" formControlName="region_id" (change)="resetRegion()"
+            required>
+            <option [value]='null' selected disabled>Select Province</option>
+            <option *ngFor="let region of regionsAll" [value]="region.id" change>{{region.name}}</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group mt-4">
+        <div class="input-group">
+          <div class="input-group-prepend">
+            <div class="input-group-text"><img src="assets/img/icon-gender.png"></div>
+          </div>
+          <select name="province" class="form-control" id="province" formControlName="district_id"
+            (change)="resetProvince()" required disabled>
+            <option [value]='null' selected disabled>Select City</option>
+            <option *ngFor="let province of provinces" [value]="province.id" change>{{province.name}}
+            </option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group mt-4">
+        <div class="input-group">
+          <div class="input-group-prepend">
+            <div class="input-group-text"><img src="assets/img/icon-gender.png"></div>
+          </div>
+          <select name="township" class="form-control" id="township" formControlName="township_id"
+            (change)="resetSubdistrict()" required disabled>
+            <option [value]='null' selected disabled>Select Subdistrict</option>
+            <option *ngFor="let subdistrict of subdistricts" [value]="subdistrict.id" change>{{subdistrict.name}}
+            </option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group mt-4">
+        <div class="input-group">
+          <div class="input-group-prepend">
+            <div class="input-group-text"><img src="assets/img/icon-email.png"></div>
+          </div>
+          <input type="text" class="form-control" id="postal_code" name="postal_code" formControlName="postal_code" required placeholder="Postal Code *">
+        </div>
+        <div class="" *ngIf="registerForm.controls['postal_code'].invalid && registerForm.controls['postal_code'].touched">
+          <p style="text-align: left; margin-left: 11.5%;" class="text-danger"
+            *ngIf="registerForm.controls['postal_code'].errors.required"><small>Postal Code Merchant cannot be empty</small></p>
+        </div>
+      </div>
+      <div class="form-group mt-4">
+        <h5 class="no-margin-bottom">Courier selection</h5>
+        <p>Select agents couriers and delivery services you want to use (could be more than one).</p>
+        <div class="row clearfix">
+          <div class="col-md-4" *ngFor="let n of list_courier">
+            <div class="custom-control custom-checkbox pr-2">
+
+              <input type="checkbox"  id="checkbox-{{n.id}}" name="checkbox-{{n.id}}" value="{{n.id}}" formControlName="courier_id" [(ngModel)]="courier_ids[n.id]" />
+              <label for="checkbox-{{n.id}}"> <img src="{{n.image_url}}"></label> 
+              <!-- <label for="checkbox-{{n.id}}" ><span><span></span></span></label> -->
+                <!-- <input *ngIf="n.name == 'Bee Express'" type="text" formControlName="pickup_point" id="pickup_point" class="form-control" placeholder="Bee Express Pickup Point" style="width: 67%;text-align: center;margin: 2px 0 0 30px;" /> -->
+            </div>
+          </div>
+        </div>
+      </div>
+      
+
+      <div class="form-group mt-4">
+        <p *ngIf="message" class="text-center danger">{{message}}</p>
+      </div>
+      <!-- <div class="form-group mt-4">
+        <div class="row">
+          <div class="input-group notification col-md-8 offset-md-2">
+            <label>Notification</label>
+            <div class="onoffswitch ml-auto">
+              <input type="checkbox" (change)="notifChange()" name="onoffswitch" class="onoffswitch-checkbox"
+                id="myonoffswitch" checked>
+              <label class="onoffswitch-label" for="myonoffswitch">
+                <span class="onoffswitch-inner"></span>
+                <span class="onoffswitch-switch"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div> -->
+      <div class="form-group mt-4">
+        <div class="row mt-4">
+          <div class="col-md-8 offset-md-2">
+            <p class="have-account mb-0">By clicking the 'Register' below button I agree to the <a href="">Terms of
+                Use</a> and <a href="">Privacy Policy</a> of this site</p>
+          </div>
+        </div>
+      </div>
+      <div class="form-group mt-4">
+        <div class="row mt-2">
+          <div class="col-md-8 offset-md-2">
+            <button (click)="submit()" class="btn btn-dark w-100" id="btn-register-merchant">REGISTER</button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
