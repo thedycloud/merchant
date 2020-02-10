@@ -1,1 +1,0 @@
-export * from './liz-style.component';
