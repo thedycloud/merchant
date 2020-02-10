@@ -1,0 +1,63 @@
+                  <div class="tabs-on-profile order-tabs clearfix">
+                    <ul class="nav nav-tabs">
+                      <li>
+                        <div class="seller-title-page">
+                          <h2 style="margin-bottom: 25px;">Apply Product To Promotion</h2>
+                        </div>
+                      </li>
+                      <li class="pull-right">
+                        <form class="input-help">
+                          <input type="text" placeholder="Search product/SKU">
+                        </form>
+                      </li>
+                    </ul>
+                    <h3>{{promo.name}}</h3>
+                    <h5>{{promo.start_date}} - {{promo.end_date}}</h5>
+                  </div>
+
+                        <form class="form apply-product" id="form_apply_product" [formGroup]="applyProductForm" >
+                          <div class="right-box-shadow no-padding" style="margin-top:10px;">
+                            <hr>
+
+                                <div class="right-box-shadow no-padding" style="margin-top:10px;">
+                                  <div class="table-responsive summary-order seller-products-table td-without-border">
+                                    <table class="table">
+                                      <thead>
+                                        <tr>
+                                          <th width="20"></th>
+                                          <th>Name</th>
+                                          <th>SKU</th>
+                                          <th>Price(Rp)</th>
+                                          <th>Stock</th>
+                                          <!-- <th></th> -->
+                                        </tr>
+                                      </thead>
+                                      <tbody>
+                                        <tr *ngFor="let m of list_product">
+                                          <td>
+                                            <div *ngIf="m.status == ''" class="checkbox no-margin">
+                                                <input *ngIf="m.status == ''" id="checkbox-{{m.id}}" type="checkbox" name="checkbox-{{m.id}}" formControlName="prod_id" [(ngModel)]="product_ids[m.id]" >
+                                                <label for="checkbox-{{m.id}}" ><span><span></span></span></label>
+                                            </div>
+                                            <a *ngIf="m.status == 'Review' || m.status == 'Approved'" (click)="removeProduct(m.id)">Remove</a>
+                                          </td>
+                                          <td>{{m.name}}</td>
+                                          <td>{{m.sku}}</td>
+                                          <td>{{m.price | number:'3.2-5'}}</td>
+                                          <td class="text-blue">{{m.stock}}</td>
+                                        </tr>
+                                      </tbody>
+                                    </table>
+                                  </div>
+                                </div>
+
+                                <div class="clearfix">
+                                  <ul class="add-product-btn pull-right" style="margin-top:0;margin-bottom:20px;">
+                                    <li><button type="submit" class="blue-btn" (click)="apply_product(applyProductForm)">Apply</button></li>
+                                    <li><a href="javascipt:void(0)" [routerLink]="['/promotion']" class="default-btn">Cancel</a></li>
+                                  </ul>
+                                </div>
+                          </div>
+
+                        </form>
+

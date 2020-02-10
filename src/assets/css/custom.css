@@ -1,0 +1,79 @@
+/*.most-box.popular{
+    margin-top: 155px;
+}*/
+
+/*.owl-next  {
+    margin-top: 35px;
+}
+
+.owl-prev {
+    margin-top: 35px;
+}
+*/
+#importFile {
+    display: none;
+}
+
+
+.login {
+    min-height: 100vh;
+  }
+  .login-left {
+    position: fixed;
+    left: 0;
+    height: 100%;
+    top: 0;
+  }
+  .login-right {
+    position: fixed;
+    right: 0;
+    height: 100%;
+    top: 0;
+  }
+  .pattern-top {
+    position: fixed;
+    top: 30px;
+    left: 30px;
+    width: 160px;
+  }
+  .pattern-bottom {
+    position: fixed;
+    width: 75px;
+    bottom: 30px;
+    right: 45px;
+  }
+  @keyframes blink {
+    0% {
+      opacity:1;
+    }
+    50% {
+      opacity:0;
+    }
+    100% {
+      opacity:1;
+    }
+  } 
+  .blink-image {
+    -moz-animation: blink normal 2s infinite ease-in-out; /* Firefox */
+    -webkit-animation: blink normal 2s infinite ease-in-out; /* Webkit */
+    -ms-animation: blink normal 2s infinite ease-in-out; /* IE */
+    animation: blink normal 2s infinite ease-in-out; /* Opera and prob css3 final iteration */
+  }
+  .pt-5 {
+    padding-top: 3rem !important;
+  }
+  .pb-5 {
+    padding-bottom: 3rem !important;
+  }
+  .align-items-center {
+    align-items: center !important;
+  }
+  .justify-content-center {
+    justify-content: center !important;
+  }
+  .d-flex {
+    display: flex !important;
+  }
+  .text-center {
+    text-align: center !important;
+  }

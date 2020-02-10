@@ -1,0 +1,95 @@
+<div class="tabs-on-profile order-tabs clearfix">
+  <ul class="nav nav-tabs">
+    <li class="active"><a href="javascript:void(0)" [routerLink]="['/manage-product-variance/'+id_master]">Manage Products Variance</a></li>
+    <li><a href="javascript:void(0)" [routerLink]="['/add-product-variance/'+id_master]">Add Products Variance</a></li>
+  </ul>
+
+  <div class="tab-content">
+    <div id="add-product" class="tab-pane fade in active">
+      <div class="seller-title-page clearfix">
+        <div class="pull-left">
+          <h2>Manage Product Variance</h2>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="clearfix">
+    <div class="right-box-shadow" style="margin: 0;">
+      <div class="manage-product-stock">
+        <div class="right-box-shadow no-padding">
+          <div class="table-responsive summary-order seller-products-table td-without-border">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Size</th>
+                  <th>Color</th>
+                  <th>Stock</th>
+                  <!-- <th>Notes</th> -->
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let m of list | paginate: config_all">
+                  <td>{{m.product_name}}</td>
+                  <td>{{m.size_name}}</td>
+                  <td>{{m.color_name}}</td>
+                  <td class="text-blue">{{m.total_stock}}</td>
+                  <td>
+                    <div class="dropdown dots-ellipsis">
+                      <button class="btn dropdown-toggle" type="button" data-toggle="dropdown"><i class="fa fa-ellipsis-v" aria-hidden="true"></i></button>
+                      <ul class="dropdown-menu">
+                        <li><a href="javascript:void(0)" [routerLink]="['/edit-product-variance/'+id_master,m.id]">Edit</a></li>
+                        <li><a href="javascript:void(0)" (click)="deleteProduct(m.id)">Delete</a></li>
+                      </ul>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="clearfix box-pagination">
+              <div class="pull-right">
+                <p class="pull-left">Items per pages</p>
+                <select class="form-control" name="selectItem" (change)="setPage($event,'all')">
+                  <option>5</option>
+                  <option>10</option>
+                  <option>20</option>
+                  <option>30</option>
+                  <option>40</option>
+                  <option>50</option>
+                </select>
+
+                <pagination-template #p_all="paginationApi" [id]="config_all.id" (pageChange)="config_all.currentPage = $event">
+                  <ul class="pagination pagination-large">
+                    <li [class.disabled]="p_all.isFirstPage()" class="prev">
+                      <a *ngIf="!p_all.isFirstPage()" (click)="p_all.previous()" class="prev">
+                            <i class="fa fa-caret-left" aria-hidden="true">
+                            </i>
+                        </a>
+                    </li>
+                    <li *ngFor="let page of p_all.pages" [class.current]="p_all.getCurrent() === page.value">
+                        <a (click)="p_all.setCurrent(page.value)" *ngIf="p_all.getCurrent() !== page.value">
+                            <span>{{ page.label }}</span>
+                        </a>
+                        <a *ngIf="p_all.getCurrent() == page.value">
+                            <span>{{ page.label }}</span>
+                        </a>
+                    </li>
+                    <li [class.disabled]="p_all.isLastPage()"><a *ngIf="!p_all.isLastPage()" (click)="p_all.next()" class="next"><i class="fa fa-caret-right" aria-hidden="true"></i></a></li>
+                  </ul>
+                </pagination-template>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="container"></div>
+
+      </div>
+    </div>
+
+  </div>
+</div>

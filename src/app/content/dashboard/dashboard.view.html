@@ -1,0 +1,266 @@
+              <div class="col-md-9 box-right-seller">
+                <div class="right-content">
+                  <!-- <div class="adding-info-box clearfix">
+                    <p>Before adding a product, make sure that the product is in accordance with the <a href="javascript:void(0)" [routerLink]="['/term-and-condition']">terms and conditions of whizliz</a>. All products violating the terms and conditions will be deactivated by our team.</p>
+                  </div> -->
+                  <div class="right-box-shadow">
+                    <h2>Orders &amp; Sales Summary<span>Last 30 days</span></h2>
+                    <ul class="clearfix order-sales-summary">
+                      <li>
+                        <div>
+                          <h4>New Order</h4>
+                          <p>
+                            <span class="value">{{orders.new_order}}</span>
+                          </p>
+                        </div>
+                      </li>
+                      <li>
+                        <div>
+                          <h4>Order Processed</h4>
+                          <p>
+                            <span class="value">{{orders.order_processed}}</span>
+                          </p>
+                        </div>
+                      </li>
+                      <li>
+                        <div>
+                          <h4>Orders Returned</h4>
+                          <p>
+                            <span class="value">{{orders.order_returned}}</span>
+                          </p>
+                        </div>
+                      </li>
+                      <li>
+                        <div>
+                          <h4>Orders Completed</h4>
+                          <p>
+                            <span class="value">{{orders.order_completed}}</span>
+                          </p>
+                        </div>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div class="right-box-shadow">
+                    <h2 class="clearfix">Products<a [routerLink]="['/manage-product']" class="pull-right">View Details</a></h2>
+                    <p>In Stock, Out Of Stock &amp; Inactive</p>
+                    <ul class="clearfix order-sales-summary">
+                      <li>
+                        <div>
+                          <h4>In Stock</h4>
+                          <p>
+                            <span class="value" style="color: #008cff; font-weight: 700;">{{products.in_stock}}</span>
+                          </p>
+                        </div>
+                      </li>
+                      <li>
+                        <div>
+                          <h4>Out Of Stock</h4>
+                          <p>
+                            <span class="value" style="color: #008cff; font-weight: 700;">{{products.out_of_stock}}</span>
+                          </p>
+                        </div>
+                      </li>
+                      <li>
+                        <div>
+                          <h4>Inactive</h4>
+                          <p>
+                            <span class="value" style="color: #008cff; font-weight: 700;">{{products.inactive}}</span>
+                          </p>
+                        </div>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div class="clearfix row">
+                    <div class="col-md-12">
+                      <div class="right-box-shadow balance-height">
+                        <h2 class="clearfix">Product Recommendations</h2>
+                        <div class="tabs-on-profile clearfix">
+                          <ul class="nav nav-tabs">
+                            <li class="active"><a data-toggle="tab" href="#home">Best Selling</a></li>
+                            <li><a data-toggle="tab" href="#menu2">Top Trending</a></li>
+                            <li><a data-toggle="tab" href="#menu3">Recent Additions</a></li>
+                          </ul>
+
+                          <div class="tab-content">
+                            <div id="home" class="tab-pane fade in active">
+                              <div class="box-tabs">
+                                <div class="row">
+                                  <div class="col-md-3" *ngFor="let item of best_selling">
+                                    <a [routerLink]="['/detail-product/'+item.id]"  class="text-center">
+                                      <img height="148" width="148" src="{{ item.image_url }}">
+                                      <p>{{ item.name }}</p>
+                                    </a>
+                                  </div>
+                                </div>
+                                <!-- <div class="bought-carousel">
+                                  <ul id="bestselling-carousel" class="owl-carousel">
+                                    <li *ngFor="let item of best_selling">
+                                      <a href="" class="text-center">
+                                        <img height="148" width="148" src="{{ item.image_url }}">
+                                        <p>{{ item.name }}</p>
+                                      </a>
+                                    </li>
+                                  </ul>
+                                </div> -->
+                              </div>
+                            </div>
+                            <div id="menu2" class="tab-pane fade">
+                              <div class="box-tabs">
+                                <div class="row">
+                                  <div class="col-md-3" *ngFor="let item of top_trending">
+                                    <a [routerLink]="['/detail-product/'+item.id]"  class="text-center">
+                                      <img height="148" width="148" src="{{ item.image_url }}">
+                                      <p>{{ item.name }}</p>
+                                    </a>
+                                  </div>
+                                </div>
+                                <!-- <div class="bought-carousel">
+                                  <ul id="toptrending-carousel" class="owl-carousel">
+                                    <li *ngFor="let item of top_trending">
+                                      <a href="" class="text-center">
+                                        <img height="148" width="148" src="{{ item.image_url }}">
+                                        <p>{{ item.name }}</p>
+                                      </a>
+                                    </li>
+                                  </ul>
+                                </div> -->
+                              </div>
+                            </div>
+                            <div id="menu3" class="tab-pane fade">
+                              <div class="box-tabs">
+                                <div class="row">
+                                  <div class="col-md-3" *ngFor="let item of recent_additions">
+                                    <a [routerLink]="['/detail-product/'+item.id]"  class="text-center">
+                                      <img height="148" width="148" src="{{ item.image_url }}">
+                                      <p>{{ item.name }}</p>
+                                    </a>
+                                  </div>
+                                </div>
+                                <!-- <div class="bought-carousel">
+                                  <ul id="recentadditions-carousel" class="owl-carousel">
+                                    <li *ngFor="let item of recent_additions">
+                                      <a href="" class="text-center">
+                                        <img height="148" width="148" src="{{ item.image_url }}">
+                                        <p>{{ item.name }}</p>
+                                      </a>
+                                    </li>
+                                  </ul>
+                                </div> -->
+                              </div>
+                            </div>
+                          </div>
+
+                        </div>
+                      </div>
+                    </div>
+
+<!--                     <div class="col-md-5">
+                      <div class="right-box-shadow balance-height">
+                         <h2 class="clearfix">Sales Data</h2>
+                        <div id="product-data-chart" style="height: 370px; margin: 0 auto"></div>
+                      </div>
+                    </div>
+ -->
+                  </div>
+
+                  <div class="clearfix row return-products">
+                    <div class="col-md-12">
+                      <div class="right-box-shadow clearfix">
+                        <h2 class="clearfix">Promotions <span class="join-now"> - Join now, before time runs out!</span></h2>
+                        <ul class="clearfix promotion-box row">
+                          <li  *ngFor="let item of promotions" class="col-md-4">
+                            <div class="card" style="margin-bottom:20px;padding-top:0px;">
+
+<!--                              <div id="clockdiv" class="clearfix clock-countdown">
+                                <div>
+                                  <span class="days"></span>
+                                  <div class="smalltext">Days</div>
+                                </div>
+                                <div>
+                                  <span class="hours"></span>
+                                  <div class="smalltext">Hours</div>
+                                </div>
+                                <div>
+                                  <span class="minutes"></span>
+                                  <div class="smalltext">Minutes</div>
+                                </div>
+                                <div>
+                                  <span class="seconds"></span>
+                                  <div class="smalltext">Seconds</div>
+                                </div>
+                              </div>
+ -->
+                               <div class="card-img-top" style="margin-top:0px;">
+                                <img style="/*height:fit-content;*/" src="{{ item.banner_image }}" alt="Card image cap">
+                              </div>
+                              <div class="card-block">
+                                <h4 class="card-title">{{ item.name }}</h4>
+                                <p class="card-text" style="text-align:center;">{{ item.start_date | date: "d MMM y H:mm" }} - {{ item.end_date | date: "d MMM y H:mm" }}</p>
+                                <div class="join-box clearfix">
+                                  <a href="javascript:void(0)" [routerLink]="['/apply-product-promotion',item.id]" class="btn yellow-btn">Join</a>
+                                  <ul class="clearfix">
+                                    <li class="col-md-6">
+                                      <span>Sellers: {{ item.number_of_seller }}</span>
+                                    </li>
+                                    <li class="col-md-6">
+                                      <span>Product: {{ item.number_of_product }}</span>
+                                    </li>
+                                  </ul>
+                                </div>
+                              </div>
+                            </div>
+                          </li>
+<!--                           <li class="col-md-4">
+                            <div class="card">
+
+                              <div id="clockdiv-1" class="clearfix clock-countdown">
+                                <div>
+                                  <span class="days"></span>
+                                  <div class="smalltext">Days</div>
+                                </div>
+                                <div>
+                                  <span class="hours"></span>
+                                  <div class="smalltext">Hours</div>
+                                </div>
+                                <div>
+                                  <span class="minutes"></span>
+                                  <div class="smalltext">Minutes</div>
+                                </div>
+                                <div>
+                                  <span class="seconds"></span>
+                                  <div class="smalltext">Seconds</div>
+                                </div>
+                              </div>
+                              <div class="card-img-top">
+                                <img src="img/promotion.png" alt="Card image cap">
+                              </div>
+                              <div class="card-block">
+                                <h4 class="card-title">Promo Gajian Maret Dengan Keuntungan Melimpah</h4>
+                                <p class="card-text">Mar 27, 2017 - Mar 31, 2017</p>
+                                <div class="join-box clearfix">
+                                  <a href="#" class="btn yellow-btn">Join</a>
+                                  <ul class="clearfix">
+                                    <li class="col-md-6">
+                                      <span>Sellers: 11..</span>
+                                    </li>
+                                    <li class="col-md-6">
+                                      <span>Product: 12..</span>
+                                    </li>
+                                  </ul>
+                                </div>
+                              </div>
+                            </div>
+                          </li>
+ -->
+                         </ul>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+                  <!-- OWL CAROUSEL -->
+    <script type="text/javascript" src="js/owl.carousel.js"></script>

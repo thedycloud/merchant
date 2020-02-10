@@ -1,0 +1,181 @@
+<style type="text/css">
+  .box-inputs {
+    margin-bottom: 20px;
+    margin-left: 10px;
+  }
+</style>
+
+                  <div class="tabs-on-profile order-tabs clearfix">
+                    <ul class="nav nav-tabs">
+                      <li>
+                        <div class="seller-title-page">
+                          <h2 style="margin-bottom: 25px;">My Profile</h2>
+                        </div>
+                      </li>
+                    </ul>
+                  </div>
+
+
+                  <div class="right-box-shadow no-padding" style="margin-top:10px;">
+                      <div class="table-responsive summary-order seller-products-table">
+                        <form class="form profile" id="form_profile" [formGroup]="profileForm" >
+
+                        <table class="table">
+                          <thead>
+                            <tr>
+                              <th>Account Information</th>
+                            </tr>
+                          </thead>
+                        </table>
+                          <div class="row box-inputs">
+                            <div class="col-md-2"><label>Email *</label></div>
+                            <div class="col-md-7">
+                              <input type="text" formControlName="email" placeholder="Your Email" class="form-control" disabled="" required></div>
+                          </div>
+                          <div class="row box-inputs">
+                            <div class="col-md-2"><label>Password</label></div>
+                            <div class="col-md-7"><input type="password" formControlName="password" placeholder="Leave blank to keep the current password" class="form-control"></div>
+                          </div>
+
+                        <table class="table">
+                          <thead>
+                            <tr>
+                              <th>Basic Information</th>
+                            </tr>
+                          </thead>
+                        </table>
+                          <div class="row box-inputs">
+                            <div class="col-md-2"><label>Name *</label></div>
+                            <div class="col-md-7"><input type="text" formControlName="name" placeholder="Name" class="form-control" required></div>
+                          </div>
+                          <div class="row box-inputs">
+                            <div class="col-md-2"><label>Full Name</label></div>
+                            <div class="col-md-7"><input type="text" formControlName="full_name" placeholder="Full Name" class="form-control"></div>
+                          </div>
+                          <div class="row box-inputs">
+                            <div class="col-md-2"><label>Merchant URL *</label></div>
+                            <div class="col-md-7"><input type="text" formControlName="url" placeholder="Merchant URL" class="form-control" required></div>
+                          </div>
+                          <div class="row box-inputs">
+                            <div class="col-md-2"><label>Phone *</label></div>
+                            <div class="col-md-7"><input type="text" onkeypress='return event.charCode >= 48 && event.charCode <= 57 || event.charCode == 43' maxlength="16" minlength="10" formControlName="phone_number" placeholder="Phone Number" class="form-control" required></div>
+                          </div>
+                          <div class="row box-inputs">
+                            <div class="col-md-2"><label>Gender</label></div>
+                            <div class="col-md-3">
+                                <select class="form-control" formControlName="gender" >
+                                  <option value="m" >Male</option>
+                                  <option value="f" >Female</option>
+                                </select>
+                            </div>
+                          </div>
+                          <div class="row box-inputs">
+                            <div class="col-md-2"><label>Date Of Birth</label></div>
+                            <div class="col-md-3">
+                              <div class="input-group date white-bg full-width">
+                                <!-- <input type="text" formControlName="date_of_birth" class="form-control" id="date_of_birth"> -->
+                                <input type="text" formControlName="date_of_birth" id="date_of_birth" class="form-control box-date" placeholder="Birth Date" />
+                                <div class="input-group-addon">
+                                  <img src="assets/img/icon-calendars.png">
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="row box-inputs">
+                            <div class="col-md-2"><label>Profile Picture</label></div>
+                            <div class="col-md-7">
+                              <div class="crop-container1" style="width:70%;display:none;" >
+                                <image-cropper
+                                    [imageChangedEvent]="imageChangedEvent1"
+                                    [maintainAspectRatio]="false"
+                                    [aspectRatio]="16 / 9"
+                                    format="png"
+                                    (imageCropped)="imageCropped1($event)"
+                                ></image-cropper>
+                              </div>
+                              <form id="form1" runat="server" class="form-product-img">
+                                <!-- <input type='file' id="imgInp-1" class="file-img" (change)="ru($event,'url1')" /> -->
+                                <input type='file' id="imgInp-1" class="file-img" (change)="fileChangeEvent1($event,'proimg-1')" />
+                                <img id="proimg-1" [src]="url1" alt="your image" width="150" height="150" />
+                                <img id="img-cropped1" [src]="croppedImage1" />
+                              </form>
+                            </div>
+                          </div>
+
+                        <table class="table">
+                          <thead>
+                            <tr>
+                              <th>Store Information</th>
+                            </tr>
+                          </thead>
+                        </table>
+                          <div class="row box-inputs">
+                            <div class="col-md-2"><label>Courier</label></div>
+                            <div class="col-md-7">
+                              <div *ngFor="let m of list_courier" class="checkbox no-margin">
+                                <input id="courier-{{m.id}}" type="checkbox" name="courier-{{m.id}}" [(ngModel)]="courier_ids[m.id]" [ngModelOptions]="{standalone: true}" [(checked)]="courier_ids[m.id]">
+                                 <label for="courier-{{m.id}}" style="padding-left:0px;"><span><span></span></span>{{ m.name }}</label>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="row box-inputs">
+                            <div class="col-md-2"><label>Address *</label></div>
+                            <div class="col-md-7">
+                              <textarea class="form-control" formControlName="address" name="address" id="address" placeholder="Merchant Address *" required>
+                              </textarea>
+                            </div>
+                          </div>
+                          <div class="row box-inputs">
+                            <div class="col-md-2"><label>Province *</label></div>
+                            <div class="col-md-7">
+                              <select class="form-control" formControlName="region" required (change)="getListCity($event.target.value)" >
+                                <option value="" selected disabled>Select Province</option>
+                                <option *ngFor="let ts of list_township" value="{{ts.id}}" >{{ts.name}}</option>
+                              </select>
+                            </div>
+                          </div>
+                          <div class="row box-inputs">
+                            <div class="col-md-2"><label>City *</label></div>
+                            <div class="col-md-7">
+                                <select class="form-control" formControlName="city" required (change)="getListPickupPoint($event.target.value)">
+                                <option value="" selected disabled>Select city </option>
+                                <option *ngFor="let cities of list_city" value="{{cities.id}}">{{cities.name}}</option>
+                              </select>
+
+                            </div>
+                          </div>
+                          <div class="row box-inputs">
+                            <div class="col-md-2"><label>Sub District *</label></div>
+                            <div class="col-md-7">
+                                <select class="form-control" formControlName="pickup_point" required>
+                                <option value="" selected disabled>Select Sub District </option>
+                                <option *ngFor="let pp of list_pickup_point" [(ngValue)]="pp.id">{{pp.name}}</option>
+                              </select>
+
+                            </div>
+                          </div>
+                          <div class="row box-inputs">
+                            <div class="col-md-2"><label>Postal Code *</label></div>
+                            <div class="col-md-7">
+                              <input type="text" class="form-control" formControlName="postal_code" name="postal_code" id="postal_code" placeholder="Postal Code *" required onkeypress='return event.charCode >= 48 && event.charCode <= 57' maxlength="5" minlength="5">
+                            </div>
+                          </div>
+
+                          <div class="row box-inputs">
+                            <div class="col-md-2">
+                              <ul class="add-product-btn pull-left" style="margin-top:0px;">
+                                <li><button type="submit" class="blue-btn" (click)="update_profile(profileForm)">Update</button></li>
+                              </ul>
+                            </div>
+                          </div>
+
+                        </form>
+                      </div>
+                      <br>
+                      <br>
+
+                  </div>
+
+
+
+

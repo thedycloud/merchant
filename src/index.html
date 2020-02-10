@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title><%= htmlWebpackPlugin.options.title %></title>
+
+
+  <meta name="description" content="<%= htmlWebpackPlugin.options.title %>">
+
+  <% if (webpackConfig.htmlElements.headTags) { %>
+  <!-- Configured Head Tags  -->
+  <%= webpackConfig.htmlElements.headTags %>
+  <% } %>
+
+  <!-- base url -->
+  <link rel="stylesheet" href="assets/css/all.css">
+  <base href="<%= htmlWebpackPlugin.options.metadata.baseUrl %>">
+  <!-- <link href="assets/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/css/owl.carousel.css" rel="stylesheet">
+  <link href="assets/css/dropzone.css" rel="stylesheet">
+  <link href="assets/css/timepicki.css" rel="stylesheet">
+  <link href="assets/css/basic.css" rel="stylesheet">
+  <link href="assets/css/bootstrap-datepicker.css" rel="stylesheet">
+  <link href="assets/css/daterangepicker.css" rel="stylesheet"> -->
+
+  <!-- <link href="assets/css/bootstrap-slider.css" rel="stylesheet"> -->
+  <!-- link rel="stylesheet" type="text/css" href="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8/themes/base/jquery-ui.css"> -->
+  <!-- <link href="assets/css/style.css" rel="stylesheet"> -->
+  <!-- <link href="assets/css/flag-icon.css" rel="stylesheet"> -->
+  <link href="https://fonts.googleapis.com/css?family=Titillium+Web:200,200i,300,300i,400,400i,600,600i,700,700i,900" rel="stylesheet">
+  <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" integrity="sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN" crossorigin="anonymous">
+  <!-- <link rel="stylesheet" type="text/css" href="assets/css/toaster.css" /> -->
+  <!-- Custom CSS -->
+  <!-- <link href="assets/css/custom.min.css" rel="stylesheet"> -->
+
+
+
+</head>
+
+<body app>
+  <div class="login pt-5 pb-5 d-flex align-items-center justify-content-center">
+    <img src="assets/img/login-left.png" class="login-left">
+    <img src="assets/img/login-right.png" class="login-right">
+    <img src="assets/img/pattern-top.png" class="pattern-top">
+    <img src="assets/img/pattern-bottom.png" class="pattern-bottom">
+
+    <div class="container text-center">
+      <h1 class="mb-0"><img class="blink-image" src="assets/img/logo-slashscreen.png"></h1>
+    </div>
+  </div>
+
+
+  <!-- Google Analytics: change UA-71073175-1 to be your site's ID -->
+  <script>
+    (function(A,n,g,u,l,a,r){A.GoogleAnalyticsObject=r;A[l]=A[l]||function(){
+    (A[l].q=A[l].q||[]).push(arguments)},A[l].l=1*new Date();a=n.createElement(g),
+    r=n.getElementsByTagName(g)[0];a.async=1;a.src=u;r.parentNode.insertBefore(a,r)
+    })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+
+    ga('create', 'UA-71073175-1', 'auto');
+    ga('send', 'pageview');
+  </script>
+
+  <% if (htmlWebpackPlugin.options.metadata.isDevServer && htmlWebpackPlugin.options.metadata.HMR !== true) { %>
+  <!-- Webpack Dev Server reload -->
+  <script src="/webpack-dev-server.js"></script>
+  <% } %>
+  <!-- jQuery (necessary for Bootstrap's JavaScript plugins) -->
+  <!--<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>-->
+  <!-- <script type="text/javascript" src="assets/js/jquery.min.js"></script>-->
+  <!-- Include all compiled plugins (below), or include individual files as needed -->
+  <!-- <script src="http://code.jquery.com/ui/1.12.1/jquery-ui.js" integrity="sha256-T0Vest3yCU7pafRw9r+settMBX6JkKN06dqBnpQ8d30="
+  crossorigin="anonymous"></script> -->
+  <script type="text/javascript" src="assets/js/jquery.min.js"></script>
+  <!-- <script src="https://cdn.ckeditor.com/4.5.11/basic/ckeditor.js"></script> -->
+
+  <script type="text/javascript" src="assets/js/ckeditor/ckeditor.js"></script>
+  <script src="assets/js/bootstrap.min.js"></script>
+
+
+  <!-- RATE -->
+  <script type="text/javascript" src="assets/js/jquery.rateyo.min.js"></script>
+  <!-- THUMBNAIL SLIDER -->
+  <script type="text/javascript" src="assets/js/ninja-slider.js"></script>
+  <script type="text/javascript" src="assets/js/thumbnail-slider.js"></script>
+
+  <!-- OWL CAROUSEL -->
+  <script type="text/javascript" src="assets/js/owl.carousel.js"></script>
+  <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.6.4/js/bootstrap-datepicker.min.js"></script> -->
+
+  <script type="text/javascript" src="assets/js/bootstrap-datepicker.min.js"></script>
+  <script type="text/javascript" src="assets/js/moment.min.js"></script>
+  <script type="text/javascript" src="assets/js/daterangepicker.min.js"></script>
+
+  <script type="text/javascript" src="assets/js/dropzone.min.js"></script>
+  <script type="text/javascript" src="assets/js/bootstrap-slider.min.js"></script>
+  <script type="text/javascript" src="assets/js/spinner.min.js"></script>
+  <script type="text/javascript" src="assets/js/timepicki.min.js"></script>
+
+  <script type="text/javascript" src="assets/js/app.min.js"></script>
+
+
+</body>
+</html>

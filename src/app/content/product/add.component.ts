@@ -1,0 +1,868 @@
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { defaultLang, apiDescriptor } from '../../globals';
+import { HttpClient } from '../../../services/http-client';
+import { Router, ActivatedRoute } from '@angular/router';
+import { AuthService } from '../../../services/auth';
+import { Subscription } from 'rxjs/Subscription';
+import { FormControl, FormGroup, FormArray, FormBuilder, Validators, ReactiveFormsModule } from '@angular/forms';
+import { ToasterContainerComponent, ToasterService} from 'angular2-toaster';
+// import { TextMaskModule } from 'angular2-text-mask';
+// import createNumberMask from 'text-mask-addons/dist/createNumberMask';
+
+// First, you need to create the `numberMask` with your desired configurations
+// const numberMask = createNumberMask({
+//   prefix: '',
+//   suffix: '', // This will put the dollar sign at the end, with a space.
+//   includeThousandsSeparator: true,
+//   thousandsSeparatorSymbol: ',',
+//   allowDecimal: true,
+//   decimalSymbol: '.',
+//   decimalLimit: 2,
+//   requireDecimal: false,
+//   allowNegative: false,
+//   allowLeadingZeroes: false,
+//   integerLimit: null
+// })
+
+declare var require:(any);
+declare var $:any;
+
+class ShortDescInfo {
+  constructor(
+      public description:string) { }
+}
+
+
+@Component({
+    selector: 'add-product',
+    template: require('./add.view.html')
+})
+export class AddProductComponent implements OnInit, OnDestroy {
+    private toasterService: ToasterService;
+    // public mask = numberMask;
+
+    addProductForm: FormGroup;
+    sub: any;
+    token: string = '';
+
+    categories1: any[] = [];
+    categories1Selected: string = '';
+    categories2: any[] = [];
+    categories2Selected: string = '';
+    categories3: any[] = [];
+    categories3Selected: string = '';
+    warranty_type: any;
+
+    price: any;
+    brands: any[];
+    sizes: any[] = [];
+    list_sizes: any[];
+
+    prodAttr: any[] = [];
+    prodAttrSelected: string = '';
+    prodAttrVal: any[] = [];
+    prodAttrValSelected: string = '';
+
+    subscription: Subscription;
+    category: any[] = [];
+    user:Object = {
+         merchant_access_token: '',
+         merchant_email: undefined,
+         merchant_expired_date: '',
+         merchant_first_name: '',
+         merchant_full_name: '',
+         merchant_last_name: '',
+         merchant_provider: ''
+     };
+     attr_name;
+     attr_val = {};
+     attr_val2 = {};
+     content: any;
+     url1:string = 'assets/img/icon-upload-mainimg.png';
+     url2:string = 'assets/img/icon-upload.png';
+     url3:string = 'assets/img/icon-upload.png';
+     url4:string = 'assets/img/icon-upload.png';
+     url5:string = 'assets/img/icon-upload.png';
+     elmurl1:any;
+     elmurl2:any;
+     elmurl3:any;
+     elmurl4:any;
+     elmurl5:any;
+
+     meta_keyword: any;
+     meta_description: any;
+     meta_title: any;
+     size_guide: any;
+
+     imgCount: number = 0;
+
+     regAttr: any[] = [];
+
+    imageChangedEvent1: any = '';
+    imageChangedEvent2: any = '';
+    imageChangedEvent3: any = '';
+    imageChangedEvent4: any = '';
+    imageChangedEvent5: any = '';
+    croppedImage1: any = '';
+    croppedImage2: any = '';
+    croppedImage3: any = '';
+    croppedImage4: any = '';
+    croppedImage5: any = '';
+
+    constructor(
+        private http: HttpClient,
+        private route: ActivatedRoute,
+        private router: Router,
+        private au: AuthService,
+        toasterService: ToasterService) {
+            this.subscription = this.au.auth().subscribe(message => {
+                if (message){
+                    if (!message.error){
+                        this.user=message;
+                        this.token = message.merchant_access_token;
+                    }
+                }
+                else {
+                    this.user = {
+                        merchant_access_token: '',
+                        merchant_email: undefined,
+                        merchant_expired_date: '',
+                        merchant_first_name: '',
+                        merchant_full_name: '',
+                        merchant_last_name: '',
+                        merchant_provider: ''
+                    }
+                    this.router.navigateByUrl('login');
+                }
+
+            });
+            this.toasterService = toasterService;
+        }
+
+    public ngOnInit() {
+
+        this.au.checkCredential();
+        this.warranty_type = 0;
+
+        $('#from_time').timepicki({
+            show_meridian:false,
+            min_hour_value:0,
+            max_hour_value:23,
+            step_size_minutes:1,
+            overflow_minutes:true,
+            increase_direction:'up',
+            disable_keyboard_mobile: false
+        });
+
+        $('#to_time').timepicki({
+            show_meridian:false,
+            min_hour_value:0,
+            max_hour_value:23,
+            step_size_minutes:1,
+            overflow_minutes:true,
+            increase_direction:'up',
+            disable_keyboard_mobile: false
+        });
+
+        //get api with token
+        this.http.setToken(this.token);
+        this.http.get(apiDescriptor.url+'merchants/products/attributes').subscribe(result => {
+            if (result.status == 200){
+                var d = JSON.parse(result['_body'])
+                this.prodAttr = [];
+                // this.prodAttr = d.data;
+                for (var i=0;i<d.data.length;i++){
+                    if(d.data[i].name != "Operating System" &&
+                        d.data[i].name != "Others" &&
+                        d.data[i].name != "screen size (inches)" &&
+                        d.data[i].name != "storage capacity"){
+                        this.prodAttr.push({id:d.data[i].id,name:d.data[i].name});
+                        this.setAttrVal2(d.data[i].id);
+                    }
+                    // this.attr_val[d.data[i].id] = d.data[i].id;
+                    // console.log(this.prodAttr);
+                }
+            }
+        });
+
+        // //get api with token
+        // this.http.get(apiDescriptor.url+'merchants/products/attributes').subscribe(result => {
+        //     if (result.status == 200){
+        //         var d = JSON.parse(result['_body'])
+        //         this.prodAttr = [];
+        //         for (var i=0;i<d.data.length;i++){
+        //             this.prodAttr.push({id:d.data[i].id,name:d.data[i].name});
+        //         }
+        //     }
+        // });
+
+
+        //get api without token
+        this.http.setToken('');
+
+        this.addProductForm = new FormGroup({
+          name: new FormControl('', [Validators.required, Validators.maxLength(70)]),
+          metaTitle: new FormControl('', [Validators.required]),
+          metaKeyword: new FormControl('', [Validators.required]),
+          metaDescription: new FormControl('', [Validators.required]),
+          category_1: new FormControl('', [Validators.required]),
+          category_2: new FormControl('', [Validators.required]),
+          category_3: new FormControl('', [Validators.required]),
+          brand: new FormControl('', [Validators.required]),
+          currency: new FormControl('', [Validators.required]),
+          price: new FormControl('', [Validators.required]),
+          discount: new FormControl(''),
+          discount_type: new FormControl('', [Validators.required]),
+          discount_date: new FormControl(''),
+          discount_valid_from: new FormControl(null, [Validators.required]),
+          discount_valid_to: new FormControl(null, [Validators.required]),
+          from_time: new FormControl(null, [Validators.required]),
+          to_time: new FormControl(null, [Validators.required]),
+          diameter: new FormControl(''),
+          number_of_diamond: new FormControl(''),
+          diamond_color: new FormControl(''),
+          diamond_clarity: new FormControl(''),
+          stamp: new FormControl(''),
+          certificate: new FormControl(''),
+          kadar: new FormControl(''),
+          weight_of_gold: new FormControl(''),
+          sum_carat_of_gold: new FormControl(''),
+          weight_of_gold_plus_diamond: new FormControl(''),
+          weight_type: new FormControl('', [Validators.required]),
+          weight: new FormControl('', [Validators.required]),
+          dimension_x: new FormControl('', [Validators.required]),
+          dimension_y: new FormControl('', [Validators.required]),
+          dimension_z: new FormControl('', [Validators.required]),
+        //   stock: new FormControl('', [Validators.required]),
+          short_desc: new FormControl('', [Validators.required]),
+          long_desc: new FormControl('', [Validators.required]),
+          size_guide: new FormControl('', [Validators.required]),
+          warranty: new FormControl('', [Validators.required]),
+          warranty_period: new FormControl('', [Validators.required]),
+          inside_box: new FormControl('', [Validators.required]),
+          prod_attributes: new FormControl('', [Validators.required]),
+          prod_attributes_val: new FormControl('', [Validators.required])
+        });
+
+        this.clearImgCroppedContainer();
+
+        this.categories1 = [];
+        this.category = [];
+        this.http.get(apiDescriptor.url+'users/cms/categories').subscribe(result => {
+            if (result.status == 200){
+                var d = JSON.parse(result['_body'])
+                this.category = d.data;
+                this.setCategory1();
+            }
+        });
+
+        this.list_sizes = [];
+        this.http.get(apiDescriptor.url+'users/cms/size').subscribe(result => {
+            if (result.status == 200){
+                var d = JSON.parse(result['_body'])
+                this.list_sizes = d.data;
+                // this.assignSizes();
+                // console.log('list_sizes',this.list_sizes);
+            }
+        });
+
+        this.http.setToken(this.token);
+        // this.http.get(apiDescriptor.url+'users/cms/brand').subscribe(result => {
+        this.http.get(apiDescriptor.url+'merchants/masterproduct').subscribe(result => {
+            if (result.status == 200){
+                var d = JSON.parse(result['_body'])
+                // console.log(d.data);
+                this.brands = [];
+                for (var i=0;i<d.data.brands.length;i++){
+                    this.brands.push({id:d.data.brands[i].id,name:d.data.brands[i].name});
+                }
+            }
+        });
+
+        //Validate Price
+        $('#price').keyup(function(e){ 
+            if (this.value.length == 0 && e.which == 48 || e.which == 45 || e.which == 46){
+                return false;
+            }
+            this.value = this.value.replace(/[^0-9\.]/g,'');
+        });
+
+        //Validate Dimension
+        $('#dimension_x').keyup(function(e){ 
+            if (this.value.length == 0 && e.which == 48 || e.which == 45 || e.which == 46){
+                return false;
+            }
+            this.value = this.value.replace(/[^0-9\.]/g,'');
+        });
+        $('#dimension_y').keyup(function(e){ 
+            if (this.value.length == 0 && e.which == 48 || e.which == 45 || e.which == 46){
+                return false;
+            }
+            this.value = this.value.replace(/[^0-9\.]/g,'');
+        });
+        $('#dimension_z').keyup(function(e){ 
+            if (this.value.length == 0 && e.which == 48 || e.which == 45 || e.which == 46){
+                return false;
+            }
+            this.value = this.value.replace(/[^0-9\.]/g,'');
+        });
+
+        //Validate Diameter
+        $('#diameter').keyup(function(e){ 
+            if (this.value.length == 0 && e.which == 48 || e.which == 45 || e.which == 46){
+                return false;
+            }
+            this.value = this.value.replace(/[^0-9\.]/g,'');
+        });
+
+        //Validate Weight
+        $('#weight').keyup(function(e){ 
+            if (this.value.length == 0 && e.which == 48 || e.which == 45 || e.which == 46){
+                return false;
+            }
+            this.value = this.value.replace(/[^0-9\.]/g,'');
+        });
+
+        // //Validate weight_of_gold
+        // $('#weight_of_gold').keyup(function(e){ 
+        //     if (this.value.length == 0 && e.which == 48 || e.which == 45 || e.which == 46){
+        //         return false;
+        //     }
+        //     this.value = this.value.replace(/[^0-9\.]/g,'');
+        // });
+
+        // //Validate sum_carat_of_gold
+        // $('#sum_carat_of_gold').keyup(function(e){ 
+        //     if (this.value.length == 0 && e.which == 48 || e.which == 45 || e.which == 46){
+        //         return false;
+        //     }
+        //     this.value = this.value.replace(/[^0-9\.]/g,'');
+        // });
+
+        // //Validate weight_of_gold_plus_diamond
+        // $('#weight_of_gold_plus_diamond').keyup(function(e){ 
+        //     if (this.value.length == 0 && e.which == 48 || e.which == 45 || e.which == 46){
+        //         return false;
+        //     }
+        //     this.value = this.value.replace(/[^0-9\.]/g,'');
+        // });
+
+        //Validate Number or Diamond
+        $('#number_of_diamond').keyup(function(e){ 
+            if (this.value.length == 0 && e.which == 48 || e.which == 45 || e.which == 46){
+                return false;
+            }
+            this.value = this.value.replace(/[^0-9\.]/g,'');
+        });
+
+        this.addProductForm.controls['discount_type'].setValue(0);
+        $('#discount').attr('disabled', true);
+        $('#discount_valid_from').attr('disabled', true);
+        $('#discount_valid_to').attr('disabled', true);
+        $('#from_time').attr('disabled', true);
+        $('#to_time').attr('disabled', true);
+
+        //Validate Discount
+        $('#discount').keyup(function(e){ 
+            if (this.value.length == 0 && e.which == 48 || e.which == 45 || e.which == 46){
+                return false;
+            } 
+            this.value = this.value.replace(/[^0-9\.]/g,'');
+        });
+        //Validate Discount Type
+        $('#discount_type').change(function(e){ 
+            if($('#discount_type').val() == 2){
+                $('#discount').val('');
+                $('#discount').attr('maxlength', 2);
+                $('#discount').attr('disabled', false);
+                $('#discount').removeAttr('max');
+                $('#discount_valid_from').attr('disabled', false);
+                $('#discount_valid_to').attr('disabled', false);
+                $('#from_time').attr('disabled', false);
+                $('#to_time').attr('disabled', false);
+            } else if ($('#discount_type').val() == 1){
+                $('#discount').val('');
+                $('#discount').attr('maxlength', 13);
+                $('#discount').attr({
+                    "max" : parseInt(($('#price').val()).replace(/\,/g,""))
+                });
+                $('#discount').attr('disabled', false);
+                $('#discount_valid_from').attr('disabled', false);
+                $('#discount_valid_to').attr('disabled', false);
+                $('#from_time').attr('disabled', false);
+                $('#to_time').attr('disabled', false);
+            } else if($('#discount_type').val() == 0 || $('#discount_type').val() == ''){
+                $('#discount').val('');
+                $('#discount_valid_from').val('');
+                $('#discount_valid_to').val('');
+                $('#from_time').val('');
+                $('#to_time').val('');
+                $('#discount').removeAttr('maxlength');
+                $('#discount').attr('disabled', true);
+                $('#discount_valid_from').attr('disabled', true);
+                $('#discount_valid_to').attr('disabled', true);
+                $('#from_time').attr('disabled', true);
+                $('#to_time').attr('disabled', true);
+            }
+        });
+
+    }
+
+    public popToast(type:string,title:string,content:string) {
+        this.toasterService.pop(type, title, content);
+    }
+
+    checkDiscount(){
+        if($('#discount_type').val() == 1){
+            if($('#discount').val() > parseInt(($('#price').val()).replace(/\,/g,""))){
+                $('#discount').val(parseInt(($('#price').val()).replace(/\,/g,"")));
+            }
+        } else if($('#discount_type').val() == 2){
+            $('#discount').attr('maxlength', 2);
+            $('#discount').val($('#discount').val().slice(0, 2));
+            $('#discount').removeAttr('max');
+            $('#discount').attr('disabled', false);
+        } else {
+            $('#discount').removeAttr('maxlength');
+            $('#discount').attr('disabled', true);
+        }
+    }
+    fileChangeEvent1(event: any, imgid): void {
+        this.clearCropContainer();
+        $('.crop-container1').show();
+        $('#img-cropped1').show();
+        this.imageChangedEvent1 = event;
+        $('#' + imgid).hide();
+    }
+    fileChangeEvent2(event: any, imgid): void {
+        this.clearCropContainer();
+        $('.crop-container2').show();
+        $('#img-cropped2').show();
+        this.imageChangedEvent2 = event;
+        $('#' + imgid).hide();
+    }
+    fileChangeEvent3(event: any, imgid): void {
+        this.clearCropContainer();
+        $('.crop-container3').show();
+        $('#img-cropped3').show();
+        this.imageChangedEvent3 = event;
+        $('#' + imgid).hide();
+    }
+    fileChangeEvent4(event: any, imgid): void {
+        this.clearCropContainer();
+        $('.crop-container4').show();
+        $('#img-cropped4').show();
+        this.imageChangedEvent4 = event;
+        $('#' + imgid).hide();
+    }
+    fileChangeEvent5(event: any, imgid): void {
+        this.clearCropContainer();
+        $('.crop-container5').show();
+        $('#img-cropped5').show();
+        this.imageChangedEvent5 = event;
+        $('#' + imgid).hide();
+    }
+    imageCropped1(image: string) {
+        this.croppedImage1 = image;
+    }
+    imageCropped2(image: string) {
+        this.croppedImage2 = image;
+    }
+    imageCropped3(image: string) {
+        this.croppedImage3 = image;
+    }
+    imageCropped4(image: string) {
+        this.croppedImage4 = image;
+    }
+    imageCropped5(image: string) {
+        this.croppedImage5 = image;
+    }
+    clearCropContainer(){
+        $('.crop-container1').hide();
+        $('.crop-container2').hide();
+        $('.crop-container3').hide();
+        $('.crop-container4').hide();
+        $('.crop-container5').hide();
+    }
+    clearImgCroppedContainer(){
+        $('#img-cropped1').hide();
+        $('#img-cropped2').hide();
+        $('#img-cropped3').hide();
+        $('#img-cropped4').hide();
+        $('#img-cropped5').hide();
+    }
+
+    public addCommas(nStr: string)
+    {
+        nStr += '';
+        var x = nStr.split('.');
+        var x1 = x[0];
+        var x2 = x.length > 1 ? '.' + x[1] : '';
+        var rgx = /(\d+)(\d{3})/;
+        while (rgx.test(x1)) {
+            x1 = x1.replace(rgx, '$1' + ',' + '$2');
+        }
+        return x1 + x2 ;
+    }
+    public removeCommas(nStr: string)
+    {
+        nStr = nStr.replace(/\,/g,"");
+        return nStr ;
+    }
+
+    public onAmountChange(amount: string) {  
+        // explicitly update state (one way data flow)
+        // console.log(amount);
+        this.price = this.addCommas(amount);
+    }
+    public onAmountFocus(amount: string) {  
+        // console.log(amount);
+        this.price = this.removeCommas(amount);
+    }
+    public fillInMetaKeyword(amount: string) {
+        // console.log(amount);
+        this.meta_keyword = amount;
+    }
+    public fillInMetaDesc(amount: string) {
+        // console.log(amount);
+        this.meta_description = amount;
+        // console.log('txt',amount.editor._.data);
+    }
+    public fillInMetaTitle(amount: string) {
+        // console.log(amount);
+        this.meta_title = amount;
+        // console.log('txt',amount.editor._.data);
+    }
+
+    arr_shortdesc = [{'desc':''}];
+    addShortDesc() {
+        this.arr_shortdesc.push({'desc':''});
+    }
+    short_description = {};
+    
+    private setWarrantyType(a){
+        // console.log(a);
+        this.warranty_type = a;
+    }
+
+
+    private setCategory1(){
+        this.categories1 = []
+        for (var i=0;i<this.category.length;i++){
+            this.categories1.push({id:this.category[i].id,name:this.category[i].name})
+        }
+
+    }
+    private setCategory2(a){
+        this.categories2 = [];
+        this.categories3 = [];
+        for (var i=0;i<this.category.length;i++){
+            if (this.category[i].id == a){
+                this.categories1Selected = a;
+                for (var j=0;j<this.category[i].sub_category.length;j++){
+                    this.categories2.push({id:this.category[i].sub_category[j].id,name:this.category[i].sub_category[j].name})
+                }
+            }
+
+        }
+
+    }
+    private setCategory3(a){
+        this.categories3 = [];
+        for (var i=0;i<this.category.length;i++){
+            if (this.category[i].id == this.categories1Selected){
+                for (var j=0;j<this.category[i].sub_category.length;j++){
+                    if(this.category[i].sub_category[j].id == a){
+                        this.categories2Selected = a;
+                        for (var k=0;k<this.category[i].sub_category[j].sub_category.length;k++){
+                            this.categories3.push({id:this.category[i].sub_category[j].sub_category[k].id,name:this.category[i].sub_category[j].sub_category[k].name})
+                        }
+                    }
+
+                }
+            }
+
+        }
+
+    }
+
+    private setAttrVal(a){
+      // var user = this.user;
+        this.http.setToken(this.token);
+        this.http.get(apiDescriptor.url+'merchants/products/attributes/'+this.attr_name.id).subscribe(result => {
+            if (result.status == 200){
+                var d = JSON.parse(result['_body'])
+                this.prodAttrVal = [];
+                for (var i=0;i<d.data.length;i++){
+                    this.prodAttrVal.push({id:d.data[i].id,name:d.data[i].name});
+                }
+            }
+        });
+    }
+
+    private setAttrVal2(a){
+      // var user = this.user;
+        this.http.setToken(this.token);
+        this.http.get(apiDescriptor.url+'merchants/products/attributes/'+a).subscribe(result => {
+            if (result.status == 200){
+                var d = JSON.parse(result['_body'])
+                // this.prodAttrVal = [];
+                for (var i=0;i<this.prodAttr.length;i++){
+                    if(a == this.prodAttr[i].id){
+                        this.prodAttr[i]['data'] = d.data;
+                        // this.prodAttrVal.push({id:d.data[i].id,name:d.data[i].name});
+                    }
+                }
+
+            }
+        });
+    }
+
+    private add_product(a,submit_type){
+
+        // a._value.discount_date = $('#discount-date').val();
+        a._value.discount_valid_from = $('#discount_valid_from').val();
+        a._value.discount_valid_to = $('#discount_valid_to').val();
+        a._value.from_time = $('#from_time').val();
+        a._value.to_time = $('#to_time').val();
+        var objAttr = this.attr_val;
+        // var objAttr2 = new Array();
+        for (var key in objAttr) {
+          if (objAttr.hasOwnProperty(key)) {
+            if(objAttr[key] != undefined && objAttr[key] != ""){
+              // delete objAttr[key]; 
+              this.attr_val2[key] = objAttr[key];
+            }
+          }
+        };
+
+        var raw_files = [];
+        if(this.croppedImage1 != ""){
+            raw_files.push(this.croppedImage1.replace(/^data:image\/(png|jpg);base64,/, ''));
+        }
+        if(this.croppedImage2 != ""){
+            raw_files.push(this.croppedImage2.replace(/^data:image\/(png|jpg);base64,/, ''));
+        }
+        if(this.croppedImage3 != ""){
+            raw_files.push(this.croppedImage3.replace(/^data:image\/(png|jpg);base64,/, ''));
+        }
+        if(this.croppedImage4!= ""){
+            raw_files.push(this.croppedImage4.replace(/^data:image\/(png|jpg);base64,/, ''));
+        }
+        if(this.croppedImage5!= ""){
+            raw_files.push(this.croppedImage5.replace(/^data:image\/(png|jpg);base64,/, ''));
+        }
+        // console.log(imgCount)
+
+        if (a._value.warranty == "") a._value.warranty = 0;
+
+        
+
+        var param = {
+            name: a._value.name,
+            meta_title: a._value.metaTitle,
+            meta_keyword: a._value.metaKeyword,
+            meta_description: a._value.metaDescription,
+            category_id: a._value.category_1,
+            sub_category_id: a._value.category_2,
+            sub_sub_category_id: a._value.category_3,
+            brand_id: a._value.brand,
+            weight: a._value.weight,
+            weight_of_gold: parseInt(a._value.weight_of_gold),
+            sum_carat_of_gold: parseInt(a._value.sum_carat_of_gold),
+            weight_of_gold_plus_diamond: parseInt(a._value.weight_of_gold_plus_diamond),
+            kadar: a._value.kadar,
+            diameter: a._value.diameter,
+            number_of_diamond: parseInt(a._value.number_of_diamond),
+            diamond_color: a._value.diamond_color,
+            diamond_clarity: a._value.diamond_clarity,
+            stamp: a._value.stamp,
+            certificate: a._value.certificate,
+            dimension1: parseInt(a._value.dimension_x),
+            dimension2: parseInt(a._value.dimension_y),
+            dimension3: parseInt(a._value.dimension_z),
+            // currency: 'IDR',
+            price: this.removeCommas(a._value.price),
+            discount: (a._value.discount == "" ? 0 : a._value.discount),
+            discount_type: (a._value.discount_type == "" ? 0 : a._value.discount_type),
+            from_date: a._value.discount_valid_from,
+            to_date: a._value.discount_valid_to,
+            from_time: a._value.from_time,
+            to_time: a._value.to_time,
+            // stock: a._value.stock,
+            warranty: a._value.warranty,
+            warranty_period: parseInt(a._value.warranty_period),
+            attribute: this.attr_val2,
+            short_description: [a._value.short_desc],
+            long_description: a._value.long_desc,
+            whats_in_the_box: a._value.inside_box,
+            // size: size_ids,
+            size_guide: a._value.size_guide,
+            images: raw_files
+        }
+        console.log('param',param);
+
+        // var postData = {data:JSON.stringify(param),image_count:imgCount}
+        // var postData = {data:JSON.stringify(param)}
+        this.http.setToken(this.token);
+            // console.log('param',param);
+            // console.log('files',files);
+
+        if($('#discount_type').val() == 0) {
+            if(this.addProductForm.controls['prod_attributes_val'].value == '' || this.addProductForm.controls['prod_attributes_val'].value == null){
+                this.popToast('error','Add product', 'Attribute is Required');
+            } else if (raw_files.length < 5){
+                this.popToast('error','Add product', 'All Image is Required');
+                $(window).scrollTop($('#form1').offset().top);    
+            }
+             else {
+                this.http.post(apiDescriptor.url+'merchants/products/save_json',param).subscribe(result => {
+                    // console.log(result);
+                    //   var d = JSON.parse(result);
+                      // if (result.message == "Success create new record"){
+                          if (submit_type == 'default'){
+                            $('#save').prop('disabled', true);
+                              this.router.navigateByUrl('manage-product');
+                          }else if (submit_type == 'new'){
+                              this.addProductForm.reset();
+                              $('#save-new').prop('disabled', true);
+                              window.location.reload();
+                          }else if (submit_type == 'duplicate'){
+                              // nothing to do
+                          }
+                          this.popToast('success','Add product','New prduct has been added');
+                      // }else{
+                      //     var d = JSON.parse(result['_body']);
+                      //     this.popToast('error','Add product',d.message);
+                      // }
+                  },
+                  error => {
+                      console.log(error);
+                      var d = JSON.parse(error['_body']);
+                      this.popToast('error','Add product','An error occured. ' + d.message);
+                      $('#save').prop('disabled', false);
+                      $('#save-new').prop('disabled', false);
+                      $('#save-duplicate').prop('disabled', false);
+                  });    
+            }
+        } else {
+            if ($('#discount_valid_from').val() == '' || $('#discount_valid_to').val() == '' || $('#from_time').val() == '' || $('#to_time').val() == ''){
+                $('#discount_valid_from').attr('required', true);
+                $('#discount_valid_to').attr('required', true);
+                $('#from_time').attr('required', true);
+                $('#to_time').attr('required', true);
+                this.popToast('error','Add product','Discount Date is required.');
+            } else if (this.addProductForm.controls['prod_attributes_val'].value == '' || this.addProductForm.controls['prod_attributes_val'].value == null) {
+                this.popToast('error','Add product', 'Attribute is Required');
+            } else if (raw_files.length < 5){
+                this.popToast('error','Add product', 'All Image is Required');
+                $(window).scrollTop($('#form1').offset().top);    
+            }
+            else {
+                this.http.post(apiDescriptor.url+'merchants/products/save_json',param).subscribe(result => {
+                    // console.log(result);
+                    //   var d = JSON.parse(result);
+                      // if (result.message == "Success create new record"){
+                          if (submit_type == 'default'){
+                            $('#save').prop('disabled', true);
+                              this.router.navigateByUrl('manage-product');
+                          }else if (submit_type == 'new'){
+                            $('#save-new').prop('disabled', true);
+                              this.addProductForm.reset();
+                              window.location.reload();
+                          }else if (submit_type == 'duplicate'){
+                              // nothing to do
+                          }
+                          this.popToast('success','Add product','New prduct has been added');
+                      // }else{
+                      //     var d = JSON.parse(result['_body']);
+                      //     this.popToast('error','Add product',d.message);
+                      // }
+                  },
+                  error => {
+                      console.log(error);
+                      var d = JSON.parse(error['_body']);
+                      this.popToast('error','Add product','An error occured. ' + d.message);
+                      $('#save').prop('disabled', false);
+                      $('#save-new').prop('disabled', false);
+                      $('#save-duplicate').prop('disabled', false);
+                  });
+            }
+        }    
+
+        
+    }
+    ru(event,type) {
+
+        if (event.target.files && event.target.files[0]) {
+             this['elm'+type] = event.srcElement.files
+             var reader = new FileReader();
+
+             reader.onload = (event:any) => {
+                 this[type] = event.target.result;
+             }
+
+             reader.readAsDataURL(event.target.files[0]);
+        }
+    }
+
+    // Validate Discount
+    setDiscountValid(){
+        var start = new Date();
+        $('#discount_valid_from').datepicker({
+            startDate : start,
+        // update "toDate" defaults whenever "fromDate" changes
+        }).on('changeDate', function(){
+            // set the "toDate" start to not be later than "fromDate" ends:
+            $('#discount_valid_to').datepicker('setStartDate', new Date($(this).val()));
+        });
+
+        
+        $('#discount_valid_to').datepicker({
+            startDate : start,
+        // update "fromDate" defaults whenever "toDate" changes
+        }).on('changeDate', function(){
+            // set the "fromDate" end to not be later than "toDate" starts:
+            $('#discount_valid_from').datepicker('setEndDate', new Date($(this).val()));
+        });
+
+    }
+
+
+    ngAfterViewInit(){
+
+        this.setDiscountValid();
+
+        // //Validate Double Click
+        // $("#save").one('click', function (event) {  
+        //     event.preventDefault();
+        //     //do something
+        //     $(this).prop('disabled', true);
+        // });
+        // $("#save-new").one('click', function (event) {  
+        //     event.preventDefault();
+        //     //do something
+        //     $(this).prop('disabled', true);
+        // });
+        // $("#save-duplicate").one('click', function (event) {  
+        //     event.preventDefault();
+        //     //do something
+        //     $(this).prop('disabled', true);
+        // });
+
+         
+        $("textarea[maxlength]").bind('input propertychange', function() {  
+            var maxLength = $(this).attr('maxlength');  
+            if ($(this).val().length > maxLength) {  
+                $(this).val($(this).val().substring(0, maxLength));  
+            }  
+        });  
+
+      }
+
+    ngOnDestroy() {
+        // unsubscribe to ensure no memory leaks
+        this.subscription.unsubscribe();
+    }    
+
+}

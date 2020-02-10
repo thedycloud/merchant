@@ -1,0 +1,405 @@
+            <div class="tabs-on-profile order-tabs clearfix returns-page">
+                    <ul class="nav nav-tabs">
+                      <li class="active"><a data-toggle="tab" href="#returns">Order Return</a></li>
+                      <li class="pull-right">
+<!--                         <form class="input-help">
+                          <input type="text" placeholder="Search Return ID/Order ID/Item ID">
+                        </form> -->
+                      </li>
+                    </ul>
+
+                    <div class="tab-content">
+                      <div id="returns" class="tab-pane fade in active">
+                        
+                        <div class="btn-order-box clearfix">
+                          <div class="right-box-shadow new-order-info no-padding col-md-12" style="margin-top:0;">
+                            <ul class="nav nav-tabs clearfix order-sales-summary no-margin-top">
+                                <li class="{{ tab_all }} active" style="width:15%;">
+                                  <a data-toggle="tab" href="#all-return">
+                                    <h5>All ({{num_all}})</h5>
+                                  </a>
+                                </li>
+                                <li class="{{ tab_pending }}" style="width:15%;">
+                                  <a data-toggle="tab" href="#pending-return">
+                                    <h5>Pending ({{num_pending}})</h5>
+                                  </a>
+                                </li>
+                                <li class="{{ tab_approved }}" style="width:15%;">
+                                  <a data-toggle="tab" href="#approved-return">
+                                    <h5>Approved ({{num_approved}})</h5>
+                                  </a>
+                                </li>
+                                <li class="{{ tab_rejected }}" style="width:15%;">
+                                  <a data-toggle="tab" href="#rejected-return">
+                                    <h5>Rejected ({{num_rejected}})</h5>
+                                  </a>
+                                </li>
+                                <li class="{{ tab_onprogress }}" style="width:15%;">
+                                  <a data-toggle="tab" href="#onprogress-return">
+                                    <h5>On Progress ({{num_onprogress}})</h5>
+                                  </a>
+                                </li>
+                                <li class="{{ tab_completed }}" style="width:15%;">
+                                  <a data-toggle="tab" href="#completed-return">
+                                    <h5>Completed ({{num_completed}})</h5>
+                                  </a>
+                                </li>
+                            </ul>
+                          </div>
+                          <!-- <div class="box-right col-md-3 text-right">
+                            <a href="">Export</a>
+                            <span class="span-separator">|</span>
+                            <a href="" class="no-margin-right">Export All</a>
+                          </div> -->
+                        </div>
+
+                        <div class="tab-content">
+
+                          <div id="all-return" class="tab-pane fade in active">
+
+                            <div class="right-box-shadow no-padding">
+                              <div class="table-responsive summary-order">
+                                <table *ngFor="let item of list_all">
+                                  <thead>
+                                    <tr valign="top">
+                                      <th width="30%" >
+                                        Order ID : <span style="font-weight:normal;">{{ item.order_no }}</span> <br>
+                                        Order Date : <span style="font-weight:normal;">{{ item.order_date }}</span> <br>
+                                        Customer : <span style="font-weight:normal;">{{ item.return_customer }}</span> <br>
+                                      </th>
+                                      <th width="30%" >
+                                        Return No : <span style="font-weight:normal;">{{ item.return_no }}</span> <br>
+                                        Return Date : <span style="font-weight:normal;">{{ item.return_date }}</span> <br>
+                                        Return Type : <span style="font-weight:normal;">{{ item.return_type }}</span> <br>
+                                      </th>
+                                      <th width="40%" >
+                                        Total Product : <span style="font-weight:normal;">{{ item.items.length }}</span> <br>
+                                        Reason : <span style="font-weight:normal;">{{ item.return_description }}</span> <br>
+                                      </th>
+                                    </tr>
+                                  </thead>
+                                  <tbody>
+                                    <tr>
+                                      <td colspan="3" class="no-padding">
+                                        <div class="inside-table">
+                                          <table>
+                                            <tbody>
+                                              <tr *ngFor="let p of item.items">
+                                                <td width="5%">&nbsp;</td>
+                                                <td width="15%"><img height="84" src="{{ p.product_image }}"></td>
+                                                <td width="80%">
+                                                  <span style="color:#333;">{{ p.product_name }}</span>
+                                                  <span >Qty : {{ p.quantity }}</span> 
+                                                  <span style="color:#f00;font-size:16px;font-weight:600;">IDR {{ p.product_price | number:'3.2-5' }} </span>
+                                                </td>
+                                              </tr>
+                                            </tbody>
+                                          </table>
+                                          <hr style="margin-top:2px;margin-bottom:2px;border-top: 1px solid #dedede;">
+                                          <div class="value-order white-bg clearfix" *ngIf="item.status_shipping" style="padding:4px 0;margin-bottom:10px;">
+                                            <div class="stepwizard">
+                                                <div class="stepwizard-row setup-panel">
+                                                    <div *ngIf="item.status_shipping.processing.status == true" class="stepwizard-step ">
+                                                        <a class="btn btn-primary btn-circle"></a>
+                                                        <p><span>Processing</span>{{item.status_shipping.processing.date}}</p>
+                                                    </div>
+                                                    <div *ngIf="item.status_shipping.processing.status == false" class="stepwizard-step on-going">
+                                                        <a class="btn btn-primary btn-circle"></a>
+                                                        <p><span>Processing</span>{{item.status_shipping.processing.date}}</p>
+                                                    </div>
+
+                                                    <div *ngIf="item.status_shipping.shipped.status == true" class="stepwizard-step ">
+                                                        <a class="btn btn-primary btn-circle"></a>
+                                                        <p><span>Shipped</span>{{item.status_shipping.shipped.date}}</p>
+                                                    </div>
+                                                    <div *ngIf="item.status_shipping.shipped.status == false" class="stepwizard-step on-going">
+                                                        <a class="btn btn-primary btn-circle"></a>
+                                                        <p><span>Shipped</span>{{item.status_shipping.shipped.date}}</p>
+                                                    </div>
+
+                                                    <div *ngIf="item.status_shipping.completed.status == true" class="stepwizard-step ">
+                                                        <a class="btn btn-primary btn-circle"></a>
+                                                        <p><span>Completed</span>{{item.status_shipping.completed.date}}</p>
+                                                    </div>
+                                                    <div *ngIf="item.status_shipping.completed.status == false" class="stepwizard-step on-going">
+                                                        <a class="btn btn-primary btn-circle"></a>
+                                                        <p><span>Completed</span>{{item.status_shipping.completed.date}}</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                          </div>
+
+                                        </div>
+                                      </td>
+                                    </tr>
+                                  </tbody>
+                                </table>
+                                <hr style="margin-top:2px;margin-bottom:4px;border-top: 2px solid #dedede;">
+                              </div>
+                            </div>
+
+                          </div>
+
+
+                          <div id="pending-return" class="tab-pane fade ">
+                            <div class="right-box-shadow no-padding">
+                              <div class="table-responsive summary-order">
+                                <table *ngFor="let item of list_pending">
+                                  <thead>
+                                    <tr valign="top">
+                                      <th width="30%" >
+                                        Order ID : <span style="font-weight:normal;">{{ item.order_no }}</span> <br>
+                                        Order Date : <span style="font-weight:normal;">{{ item.order_date }}</span> <br>
+                                        Customer : <span style="font-weight:normal;">{{ item.return_customer }}</span> <br>
+                                      </th>
+                                      <th width="30%" >
+                                        Return No : <span style="font-weight:normal;">{{ item.return_no }}</span> <br>
+                                        Return Date : <span style="font-weight:normal;">{{ item.return_date }}</span> <br>
+                                        Return Type : <span style="font-weight:normal;">{{ item.return_type }}</span> <br>
+                                      </th>
+                                      <th width="40%" >
+                                        Total Product : <span style="font-weight:normal;">{{ item.items.length }}</span> <br>
+                                        Reason : <span style="font-weight:normal;">{{ item.return_description }}</span> <br>
+                                      </th>
+                                    </tr>
+                                  </thead>
+                                  <tbody>
+                                    <tr>
+                                      <td colspan="3" class="no-padding">
+                                        <div class="inside-table">
+                                          <table>
+                                            <tbody>
+                                              <tr *ngFor="let p of item.items">
+                                                <td width="5%">&nbsp;</td>
+                                                <td width="15%"><img height="84" src="{{ p.product_image }}"></td>
+                                                <td width="80%">
+                                                  <span style="color:#333;">{{ p.product_name }}</span>
+                                                  <span >Qty : {{ p.quantity }}</span> 
+                                                  <span style="color:#f00;font-size:16px;font-weight:600;">IDR {{ p.product_price | number:'3.2-5' }} </span>
+                                                </td>
+                                              </tr>
+                                            </tbody>
+                                          </table>
+                                          <hr style="margin-top:2px;margin-bottom:2px;border-top: 1px solid #dedede;">
+                                        </div>
+                                      </td>
+                                    </tr>
+                                  </tbody>
+                                </table>
+                                <hr style="margin-top:2px;margin-bottom:4px;border-top: 2px solid #dedede;">
+                              </div>
+                            </div>
+                          </div>
+
+                          <div id="approved-return" class="tab-pane fade ">
+                            <div class="right-box-shadow no-padding">
+                              <div class="table-responsive summary-order">
+                                <table *ngFor="let item of list_approved">
+                                  <thead>
+                                    <tr valign="top">
+                                      <th width="25%" >
+                                        Order ID : <span style="font-weight:normal;">{{ item.order_no }}</span> <br>
+                                        Order Date : <span style="font-weight:normal;">{{ item.order_date }}</span> <br>
+                                        Customer : <span style="font-weight:normal;">{{ item.return_customer }}</span> <br>
+                                      </th>
+                                      <th width="25%" >
+                                        Return No : <span style="font-weight:normal;">{{ item.return_no }}</span> <br>
+                                        Return Date : <span style="font-weight:normal;">{{ item.return_date }}</span> <br>
+                                        Return Type : <span style="font-weight:normal;">{{ item.return_type }}</span> <br>
+                                      </th>
+                                      <th width="30%" >
+                                        Total Product : <span style="font-weight:normal;">{{ item.items.length }}</span> <br>
+                                        Reason : <span style="font-weight:normal;">{{ item.return_description }}</span> <br>
+                                      </th>
+                                      <th width="20%" >
+                                        <button *ngIf="item.return_type == 'Replaced'" class="green-btn approve-btn" (click)="setTrackingNumber(item.return_id)">Set Tracking Number</button>
+                                      </th>
+                                    </tr>
+                                  </thead>
+                                  <tbody>
+                                    <tr>
+                                      <td colspan="3" class="no-padding">
+                                        <div class="inside-table">
+                                          <table>
+                                            <tbody>
+                                              <tr *ngFor="let p of item.items">
+                                                <td width="5%">&nbsp;</td>
+                                                <td width="15%"><img height="84" src="{{ p.product_image }}"></td>
+                                                <td width="80%">
+                                                  <span style="color:#333;">{{ p.product_name }}</span>
+                                                  <span >Qty : {{ p.quantity }}</span> 
+                                                  <span style="color:#f00;font-size:16px;font-weight:600;">IDR {{ p.product_price | number:'3.2-5' }} </span>
+                                                </td>
+                                              </tr>
+                                            </tbody>
+                                          </table>
+                                          <hr style="margin-top:2px;margin-bottom:2px;border-top: 1px solid #dedede;">
+                                        </div>
+                                      </td>
+                                    </tr>
+                                  </tbody>
+                                </table>
+                                <hr style="margin-top:2px;margin-bottom:4px;border-top: 2px solid #dedede;">
+                              </div>
+                            </div>
+                          </div>
+
+                          <div id="completed-return" class="tab-pane fade ">
+                            <div class="right-box-shadow no-padding">
+                              <div class="table-responsive summary-order">
+                                <table *ngFor="let item of list_completed">
+                                  <thead>
+                                    <tr valign="top">
+                                      <th width="30%" >
+                                        Order ID : <span style="font-weight:normal;">{{ item.order_no }}</span> <br>
+                                        Order Date : <span style="font-weight:normal;">{{ item.order_date }}</span> <br>
+                                        Customer : <span style="font-weight:normal;">{{ item.return_customer }}</span> <br>
+                                      </th>
+                                      <th width="30%" >
+                                        Return No : <span style="font-weight:normal;">{{ item.return_no }}</span> <br>
+                                        Return Date : <span style="font-weight:normal;">{{ item.return_date }}</span> <br>
+                                        Return Type : <span style="font-weight:normal;">{{ item.return_type }}</span> <br>
+                                      </th>
+                                      <th width="40%" >
+                                        Total Product : <span style="font-weight:normal;">{{ item.items.length }}</span> <br>
+                                        Reason : <span style="font-weight:normal;">{{ item.return_description }}</span> <br>
+                                      </th>
+                                    </tr>
+                                  </thead>
+                                  <tbody>
+                                    <tr>
+                                      <td colspan="3" class="no-padding">
+                                        <div class="inside-table">
+                                          <table>
+                                            <tbody>
+                                              <tr *ngFor="let p of item.items">
+                                                <td width="5%">&nbsp;</td>
+                                                <td width="15%"><img height="84" src="{{ p.product_image }}"></td>
+                                                <td width="80%">
+                                                  <span style="color:#333;">{{ p.product_name }}</span>
+                                                  <span >Qty : {{ p.quantity }}</span> 
+                                                  <span style="color:#f00;font-size:16px;font-weight:600;">IDR {{ p.product_price | number:'3.2-5' }} </span>
+                                                </td>
+                                              </tr>
+                                            </tbody>
+                                          </table>
+                                          <hr style="margin-top:2px;margin-bottom:2px;border-top: 1px solid #dedede;">
+                                        </div>
+                                      </td>
+                                    </tr>
+                                  </tbody>
+                                </table>
+                                <hr style="margin-top:2px;margin-bottom:4px;border-top: 2px solid #dedede;">
+                              </div>
+                            </div>
+                          </div>
+
+                          <div id="rejected-return" class="tab-pane fade ">
+                            <div class="right-box-shadow no-padding">
+                              <div class="table-responsive summary-order">
+                                <table *ngFor="let item of list_rejected">
+                                  <thead>
+                                    <tr valign="top">
+                                      <th width="30%" >
+                                        Order ID : <span style="font-weight:normal;">{{ item.order_no }}</span> <br>
+                                        Order Date : <span style="font-weight:normal;">{{ item.order_date }}</span> <br>
+                                        Customer : <span style="font-weight:normal;">{{ item.return_customer }}</span> <br>
+                                      </th>
+                                      <th width="30%" >
+                                        Return No : <span style="font-weight:normal;">{{ item.return_no }}</span> <br>
+                                        Return Date : <span style="font-weight:normal;">{{ item.return_date }}</span> <br>
+                                        Return Type : <span style="font-weight:normal;">{{ item.return_type }}</span> <br>
+                                      </th>
+                                      <th width="40%" >
+                                        Total Product : <span style="font-weight:normal;">{{ item.items.length }}</span> <br>
+                                        Reason : <span style="font-weight:normal;">{{ item.return_description }}</span> <br>
+                                      </th>
+                                    </tr>
+                                  </thead>
+                                  <tbody>
+                                    <tr>
+                                      <td colspan="3" class="no-padding">
+                                        <div class="inside-table">
+                                          <table>
+                                            <tbody>
+                                              <tr *ngFor="let p of item.items">
+                                                <td width="5%">&nbsp;</td>
+                                                <td width="15%"><img height="84" src="{{ p.product_image }}"></td>
+                                                <td width="80%">
+                                                  <span style="color:#333;">{{ p.product_name }}</span>
+                                                  <span >Qty : {{ p.quantity }}</span> 
+                                                  <span style="color:#f00;font-size:16px;font-weight:600;">IDR {{ p.product_price | number:'3.2-5' }} </span>
+                                                </td>
+                                              </tr>
+                                            </tbody>
+                                          </table>
+                                          <hr style="margin-top:2px;margin-bottom:2px;border-top: 1px solid #dedede;">
+                                        </div>
+                                      </td>
+                                    </tr>
+                                  </tbody>
+                                </table>
+                                <hr style="margin-top:2px;margin-bottom:4px;border-top: 2px solid #dedede;">
+                              </div>
+                            </div>
+                          </div>
+
+                          <div id="onprogress-return" class="tab-pane fade ">
+                            <div class="right-box-shadow no-padding">
+                              <div class="table-responsive summary-order">
+                                <table *ngFor="let item of list_onprogress">
+                                  <thead>
+                                    <tr valign="top">
+                                      <th width="25%" >
+                                        Order ID : <span style="font-weight:normal;">{{ item.order_no }}</span> <br>
+                                        Order Date : <span style="font-weight:normal;">{{ item.order_date }}</span> <br>
+                                        Customer : <span style="font-weight:normal;">{{ item.return_customer }}</span> <br>
+                                      </th>
+                                      <th width="25%" >
+                                        Return No : <span style="font-weight:normal;">{{ item.return_no }}</span> <br>
+                                        Return Date : <span style="font-weight:normal;">{{ item.return_date }}</span> <br>
+                                        Return Type : <span style="font-weight:normal;">{{ item.return_type }}</span> <br>
+                                      </th>
+                                      <th width="30%" >
+                                        Total Product : <span style="font-weight:normal;">{{ item.items.length }}</span> <br>
+                                        Reason : <span style="font-weight:normal;">{{ item.return_description }}</span> <br>
+                                      </th>
+                                      <th width="20%" >
+                                        <button *ngIf="item.return_type == 'Replaced'" class="green-btn approve-btn" (click)="setTrackingNumber(item.return_id)">Set Tracking Number</button>
+                                      </th>
+
+                                    </tr>
+                                  </thead>
+                                  <tbody>
+                                    <tr>
+                                      <td colspan="3" class="no-padding">
+                                        <div class="inside-table">
+                                          <table>
+                                            <tbody>
+                                              <tr *ngFor="let p of item.items">
+                                                <td width="5%">&nbsp;</td>
+                                                <td width="15%"><img height="84" src="{{ p.product_image }}"></td>
+                                                <td width="80%">
+                                                  <span style="color:#333;">{{ p.product_name }}</span>
+                                                  <span >Qty : {{ p.quantity }}</span> 
+                                                  <span style="color:#f00;font-size:16px;font-weight:600;">IDR {{ p.product_price | number:'3.2-5' }} </span>
+                                                </td>
+                                              </tr>
+                                            </tbody>
+                                          </table>
+                                          <hr style="margin-top:2px;margin-bottom:2px;border-top: 1px solid #dedede;">
+                                        </div>
+                                      </td>
+                                    </tr>
+                                  </tbody>
+                                </table>
+                                <hr style="margin-top:2px;margin-bottom:4px;border-top: 2px solid #dedede;">
+                              </div>
+                            </div>
+                          </div>
+
+
+                      </div>
+                  </div>
+              </div>
+          </div>

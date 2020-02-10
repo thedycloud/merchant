@@ -1,0 +1,405 @@
+<div class="col-md-9 box-right-seller">
+    <div class="right-content">
+
+        <div class="tabs-on-profile order-tabs clearfix">
+            <ul class="nav nav-tabs">
+                <li class="active"><a data-toggle="tab" href="#all-promotion">All Promotion</a></li>
+                <li><a data-toggle="tab" href="#my-promo">My Promo</a></li>
+                <li><a data-toggle="tab" href="#promo-product">Promotion Products</a></li>
+            </ul>
+
+            <div class="tab-content">
+
+            <!-- All Promotion Tab -->
+                <div id="all-promotion" class="tab-pane fade in active">
+                    <div class="seller-title-page">
+                        <h2>All Promotions</h2>
+                    </div>
+
+                    <div class="clearfix top-action-promotions">
+                        <div class="pull-left">
+                          <ul class="nav nav-tabs">
+                            <li class="active"><a data-toggle="tab" href="#All-All">All Promo</a></li>
+                            <li><a data-toggle="tab" href="#Open-All">Open Promo</a></li>
+                            <li><a data-toggle="tab" href="#Expired-All">Expired Promo</a></li>
+                          </ul>
+                        </div>
+                        <ul class="pull-right">
+                          <li>
+<!--                             <div class="input-help">
+                                <form [formGroup]="searchForm" (ngSubmit)="searchList(searchForm)">
+                                    <input formControlName="query" type="text" placeholder="Promotion Name">
+                                    <button type="submit" style="display:none">hidden submit</button>
+                                </form>
+                            </div> -->
+                          </li>
+                        </ul>
+                    </div>
+
+                    <div class="clearfix">
+                        <div class="tab-content no-margin-top">
+
+                            <div id="All-All" class="tab-pane fade in active">
+                                <div class="right-box-shadow no-padding table-responsive summary-order td-without-border table-promotion no-margin-top">
+                                    <table class="table">
+                                      <thead>
+                                        <tr>
+                                          <th *ngFor="let h of list_header">{{h}}</th>
+                                        </tr>
+                                      </thead>
+                                      <tbody>
+                                        <tr *ngFor="let d of list_all">
+                                          <td>
+                                            <div class="promotion-banner">
+                                              <img src={{d.banner_image}}>
+                                            </div>
+                                          </td>
+                                          <td>{{d.name}}</td>
+                                          <td>{{d.start_date}}</td>
+                                          <td>{{d.end_date}}</td>
+                                          <td><a href="javascript:void(0)" [routerLink]="['/joined-product-promotion',d.id]">{{d.number_of_product}}</a></td>
+                                          <td>{{d.request_status}}</td>
+                                          <td>
+                                            <div *ngIf="d.request_status != 'expired'" class="box-right no-padding pull-left">
+                                              <a href="javascript:void(0)" [routerLink]="['/apply-product-promotion',d.id]">Join</a>
+                                            </div>
+                                          </td>
+                                        </tr>
+                                      </tbody>
+                                    </table>
+                                  </div>
+                            </div>
+
+                            <div id="Open-All" class="tab-pane fade">
+                                <div class="right-box-shadow no-padding table-responsive summary-order td-without-border table-promotion no-margin-top">
+                                    <table class="table">
+                                      <thead>
+                                        <tr>
+                                          <th *ngFor="let h of list_header">{{h}}</th>
+                                        </tr>
+                                      </thead>
+                                      <tbody>
+                                        <tr *ngFor="let d of list_open">
+                                          <td>
+                                            <div class="promotion-banner">
+                                              <img src={{d.banner_image}}>
+                                            </div>
+                                          </td>
+                                          <td>{{d.name}}</td>
+                                          <td>{{d.start_date}}</td>
+                                          <td>{{d.end_date}}</td>
+                                          <td><a href="javascript:void(0)" [routerLink]="['/joined-product-promotion',d.id]">{{d.number_of_product}}</a></td>
+                                          <td>{{d.request_status}}</td>
+                                          <td>
+                                            <div *ngIf="d.request_status != 'expired'" class="box-right no-padding pull-left">
+                                              <a href="javascript:void(0)" [routerLink]="['/apply-product-promotion',d.id]">Join</a>
+                                            </div>
+                                          </td>
+                                        </tr>
+                                      </tbody>
+                                    </table>
+                                  </div>
+                            </div>
+
+                            <div id="Expired-All" class="tab-pane fade">
+                                <div class="right-box-shadow no-padding table-responsive summary-order td-without-border table-promotion no-margin-top">
+                                    <table class="table">
+                                      <thead>
+                                        <tr>
+                                          <th *ngFor="let h of list_header">{{h}}</th>
+                                        </tr>
+                                      </thead>
+                                      <tbody>
+                                        <tr *ngFor="let d of list_expired">
+                                          <td>
+                                            <div class="promotion-banner">
+                                              <img src={{d.banner_image}}>
+                                            </div>
+                                          </td>
+                                          <td>{{d.name}}</td>
+                                          <td>{{d.start_date}}</td>
+                                          <td>{{d.end_date}}</td>
+                                          <td><a href="javascript:void(0)" [routerLink]="['/joined-product-promotion',d.id]">{{d.number_of_product}}</a></td>
+                                          <!-- <td>{{d.number_of_seller}}</td> -->
+                                          <td>{{d.request_status}}
+                                            <!-- <button class="promo-status {{d.status}}">{{d.status}}</button> -->
+                                          </td>
+                                          <td>
+                                            <div *ngIf="d.request_status != 'expired'" class="box-right no-padding pull-left">
+                                              <a href="javascript:void(0)" [routerLink]="['/apply-product-promotion',d.id]">Join</a>
+                                            </div>
+                                          </td>
+                                        </tr>
+                                      </tbody>
+                                    </table>
+                                  </div>
+
+                                   <!-- <div class="clearfix box-pagination">
+                                    <div class="clearfix padding-15">
+                                      <p class="pull-left">Items per pages</p>
+                                      <select class="form-control">
+                                        <option>10</option>
+                                      </select>
+                                      <ul class="pagination pull-right">
+                                        <li><a href="#" class="prev"><i class="fa fa-caret-left" aria-hidden="true"></i></a></li>
+                                        <li><a href="#">1</a></li>
+                                        <li><a href="#">2</a></li>
+                                        <li><a href="#">3</a></li>
+                                        <li><a href="#">4</a></li>
+                                        <li><a href="#">...</a></li>
+                                        <li><a href="#">999</a></li>
+                                        <li><a href="#" class="next"><i class="fa fa-caret-right" aria-hidden="true"></i></a></li>
+                                      </ul>
+                                    </div>
+                                </div> -->
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <!-- End All Promotion Tab -->
+
+                <!-- My Promo Tab -->
+                <div id="my-promo" class="tab-pane fade">
+                    <div class="seller-title-page">
+                        <h2>My Promo</h2>
+                    </div>
+
+                    <div class="clearfix top-action-promotions">
+                        <div class="pull-left">
+                          <ul class="nav nav-tabs">
+                            <li class="active"><a data-toggle="tab" href="#All-My">All</a></li>
+                            <li><a data-toggle="tab" href="#Open-My">Open</a></li>
+                            <li><a data-toggle="tab" href="#Expired-My">Expired</a></li>
+                          </ul>
+                        </div>
+                        <ul class="pull-right">
+                          <li>
+                            <div class="btn-order-box datepicker-box clearfix">
+                              <div class="box-left no-padding">
+                                <!-- <div class="input-group date white-bg">
+                                    <input type="text" class="form-control gray-bg" id="config-all-promo">
+                                    <div class="input-group-addon gray-bg">
+                                      <img src="assets/img/icon-calendars.png">
+                                    </div>
+                                </div> -->
+                              </div>
+                            </div>
+                          </li>
+                          <li>
+                            <!-- <div class="input-help">
+                              <input type="text" placeholder="Promotion Name">
+                            </div> -->
+                          </li>
+                        </ul>
+                    </div>
+
+                    <div class="clearfix">
+                        <div class="tab-content no-margin-top">
+
+                            <div id="All-My" class="tab-pane fade in active">
+                                <div class="right-box-shadow no-padding table-responsive summary-order td-without-border table-promotion no-margin-top">
+                                    <table class="table">
+                                      <thead>
+                                        <tr>
+                                          <th *ngFor="let h of list_my_header">{{h}}</th>
+                                        </tr>
+                                      </thead>
+                                      <tbody>
+                                        <tr *ngFor="let d of list_my_all">
+                                          <td>{{d.start_date}}</td>
+                                          <td>{{d.end_date}}</td>
+                                          <td>{{d.name}}</td>
+                                          <td>{{d.number_of_pending}}</td>
+                                          <td>{{d.number_of_approved}}</td>
+                                          <td>{{d.number_of_rejected}}</td>
+                                          <td>{{d.request_status}}
+                                            <!-- <button class="promo-status {{d.status}}">{{d.status}}</button> -->
+                                          </td>
+                                          <td>
+                                            <div *ngIf="d.request_status != 'expired'" class="box-right no-padding pull-left">
+                                              <a href="javascript:void(0)" [routerLink]="['/apply-product-promotion',d.id]">Join</a>
+                                            </div>
+                                          </td>
+                                        </tr>
+                                      </tbody>
+                                    </table>
+                                  </div>
+                            </div>
+
+                            <div id="Open-My" class="tab-pane fade">
+                                <div class="right-box-shadow no-padding table-responsive summary-order td-without-border table-promotion no-margin-top">
+                                    <table class="table">
+                                      <thead>
+                                        <tr>
+                                          <th *ngFor="let h of list_my_header">{{h}}</th>
+                                        </tr>
+                                      </thead>
+                                      <tbody>
+                                        <tr *ngFor="let d of list_my_open">
+                                          <td>{{d.start_date}}</td>
+                                          <td>{{d.end_date}}</td>
+                                          <td>{{d.name}}</td>
+                                          <td>{{d.number_of_pending}}</td>
+                                          <td>{{d.number_of_approved}}</td>
+                                          <td>{{d.number_of_rejected}}</td>
+                                          <td>
+                                            <button class="promo-status {{d.request_status}}">{{d.request_status}}</button>
+                                          </td>
+                                          <td>
+                                            <div *ngIf="d.request_status != 'expired'" class="box-right no-padding pull-left">
+                                              <a href="javascript:void(0)" [routerLink]="['/apply-product-promotion',d.id]">Join</a>
+                                            </div>
+                                          </td>
+                                        </tr>
+                                      </tbody>
+                                    </table>
+                                  </div>
+                            </div>
+
+                            <div id="Expired-My" class="tab-pane fade">
+                                <div class="right-box-shadow no-padding table-responsive summary-order td-without-border table-promotion no-margin-top">
+                                    <table class="table">
+                                      <thead>
+                                        <tr>
+                                          <th *ngFor="let h of list_my_header">{{h}}</th>
+                                        </tr>
+                                      </thead>
+                                      <tbody>
+                                        <tr *ngFor="let d of list_my_expired">
+                                          <td>{{d.start_date}}</td>
+                                          <td>{{d.end_date}}</td>
+                                          <td>{{d.name}}</td>
+                                          <td>{{d.number_of_pending}}</td>
+                                          <td>{{d.number_of_approved}}</td>
+                                          <td>{{d.number_of_rejected}}</td>
+                                          <td>
+                                            <button class="text-lowercase promo-status {{d.request_status}}">{{d.request_status}}</button>
+                                          </td>
+                                          <td>
+                                            <div *ngIf="d.request_status != 'expired'" class="box-right no-padding pull-left">
+                                              <a href="javascript:void(0)" [routerLink]="['/apply-product-promotion',d.id]">Join</a>
+                                            </div>
+                                          </td>
+                                        </tr>
+                                      </tbody>
+                                    </table>
+                                  </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <!-- End of my promo -->
+
+                <!-- My Product Promo Tab -->
+                <div id="promo-product" class="tab-pane fade">
+                    <div class="seller-title-page">
+                        <h2>My Promotion Products</h2>
+                    </div>
+
+                    <div class="clearfix top-action-promotions">
+                        <div class="pull-left">
+                          <ul class="nav nav-tabs">
+                            <li class="active"><a data-toggle="tab" href="#Pr-Review">On Review</a></li>
+                            <li><a data-toggle="tab" href="#Pr-Approved">Approved</a></li>
+                            <li><a data-toggle="tab" href="#Pr-Rejected">Rejected</a></li>
+                          </ul>
+                        </div>
+                        <ul class="pull-right">
+                          <li>
+                            <!-- <div class="btn-order-box datepicker-box clearfix">
+                              <div class="box-left no-padding">
+                                <div class="input-group date white-bg">
+                                    <input type="text" class="form-control gray-bg" id="config-all-promo">
+                                    <div class="input-group-addon gray-bg">
+                                      <img src="assets/img/icon-calendars.png">
+                                    </div>
+                                </div>
+                              </div>
+                            </div> -->
+                          </li>
+                          <li>
+                            <!-- <div class="input-help">
+                              <input type="text" placeholder="Promotion Name">
+                            </div> -->
+                          </li>
+                        </ul>
+                    </div>
+
+                    <div class="clearfix">
+                        <div class="tab-content no-margin-top">
+
+                            <div id="Pr-Review" class="tab-pane fade in active">
+                                <div class="right-box-shadow no-padding table-responsive summary-order td-without-border table-promotion no-margin-top">
+                                    <table class="table">
+                                      <thead>
+                                        <tr>
+                                          <th width="25%">Promo</th>
+                                          <th width="45%">Product Name</th>
+                                          <th>Product Image</th>
+                                        </tr>
+                                      </thead>
+                                      <tbody>
+                                        <tr *ngFor="let d of list_review">
+                                          <td>{{d.promo_name}}</td>
+                                          <td>{{d.product_name}}</td>
+                                          <td><img height="140" src="{{d.product_image}}"></td>
+                                        </tr>
+                                      </tbody>
+                                    </table>
+                                  </div>
+                            </div>
+
+                            <div id="Pr-Approved" class="tab-pane fade">
+                                <div class="right-box-shadow no-padding table-responsive summary-order td-without-border table-promotion no-margin-top">
+                                    <table class="table">
+                                      <thead>
+                                        <tr>
+                                          <th width="25%">Promo</th>
+                                          <th width="45%">Product Name</th>
+                                          <th>Product Image</th>
+                                        </tr>
+                                      </thead>
+                                      <tbody>
+                                        <tr *ngFor="let d of list_approved">
+                                          <td>{{d.promo_name}}</td>
+                                          <td>{{d.product_name}}</td>
+                                          <td><img src="{{d.product_image}}"></td>
+                                        </tr>
+                                      </tbody>
+                                    </table>
+                                  </div>
+                            </div>
+
+                            <div id="Pr-Rejected" class="tab-pane fade">
+                                <div class="right-box-shadow no-padding table-responsive summary-order td-without-border table-promotion no-margin-top">
+                                    <table class="table">
+                                      <thead>
+                                        <tr>
+                                          <th width="25%">Promo</th>
+                                          <th width="45%">Product Name</th>
+                                          <th>Product Image</th>
+                                        </tr>
+                                      </thead>
+                                      <tbody>
+                                        <tr *ngFor="let d of list_rejected">
+                                          <td>{{d.promo_name}}</td>
+                                          <td>{{d.product_name}}</td>
+                                          <td><img src="{{d.product_image}}"></td>
+                                        </tr>
+                                      </tbody>
+                                    </table>
+                                  </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+

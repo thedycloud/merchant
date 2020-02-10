@@ -1,0 +1,84 @@
+                  <div class="tabs-on-profile order-tabs clearfix">
+                    <ul class="nav nav-tabs">
+                      <li>
+                        <div class="seller-title-page">
+                          <h2 style="margin-bottom: 25px;">Reports</h2>
+                        </div>
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="clearfix"></div>
+                  <div class="tabs-on-profile order-tabs clearfix">
+                    <ul class="nav nav-tabs">
+                      <li class="active"><a >Order Report</a></li>
+                      <li><a href="javascript:void(0)" [routerLink]="['/top-sales-report']">Top Sales Report</a></li>
+                      <li class="pull-right">
+<!--                         <div class="input-help">
+                          <input type="text" placeholder="Search">
+                        </div> -->
+                      </li>
+                    </ul>
+
+                    <div class="tab-content">
+                        <div class="clearfix">
+                          <div class="btn-order-box datepicker-box clearfix pull-left">
+                            <div class="box-left no-padding">
+                              <label>Period From:</label>
+                              <div class="input-group date white-bg">
+                                  <input type="text" class="form-control gray-bg" id="sdate">
+                                  <div class="input-group-addon gray-bg">
+                                    <img src="assets/img/icon-calendars.png">
+                                  </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="btn-order-box datepicker-box clearfix pull-left">
+                            <div class="box-left no-padding">
+                              <label> To:</label>
+                              <div class="input-group date white-bg">
+                                  <input type="text" class="form-control gray-bg" id="edate">
+                                  <div class="input-group-addon gray-bg">
+                                    <img src="assets/img/icon-calendars.png">
+                                  </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="pull-left" style="margin-left:4px;">
+                            <button tupe="button" class="green-btn topup-balance download-btn" (click)="searchList()" style="height:34px;">View</button>
+                          </div>
+                          <div class="pull-right">
+                            <button tupe="button" class="yellow-btn topup-balance download-btn" (click)="exportList()">Download</button>
+                          </div>
+                        </div>
+
+                        <div class="clearfix">
+                          <div class="right-box-shadow no-padding">
+                            <div class="table-responsive summary-order td-without-border">
+                              <table class="table">
+                                <thead>
+                                  <tr>
+                                    <th>Order No</th>
+                                    <th>Seller</th>
+                                    <th>Customer</th>
+                                    <th>Payment Type</th>
+                                    <th>Amount(IDR)</th>
+                                    <th>Status</th>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  <tr *ngFor="let item of list_all">
+                                    <td>{{item.order_number}}</td>
+                                    <td>{{item.seller_name}}</td>
+                                    <td>{{item.customer_name}}</td>
+                                    <td>{{item.payment_type}}</td>
+                                    <td>{{item.total | number:'3.2-5'}}</td>
+                                    <td>{{item.status}}</td>
+                                  </tr>
+                                </tbody>
+                              </table>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+

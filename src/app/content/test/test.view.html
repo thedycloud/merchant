@@ -1,0 +1,13 @@
+<input type="file" (change)="fileChangeEvent($event)" />
+
+<div style="width:50%" >
+  <image-cropper
+      [imageChangedEvent]="imageChangedEvent"
+      [maintainAspectRatio]="false"
+      [aspectRatio]="4 / 3"
+      format="png"
+      (imageCropped)="imageCropped($event)"
+  ></image-cropper>
+</div>
+
+<img [src]="croppedImage" />

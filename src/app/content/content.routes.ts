@@ -1,0 +1,45 @@
+import { ContentComponent } from './content.component';
+import { DashboardComponent } from './dashboard/dashboard.component';
+import { ManageProductComponent } from './product/list.component';
+import { AddProductComponent } from './product/add.component';
+import { EditProductComponent } from './product/edit.component';
+import { DetailProductComponent } from './product/detail.component';
+import { OrderListComponent } from './order/list.component';
+import { WalletListComponent } from './wallet/list.component';
+import { PromotionComponent } from './promotion/list.component';
+import { ApplyPromotionComponent } from './promotion/apply.component';
+import { OrderReturnListComponent } from './orderReturn/list.component';
+import { PaymentListComponent } from './payment/list.component';
+import { RptOrderComponent } from './reports/rptorder.component';
+import { RptTopSalesComponent } from './reports/rpttopsales.component';
+import { JoinedPromotionComponent } from './promotion/joinedproduct.component';
+import { ProfileComponent } from './profile/list.component';
+import { TncComponent } from './tnc/tnc.component';
+import { TestComponent } from './test/test.component';
+import { ManageProductVarianceComponent, AddProductVarianceComponent, EditProductVarianceComponent } from './product-variance';
+
+export const routes = [
+  { path: '', component: ContentComponent, children: [
+    { path: '', component: DashboardComponent},
+    { path: 'dashboard', component: DashboardComponent},
+    { path: 'manage-product', component: ManageProductComponent},
+    { path: 'add-product', component: AddProductComponent},
+    { path: 'edit-product/:id', component: EditProductComponent},
+    { path: 'detail-product/:id', component: DetailProductComponent},
+    { path: 'manage-product-variance/:idm', component: ManageProductVarianceComponent},
+    { path: 'add-product-variance/:idm', component: AddProductVarianceComponent},
+    { path: 'edit-product-variance/:idm/:id', component: EditProductVarianceComponent},
+    { path: 'order-list', component: OrderListComponent},
+    { path: 'my-wallet', component: WalletListComponent},
+    { path: 'promotion', component: PromotionComponent},
+    { path: 'apply-product-promotion/:id', component: ApplyPromotionComponent},
+    { path: 'joined-product-promotion/:id', component: JoinedPromotionComponent},
+    { path: 'order-return', component: OrderReturnListComponent},
+    { path: 'payment-list', component: PaymentListComponent},
+    { path: 'order-report', component: RptOrderComponent},
+    { path: 'top-sales-report', component: RptTopSalesComponent},
+    { path: 'my-profile', component: ProfileComponent},
+    { path: 'term-and-condition', component: TncComponent},
+    { path: 'test', component: TestComponent}
+  ]},
+];

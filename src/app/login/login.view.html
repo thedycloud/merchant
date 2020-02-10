@@ -1,0 +1,87 @@
+    <style>
+      .image1 {
+        filter: invert(100%);
+        -webkit-filter: invert(100%);
+      }
+    </style>
+    <section class="" id="main">
+      <div id="main-content">
+        <div class="container-fluid no-padding">
+          <div class="seller-page login">
+            <div class="row clearfix no-margin">
+              <div class="col-md-12 no-padding">
+                
+                <!-- <div class="box-sellerTop clearfix">
+                  <div class="pull-left">
+                    <h2>OPEN SHOP ONLINE FREE!</h2>
+                    <p>Learn the advantages of online sales in Hokeba</p>
+                  </div>
+                  <div class="pull-right">
+                    <img src="img/icon-on-register.png">
+                  </div>
+                </div> -->
+                <div class="box-sellerRegister no-margin-top no-padding">
+                  <div class="grey-reg-bg no-padding">
+                    <div class="row no-margin">
+                      <div class="col-md-7 col-sm-12 no-padding">
+                        <div class="left-side-login" style="background: url(assets/img/login-bg.jpeg) center center no-repeat; background-size: cover;">
+                          <div class="left-side-content">
+                            <div class="lorem-content">
+                              <a href="#" style="clear: both; display: block;">
+                                <img class="image1" src="assets/img/logo.png" >
+                              </a>
+                              <div class="pull-left">
+                                <h2 class="white login-head" style="margin-bottom: 0;">OPEN ONLINE SHOP FREE!</h2>
+                                <p class="white">at Indonesia Biggest Jewellery Online Platform</p>
+                              </div>
+                            </div>
+                            <a href="http://whizliz.stagingapps.net/" class="back-home"><i class="fa fa-angle-left" aria-hidden="true"></i>Back to Home</a>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-md-5 col-sm-12">
+                        <div class="login-section">
+                          <div class="clearfix">
+                          
+                            <div class="login-modal single-login">
+
+                              <div class="row tab-content">
+                                <div class="col-md-12">
+                                  <h4 class="text-center login-head" style="margin-bottom: 5px;">Login</h4>
+                                  <p style="text-align: center;margin-bottom: 25px;margin-top: 0; font-weight: 300;">Please input your information below to proceed</p>
+
+                                    <form class="form login-form" id="form1" [formGroup]="loginForm" (ngSubmit)="login(loginForm)">
+                                        <div class="form-group">
+                                      <input type="text" formControlName="emailLogin" name="emailLogin" class="form-control" id="exampleInputEmail1" placeholder="Enter your email address">
+                                    </div>
+                                    <div class="form-group">
+                                      <input type="password" formControlName="emailPassword" name="emailPassword" class="form-control" id="exampleInputEmail1" placeholder="Enter your password">
+                                    </div>
+                                    <div class="form-group text-center">
+                                      <a data-dismiss="modal" data-toggle="modal" href="javascript:void(0)" [routerLink]="['/forgot_password']" class="link" >Lost your Password?</a>
+                                      <button type="submit" class="btn yellow-btn log-btn">Login</button>
+                                    </div>
+                                  </form>
+
+                                  
+                                  <br>
+                                  <p class="text-center">By logging into your account, you have agreed to <a href="">Whizliz Privacy Policy</a></p>
+                                </div>
+                              </div>
+
+                            </div>
+                            
+
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>

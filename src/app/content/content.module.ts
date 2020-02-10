@@ -1,0 +1,70 @@
+import { CommonModule } from '@angular/common';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { NgModule } from '@angular/core';
+import { RouterModule } from '@angular/router';
+
+import { routes } from './content.routes';
+import { ContentComponent } from './content.component';
+import { LeftContentComponent } from './leftContent/leftContent.component';
+import { DashboardComponent } from './dashboard/dashboard.component';
+import { ManageProductComponent } from './product/list.component';
+import { AddProductComponent } from './product/add.component';
+import { EditProductComponent } from './product/edit.component';
+import { DetailProductComponent } from './product/detail.component';
+import { OrderListComponent } from './order/list.component';
+import { WalletListComponent } from './wallet/list.component';
+import { PromotionComponent } from './promotion/list.component';
+import { CKEditorModule } from 'ng2-ckeditor';
+import { ModalModule } from 'angular2-modal';
+import { ApplyPromotionComponent } from './promotion/apply.component';
+import { JoinedPromotionComponent } from './promotion/joinedproduct.component';
+import { OrderReturnListComponent } from './orderReturn/list.component';
+import { PaymentListComponent } from './payment/list.component';
+import { RptOrderComponent } from './reports/rptorder.component';
+import { RptTopSalesComponent } from './reports/rpttopsales.component';
+import { ProfileComponent } from './profile/list.component';
+import { TncComponent } from './tnc/tnc.component';
+import { NgxPaginationModule } from 'ngx-pagination';
+import { TestComponent } from './test/test.component';
+import { ImageCropperModule } from 'ngx-image-cropper';
+import { ManageProductVarianceComponent, AddProductVarianceComponent, EditProductVarianceComponent } from './product-variance';
+
+@NgModule({
+  declarations: [
+    ContentComponent,
+    LeftContentComponent,
+    DashboardComponent,
+    ManageProductComponent,
+    AddProductComponent,
+    EditProductComponent,
+    DetailProductComponent,
+    ManageProductVarianceComponent,
+    AddProductVarianceComponent,
+    EditProductVarianceComponent,
+    OrderListComponent,
+    WalletListComponent,
+    PromotionComponent,
+    ApplyPromotionComponent,
+    JoinedPromotionComponent,
+    OrderReturnListComponent,
+    PaymentListComponent,
+    RptOrderComponent,
+    RptTopSalesComponent,
+    ProfileComponent,
+    TncComponent,
+    TestComponent
+  ],
+  imports: [
+    CommonModule,
+    FormsModule,ReactiveFormsModule,
+    RouterModule.forChild(routes),
+    CKEditorModule,
+    ModalModule.forRoot(),
+    NgxPaginationModule,
+    ImageCropperModule
+    // TextMaskModule
+  ]
+})
+export class ContentModule {
+  public static routes = routes;
+}

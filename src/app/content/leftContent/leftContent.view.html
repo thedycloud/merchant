@@ -1,0 +1,99 @@
+              <div class="clearfix">
+                <div class="clearfix box-profile">
+                  <div class="clearfix">
+                    <div class="photo-profile"><img src="{{logo}}"></div>
+                    <div class="info-profile">
+                      <h4>{{user.merchant_full_name}}</h4>
+                      <p>ID #{{user.merchant_id}}</p>
+                      <a href="javascript:void(0)" [routerLink]="['/my-profile']" ><div class="sprite icon-edit"></div> Update Profile</a>
+                    </div>
+                  </div>
+
+                  <div class="my-balance">
+                    <div class="sprite icon-money"></div>
+                    <span>
+                      Your Balance <span style="margin-left:8px;font-size:16px;">Rp. {{ balance | number:'3.2-5' }}</span>
+                    </span>
+                  </div>
+
+                </div>
+
+                <div class="clearfix box-profile percent-transaction">
+                  <div class="row clearfix no-margin-bottom">
+                    <div class="col-md-12">
+                      <p>
+                        <a href="javascript:void(0)" [routerLink]="['/order-list']" [routerLinkActive]="['active-menu']"><span>{{ trx_num }}</span>Transaction</a>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <ul class="seller-menu">
+                  <li><a href="javascript:void(0)" [routerLink]=" ['/'] " >Dashboard</a></li>
+                  <li>
+                    <div class="dropdown">
+                      <a href="javascript:void(0)" class="dropdown-toggle" data-toggle="dropdown">Products
+                      <i class="fa fa-angle-right" aria-hidden="true"></i></a>
+                      <ul class="dropdown-menu">
+                        <li><a href="javascript:void(0)" [routerLink]="['/add-product']" [routerLinkActive]="['active-menu']">Add Products</a></li>
+                        <li><a href="javascript:void(0)" [routerLink]="['/manage-product']" [routerLinkActive]="['active-menu']">Manage Products</a></li>
+                      </ul>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="dropdown">
+                      <a href="javascript:void(0)" class="dropdown-toggle" data-toggle="dropdown">Orders
+                      <i class="fa fa-angle-right" aria-hidden="true"></i></a>
+                      <ul class="dropdown-menu">
+                        <li><a href="javascript:void(0)" [routerLink]="['/order-list']">All Orders</a></li>
+                        <li><a href="javascript:void(0)" [routerLink]="['/order-list']" [queryParams]="{ t: 'new' }">New Order</a></li>
+                        <li><a href="javascript:void(0)" [routerLink]="['/order-list']" [queryParams]="{ t: 'paid' }">To Be Packed</a></li>
+                        <li><a href="javascript:void(0)" [routerLink]="['/order-list']" [queryParams]="{ t: 'packed' }">Ready To Deliver</a></li>
+                        <li><a href="javascript:void(0)" [routerLink]="['/order-list']" [queryParams]="{ t: 'delivered' }">Delivered</a></li>
+                      </ul>
+                    </div>
+                  </li>
+                  <li><a href="javascript:void(0)" [routerLink]="['/my-wallet']">Wallet</a></li>
+                  <li><a href="javascript:void(0)" [routerLink]="['/promotion']" [routerLinkActive]="['active-menu']">Promotions</a></li>
+                  <!-- <li><a href="">Statistics</a></li> -->
+                  <!-- <li><a href="javascript:void(0)" [routerLink]="['/order-return']">Order Return</a></li> -->
+                  <li>
+                    <div class="dropdown">
+                      <a href="javascript:void(0)" class="dropdown-toggle" data-toggle="dropdown">Payments
+                      <i class="fa fa-angle-right" aria-hidden="true"></i></a>
+                      <ul class="dropdown-menu">
+                        <li><a href="javascript:void(0)" [routerLink]="['/payment-list']">All Payments</a></li>
+                        <!-- <li><a href="#">Seetlements</a></li>
+                        <li><a href="#">Transactions</a></li>
+                        <li><a href="#">Invoices</a></li> -->
+                      </ul>
+                    </div>
+                  </li>
+                  <!-- <li>
+                    <div class="dropdown">
+                      <a href="javascript:void(0)" class="dropdown-toggle" data-toggle="dropdown">Reports
+                      <i class="fa fa-angle-right" aria-hidden="true"></i></a>
+                      <ul class="dropdown-menu">
+                        <li><a href="javascript:void(0)" [routerLink]="['/order-report']">Order Report</a></li>
+                        <li><a href="javascript:void(0)" [routerLink]="['/top-sales-report']">Top Sales Report</a></li>
+                      </ul>
+                    </div>
+                  </li> -->
+                  <!-- <li><a href="">Analytics</a></li> -->
+                  <!-- <li>
+                    <div class="dropdown">
+                      <a href="javascript:void(0)" class="dropdown-toggle" data-toggle="dropdown">Support
+                      <i class="fa fa-angle-right" aria-hidden="true"></i></a>
+                      <ul class="dropdown-menu">
+                        <li><a href="#">Manage Products</a></li>
+                        <li><a href="#">Add Product</a></li>
+                        <li><a href="#">Manage Image</a></li>
+                        <li><a href="#">CSS</a></li>
+                        <li><a href="#">JavaScript</a></li>
+                      </ul>
+                    </div>
+                  </li> -->
+                </ul>
+
+
+              </div>

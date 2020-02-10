@@ -1,0 +1,64 @@
+                  <div class="tabs-on-profile order-tabs clearfix">
+                    <ul class="nav nav-tabs">
+                        <li><a href="javascript:void(0)" [routerLink]="['/manage-product']">Manage Product</a></li>
+                        <li><a href="javascript:void(0)" [routerLink]="['/add-product']">Add Product</a></li>
+                        <li class="active"><a href="javascript:void(0)" >Edit Product</a></li>
+                        <li><a href="javascript:void(0)" [routerLink]="['/detail-product',id]">Detail Product</a></li>
+                    </ul>
+
+                    <div class="tab-content">
+                      <div id="add-product" class="tab-pane fade in active">
+
+                        <div class="seller-title-page clearfix">
+                          <div class="pull-left">
+                            <h2>Edit Product</h2>
+                          </div>
+
+                        </div>
+<!--                         <div class="adding-info-box clearfix">
+                          <p>Before adding a product, make sure that the product is in accordance with the <a href="">terms and conditions of whizliz</a>. All products violating the terms and conditions will be deactivated by our team.</p>
+                        </div>
+ -->
+                        <form class="form add-product" id="form_add_product" [formGroup]="editProductForm" >
+                          <div class="right-box-shadow">
+                            <h2>What You're Selling</h2>
+                            <hr>
+                            <div class="row box-inputs">
+                              <div class="col-md-2"><label>Size</label></div>
+                              <div class="col-md-3">
+                                <select class="form-control" formControlName="size_id">
+                                  <option value="" selected disabled>Select Size</option>
+                                  <option *ngFor="let size of list_sizes" value="{{size.id}}">{{size.international}}</option>
+                                </select>
+                              </div>
+                            </div>
+                            <div class="row box-inputs">
+                              <div class="col-md-2"><label>Color</label></div>
+                              <div class="col-md-3">
+                                <select class="form-control" formControlName="color_id">
+                                  <option value="" selected disabled>Select Color</option>
+                                  <option *ngFor="let color of list_colors" value="{{color.id}}">{{color.name}} <span style="width: 5px; height: 5px; display:inline-block;" [ngStyle]="{'background-color': color.color}"></span></option>
+                                </select>
+                              </div>
+                            </div>
+                            <div class="row box-inputs">
+                              <div class="col-md-2"><label>Stock</label></div>
+                              <div class="col-md-7"><input type="number" id="total_stock" min="1" maxlength="13" oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);" formControlName="total_stock"
+                                placeholder="Insert Product Stock" class="form-control">
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="clearfix">
+                            <ul class="add-product-btn pull-right">
+                              <li><button type="submit" class="blue-btn" (click)="edit_product(editProductForm)" id="update-variance">Update</button></li>
+                              <li><a href="javascipt:void(0)" [routerLink]="['/manage-product']" class="default-btn">Cancel</a></li>
+                            </ul>
+                          </div>
+
+                        </form>
+
+                      </div>
+
+                    </div>
+                  </div>

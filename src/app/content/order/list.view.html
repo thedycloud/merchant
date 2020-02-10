@@ -1,0 +1,572 @@
+<div class="tabs-on-profile order-tabs clearfix">
+  <ul class="nav nav-tabs">
+    <li>
+      <div class="seller-title-page">
+        <h2 style="margin-bottom: 25px;">Orders</h2>
+      </div>
+    </li>
+<!--                       <li class="pull-right">
+      <form class="input-help">
+        <input type="text" placeholder="Search product/SKU">
+      </form>
+    </li> -->
+  </ul>
+
+  <div class="tab-content">
+    <div class="">
+      
+      <div class="right-box-shadow new-order-info no-padding">
+        <ul class="nav nav-tabs clearfix order-sales-summary no-margin-top">
+          <li class="{{ tab_all }}">
+            <a data-toggle="tab" href="#all-order">
+              <h5>All Orders ({{num_all}})</h5>
+<!--                                 <div class="progress">
+                <div class="progress-bar" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="width: 100%;">
+                  <span class="sr-only">100% Complete</span>
+                </div>
+              </div>
+-->                              </a>
+          </li>
+          <li class="{{ tab_new }}">
+            <a data-toggle="tab" href="#new-order">
+              <h5>New ({{num_new}})</h5>
+<!--                                 <div class="progress">
+                <div class="progress-bar" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="width: 100%;">
+                  <span class="sr-only">80% Complete</span>
+                </div>
+              </div>
+-->                              </a>
+          </li>
+          <li class="{{ tab_paid }}">
+            <a data-toggle="tab" href="#paid-order">
+              <h5>To be Packed ({{num_paid}})</h5>
+<!--                                 <div class="progress">
+                <div class="progress-bar" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="width: 100%;">
+                  <span class="sr-only">40% Complete</span>
+                </div>
+              </div>
+-->                              </a>
+          </li>
+          <li class="{{ tab_packed }}">
+            <a data-toggle="tab" href="#packed-order">
+              <h5>Ready to Deliver ({{num_packed}})</h5>
+<!--                                 <div class="progress">
+                <div class="progress-bar" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="width: 100%;">
+                  <span class="sr-only">70% Complete</span>
+                </div>
+              </div>
+-->                              </a>
+          </li>
+          <li class="{{ tab_delivered }}">
+            <a data-toggle="tab" href="#delivered-order">
+              <h5>Delivered ({{num_delivered}})</h5>
+<!--                                 <div class="progress">
+                <div class="progress-bar" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="width: 100%;">
+                  <span class="sr-only">70% Complete</span>
+                </div>
+              </div>
+-->                              </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="tab-content">
+
+        <div id="all-order" class="tab-pane fade {{ tab_all }}">
+          <div class="right-box-shadow">
+            <div class="table-responsive summary-order seller-products-table td-without-border">
+              <table class="table">
+                <thead>
+                  <tr>
+<!--                                       <th>
+                      <div class="checkbox no-margin">
+                        <input id="checkbox-all" type="checkbox" name="checkbox-summaryorder">
+                        <label for="checkbox-all"><span><span></span></span></label>
+                      </div>
+                    </th>
+-->                                      <th width="20%">Order Summary</th>
+                    <th width="30%">Order Status</th>
+                    <th width="20%">Qty &amp; Price</th>
+                    <th width="15%">Buyer Details</th>
+                    <th width="15%">Dispatch Date</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let item of list_all | paginate: configAll">
+<!--                                       <td>
+                      <div class="checkbox no-margin">
+                        <input id="checkbox-1" type="checkbox" name="checkbox-summaryorder">
+                        <label for="checkbox-1"><span><span></span></span></label>
+                      </div>
+                    </td>
+-->                                      <td>
+                        Order No: {{item.order_number}}<br>
+                        Date: {{item.date}}
+                    </td>
+                    <td>
+                      {{item.status}}
+                      <div *ngIf="item.status == ''">
+                        Waiting Payment Confirmation
+                      </div>
+                      <br>
+                      <div *ngIf="item.status == 'On Delivery'">
+                      Tracking No: {{item.tracking_number}}
+                      </div>
+
+                      <button *ngIf="item.status == 'Order Verified'" class="green-btn approve-btn" (click)="updateStatus(1,item.id)">Set To Be Packed</button>
+                      <button *ngIf="item.status == 'Packing'" class="green-btn approve-btn" (click)="updateStatus(2,item.id)">Set Ready To Deliver</button>
+                      <button *ngIf="item.status == 'On Delivery'" class="green-btn approve-btn" (click)="updateStatus(2,item.id)">Edit Tracking Number</button></td>
+                    <td>
+                      Variance : {{item.items.length}}<br>
+                      Amount (Rp): {{item.total | number:'3.2-5'}}<br>
+                    </td>
+                    <td>
+                      <div [innerHTML]="item.buyer_name"></div>
+                      <div [innerHTML]="item.buyer_address"></div>
+                    </td>
+                    <td>
+                      {{item.sdate}}
+                    </td>
+                    <td>
+                      <div class="dropdown dots-ellipsis">
+                        <button class="btn dropdown-toggle" type="button" data-toggle="dropdown"><i class="fa fa-ellipsis-v" aria-hidden="true"></i></button>
+                        <ul class="dropdown-menu">
+                          <li><a href="javascript:void(0)" (click)="showDetail(item.id)">View</a></li>
+                        </ul>
+                      </div>
+                    </td>
+
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="clearfix box-pagination">
+                <div class="pull-right">
+                  <p class="pull-left">Items per pages</p>
+                  <select class="form-control" name="selectItem" (change)="setPage($event,'all')">
+                    <option value="5">5</option>
+                    <option value="10">10</option>
+                    <option value="20">20</option>
+                    <option value="30">30</option>
+                    <option value="40">40</option>
+                    <option value="50">50</option>
+                  </select>
+                  <pagination-template #pAll="paginationApi" [id]="configAll.id"
+                          (pageChange)="changePage($event,'all')">
+                    <ul class="pagination pagination-large">
+                        <li [class.disabled]="pAll.isFirstPage()" class="prev">
+                            <a *ngIf="!pAll.isFirstPage()" (click)="pAll.previous()" class="prev">
+                                <i class="fa fa-caret-left" aria-hidden="true">
+                                </i>
+                            </a>
+                        </li>
+                        <li *ngFor="let page of pAll.pages" [class.current]="pAll.getCurrent() === page.value">
+                            <a (click)="pAll.setCurrent(page.value)" *ngIf="pAll.getCurrent() !== page.value">
+                                <span>{{ page.label }}</span>
+                            </a>
+                            <a *ngIf="pAll.getCurrent() == page.value">
+                                <span>{{ page.label }}</span>
+                            </a>
+                        </li>
+                        <li [class.disabled]="pAll.isLastPage()"><a *ngIf="!pAll.isLastPage()" (click)="pAll.next()" class="next"><i class="fa fa-caret-right" aria-hidden="true"></i></a></li>
+                    </ul>
+                  </pagination-template>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <div id="new-order" class="tab-pane fade {{ tab_new }}">
+          <div class="right-box-shadow">
+            <div class="table-responsive summary-order seller-products-table td-without-border">
+              <table class="table">
+                <thead>
+                  <tr>
+<!--                                       <th>
+                      <div class="checkbox no-margin">
+                        <input id="checkbox-all" type="checkbox" name="checkbox-summaryorder">
+                        <label for="checkbox-all"><span><span></span></span></label>
+                      </div>
+                    </th>
+-->                                      <th width="20%">Order Summary</th>
+                    <th width="30%">Order Status</th>
+                    <th width="20%">Qty &amp; Price</th>
+                    <th width="15%">Buyer Details</th>
+                    <th width="15%">Dispatch Date</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let item of list_new | paginate: configNew">
+<!--                                       <td>
+                      <div class="checkbox no-margin">
+                        <input id="checkbox-1" type="checkbox" name="checkbox-summaryorder">
+                        <label for="checkbox-1"><span><span></span></span></label>
+                      </div>
+                    </td>
+-->                                      <td>
+                        Order No: {{item.order_number}}<br>
+                        Date: {{item.date}}
+                    </td>
+                    <td>
+                      {{item.status}}
+                      <br>
+                      <button class="green-btn approve-btn" (click)="updateStatus(1,item.id)">Set To Be Packed</button>
+                    </td>
+                    <td>
+                      Variance: {{item.items.length}}<br>
+                      Amount (Rp): {{item.total | number:'3.2-5'}}<br>
+                    </td>
+                    <td>
+                      <div [innerHTML]="item.buyer_name"></div>
+                      <div [innerHTML]="item.buyer_address"></div>
+                    </td>
+                    <td>
+                      {{item.sdate}}
+                    </td>
+                    <td>
+                      <div class="dropdown dots-ellipsis">
+                        <button class="btn dropdown-toggle" type="button" data-toggle="dropdown"><i class="fa fa-ellipsis-v" aria-hidden="true"></i></button>
+                        <ul class="dropdown-menu">
+                          <li><a href="javascript:void(0)" (click)="showDetail(item.id)">View</a></li>
+                        </ul>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="clearfix box-pagination">
+                <div class="pull-right">
+                  <p class="pull-left">Items per pages</p>
+                  <select class="form-control" name="selectItem" (change)="setPage($event,'new')">
+                    <option value="5">5</option>
+                    <option value="10">10</option>
+                    <option value="20">20</option>
+                    <option value="30">30</option>
+                    <option value="40">40</option>
+                    <option value="50">50</option>
+                  </select>
+                  <pagination-template #pNew="paginationApi" [id]="configNew.id"
+                          (pageChange)="changePage($event,'new')">
+                    <ul class="pagination pagination-large">
+                        <li [class.disabled]="pNew.isFirstPage()" class="prev">
+                            <a *ngIf="!pNew.isFirstPage()" (click)="pNew.previous()" class="prev">
+                                <i class="fa fa-caret-left" aria-hidden="true">
+                                </i>
+                            </a>
+                        </li>
+                        <li *ngFor="let page of pNew.pages" [class.current]="pNew.getCurrent() === page.value">
+                            <a (click)="pNew.setCurrent(page.value)" *ngIf="pNew.getCurrent() !== page.value">
+                                <span>{{ page.label }}</span>
+                            </a>
+                            <a *ngIf="pNew.getCurrent() == page.value">
+                                <span>{{ page.label }}</span>
+                            </a>
+                        </li>
+                        <li [class.disabled]="pNew.isLastPage()"><a *ngIf="!pNew.isLastPage()" (click)="pNew.next()" class="next"><i class="fa fa-caret-right" aria-hidden="true"></i></a></li>
+                    </ul>
+                  </pagination-template>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <div id="paid-order" class="tab-pane fade {{ tab_paid }}">
+          <div class="right-box-shadow">
+            <div class="table-responsive summary-order seller-products-table td-without-border">
+              <table class="table">
+                <thead>
+                  <tr>
+<!--                                       <th>
+                      <div class="checkbox no-margin">
+                        <input id="checkbox-all" type="checkbox" name="checkbox-summaryorder">
+                        <label for="checkbox-all"><span><span></span></span></label>
+                      </div>
+                    </th>
+-->                                      <th width="20%">Order Summary</th>
+                    <th width="30%">Order Status</th>
+                    <th width="20%">Qty &amp; Price</th>
+                    <th width="15%">Buyer Details</th>
+                    <th width="15%">Dispatch Date</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let item of list_paid | paginate: configPaid">
+<!--                                       <td>
+                      <div class="checkbox no-margin">
+                        <input id="checkbox-1" type="checkbox" name="checkbox-summaryorder">
+                        <label for="checkbox-1"><span><span></span></span></label>
+                      </div>
+                    </td>
+-->                                      <td>
+                        Order No: {{item.order_number}}<br>
+                        Date: {{item.date}}
+                    </td>
+                    <td>
+                      {{item.status}}
+                      <br>
+                      <button class="green-btn approve-btn" (click)="updateStatus(2,item.id)">Set Ready To Deliver</button>
+                    </td>
+                    <td>
+                      Variance: {{item.items.length}}<br>
+                      Amount (Rp): {{item.total | number:'3.2-5'}}<br>
+                    </td>
+                    <td>
+                      <div [innerHTML]="item.buyer_name"></div>
+                      <div [innerHTML]="item.buyer_address"></div>
+                    </td>
+                    <td>
+                      {{item.sdate}}
+                    </td>
+                    <td>
+                      <div class="dropdown dots-ellipsis">
+                        <button class="btn dropdown-toggle" type="button" data-toggle="dropdown"><i class="fa fa-ellipsis-v" aria-hidden="true"></i></button>
+                        <ul class="dropdown-menu">
+                          <li><a href="javascript:void(0)" (click)="showDetail(item.id)">View</a></li>
+                        </ul>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="clearfix box-pagination">
+                <div class="pull-right">
+                  <p class="pull-left">Items per pages</p>
+                  <select class="form-control" name="selectItem" (change)="setPage($event,'paid')">
+                    <option value="5">5</option>
+                    <option value="10">10</option>
+                    <option value="20">20</option>
+                    <option value="30">30</option>
+                    <option value="40">40</option>
+                    <option value="50">50</option>
+                  </select>
+                  <pagination-template #pPaid="paginationApi" [id]="configPaid.id"
+                          (pageChange)="changePage($event,'paid')">
+                    <ul class="pagination pagination-large">
+                        <li [class.disabled]="pPaid.isFirstPage()" class="prev">
+                            <a *ngIf="!pPaid.isFirstPage()" (click)="pPaid.previous()" class="prev">
+                                <i class="fa fa-caret-left" aria-hidden="true">
+                                </i>
+                            </a>
+                        </li>
+                        <li *ngFor="let page of pPaid.pages" [class.current]="pPaid.getCurrent() === page.value">
+                            <a (click)="pPaid.setCurrent(page.value)" *ngIf="pPaid.getCurrent() !== page.value">
+                                <span>{{ page.label }}</span>
+                            </a>
+                            <a *ngIf="pPaid.getCurrent() == page.value">
+                                <span>{{ page.label }}</span>
+                            </a>
+                        </li>
+                        <li [class.disabled]="pPaid.isLastPage()"><a *ngIf="!pPaid.isLastPage()" (click)="pPaid.next()" class="next"><i class="fa fa-caret-right" aria-hidden="true"></i></a></li>
+                    </ul>
+                  </pagination-template>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <div id="packed-order" class="tab-pane fade {{ tab_packed }}">
+          <div class="right-box-shadow">
+            <div class="table-responsive summary-order seller-products-table td-without-border">
+              <table class="table">
+                <thead>
+                  <tr>
+<!--                                       <th>
+                      <div class="checkbox no-margin">
+                        <input id="checkbox-all" type="checkbox" name="checkbox-summaryorder">
+                        <label for="checkbox-all"><span><span></span></span></label>
+                      </div>
+                    </th>
+-->                                      <th width="20%">Order Summary</th>
+                    <th width="30%">Order Status</th>
+                    <th width="20%">Qty &amp; Price</th>
+                    <th width="15%">Buyer Details</th>
+                    <th width="15%">Dispatch Date</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let item of list_packed | paginate: configPacked">
+<!--                                       <td>
+                      <div class="checkbox no-margin">
+                        <input id="checkbox-1" type="checkbox" name="checkbox-summaryorder">
+                        <label for="checkbox-1"><span><span></span></span></label>
+                      </div>
+                    </td>
+-->                                      <td>
+                        Order No: {{item.order_number}}<br>
+                        Date: {{item.date}}
+                    </td>
+                    <td>
+                      {{item.status}}
+                      <br>
+                      Tracking No: {{item.tracking_number}}
+                      <br>
+                      <button class="green-btn approve-btn" (click)="updateStatus(2,item.id)">Edit Tracking Number</button>
+                    </td>
+                    <td>
+                      Variance: {{item.items.length}}<br>
+                      Amount (Rp): {{item.total | number:'3.2-5'}}<br>
+                    </td>
+                    <td>
+                      <div [innerHTML]="item.buyer_name"></div>
+                      <div [innerHTML]="item.buyer_address"></div>
+                    </td>
+                    <td>
+                      {{item.sdate}}
+                    </td>
+                    <td>
+                      <div class="dropdown dots-ellipsis">
+                        <button class="btn dropdown-toggle" type="button" data-toggle="dropdown"><i class="fa fa-ellipsis-v" aria-hidden="true"></i></button>
+                        <ul class="dropdown-menu">
+                          <li><a href="javascript:void(0)" (click)="showDetail(item.id)">View</a></li>
+                        </ul>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="clearfix box-pagination">
+                <div class="pull-right">
+                  <p class="pull-left">Items per pages</p>
+                  <select class="form-control" name="selectItem" (change)="setPage($event,'packed')">
+                    <option value="5">5</option>
+                    <option value="10">10</option>
+                    <option value="20">20</option>
+                    <option value="30">30</option>
+                    <option value="40">40</option>
+                    <option value="50">50</option>
+                  </select>
+                  <pagination-template #pPacked="paginationApi" [id]="configPacked.id"
+                          (pageChange)="changePage($event,'packed')">
+                    <ul class="pagination pagination-large">
+                        <li [class.disabled]="pPacked.isFirstPage()" class="prev">
+                            <a *ngIf="!pPacked.isFirstPage()" (click)="pPacked.previous()" class="prev">
+                                <i class="fa fa-caret-left" aria-hidden="true">
+                                </i>
+                            </a>
+                        </li>
+                        <li *ngFor="let page of pPacked.pages" [class.current]="pPacked.getCurrent() === page.value">
+                            <a (click)="pPacked.setCurrent(page.value)" *ngIf="pPacked.getCurrent() !== page.value">
+                                <span>{{ page.label }}</span>
+                            </a>
+                            <a *ngIf="pPacked.getCurrent() == page.value">
+                                <span>{{ page.label }}</span>
+                            </a>
+                        </li>
+                        <li [class.disabled]="pPacked.isLastPage()"><a *ngIf="!pPacked.isLastPage()" (click)="pPacked.next()" class="next"><i class="fa fa-caret-right" aria-hidden="true"></i></a></li>
+                    </ul>
+                  </pagination-template>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <div id="delivered-order" class="tab-pane fade {{ tab_delivered }}">
+          <div class="right-box-shadow">
+            <div class="table-responsive summary-order seller-products-table td-without-border">
+              <table class="table">
+                <thead>
+                  <tr>
+<!--                                       <th>
+                      <div class="checkbox no-margin">
+                        <input id="checkbox-all" type="checkbox" name="checkbox-summaryorder">
+                        <label for="checkbox-all"><span><span></span></span></label>
+                      </div>
+                    </th>
+-->                                      <th width="20%">Order Summary</th>
+                    <th width="30%">Order Status</th>
+                    <th width="20%">Qty &amp; Price</th>
+                    <th width="15%">Buyer Details</th>
+                    <th width="15%">Dispatch Date</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let item of list_delivered | paginate: configDelivered">
+<!--                                       <td>
+                      <div class="checkbox no-margin">
+                        <input id="checkbox-1" type="checkbox" name="checkbox-summaryorder">
+                        <label for="checkbox-1"><span><span></span></span></label>
+                      </div>
+                    </td>
+-->                                      <td>
+                        Order No: {{item.order_number}}<br>
+                        Date: {{item.date}}
+                    </td>
+                    <td>
+                      {{item.status}}
+                    </td>
+                    <td>
+                      Variance: {{item.items.length}}<br>
+                      Amount (Rp): {{item.total | number:'3.2-5'}}<br>
+                    </td>
+                    <td>
+                      <div [innerHTML]="item.buyer_name"></div>
+                      <div [innerHTML]="item.buyer_address"></div>
+                    </td>
+                    <td>
+                      {{item.sdate}}
+                    </td>
+                    <td>
+                      <div class="dropdown dots-ellipsis">
+                        <button class="btn dropdown-toggle" type="button" data-toggle="dropdown"><i class="fa fa-ellipsis-v" aria-hidden="true"></i></button>
+                        <ul class="dropdown-menu">
+                          <li><a href="javascript:void(0)" (click)="showDetail(item.id)">View</a></li>
+                        </ul>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="clearfix box-pagination">
+                <div class="pull-right">
+                  <p class="pull-left">Items per pages</p>
+                  <select class="form-control" name="selectItem" (change)="setPage($event,'delivered')">
+                    <option value="5">5</option>
+                    <option value="10">10</option>
+                    <option value="20">20</option>
+                    <option value="30">30</option>
+                    <option value="40">40</option>
+                    <option value="50">50</option>
+                  </select>
+                  <pagination-template #pDelivered="paginationApi" [id]="configDelivered.id"
+                          (pageChange)="changePage($event,'delivered')">
+                    <ul class="pagination pagination-large">
+                        <li [class.disabled]="pDelivered.isFirstPage()" class="prev">
+                            <a *ngIf="!pDelivered.isFirstPage()" (click)="pDelivered.previous()" class="prev">
+                                <i class="fa fa-caret-left" aria-hidden="true">
+                                </i>
+                            </a>
+                        </li>
+                        <li *ngFor="let page of pDelivered.pages" [class.current]="pDelivered.getCurrent() === page.value">
+                            <a (click)="pDelivered.setCurrent(page.value)" *ngIf="pDelivered.getCurrent() !== page.value">
+                                <span>{{ page.label }}</span>
+                            </a>
+                            <a *ngIf="pDelivered.getCurrent() == page.value">
+                                <span>{{ page.label }}</span>
+                            </a>
+                        </li>
+                        <li [class.disabled]="pDelivered.isLastPage()"><a *ngIf="!pDelivered.isLastPage()" (click)="pDelivered.next()" class="next"><i class="fa fa-caret-right" aria-hidden="true"></i></a></li>
+                    </ul>
+                  </pagination-template>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>

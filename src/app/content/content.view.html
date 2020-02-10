@@ -1,0 +1,165 @@
+  <style>
+    .image1 {
+      filter: invert(100%);
+      -webkit-filter: invert(100%);
+    }
+  </style>
+  <header>
+    <div class="b-header-main">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-xs-6 col-sm-2 col-md-2 col-lg-2">
+            <div class="b-logo">
+              <a href="javascript:void(0)" [routerLink]="['/']" [routerLinkActive]="['active-menu']">
+                <img src="assets/img/logo.png" alt="" class="img-responsive logo image1">
+              </a>
+            </div>
+          </div>
+          <div class="col-xs-6 col-sm-10 col-md-10 col-lg-10 text-right for-text-left">
+            <div class="basket seller-help">
+              <a href="javascript:void(0)" [routerLink]="['/faq']">
+                Seller Help
+              </a>
+            </div>
+            <div class="basket">
+              <div class="btn-group">
+                <a href="#" class="dropdown-toggle" data-toggle="dropdown" title="Notifications" aria-expanded="false">
+                  <div  class="sprite icon-alarm"></div>
+                  <span class="cart-qty">{{notif_count}}</span>
+                </a>
+                <ul *ngIf="notif_count != 0" class="dropdown-menu dropdown-menu-right dropdown-custcare" style="width:400px;margin-left:-200px;">
+                  <li *ngFor="let m of notif_list" >
+                      <a href="javascript:void(0)" (click)="notifClick(m)" style="white-space:inherit;">
+                          <img src="assets/img/icon-info.png"><strong>{{m.title}}</strong>
+                          <div style="font-size:12px;">{{m.content}}</div>
+                      </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+<!--             <div class="wish">
+              <a href="#">
+                <img src="assets/img/icon-chatt.png" alt="" class="top-icons">
+                <span>Buyer <br> Messages</span>
+              </a>
+            </div> -->
+<!--             <div class="wish">
+              <a href="#">
+                <img src="assets/img/icon-store.png" alt="" class="top-icons">
+                <span>My <br> Store</span>
+              </a>
+            </div> -->
+            <div class="user">
+              <div class="btn-group">
+                <a href="#" class="dropdown-toggle has-login" data-toggle="dropdown" title="My Account" aria-expanded="false">
+                  <div class="top-icons sprite icon-user"></div>
+                  <span>Hi <br> {{user.merchant_full_name}}</span>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-right dropdown-custcare">
+                  <li>
+                    <a href="javascript:void(0)" [routerLink]="['/my-profile']">
+                      <div class="sprite icon-manage-account"></div>
+                      Manage my account
+                    </a>
+                  </li>
+                  <!-- <li><a href=""><img src="assets/img/icon-my-orders.png">My Orders</a></li> -->
+                  <!-- <li><a href=""><img src="assets/img/icon-wishlist-user.png">Wishlist</a></li> -->
+                  <!-- <li><a href=""><img src="assets/img/icon-return.png">My returns &amp; cancellations</a></li> -->
+                  <li>
+                    <a href="javascript:void(0);" (click)="logout()">
+                    <div class="sprite icon-logout"></div>
+                    Logout
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="" id="main">
+
+    <div class="breadcrumb-box">
+      <div class="container-fluid">
+        <ol class="breadcrumb">
+          <li><a href="javascript:void(0)" [routerLink]="['/']">Home</a></li>
+          <!-- <li class="active">Dashboard</li> -->
+        </ol>
+      </div>
+    </div>
+
+    <div id="main-content">
+      <div class="container-fluid">
+        <div class="seller-page">
+          <div class="clearfix box-sellerPage">
+            <div class="col-md-3 box-left-seller left-menu">
+              <left-content></left-content>
+            </div>
+            <div class="col-md-9 box-right-seller">
+              <div class="right-content">
+                <router-outlet></router-outlet>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="seller">
+      <div class="clearfix">
+        <div class="download-app pull-left">
+          <p class="seller-copyright">&copy; 2020 whizliz.com All rights reserved.</p>
+          <!-- <button type="button" class="btn btn-default btn-down"><i class="fa fa-mobile fa-lg" aria-hidden="true"></i> Download App</button> -->
+        </div>
+        <div class="pull-right">
+<!--           <ul class="language clearfix">
+            <li><a href="">Myanmar</a></li>
+            <li><a href="" class="active">English</a></li>
+          </ul> -->
+        </div>
+      </div>
+    </footer>
+
+  </section>
+
+  <!-- Modal -->
+  <div id="logo-modal" class="modal fade standart-modal" role="dialog">
+    <div class="modal-dialog">
+
+      <!-- Modal content-->
+      <div class="modal-content">
+        <div class="modal-body no-padding">
+          <div class="clearfix">
+
+            <button type="button" class="close close-modal" data-dismiss="modal">&times;</button>
+
+            <div class="pull-left intro-text">
+              <div class="display-table">
+                <div class="display-table-cell">
+                  <h5>Welcome to</h5>
+                  <h2>wizliz</h2>
+                </div>
+              </div>
+            </div>
+            <div class="pull-right be-the-first">
+              <div class="display-table">
+                <div class="display-table-cell">
+                  <h2>Be the first<br/>to know</h2>
+                  <p>sign up to receive the latest news from whizliz, plus be the first to hear about new arrivals and our special promotions</p>
+                  <form>
+                    <input type="text" class="form-control" placeholder="Email">
+                    <button type="submit" class="promotion-btn">Submit</button>
+                  </form>
+                 <a href="" data-dismiss="modal" class="no-thanks">No thanks, I don't like gifts</a>
+               </div>
+             </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>

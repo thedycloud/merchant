@@ -1,0 +1,51 @@
+                  <div class="tabs-on-profile order-tabs clearfix">
+                    <ul class="nav nav-tabs">
+                      <li>
+                        <div class="seller-title-page">
+                          <h2 style="margin-bottom: 25px;">Promotion Product List</h2>
+                        </div>
+                      </li>
+                      <li class="pull-right">
+                        <!-- <form class="input-help">
+                          <input type="text" placeholder="Search product/SKU">
+                        </form> -->
+                      </li>
+                    </ul>
+                    <h3>{{promo.name}}</h3>
+                    <h5>{{promo.start_date}} - {{promo.end_date}}</h5>
+                  </div>
+
+                        <!-- <form class="form apply-product" id="form_apply_product" [formGroup]="applyProductForm" > -->
+                          <div class="right-box-shadow no-padding" style="margin-top:10px;">
+                            <hr>
+
+                                <div class="right-box-shadow no-padding" style="margin-top:10px;">
+                                  <div class="table-responsive summary-order seller-products-table td-without-border">
+                                    <table class="table">
+                                      <thead>
+                                        <tr>
+                                          <th></th>
+                                          <th>Name</th>
+                                          <th>SKU</th>
+                                          <th>Price(Rp)</th>
+                                          <th>Seller</th>
+                                          <!-- <th></th> -->
+                                        </tr>
+                                      </thead>
+                                      <tbody>
+                                        <tr *ngFor="let m of list_product">
+                                          <td><img height="130" src="{{m.image}}" alt="{{m.name}}" title="{{m.name}}"></td>
+                                          <td>{{m.name}}</td>
+                                          <td>{{m.sku}}</td>
+                                          <td>{{m.price | number:'3.2-5'}}</td>
+                                          <td>{{m.seller}}</td>
+                                        </tr>
+                                      </tbody>
+                                    </table>
+                                  </div>
+                                </div>
+
+                          </div>
+
+                        <!-- </form> -->
+

@@ -1,0 +1,136 @@
+  <header>
+    <div class="b-header-main">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-xs-6 col-sm-2 col-md-2 col-lg-2">
+            <div class="b-logo">
+              <a href="javascript:void(0)" [routerLink]="['/']" [routerLinkActive]="['active-menu']">
+                <img src="assets/img/logo.png" alt="" class="img-responsive logo">
+              </a>
+            </div>
+          </div>
+          <div class="col-xs-6 col-sm-10 col-md-10 col-lg-10 text-right for-text-left">
+            <div class="basket seller-help">
+              <a href="javascript:void(0)" [routerLink]="['/faq']">
+                Seller Help
+              </a>
+            </div>
+            <div class="basket">
+              <div class="btn-group">
+                <a href="#" class="dropdown-toggle" data-toggle="dropdown" title="Notifications" aria-expanded="false">
+                  <div class="sprite icon-alarm"> </div>
+                  <span class="cart-qty">{{notif_count}}</span>
+                </a>
+                <ul *ngIf="notif_count != 0" class="dropdown-menu dropdown-menu-right dropdown-custcare" style="width:400px;margin-left:-200px;">
+                  <li *ngFor="let m of notif_list" >
+                      <a href="javascript:void(0)" (click)="notifClick(m)">
+                          <img src="assets/img/icon-info.png"><strong>{{m.title}}</strong>
+                          <div style="font-size:12px;">{{m.content}}</div>
+                      </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+<!--             <div class="wish">
+              <a href="#">
+                <img src="assets/img/icon-chatt.png" alt="" class="top-icons">
+                <span>Buyer <br> Messages</span>
+              </a>
+            </div> -->
+<!--             <div class="wish">
+              <a href="#">
+                <img src="assets/img/icon-store.png" alt="" class="top-icons">
+                <span>My <br> Store</span>
+              </a>
+            </div> -->
+            <div class="user">
+              <div class="btn-group">
+                <a href="#" class="dropdown-toggle has-login" data-toggle="dropdown" title="My Account" aria-expanded="false">
+                  <img src="assets/img/icon-user.png" alt="" class="top-icons">
+                  <span>Hi <br> {{user.merchant_full_name}}</span>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-right dropdown-custcare">
+                  <li>
+                    <a href="javascript:void(0)" [routerLink]="['/my-profile']">
+                      <div class="sprite icon-manage-account"></div>
+                      Manage my account
+                    </a>
+                  </li>
+                  <!-- <li><a href=""><img src="assets/img/icon-my-orders.png">My Orders</a></li> -->
+                  <!-- <li><a href=""><img src="assets/img/icon-wishlist-user.png">Wishlist</a></li> -->
+                  <!-- <li><a href=""><img src="assets/img/icon-return.png">My returns &amp; cancellations</a></li> -->
+                  <li>
+                    <a href="javascript:void(0);" (click)="logout()">
+                    <div class="sprite icon-logout"></div>
+                    Logout
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="" id="main">
+    <div class="breadcrumb-box">
+      <div class="container-fluid">
+        <ol class="breadcrumb">
+          <li><a href="javascript:void(0)" [routerLink]="['/']">Home</a></li>
+          <!-- <li class="active">Dashboard</li> -->
+        </ol>
+      </div>
+    </div>
+
+
+    <div id="main-content">
+      <div class="help-section">
+        <div class="fc-bg">
+          <div class="container">
+            <h2>What can we help ?</h2>
+            <form class="input-help" [formGroup]="searchFaqForm" (ngSubmit)="searchFaq(searchFaqForm)">
+              <input formControlName="query" type="text" placeholder="Enter a question, keyword, or topic ...">
+              <button type="submit" style="display:none">hidden submit</button>
+            </form>
+          </div>
+        </div>
+        <div class="container">
+          <ul class="row clearfix">
+            <li class="col-md-4">
+              <h3>Most Helpful Articles</h3>
+              <template ngFor let-m [ngForOf]="faq_favourite" let-setNumber="index">
+                <a href="javascript:void(0)" [routerLink]="['/faq', m.faq_slug]">{{m.faq_name}}</a>
+              </template>
+            </li>
+
+            <li class="col-md-4" *ngFor="let m of faq_list">
+              <h3>{{m.group_name}}</h3>
+              <div *ngFor="let d of m.detail">
+                <a href="javascript:void(0)" [routerLink]="['/faq', d.faq_slug]">{{d.faq_name}}</a>
+              </div>
+            </li>
+
+          </ul>
+        </div>
+      </div>
+    </div>
+
+
+    <footer class="seller">
+      <div class="clearfix">
+        <div class="download-app pull-left">
+          <p class="seller-copyright">&copy; 2017 Hokeba.com. All rights reserved.</p>
+          <!-- <button type="button" class="btn btn-default btn-down"><i class="fa fa-mobile fa-lg" aria-hidden="true"></i> Download App</button> -->
+        </div>
+        <div class="pull-right">
+<!--           <ul class="language clearfix">
+            <li><a href="">Myanmar</a></li>
+            <li><a href="" class="active">English</a></li>
+          </ul> -->
+        </div>
+      </div>
+    </footer>
+    
+  </section>

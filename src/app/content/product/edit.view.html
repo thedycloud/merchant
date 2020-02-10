@@ -1,0 +1,567 @@
+                  <div class="tabs-on-profile order-tabs clearfix">
+                    <ul class="nav nav-tabs">
+                        <li><a href="javascript:void(0)" [routerLink]="['/manage-product']">Manage Product</a></li>
+                        <li><a href="javascript:void(0)" [routerLink]="['/add-product']">Add Product</a></li>
+                        <li class="active"><a href="javascript:void(0)" >Edit Product</a></li>
+                        <li><a href="javascript:void(0)" [routerLink]="['/detail-product',id]">Detail Product</a></li>
+                    </ul>
+
+                    <div class="tab-content">
+                      <div id="add-product" class="tab-pane fade in active">
+
+                        <div class="seller-title-page clearfix">
+                          <div class="pull-left">
+                            <h2>Edit Product</h2>
+                          </div>
+
+                        </div>
+<!--                         <div class="adding-info-box clearfix">
+                          <p>Before adding a product, make sure that the product is in accordance with the <a href="">terms and conditions of whizliz</a>. All products violating the terms and conditions will be deactivated by our team.</p>
+                        </div>
+ -->
+                        <form class="form add-product" id="form_add_product" [formGroup]="editProductForm" >
+                          <div class="right-box-shadow">
+                            <h2>What You're Selling</h2>
+                            <hr>
+
+                            <div class="row box-inputs">
+                              <div class="col-md-2"><label>Product Name *</label></div>
+                              <div class="col-md-7"><input type="text" formControlName="name" maxlength="50" required placeholder="Insert Product Name" class="form-control" [(ngModel)]="product.name"><span class="add-form-info">Maximum <strong>50</strong> characters.</span></div>
+                              <div class="col-md-3">
+                                <p class="add-form-info">Name of product can only be changed if the product has not been sold</p>
+                              </div>
+                            </div>
+                            <div class="row box-inputs">
+                              <div class="col-md-2"><label>Meta Title *</label></div>
+                              <div class="col-md-7"><input type="text" required formControlName="metaTitle" maxlength="50" [(ngModel)]="product.metaTitle" placeholder="Enter Meta Title" class="form-control"><span class="add-form-info">Maximum <strong>50</strong> characters.</span></div>
+                            </div>
+                            <div class="row box-inputs">
+                              <div class="col-md-2"><label>Meta Keyword *</label></div>
+                              <div class="col-md-7"><input type="text" maxlength="50" required formControlName="metaKeyword" [(ngModel)]="product.metaKeyword" placeholder="Enter Meta Keyword" class="form-control"><span class="add-form-info">Maximum
+                                <strong>50</strong> characters.</span></div>
+                            </div>
+                            <div class="row box-inputs">
+                              <div class="col-md-2"><label>Meta Description *</label></div>
+                              <div class="col-md-7"><textarea required formControlName="metaDescription" maxlength="50" [(ngModel)]="product.metaDescription" placeholder="Enter Meta Description" class="form-control"></textarea><span class="add-form-info">Maximum
+                                <strong>50</strong> characters.</span></div>
+                            </div>
+                            <div class="row box-inputs">
+                              <div class="col-md-2"><label>Category</label></div>
+                              <div class="col-md-3">
+                                <select class="form-control" required formControlName="category_1" [(ngModel)]="product.category_1" (change)="setCategory2($event.target.value)">
+                                  <option *ngFor="let cat1 of categories1" [value]="cat1.id" [selected]="categories1Selected == cat1.id">{{cat1.name}}</option>
+                                </select>
+                              </div>
+                              <div class="col-md-3">
+                                <select class="form-control" required formControlName="category_2" [(ngModel)]="product.category_2" (change)="setCategory3($event.target.value)">
+                                  <option *ngFor="let cat2 of categories2" value="{{cat2.id}}" [selected]="categories2Selected == cat2.id">{{cat2.name}}</option>
+                                </select>
+                              </div>
+                              <div class="col-md-3">
+                                <select class="form-control" required formControlName="category_3" [(ngModel)]="product.category_3" (change)="categories3Selected=$event.target.value">
+                                  <option *ngFor="let cat3 of categories3" value="{{cat3.id}}" [selected]="categories3Selected == cat3.id">{{cat3.name}}</option>
+                                </select>
+                              </div>
+                            </div>
+                            <div class="row box-inputs">
+                              <div class="col-md-2"><label>Brand</label></div>
+                              <div class="col-md-3">
+                                <select class="form-control" required formControlName="brand" [(ngModel)]="product.brand">
+                                  <option *ngFor="let b of brands" value="{{b.id}}">{{b.name}}</option>
+                                </select>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="right-box-shadow">
+                            <h2>Product Image *</h2>
+                            <p>Insert at least one photo product images. Use the 5 best photos for pictures of your products.</p>
+                            <hr>
+
+                            <div class="row box-inputs">
+                              <div class="col-md-9">
+                                    <div class="crop-container1" style="width:70%;display:none;" >
+                                      <image-cropper
+                                          [imageChangedEvent]="imageChangedEvent1"
+                                          [aspectRatio]="300 / 300"
+                                          format="png"
+                                          (imageCropped)="imageCropped1($event)"
+                                      ></image-cropper>
+                                    </div>
+                                    <div class="crop-container2" style="width:70%;display:none;" >
+                                      <image-cropper
+                                          [imageChangedEvent]="imageChangedEvent2"
+                                          [aspectRatio]="300 / 300"
+                                          format="png"
+                                          (imageCropped)="imageCropped2($event)"
+                                      ></image-cropper>
+                                    </div>
+                                    <div class="crop-container3" style="width:70%;display:none;" >
+                                      <image-cropper
+                                          [imageChangedEvent]="imageChangedEvent3"
+                                          [aspectRatio]="300 / 300"
+                                          format="png"
+                                          (imageCropped)="imageCropped3($event)"
+                                      ></image-cropper>
+                                    </div>
+                                    <div class="crop-container4" style="width:70%;display:none;" >
+                                      <image-cropper
+                                          [imageChangedEvent]="imageChangedEvent4"
+                                          [aspectRatio]="300 / 300"
+                                          format="png"
+                                          (imageCropped)="imageCropped4($event)"
+                                      ></image-cropper>
+                                    </div>
+                                    <div class="crop-container5" style="width:70%;display:none;" >
+                                      <image-cropper
+                                          [imageChangedEvent]="imageChangedEvent5"
+                                          [aspectRatio]="300 / 300"
+                                          format="png"
+                                          (imageCropped)="imageCropped5($event)"
+                                      ></image-cropper>
+                                    </div>
+                                <hr>
+                                <ul class="list-product-img">
+                                  <li>
+                                    <form id="form1" runat="server" class="form-product-img">
+                                      <!-- <input type='file' id="imgInp-1" class="file-img" (change)="ru($event,'url1')" /> -->
+                                      <input type='file' id="imgInp-1" class="file-img" (change)="fileChangeEvent1($event,'proimg-1')" required />
+                                      <img id="proimg-1" [src]="url1" alt="your image" />
+                                      <img id="img-cropped1" [src]="croppedImage1" />
+                                    </form>
+                                  </li>
+                                  <li>
+                                    <form id="form1" runat="server" class="form-product-img">
+                                      <!-- <input type='file' id="imgInp-2" class="file-img" (change)="ru($event,'url2')" /> -->
+                                      <input type='file' id="imgInp-2" class="file-img" (change)="fileChangeEvent2($event,'proimg-2')" required />
+                                      <img id="proimg-2" [src]="url2" alt="your image" />
+                                      <img id="img-cropped2" [src]="croppedImage2" />
+                                    </form>
+                                  </li>
+                                  <li>
+                                    <form id="form1" runat="server" class="form-product-img">
+                                      <!-- <input type='file' id="imgInp-3" class="file-img" (change)="ru($event,'url3')" /> -->
+                                      <input type='file' id="imgInp-3" class="file-img" (change)="fileChangeEvent3($event,'proimg-3')" required />
+                                      <img id="proimg-3" [src]="url3" alt="your image" />
+                                      <img id="img-cropped3" [src]="croppedImage3" />
+                                    </form>
+                                  </li>
+                                  <li>
+                                    <form id="form1" runat="server" class="form-product-img">
+                                      <!-- <input type='file' id="imgInp-4" class="file-img" (change)="ru($event,'url4')" /> -->
+                                      <input type='file' id="imgInp-4" class="file-img" (change)="fileChangeEvent4($event,'proimg-4')" required />
+                                      <img id="proimg-4" [src]="url4" alt="your image" />
+                                      <img id="img-cropped4" [src]="croppedImage4" />
+                                    </form>
+                                  </li>
+                                  <li>
+                                    <form id="form1" runat="server" class="form-product-img">
+                                      <!-- <input type='file' id="imgInp-5" class="file-img" (change)="ru($event,'url5')" /> -->
+                                      <input type='file' id="imgInp-5" class="file-img" (change)="fileChangeEvent5($event,'proimg-5')" required />
+                                      <img id="proimg-5" [src]="url5" alt="your image" />
+                                      <img id="img-cropped5" [src]="croppedImage5" />
+                                    </form>
+                                  </li>
+                                </ul>
+                                <!-- <div class="BroweForFile">
+                                  <label for="PickFileButton">
+                                    <img src="assets/img/icon-upload.png"/>
+                                  </label>
+
+                                  <input type="file" id="files" class="upload-products" name="files[]" multiple />
+                                </div> -->
+                              </div>
+                              <!-- <div class="col-md-7">
+                                <output id="list"></output>
+                              </div> -->
+                              <div class="col-md-3">
+                                <!-- <p class="add-form-info">
+                                  Please upload 5 pictures with .JPG, JPEG, .PNG formats. Maximum file size 10 MB.
+                                  <span class="color-666">
+                                    Tips to take attractive pictures of your product. <a href="">Check here.</a>
+                                  </span>
+                                </p> -->
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="right-box-shadow">
+                            <h2>Product Detail</h2>
+                            <p>Explain About Your Product</p>
+                            <hr>
+
+                            <div class="row box-inputs">
+                              <div class="col-md-2"><label>Sell Price *</label></div>
+                              <div class="col-md-7">
+                                <div class="row">
+<!--                                   <div class="col-md-3">
+                                    <select class="form-control" formControlName="currency" name="currency" id="currency" [(ngModel)]="product.currency" >
+                                      <option [value]="IDR" [selected]="product.currency == 'IDR'" >IDR</option>
+                                      <option [value]="USD" [selected]="product.currency == 'USD'" >USD</option>
+                                    </select>
+                                  </div> -->
+                                  <div class="col-md-6">
+                                    <input type="hidden" formControlName="currency" maxlength="13" class="form-control" id="currency">
+                                    <input type="text" formControlName="price" id="price" required class="form-control" placeholder="0" [(ngModel)]="product.price" (blur)="onAmountChange($event.target.value)" (focus)="onAmountFocus($event.target.value)">
+                                  </div>
+                                </div>
+                              </div>
+                              <!-- <div class="col-md-3">
+                                <p class="add-form-info">The price in IDR without comma and dot. Example: 125000</p>
+                                <p class="add-form-info">The price in USD can use decimal. Example: 125.50</p>
+                              </div> -->
+                            </div>
+                            <div class="row box-inputs">
+                              <div class="col-md-2"><label>Discount</label></div>
+                              <div class="col-md-7">
+                                <div class="row">
+                                  <div class="col-md-3">
+                                    <input type="text" formControlName="discount" (keyup)="checkDiscount()" max="???" id="discount" class="form-control" placeholder="0" [(ngModel)]="product.discount">
+                                  </div>
+                                  <div class="col-md-9">
+                                    <select class="form-control" formControlName="discount_type" (change)="checkDiscount()" id="discount_type" [(ngModel)]="product.discount_type">
+                                      <option value="0" [selected]="product.discount_type == 0">No Discount</option>
+                                      <option value="1" [selected]="product.discount_type == 1">Nominal</option>
+                                      <option value="2" [selected]="product.discount_type == 2">Percentage</option>
+                                    </select>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="row box-inputs">
+
+                              <div class="col-md-2"><label>Discount Period</label></div>
+                              <div class="col-md-7">
+                                <div class="row datepicker-box">
+                                  <div class="col-md-1"><label>From</label></div>
+                                  <div class="col-md-5">
+                                    <div class="input-group date white-bg full-width">
+                                        <input type="text" id="discount_valid_from" (click)="setDiscountValid()" formControlName="discount_valid_from" readonly="readonly" class="form-control" id="discount_valid_from" [(ngModel)]="product.discount_valid_from">
+                                        <div class="input-group-addon">
+                                          <img src="assets/img/icon-calendars.png">
+                                        </div>
+                                    </div>
+                                    <div class="input-group date white-bg full-width">
+                                      <input type="text" formControlName="from_time" class="form-control"
+                                        id="from_time" [(ngModel)]="product.from_time">
+                                      <div class="input-group-addon">
+                                        <i class="fa fa-clock-o"></i>
+                                      </div>
+                                    </div>
+                                  </div>
+
+                                  <div class="col-md-1"><label>Until</label></div>
+                                  <div class="col-md-5">
+                                    <div class="input-group date white-bg full-width">
+                                        <input type="text" formControlName="discount_valid_to" id="discount_valid_to" readonly="readonly" (click)="setDiscountValid()" class="form-control" id="discount_valid_to" [(ngModel)]="product.discount_valid_to">
+                                        <div class="input-group-addon">
+                                          <img src="assets/img/icon-calendars.png">
+                                        </div>
+                                    </div>
+                                    <div class="input-group date white-bg full-width">
+                                      <input type="text" formControlName="to_time" class="form-control"
+                                        id="to_time" [(ngModel)]="product.to_time">
+                                      <div class="input-group-addon">
+                                        <i class="fa fa-clock-o"></i>
+                                      </div>
+                                    </div>
+
+                                  </div>
+
+                                </div>
+                              </div>
+
+                            </div>
+                            <hr>
+                            <div class="row box-inputs">
+                              <div class="col-md-2"><label>Weight (Gr) *</label></div>
+                              <div class="col-md-7">
+                                <div class="row">
+<!--                                   <div class="col-md-3">
+                                    <select class="form-control" formControlName="weight_type" [(ngModel)]="product.weight_type">
+                                      <option value="gram" [selected]="selected">Gram (g)</option>
+                                    </select>
+                                  </div> -->
+                                  <div class="col-md-3">
+                                    <input type="text" formControlName="weight" maxlength="3" required id="weight" [(ngModel)]="product.weight" class="form-control" placeholder="0">
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="row box-inputs">
+                              <div class="col-md-2"><label>Dimensions</label></div>
+                              <div class="col-md-7">
+                                <div class="row">
+                                  <div class="col-md-2">
+                                    <input type="text" id="dimension_x" formControlName="dimension_x" [(ngModel)]="product.dimension_x" class="form-control" placeholder="cm" oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);"
+                                    maxlength = "4">
+                                  </div>
+                                  <div class="col-md-1">
+                                    <span class="cross-dimensions">X</span>
+                                  </div>
+                                  <div class="col-md-2">
+                                    <input type="text" id="dimension_y" formControlName="dimension_y" [(ngModel)]="product.dimension_y" class="form-control" placeholder="cm" oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);"
+                                    maxlength = "4">
+                                  </div>
+                                  <div class="col-md-1">
+                                    <span class="cross-dimensions">X</span>
+                                  </div>
+                                  <div class="col-md-2">
+                                    <input type="text" id="dimension_z" formControlName="dimension_z" [(ngModel)]="product.dimension_z" class="form-control" placeholder="cm" oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);"
+                                    maxlength = "4">
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="col-md-3">
+                                <p class="add-form-info">Set dimension package for the product.</p>
+                              </div>
+                            </div>
+                            <div class="row">
+                              <div class="col-md-6">
+                                <div class="row box-inputs">
+                                  <div class="col-md-4"><label>Diameter</label></div>
+                                  <div class="col-md-8">
+                                    <div class="row">
+                                      <div class="col-md-6">
+                                        <input type="text" formControlName="diameter" id="diameter" [(ngModel)]="product.diameter" class="form-control"
+                                          placeholder="cm">
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                                <div class="row box-inputs">
+                                  <div class="col-md-4"><label>Number or Diamond</label></div>
+                                  <div class="col-md-8">
+                                    <div class="row">
+                                      <div class="col-md-6">
+                                        <input type="text" id="number_of_diamond" formControlName="number_of_diamond" [(ngModel)]="product.number_of_diamond" class="form-control"
+                                          placeholder="">
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                                <div class="row box-inputs">
+                                  <div class="col-md-4"><label>Diamond Color</label></div>
+                                  <div class="col-md-8">
+                                    <div class="row">
+                                      <div class="col-md-6">
+                                        <input type="text" id="diamond_color" formControlName="diamond_color" [(ngModel)]="product.diamond_color" class="form-control"
+                                          placeholder="">
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                                <div class="row box-inputs">
+                                  <div class="col-md-4"><label>Diamond Clarity</label></div>
+                                  <div class="col-md-8">
+                                    <div class="row">
+                                      <div class="col-md-6">
+                                        <input type="text" id="diamond_clarity" formControlName="diamond_clarity" [(ngModel)]="product.diamond_clarity" class="form-control"
+                                          placeholder="">
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                                <div class="row box-inputs">
+                                  <div class="col-md-4"><label>Stamp</label></div>
+                                  <div class="col-md-8">
+                                    <div class="row">
+                                      <div class="col-md-6">
+                                        <input type="text" id="stamp" formControlName="stamp" [(ngModel)]="product.stamp" class="form-control" placeholder="">
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="col-md-6">
+                                <div class="row box-inputs">
+                                  <div class="col-md-4"><label>Certificate</label></div>
+                                  <div class="col-md-8">
+                                    <div class="row">
+                                      <div class="col-md-6">
+                                        <input type="text" id="certificate" formControlName="certificate" [(ngModel)]="product.certificate" class="form-control"
+                                          placeholder="">
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                                <div class="row box-inputs">
+                                  <div class="col-md-4"><label>Kadar</label></div>
+                                  <div class="col-md-8">
+                                    <div class="row">
+                                      <div class="col-md-6">
+                                        <input type="text" id="kadar" formControlName="kadar" [(ngModel)]="product.kadar" class="form-control" placeholder="">
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                                <div class="row box-inputs">
+                                  <div class="col-md-4"><label>Weight Of Gold</label></div>
+                                  <div class="col-md-8">
+                                    <div class="row">
+                                      <div class="col-md-6">
+                                        <input type="text" id="weight_of_gold" formControlName="weight_of_gold" [(ngModel)]="product.weight_of_gold" class="form-control"
+                                          placeholder="">
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                                <div class="row box-inputs">
+                                  <div class="col-md-4"><label>Sum Carat of Gold</label></div>
+                                  <div class="col-md-8">
+                                    <div class="row">
+                                      <div class="col-md-6">
+                                        <input type="text" id="sum_carat_of_gold" formControlName="sum_carat_of_gold" [(ngModel)]="product.sum_carat_of_gold" class="form-control"
+                                          placeholder="">
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                                <div class="row box-inputs">
+                                  <div class="col-md-4"><label>Weight Gold + Diamond</label></div>
+                                  <div class="col-md-8">
+                                    <div class="row">
+                                      <div class="col-md-6">
+                                        <input type="text" id="weight_of_gold_plus_diamond" formControlName="weight_of_gold_plus_diamond" [(ngModel)]="product.weight_of_gold_plus_diamond"
+                                          class="form-control" placeholder="">
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <hr>
+                            <div class="row box-inputs">
+                              <div class="col-md-2"><label>Warranty Type</label></div>
+                              <div class="col-md-7">
+                                <div class="row">
+                                  <div class="col-md-6">
+                                    <select class="form-control" formControlName="warranty" [(ngModel)]="product.warranty">
+                                      <option value="0" [selected]="product.warranty_type == 0">No Warranty</option>
+                                      <option value="1" [selected]="product.warranty_type == 1">Seller Warranty</option>
+                                      <option value="2" [selected]="product.warranty_type == 2">Distributor Warranty</option>
+                                    </select>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <div *ngIf="product.warranty != 0" class="row box-inputs">
+                              <div class="col-md-2"><label>Warranty Period (Month)</label></div>
+                              <div class="col-md-7">
+                                <div class="row">
+                                  <div class="col-md-3">
+                                      <input type="text" 
+                                      oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);" 
+                                      onkeypress='return event.charCode >= 48 && event.charCode <= 57'
+                                      maxlength = "3" formControlName="warranty_period" class="form-control" placeholder="0" [(ngModel)]="product.warranty_period">
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+
+                          </div>
+
+                          <div class="right-box-shadow">
+                            <h2>Attribute</h2>
+                            <hr>
+                            <div class="row box-inputs" *ngFor="let attr of prodAttr">
+                              <div class="col-md-2"><label class="text-capitalize" >{{attr.name}} *</label></div>
+                              <div class="col-md-7">
+                                <div class="row">
+                                  <div class="col-md-7">
+                                    <select class="form-control" required id="attribute_{{attr.id}}" required [(ngModel)]="attr_val[attr.id]" [ngModelOptions]="{standalone: true}" >
+                                      <option *ngFor="let attrV of attr.data" [value]="attrV.id" [(selected)]="attr_val[attr.id] == attrV.id">{{attrV.name}}</option>
+                                    </select>
+<!--                                     <select class="form-control" *ngIf="!attr_val[attr.id]">
+                                      <option *ngFor="let attrV of attr.data" [ngValue]="attrV.id" >{{attrV.name}}</option>
+                                    </select>
+ -->                                  </div>
+                                </div>
+                              </div>
+                            </div>
+
+<!--
+                            <div class="row box-inputs">
+                                <div class="col-md-1"><label>Name</label></div>
+                                <div class="col-md-4">
+                                    <select class="form-control" formControlName="prod_attributes" (change)="setAttrVal($event.target)" [(ngModel)]="attr_name">
+                                      <option *ngFor="let attr of prodAttr" [ngValue]="attr">{{attr.name}}</option>
+                                    </select>
+
+                                </div>
+                                <div class="col-md-1"><label>Value</label></div>
+                                <div class="col-md-4">
+                                    <select class="form-control" formControlName="prod_attributes_val" [(ngModel)]="attr_val">
+                                      <option *ngFor="let attr of prodAttrVal" [ngValue]="attr">{{attr.name}}</option>
+                                    </select>
+
+
+                                </div>
+                                <div class="pull-right"><button type="button" class="green-btn" (click)="addListAttribute()">Add</button></div>
+                            </div>
+
+                            <div class="row " *ngIf="regAttr?.length > 0">
+                                <div class="col-md-12">
+                                <table class="table">
+                                    <thead><tr>
+                                        <th>No</th>
+                                        <th>Name</th>
+                                        <th>Value</th>
+                                        <th>Action</th>
+                                    </tr></thead>
+                                    <tbody>
+                                        <tr *ngFor="let a of regAttr">
+                                            <td>{{a.no}}</td>
+                                            <td>{{a.name}}</td>
+                                            <td>{{a.value}}</td>
+                                            <td text-align="left"><button (click)="remListAttribute(a.no)">delete</button></td>
+                                        </tr>
+
+
+                                    </tbody>
+                                </table>
+                                </div>
+                            </div>
+-->
+                          </div>
+
+                          <div class="right-box-shadow">
+                            <h2>Product Description</h2>
+                            <hr>
+                            <div class="row box-inputs">
+                              <div class="col-md-2"><label>Size Guide</label></div>
+                              <div class="col-md-7">
+                                <ckeditor formControlName="size_guide" [(ngModel)]="product.size_guide" ></ckeditor>
+                              </div>
+                            </div>
+                            <div class="row box-inputs">
+                              <div class="col-md-2"><label>Long Description</label></div>
+                              <div class="col-md-7">
+                              <ckeditor formControlName="long_desc" [(ngModel)]="product.long_desc"></ckeditor>
+
+                              <!-- <textarea formControlName="long_desc" [(ngModel)]="product.long_desc" class="form-control" placeholder="Enter Long Description"></textarea> -->
+                              </div>
+                            </div>
+                            <div class="row box-inputs">
+                              <div class="col-md-2"><label>Short Description</label></div>
+                              <div class="col-md-7"><textarea formControlName="short_desc" [(ngModel)]="product.short_desc" class="form-control" placeholder="Enter Short Description"></textarea></div>
+                            </div>
+                            <div class="row box-inputs">
+                              <div class="col-md-2"><label>What's in the box</label></div>
+                              <div class="col-md-7"><textarea required formControlName="inside_box" [(ngModel)]="product.inside_box" class="form-control" placeholder="Enter What's in the box"></textarea></div>
+                            </div>
+                          </div>
+
+                          <div class="clearfix">
+                            <ul class="add-product-btn pull-right">
+                              <li><button type="submit" class="blue-btn" (click)="edit_product(editProductForm)" id="edit-product">Update</button></li>
+                              <li><a href="javascipt:void(0)" [routerLink]="['/manage-product']" class="default-btn">Cancel</a></li>
+                            </ul>
+                          </div>
+
+                        </form>
+
+                      </div>
+
+                    </div>
+                  </div>
