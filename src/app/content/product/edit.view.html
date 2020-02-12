@@ -216,7 +216,7 @@
                               <div class="col-md-7">
                                 <div class="row">
                                   <div class="col-md-3">
-                                    <input type="text" formControlName="discount" (keyup)="checkDiscount()" max="???" id="discount" class="form-control" placeholder="0" [(ngModel)]="product.discount">
+                                    <input type="text" formControlName="discount" (keyup)="checkDiscount()" min="1" max="???" id="discount" class="form-control" placeholder="0" [(ngModel)]="product.discount">
                                   </div>
                                   <div class="col-md-9">
                                     <select class="form-control" formControlName="discount_type" (change)="checkDiscount()" id="discount_type" [(ngModel)]="product.discount_type">

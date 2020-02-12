@@ -100,14 +100,26 @@ export class PaymentListComponent implements OnInit {
         });
     }
 
-    ngAfterViewInit(){
-        $("#sdate").datepicker({ 
+    setDiscountValid(){
+        var start = new Date();
+        $('#sdate').datepicker({
             format: 'yyyy-mm-dd'
+        // update "toDate" defaults whenever "fromDate" changes
+        }).on('changeDate', function(){
+            // set the "toDate" start to not be later than "fromDate" ends:
+            $('#edate').datepicker('setStartDate', new Date($(this).val()));
         });
 
+        
         $('#edate').datepicker({
+            startDate : start,
             format: 'yyyy-mm-dd'
+        // update "fromDate" defaults whenever "toDate" changes
         });
 
+    }
+
+    ngAfterViewInit(){
+        this.setDiscountValid();
       }
 }

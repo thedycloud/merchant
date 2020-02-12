@@ -359,11 +359,11 @@ export class OrderListComponent implements OnInit, OnDestroy {
                                 '<td>' + item.sku + '</td>' +
                                 '<td>' + item.name + '</td>' +
                                 '<td>' + item.quantity + '</td>' +
-                                '<td>' + 'Rp.' + ' ' + item.price.toLocaleString('in') + '</td>' +
+                                '<td>' + 'Rp.' + ' ' + (item.price * item.quantity).toLocaleString('in') + '</td>' +
                                 '<td>' + item.size + '</td>' +
                                 '<td>' + item.color + '</td>' +
-                                '<td>' +'Rp. ' +(item.discount_amount/item.quantity).toLocaleString('in') + '</td>' +
-                                '<td>' + 'Rp. ' +(item.fee_price).toLocaleString('in') + '</td>' +
+                                '<td>' +'Rp. ' +item.discount_amount.toLocaleString('in') + '</td>' +
+                                '<td>' + 'Rp. ' +(item.fee_price * item.quantity).toLocaleString('in') + '</td>' +
                             '</tr>';
                         }
                         item_details = item_details + '</tbody>' +
