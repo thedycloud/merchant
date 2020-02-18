@@ -88,6 +88,7 @@ export class AddProductComponent implements OnInit, OnDestroy {
      elmurl3:any;
      elmurl4:any;
      elmurl5:any;
+     private selectUndefinedOptionValue:any;
 
      meta_keyword: any;
      meta_description: any;
@@ -631,7 +632,7 @@ export class AddProductComponent implements OnInit, OnDestroy {
           if (objAttr.hasOwnProperty(key)) {
             if(objAttr[key] != undefined && objAttr[key] != ""){
               // delete objAttr[key]; 
-              this.attr_val2[key] = objAttr[key];
+              this.attr_val[key] = objAttr[key];
             }
           }
         };
@@ -692,7 +693,7 @@ export class AddProductComponent implements OnInit, OnDestroy {
             // stock: a._value.stock,
             warranty: a._value.warranty,
             warranty_period: parseInt(a._value.warranty_period),
-            attribute: this.attr_val2,
+            attribute: this.attr_val,
             short_description: [a._value.short_desc],
             long_description: a._value.long_desc,
             whats_in_the_box: a._value.inside_box,
@@ -709,7 +710,7 @@ export class AddProductComponent implements OnInit, OnDestroy {
             // console.log('files',files);
 
         if($('#discount_type').val() == 0) {
-            if(this.addProductForm.controls['prod_attributes_val'].value == '' || this.addProductForm.controls['prod_attributes_val'].value == null){
+            if(Object.keys(param.attribute).length==0){
                 this.popToast('error','Add product', 'Attribute is Required');
             } else if (raw_files.length < 5){
                 this.popToast('error','Add product', 'All Image is Required');
@@ -752,7 +753,7 @@ export class AddProductComponent implements OnInit, OnDestroy {
                 $('#from_time').attr('required', true);
                 $('#to_time').attr('required', true);
                 this.popToast('error','Add product','Discount Date is required.');
-            } else if (this.addProductForm.controls['prod_attributes_val'].value == '' || this.addProductForm.controls['prod_attributes_val'].value == null) {
+            } else if (Object.keys(param.attribute).length==0) {
                 this.popToast('error','Add product', 'Attribute is Required');
             } else if (raw_files.length < 5){
                 this.popToast('error','Add product', 'All Image is Required');
