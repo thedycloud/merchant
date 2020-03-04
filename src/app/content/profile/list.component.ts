@@ -97,7 +97,9 @@ export class ProfileComponent implements OnInit, OnDestroy {
           region: new FormControl('',[Validators.required]),
           city: new FormControl('',[Validators.required]),
           courier_id: new FormControl([],[]),
-          password: new FormControl('',[])
+          password: new FormControl('',[]),
+          account_number: new FormControl('', [Validators.required]),
+          account_alias: new FormControl('', [Validators.required])
         });
 
         this.get_profile();
@@ -136,6 +138,8 @@ export class ProfileComponent implements OnInit, OnDestroy {
                 this.profileForm.controls['region'].setValue(d.data.region.id);
                 this.profileForm.controls['city'].setValue(d.data.district.id);
                 this.profileForm.controls['pickup_point'].setValue(d.data.township.id);
+                this.profileForm.controls['account_number'].setValue(d.data.account_number);
+                this.profileForm.controls['account_alias'].setValue(d.data.account_alias);
                 this.loadProductImages();
                 
             }
@@ -291,7 +295,9 @@ export class ProfileComponent implements OnInit, OnDestroy {
                 township_id: a._value.pickup_point,
                 confirm_password: a._value.password,
                 shippings : par_ids,
-                photo : raw_files
+                photo : raw_files,
+                account_number: a._value.account_number,
+                account_alias: a._value.account_alias
               };
             console.log('submit', a);
             console.log('param', param);
