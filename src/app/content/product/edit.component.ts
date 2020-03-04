@@ -6,6 +6,7 @@ import { AuthService } from '../../../services/auth';
 import { Subscription } from 'rxjs/Subscription';
 import { FormControl, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { ToasterContainerComponent, ToasterService } from 'angular2-toaster';
+import { start } from 'repl';
 
 declare var require:(any);
 declare var $:any;
@@ -123,7 +124,7 @@ export class EditProductComponent implements OnInit, OnDestroy {
         }
 
     public ngOnInit() {
-
+        
         this.au.checkCredential();
 
         this.sub = this.route.params.subscribe(params => {
@@ -219,7 +220,7 @@ export class EditProductComponent implements OnInit, OnDestroy {
                         d.data[i].name != "storage capacity"){
                         this.prodAttr.push({id:d.data[i].id,name:d.data[i].name});
                         this.setAttrVal2(d.data[i].id);
-                        this.attr_val[d.data[i].id] = "";
+                        // this.attr_val[d.data[i].id] = "";
                     }
                     // this.prodAttr.push({id:d.data[i].id,name:d.data[i].name});
                     // this.setAttrVal2(d.data[i].id);
@@ -310,6 +311,7 @@ export class EditProductComponent implements OnInit, OnDestroy {
             }
         });
         this.clearImgCroppedContainer();
+        this.setDiscountValid();
 
     }
 
@@ -331,7 +333,7 @@ export class EditProductComponent implements OnInit, OnDestroy {
             $('#discount_valid_to').attr('disabled', false);
             $('#from_time').attr('disabled', false);
             $('#to_time').attr('disabled', false);
-        } else {
+        } else if($('#discount_type').val() == 3){
             $('#discount').removeAttr('maxlength');
             $('#discount').attr('disabled', true);
             $('#discount_valid_from').attr('disabled', true);
@@ -870,7 +872,10 @@ export class EditProductComponent implements OnInit, OnDestroy {
             if (raw_files.length < 5){
                 this.popToast('error','Add product', 'All Image is Required');
                 $(window).scrollTop($('#form1').offset().top);    
-            } else {
+            }else if (Object.keys(param.attribute).length==0) {
+                this.popToast('error','Add product', 'Attribute is Required');
+            }
+             else {
             // this.http.patchWithFile(apiDescriptor.url+'merchants/products/update',postData,files).then(result => {
                 this.http.patch(apiDescriptor.url+'merchants/products/update_json',param).subscribe(result => {
                     // console.log(result);
@@ -897,6 +902,8 @@ export class EditProductComponent implements OnInit, OnDestroy {
             } else if (raw_files.length < 5){
                 this.popToast('error','Add product', 'All Image is Required');
                 $(window).scrollTop($('#form1').offset().top);    
+            }else if (Object.keys(param.attribute).length==0) {
+                this.popToast('error','Add product', 'Attribute is Required');
             } else {
                 this.http.patch(apiDescriptor.url+'merchants/products/update_json',param).subscribe(result => {
                     // console.log(result);
@@ -934,7 +941,7 @@ export class EditProductComponent implements OnInit, OnDestroy {
 
     ngAfterViewInit(){
 
-        this.setDiscountValid();
+
         // $("#edit-product").one('click', function (event) {  
         //     event.preventDefault();
         //     //do something
@@ -980,9 +987,11 @@ export class EditProductComponent implements OnInit, OnDestroy {
 
     // Validate Discount
     setDiscountValid(){
-        var start = new Date();
+        var start = $('#discount_valid_from').datepicker('getDate');
+        var datenow = new Date();
         $('#discount_valid_from').datepicker({
-            startDate : start,
+            startDate : datenow,
+            setDate : start,
         // update "toDate" defaults whenever "fromDate" changes
         }).on('changeDate', function(){
             // set the "toDate" start to not be later than "fromDate" ends:
@@ -990,7 +999,7 @@ export class EditProductComponent implements OnInit, OnDestroy {
         }); 
         
         $('#discount_valid_to').datepicker({
-            startDate : start,
+            startDate : datenow,
         // update "fromDate" defaults whenever "toDate" changes
         }).on('changeDate', function(){
             // set the "fromDate" end to not be later than "toDate" starts:

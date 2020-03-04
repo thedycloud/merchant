@@ -103,23 +103,23 @@
                             <div class="row box-inputs">
                               <div class="col-md-9">
                                 <div class="crop-container1" style="width:70%;display:none;">
-                                  <image-cropper [imageChangedEvent]="imageChangedEvent1" [aspectRatio]="300 / 300"
+                                  <image-cropper [imageChangedEvent]="imageChangedEvent1" [aspectRatio]="600 / 600"
                                     format="png"  (imageCropped)="imageCropped1($event)"></image-cropper>
                                 </div>
                                 <div class="crop-container2" style="width:70%;display:none;">
-                                  <image-cropper [imageChangedEvent]="imageChangedEvent2" [aspectRatio]="300 / 300"
+                                  <image-cropper [imageChangedEvent]="imageChangedEvent2" [aspectRatio]="600 / 600"
                                     format="png" (imageCropped)="imageCropped2($event)"></image-cropper>
                                 </div>
                                 <div class="crop-container3" style="width:70%;display:none;">
-                                  <image-cropper [imageChangedEvent]="imageChangedEvent3" [aspectRatio]="300 / 300"
+                                  <image-cropper [imageChangedEvent]="imageChangedEvent3" [aspectRatio]="600 / 600"
                                     format="png" (imageCropped)="imageCropped3($event)"></image-cropper>
                                 </div>
                                 <div class="crop-container4" style="width:70%;display:none;">
-                                  <image-cropper [imageChangedEvent]="imageChangedEvent4" [aspectRatio]="300 / 300"
+                                  <image-cropper [imageChangedEvent]="imageChangedEvent4" [aspectRatio]="600 / 600"
                                     format="png" (imageCropped)="imageCropped4($event)"></image-cropper>
                                 </div>
                                 <div class="crop-container5" style="width:70%;display:none;">
-                                  <image-cropper [imageChangedEvent]="imageChangedEvent5" [aspectRatio]="300 / 300"
+                                  <image-cropper [imageChangedEvent]="imageChangedEvent5" [aspectRatio]="600 / 600"
                                     format="png" (imageCropped)="imageCropped5($event)"></image-cropper>
                                 </div>
                                 <hr>
@@ -518,11 +518,15 @@
                               <div class="col-md-7">
                                 <div class="row">
                                   <div class="col-md-7">
-                                    <select class="form-control" required formControlName="prod_attributes_val"
-                                      [(ngModel)]="attr_val[attr.id]" required>
+                                    <!-- <select class="form-control" required formControlName="prod_attributes_val"
+                                      [(ngModel)]="attr_val[attr.id]">
                                       <option value="" [selected]="true" disabled>Not Available</option>
                                       <option *ngFor="let attrV of attr.data" [ngValue]="attrV.id">{{attrV.name}}
                                       </option>
+                                    </select> -->
+                                    <select class="form-control" required id="attribute_{{attr.id}}" [(ngModel)]="attr_val[attr.id]" [ngModelOptions]="{standalone: true}" >
+                                      <option value=""[value]="selectUndefinedOptionValue" disabled>Select Attribute</option>
+                                      <option *ngFor="let attrV of attr.data" [value]="attrV.id">{{attrV.name}}</option>
                                     </select>
                                   </div>
                                 </div>
