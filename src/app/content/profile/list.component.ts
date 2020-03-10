@@ -135,6 +135,7 @@ export class ProfileComponent implements OnInit, OnDestroy {
                 this.profileForm.controls['phone_number'].setValue(d.data.phone);
                 this.profileForm.controls['gender'].setValue(d.data.gender);
                 this.profileForm.controls['date_of_birth'].setValue(d.data.birth_date);
+                $('#date_of_birth').datepicker('setDate', d.data.birth_date);
                 this.profileForm.controls['region'].setValue(d.data.region.id);
                 this.profileForm.controls['city'].setValue(d.data.district.id);
                 this.profileForm.controls['pickup_point'].setValue(d.data.township.id);
@@ -288,7 +289,7 @@ export class ProfileComponent implements OnInit, OnDestroy {
                 full_name: a._value.name,
                 phone: a._value.phone_number,
                 gender: a._value.gender,
-                date_of_birth: a._value.date_of_birth,
+                birth_date: a._value.date_of_birth,
                 password: a._value.password,
                 region_id: a._value.region,
                 district_id: a._value.city,
@@ -309,7 +310,7 @@ export class ProfileComponent implements OnInit, OnDestroy {
                     // console.log(result);
                     this.popToast('success', 'Update Profile', 'Your profile has been updated. ');
                     // this.router.navigateByUrl('my-profile');
-                    window.location.reload();
+                    // window.location.reload();
                     // this.get_profile();
                     this.subscription = this.au.auth().subscribe(message => {
                    //      // console.log('newAuth HeaderMain2', message);
