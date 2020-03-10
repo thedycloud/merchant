@@ -352,7 +352,10 @@ export class ProfileComponent implements OnInit, OnDestroy {
 
     public ngAfterViewInit() {
         $("#date_of_birth").datepicker( {
-              format: 'yyyy-mm-dd'
+                format: 'yyyy-mm-dd',
+                autoclose:true,
+                endDate: '-17Y',
+                maxDate: '-17Y',
         });
     }
 
