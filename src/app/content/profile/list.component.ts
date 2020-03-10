@@ -310,7 +310,7 @@ export class ProfileComponent implements OnInit, OnDestroy {
                     // console.log(result);
                     this.popToast('success', 'Update Profile', 'Your profile has been updated. ');
                     // this.router.navigateByUrl('my-profile');
-                    // window.location.reload();
+                    window.location.reload();
                     // this.get_profile();
                     this.subscription = this.au.auth().subscribe(message => {
                    //      // console.log('newAuth HeaderMain2', message);
