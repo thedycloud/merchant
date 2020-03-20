@@ -38,6 +38,7 @@ export class PaymentListComponent implements OnInit {
     public list_payment: any[];
 
     public toasterService: ToasterService;
+    totalPayment: number;
     constructor(
         private http: HttpClient, 
         private route: ActivatedRoute, 
@@ -87,7 +88,7 @@ export class PaymentListComponent implements OnInit {
     public get_payment_list(){
 
         this.applyPeriod();
-        this.http.get(apiDescriptor.url + 'merchants/payment?period=' + this.sDate + '&period2=' + this.sDate + '&limit=1000&offset=0').subscribe(result => {
+        this.http.get(apiDescriptor.url + 'merchants/payment?period=' + this.sDate + '&period2=' + this.eDate + '&limit=1000&offset=0').subscribe(result => {
             if (result.status == 200){
                 // console.log(apiDescriptor.url+'merchants/payment?period=' + this.eDate + '&period2=' this.eDate + '&limit=1000&offset=0');
                 var d = JSON.parse(result['_body'])
@@ -95,6 +96,10 @@ export class PaymentListComponent implements OnInit {
                 this.paid_hokeba = d.data.paid_hokeba;
                 this.unpaid_customer = d.data.unpaid_customer;
                 this.list_payment = d.data.lists;
+                this.totalPayment = 0;
+                for (let i = 0; i < d.data.lists.length; i++) {
+                    this.totalPayment = this.totalPayment + d.data.lists[i].amount;
+                }
                 console.log('payments', d.data);
             }
         });

@@ -1,3 +1,9 @@
+<style>
+  .image1 {
+    filter: invert(100%);
+    -webkit-filter: invert(100%);
+  }
+</style>
   <header>
     <div class="b-header-main">
       <div class="container-fluid">
@@ -5,7 +11,7 @@
           <div class="col-xs-6 col-sm-2 col-md-2 col-lg-2">
             <div class="b-logo">
               <a href="javascript:void(0)" [routerLink]="['/']" [routerLinkActive]="['active-menu']">
-                <img src="assets/img/logo.png" alt="" class="img-responsive logo">
+                <img src="assets/img/logo.png" alt="" class="img-responsive logo image1">
               </a>
             </div>
           </div>
@@ -45,9 +51,9 @@
             </div> -->
             <div class="user">
               <div class="btn-group">
-                <a href="#" class="dropdown-toggle has-login" data-toggle="dropdown" title="My Account" aria-expanded="false">
+                <a href="#" style="padding-top: 10px;" style="padding-top: 10px;" class="dropdown-toggle has-login" data-toggle="dropdown" title="My Account" aria-expanded="false">
                   <img src="assets/img/icon-user.png" alt="" class="top-icons">
-                  <span>Hi <br> {{user.merchant_full_name}}</span>
+                  <span>Hi {{user.merchant_full_name}}&nbsp;</span>
                 </a>
                 <ul class="dropdown-menu dropdown-menu-right dropdown-custcare">
                   <li>

@@ -30,6 +30,8 @@ export class FaqComponent implements OnInit, OnDestroy {
     private faq_list: any[];
     private faq_favourite: any[];
     private subscription: Subscription;
+    notif_list: any;
+    notif_count: any;
     constructor(
         private http: HttpClient,
         private route: ActivatedRoute,
@@ -42,6 +44,7 @@ export class FaqComponent implements OnInit, OnDestroy {
                     if (!message.error) {
                         this.user = message;
                         this.token = message.merchant_access_token;
+                        this.get_notification();
                     }
 
                 }
@@ -63,6 +66,7 @@ export class FaqComponent implements OnInit, OnDestroy {
         }
 
     public ngOnInit() {
+        this.au.checkCredential();
         this.searchFaqForm = new FormGroup({
           query: new FormControl('')
         });
@@ -73,6 +77,18 @@ export class FaqComponent implements OnInit, OnDestroy {
                 this.faq_favourite = d.data.faq_favourite;
                 this.faq_list = d.data.faq_list;
                 // console.log(d.data);
+            }
+        });
+    }
+
+    get_notification() {
+        this.http.get(apiDescriptor.url + 'merchants/notification?limit=200&offset=0')
+            .subscribe(result => {
+            if (result.status === 200) {
+                let d = JSON.parse(result['_body']);
+                this.notif_list = d.data;
+                this.notif_count = d.data.length;
+                // console.log('notif', d.data);
             }
         });
     }

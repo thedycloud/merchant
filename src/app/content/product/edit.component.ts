@@ -301,7 +301,7 @@ export class EditProductComponent implements OnInit, OnDestroy {
         this.getListCat1();
 
 
-        this.http.get(apiDescriptor.url+'users/cms/brand').subscribe(result => {
+        this.http.get(apiDescriptor.url+'users/cms/brand/all').subscribe(result => {
             if (result.status == 200){
                 var d = JSON.parse(result['_body'])
                 this.brands = [];

@@ -27,6 +27,8 @@ export class FaqDetailComponent implements OnInit, OnDestroy {
     private name: string;
     private content: string;
     private subscription: Subscription;
+    notif_list: any;
+    notif_count: any;
     constructor(
         private http: HttpClient,
         private route: ActivatedRoute,
@@ -39,6 +41,7 @@ export class FaqDetailComponent implements OnInit, OnDestroy {
                     if (!message.error) {
                         this.user = message;
                         this.token = message.merchant_access_token;
+                        this.get_notification();
                     }
 
                 } else {
@@ -59,6 +62,7 @@ export class FaqDetailComponent implements OnInit, OnDestroy {
         }
 
     public ngOnInit() {
+        this.au.checkCredential();
         var me = this;
 
         this.subscription = this.route.params.subscribe(params => {
@@ -92,5 +96,17 @@ export class FaqDetailComponent implements OnInit, OnDestroy {
         this.subscription.unsubscribe();
         // this.subscription.unsubscribe();
      }
+
+     get_notification() {
+        this.http.get(apiDescriptor.url + 'merchants/notification?limit=200&offset=0')
+            .subscribe(result => {
+            if (result.status === 200) {
+                let d = JSON.parse(result['_body']);
+                this.notif_list = d.data;
+                this.notif_count = d.data.length;
+                // console.log('notif', d.data);
+            }
+        });
+    }
 
 }
