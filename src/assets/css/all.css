@@ -3524,7 +3524,7 @@
  .b-header-main .for-text-left .basket,.b-header-main .for-text-left .wish,.b-header-main .for-text-left .user{padding-right:50px}
  .seller-help a{color:#fff;font-size:13px;background:rgba(255,255,255,0.4);border:1px solid #fff;border-radius:5px;display:block;height:33px;padding:0 25px;line-height:33px;position:relative;top:5px}
  .seller-help a:hover{background:#f2b502;border:1px solid #f2b502;text-decoration:none}
- .b-header-main .for-text-left .user{padding-right:15px;position:relative;top:5px}
+ .b-header-main .for-text-left .user{padding-right:15px;position:relative; /*top:5px*/}
  .seller-menu .dropdown-menu .active-menu{font-weight:400;color:#008cff;border-left:2px solid transparent}
  .dropdown-toggle.active-menu+ul{display:block}
  .seller-title-page h2{font-weight:700;font-size:24px;color:#000;margin-bottom:35px}
