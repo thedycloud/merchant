@@ -215,8 +215,8 @@ export class AddProductComponent implements OnInit, OnDestroy {
           discount: new FormControl(''),
           discount_type: new FormControl('', [Validators.required]),
           discount_date: new FormControl(''),
-          discount_valid_from: new FormControl(null, [Validators.required]),
-          discount_valid_to: new FormControl(null, [Validators.required]),
+          discount_valid_from: new FormControl(null),
+          discount_valid_to: new FormControl(null),
           from_time: new FormControl(null, [Validators.required]),
           to_time: new FormControl(null, [Validators.required]),
           diameter: new FormControl(''),
@@ -746,14 +746,16 @@ export class AddProductComponent implements OnInit, OnDestroy {
                       $('#save-duplicate').prop('disabled', false);
                   });    
             }
-        } else {
-            if ($('#discount_valid_from').val() == '' || $('#discount_valid_to').val() == '' || $('#from_time').val() == '' || $('#to_time').val() == ''){
-                $('#discount_valid_from').attr('required', true);
-                $('#discount_valid_to').attr('required', true);
-                $('#from_time').attr('required', true);
-                $('#to_time').attr('required', true);
-                this.popToast('error','Add product','Discount Date is required.');
-            } else if (Object.keys(param.attribute).length==0) {
+        } 
+        else {
+            // if ($('#discount_valid_from').val() == '' || $('#discount_valid_to').val() == '' || $('#from_time').val() == '' || $('#to_time').val() == ''){
+            //     $('#discount_valid_from').attr('required', true);
+            //     $('#discount_valid_to').attr('required', true);
+            //     $('#from_time').attr('required', true);
+            //     $('#to_time').attr('required', true);
+            //     this.popToast('error','Add product','Discount Date is required.');
+            // } else 
+            if (Object.keys(param.attribute).length==0) {
                 this.popToast('error','Add product', 'Attribute is Required');
             } else if (raw_files.length < 5){
                 this.popToast('error','Add product', 'All Image is Required');

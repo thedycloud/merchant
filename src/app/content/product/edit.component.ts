@@ -892,14 +892,16 @@ export class EditProductComponent implements OnInit, OnDestroy {
                     this.popToast('error','Edit product','An error occured. ' + d.message);
                 });
             }
-        } else {
-            if ($('#discount_valid_from').val() == '' || $('#discount_valid_to').val() == '' || $('#from_time').val() == '' || $('#to_time').val() == ''){
-                $('#discount_valid_from').attr('required', true);
-                $('#discount_valid_to').attr('required', true);
-                $('#from_time').attr('required', true);
-                $('#to_time').attr('required', true);
-                this.popToast('error','Add product','Discount Date is required.');
-            } else if (raw_files.length < 5){
+        } 
+        else {
+            // if ($('#discount_valid_from').val() == '' || $('#discount_valid_to').val() == '' || $('#from_time').val() == '' || $('#to_time').val() == ''){
+            //     $('#discount_valid_from').attr('required', true);
+            //     $('#discount_valid_to').attr('required', true);
+            //     $('#from_time').attr('required', true);
+            //     $('#to_time').attr('required', true);
+            //     this.popToast('error','Add product','Discount Date is required.');
+            // } else 
+            if (raw_files.length < 5){
                 this.popToast('error','Add product', 'All Image is Required');
                 $(window).scrollTop($('#form1').offset().top);    
             }else if (Object.keys(param.attribute).length==0) {
