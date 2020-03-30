@@ -5,7 +5,14 @@
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule . /index.html [L]
-  Header set Cache-Control "max-age=31536000 , public"
+</IfModule>
+
+<IfModule mod_expires.c>
+  # Enable expirations
+  ExpiresActive On
+  # Default directive
+  ExpiresDefault "access plus 1 month"
+
   # Images
   ExpiresByType image/jpeg "access plus 1 year"
   ExpiresByType image/gif "access plus 1 year"
