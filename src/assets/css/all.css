@@ -4162,9 +4162,9 @@
  .switch .slider.round{border-radius:34px;margin-top:8px}
  .switch .slider.round:before{border-radius:50%}
  .text-red{color:#ed1c24!important}
- .dots-ellipsis button{background:transparent;padding:0;border:0}
+ .dots-ellipsis button{background:transparent;padding:0;border:0;width: 125%;}
  .dots-ellipsis button:hover,.dots-ellipsis button:active,.dots-ellipsis button:focus,.dots-ellipsis button:visited{background:transparent}
- .dots-ellipsis button i{color:#7e7e7e;font-size:20px}
+ .dots-ellipsis button img{/* color:#7e7e7e;font-size:20px */ width: 20px;vertical-align: unset;}
  .seller-products-table,.seller-products-table>table{overflow:visible}
  .seller-products-table .dropdown-menu{left:auto;right:0;width:auto;min-width:0}
  .seller-products-table .dropdown-menu a{color:#008cff;text-transform:uppercase;font-size:11px;text-align:center;font-weight:700;letter-spacing:1px}

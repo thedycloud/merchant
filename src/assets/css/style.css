@@ -9791,6 +9791,7 @@ time{
   background: transparent;
   padding: 0;
   border: none;
+  width: 125%;
 }
 .dots-ellipsis button:hover,
 .dots-ellipsis button:active,
@@ -9798,9 +9799,11 @@ time{
 .dots-ellipsis button:visited {
   background: transparent;
 }
-.dots-ellipsis button i {
-  color: #7e7e7e;
-  font-size: 20px;
+.dots-ellipsis button img {
+  /* color: #7e7e7e;
+  font-size: 20px; */
+  width: 20px;
+  vertical-align: unset;
 }
 .seller-products-table,
 .seller-products-table > table {
