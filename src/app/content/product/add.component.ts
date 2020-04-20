@@ -371,8 +371,10 @@ export class AddProductComponent implements OnInit, OnDestroy {
             this.value = this.value.replace(/[^0-9\.]/g,'');
         });
         //Validate Discount Type
+        $('#discount_period').hide();
         $('#discount_type').change(function(e){ 
             if($('#discount_type').val() == 2){
+                $('#discount_period').show();
                 $('#discount').val('');
                 $('#discount').attr('maxlength', 2);
                 $('#discount').attr('disabled', false);
@@ -382,6 +384,7 @@ export class AddProductComponent implements OnInit, OnDestroy {
                 $('#from_time').attr('disabled', false);
                 $('#to_time').attr('disabled', false);
             } else if ($('#discount_type').val() == 1){
+                $('#discount_period').show();
                 $('#discount').val('');
                 $('#discount').attr('maxlength', 13);
                 $('#discount').attr({
@@ -393,6 +396,7 @@ export class AddProductComponent implements OnInit, OnDestroy {
                 $('#from_time').attr('disabled', false);
                 $('#to_time').attr('disabled', false);
             } else if($('#discount_type').val() == 0 || $('#discount_type').val() == ''){
+                $('#discount_period').hide();
                 $('#discount').val('');
                 $('#discount_valid_from').val('');
                 $('#discount_valid_to').val('');
@@ -424,8 +428,10 @@ export class AddProductComponent implements OnInit, OnDestroy {
             $('#discount').removeAttr('max');
             $('#discount').attr('disabled', false);
         } else {
+            $('#discount').val('');
             $('#discount').removeAttr('maxlength');
             $('#discount').attr('disabled', true);
+            this.addProductForm.controls['discount'].setValue(0);
         }
     }
     fileChangeEvent1(event: any, imgid): void {
@@ -686,10 +692,10 @@ export class AddProductComponent implements OnInit, OnDestroy {
             price: this.removeCommas(a._value.price),
             discount: (a._value.discount == "" ? 0 : a._value.discount),
             discount_type: (a._value.discount_type == "" ? 0 : a._value.discount_type),
-            from_date: a._value.discount_valid_from,
-            to_date: a._value.discount_valid_to,
-            from_time: a._value.from_time,
-            to_time: a._value.to_time,
+            from_date: (a._value.discount_type == 0 ? null : a._value.discount_valid_from),
+            to_date: (a._value.discount_type == 0 ? null : a._value.discount_valid_to),
+            from_time: (a._value.discount_type == 0 ? null : a._value.from_time),
+            to_time: (a._value.discount_type == 0 ? null : a._value.to_time),
             // stock: a._value.stock,
             warranty: a._value.warranty,
             warranty_period: parseInt(a._value.warranty_period),
