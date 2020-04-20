@@ -146,7 +146,6 @@ export class EditProductComponent implements OnInit, OnDestroy {
                 this.product.brand = dt.brand.id;
                 this.product.currency = dt.currency;
                 this.product.price = this.addCommas(dt.price);
-                this.product.discount = dt.discount;
                 this.product.discount_type = dt.discount_type;
                 // this.product.discount_valid_to = (arrayTo[1]+'/'+arrayTo[0]+'/'+arrayTo[2]);
                 // this.product.discount_valid_from = (arrayFrom[1]+'/'+arrayFrom[0]+'/'+arrayFrom[2]);
@@ -163,15 +162,22 @@ export class EditProductComponent implements OnInit, OnDestroy {
                     console.log(dateFrom);
                 }
                 if(this.product.discount_type == 0){
+                    $('#discount-period').hide();
+                    $('#discount').val('');
+                    $('#discount').removeAttr('maxlength');
+                    $('#discount').attr('disabled', true);
                     $('#discount_valid_from').attr('disabled', true);
                     $('#discount_valid_to').attr('disabled', true);
                     $('#from_time').attr('disabled', true);
                     $('#to_time').attr('disabled', true);
+                    this.product.discount = 0;
                 } else {
+                    $('#discount-period').show();
                     $('#discount_valid_from').attr('disabled', false);
                     $('#discount_valid_to').attr('disabled', false);
                     $('#from_time').attr('disabled', false);
                     $('#to_time').attr('disabled', false);
+                    this.product.discount = dt.discount;
                 }
                 this.product.weight_type = 'gram';
                 this.product.weight = dt.product_details[0].weight;
@@ -316,7 +322,9 @@ export class EditProductComponent implements OnInit, OnDestroy {
     }
 
     checkDiscount(){
+        $('#discount-period').hide();
         if($('#discount_type').val() == 1){
+            $('#discount-period').show();
             if($('#discount').val() > parseInt(($('#price').val()).replace(/\,/g,""))){
                 $('#discount').val(parseInt(($('#price').val()).replace(/\,/g,"")));
             }
@@ -325,6 +333,7 @@ export class EditProductComponent implements OnInit, OnDestroy {
             $('#from_time').attr('disabled', false);
             $('#to_time').attr('disabled', false);
         } else if($('#discount_type').val() == 2){
+            $('#discount-period').show();
             $('#discount').attr('maxlength', 2);
             $('#discount').val($('#discount').val().slice(0, 2));
             $('#discount').removeAttr('max');
@@ -333,13 +342,16 @@ export class EditProductComponent implements OnInit, OnDestroy {
             $('#discount_valid_to').attr('disabled', false);
             $('#from_time').attr('disabled', false);
             $('#to_time').attr('disabled', false);
-        } else if($('#discount_type').val() == 3){
+        } else {
+            $('#discount-period').hide();
+            $('#discount').val('');
             $('#discount').removeAttr('maxlength');
             $('#discount').attr('disabled', true);
             $('#discount_valid_from').attr('disabled', true);
             $('#discount_valid_to').attr('disabled', true);
             $('#from_time').attr('disabled', true);
             $('#to_time').attr('disabled', true);
+            this.product.discount = 0;
         }
     }
 
@@ -838,10 +850,10 @@ export class EditProductComponent implements OnInit, OnDestroy {
             price: this.removeCommas(a._value.price),
             discount: (a._value.discount == "" ? 0 : a._value.discount),
             discount_type: (a._value.discount_type == "" ? 0 : a._value.discount_type),
-            from_date: a._value.discount_valid_from,
-            to_date: a._value.discount_valid_to,
-            from_time: a._value.from_time,
-            to_time: a._value.to_time,
+            from_date: (a._value.discount_type == 0 ? null : a._value.discount_valid_from),
+            to_date: (a._value.discount_type == 0 ? null : a._value.discount_valid_to),
+            from_time: (a._value.discount_type == 0 ? null : a._value.from_time),
+            to_time: (a._value.discount_type == 0 ? null : a._value.to_time),
             // stock: a._value.stock,
             warranty: a._value.warranty,
             warranty_period: parseInt(a._value.warranty_period),
