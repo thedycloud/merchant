@@ -7,5 +7,6 @@ export let apiDescriptor = {
     // url: 'http://cms-hokeba-dev.stagingapps.net/'
     // url: 'http://localhost:9000/'
     // url: 'https://whizliz-api.stagingapps.net/'
-    url: 'https://whiz-api.stagingapps.net/'
+    url: 'https://whiz-api.stagingapps.net/',
+    urlFE: 'https://whiz.stagingapps.net/'
 };
