@@ -10,6 +10,9 @@ import { Angular2Csv } from 'angular2-csv/Angular2-csv';
 import { Overlay } from 'angular2-modal';
 import { Modal } from 'angular2-modal/plugins/bootstrap';
 
+// New Component Import jsPDF
+import jsPDF from 'jspdf';
+
 declare var require: (any);
 declare var $: any;
 
@@ -330,6 +333,292 @@ export class OrderListComponent implements OnInit, OnDestroy {
                     // var d = JSON.parse(result['_body']);
                 }
             });
+    }
+
+    // plugin jsPDF for convert HTML to PDF Invoices
+    downloadPdf(a) {
+        this.http.get(apiDescriptor.url + 'merchants/order/detail/' + a).subscribe(result => {
+            if (result.status === 200) {
+                var d = JSON.parse(result['_body']);
+                d = d.data;
+                // console.log(d);
+                
+                var doc = new jsPDF();
+                
+                // create title INVOICE
+                doc.setFontSize(25);
+                doc.setTextColor(250, 88, 89);
+                doc.setFontType('bold');
+                doc.text('INVOICE', 145, 25);
+
+                // create line width
+                doc.setDrawColor(0, 0, 0);
+                doc.setLineWidth(0.8);
+                doc.line(22, 35, 181, 35);
+
+                // set name buyer
+                doc.setFontSize(12)
+                doc.setTextColor(0, 0, 0);
+                doc.setFontType('normal')
+                doc.text('Name: ', 22, 43);
+                doc.setFontType('bold');
+                doc.setFontSize(16);
+                doc.text(d.buyer_name, 22, 50);
+
+                // set phone number buyer
+                doc.setFontSize(12);
+                doc.setFontType('normal');
+                doc.text('Phone:', 22, 59);
+                doc.text('+62' + (d.shipping_address.phone), 22, 65);
+
+                // set ship to
+                doc.setFontSize(12);
+                doc.setFontType('normal');
+                doc.text('Ship To:', 166, 43);
+                doc.setFontSize(16);
+                doc.setFontType('bold');
+                doc.text((d.shipping_address.name), 181, 50, 'right');
+                doc.setFontSize(12);
+                doc.setFontType('normal');
+                doc.text((d.shipping_address.address), 181, 57, 'right');
+                doc.text((d.shipping_address.city), 181, 62, 'right');
+                doc.text((d.shipping_address.districts), 181, 67, 'right');
+                doc.text((d.shipping_address.postal_code), 181, 72, 'right');
+
+                // create line to seperate
+                doc.setDrawColor(0, 0, 0);
+                doc.setLineWidth(0.4);
+                doc.line(22, 81, 181, 81);
+
+                // set invoice number  |  set order number  |   Order Date   | Ship Date
+                doc.setFontType('bold');
+                doc.setFontSize(11);
+                doc.text('Invoice Number', 22, 89);
+                doc.setFontType('normal');
+                doc.setFontSize(12);
+                doc.text((d.order_number), 22, 94);
+                // set order number
+                doc.setFontType('bold');
+                doc.setFontSize(11);
+                doc.text('Order Number', 70, 89);
+                doc.setFontSize(12);
+                doc.setFontType('normal');
+                doc.text('# ' + a, 70, 94);
+                // set order date
+                doc.setFontType('bold');
+                doc.setFontSize(11);
+                doc.text('Order Date', 112, 89);
+                doc.setFontType('normal');
+                doc.text((d.sdate), 112, 94);
+                // set ship date
+                doc.setFontType('bold');
+                doc.setFontSize(11);
+                doc.text('Ship Date', 181, 89, 'right');
+                doc.setFontType('normal');
+                doc.text((d.sdate), 181, 94, 'right');
+
+                // create line to seperate
+                doc.setDrawColor(0, 0, 0);
+                doc.setLineWidth(0.4);
+                doc.line(22, 97, 181, 97);
+
+                // totaling ammount discount to final amount
+                for (var x = 0; x < d.items.length; x++) {
+                    var item = d.items[x];
+                    var tot_disc = item.discount_amount * x;
+                }
+
+                // set TOTAL PAYMENT
+                doc.setFontType('normal');
+                doc.text('TOTAL PAYMENT', 180, 107, 'right');
+                doc.setFontType('bold');
+                doc.setFontSize(23);
+                doc.text((d.total_price + d.shipping - tot_disc - d.voucher).toLocaleString('in'), 181, 116, 'right');
+
+                // set description product
+                doc.setFontType('bold');
+                doc.setFontSize(10);
+                doc.text('Description', 22, 127);
+                doc.text('Price', 90, 127);
+                doc.text('Disc.', 120, 127);
+                doc.text('Qty.', 138, 127);
+                doc.text('Total', 181, 127, 'right');
+
+                // line for description
+                doc.setDrawColor(250, 88, 89);
+                doc.setLineWidth(0.8);
+                doc.line(22, 130, 181, 130);
+
+                // product detail name
+                doc.setFontSize(10);
+                doc.setFontType('normal');
+
+                // get data detail product by looping
+                for (var i = 0; i < d.items.length; i++) {
+                    var item = d.items[i];
+                    doc.text((item.name) + '\n', 22, 135 + 5*i);
+                    doc.text('Rp' + (item.price.toLocaleString('in')) + '\n', 90, 135 + 5*i);
+                    doc.text('Rp' + (item.price.toLocaleString('in')) + '\n', 181, 135 + 5*i, 'right');
+                    doc.text((item.discount_amount) + '\n', 120, 135 + 5*i);
+                    doc.text(item.quantity + '\n', 138, 135 + 5*i);
+                }
+
+                doc.setDrawColor(250, 88, 89);
+                doc.setLineWidth(0.8);
+                doc.line(22, 135 + 5*i, 181, 135 + 5*i);
+
+                // subtotal = Total
+                doc.setFontSize(10);
+                doc.setFontType('bold');
+                doc.text('Subtotal Product Price', 143, 140 + 5*i, 'right');
+                doc.setFontType('normal');
+                doc.text('Rp ' + (d.total_price.toLocaleString('in')), 181, 140 + 5*i, 'right');
+
+                // set bottom-line subtotal
+                doc.setDrawColor(250, 88, 89);
+                doc.setLineWidth(0.8);
+                doc.line(22, (143 + 5*i), 181, (143 + 5*i));
+
+                // discount
+                doc.setFontSize(10);
+                doc.setFontType('bold');
+                doc.text('Discount', 143, (148 + 5*i), 'right');
+                doc.setFontType('normal');
+                doc.text('- Rp' + (tot_disc).toLocaleString('in'), 181, (148 + 5*i), 'right');
+
+                // set bottom-line discount
+                doc.setDrawColor(250, 88, 89);
+                doc.setLineWidth(0.8);
+                doc.line(22, (152 + 5*i), 181, (152 + 5*i));
+
+                // set Shipping
+                doc.setFontSize(10);
+                doc.setFontType('bold');
+                doc.text('Shipping', 143, (157 + 5*i), 'right');
+                doc.setFontType('normal');
+                doc.text(d.shipping.toLocaleString('in'), 181, (157 + 5*i), 'right');
+
+                // set bottom-line Shipping
+                doc.setDrawColor(250, 88, 89);
+                doc.setLineWidth(0.8);
+                doc.line(22, (161 + 5*i), 181, (161 + 5*i));
+
+                // set Total Due
+                doc.setFontSize(10);
+                doc.setFontType('bold');
+                doc.text('Total Due', 143, (166 + 5*i), 'right');
+                doc.setFontType('normal');
+                doc.text('Rp ' + (d.total_price + d.shipping - tot_disc - d.voucher).toLocaleString('in'), 181, (166 + 5*i), 'right');
+
+                // set bottom-line Total Due
+                doc.setDrawColor(250, 88, 89);
+                doc.setLineWidth(0.8);
+                doc.line(22, (170 + 5*i), 181, (170 + 5*i));
+
+                // footer text
+                doc.setFontSize(9);
+                doc.setFontType('normal');
+                doc.text('Pelunasan Via Bank Transfer ke nomor rekening BCA 777 163 5222 a/n Lino Walden Teknologi' 
+                + '\n' + 'Pelunasan Via Bank Transfer ke nomor rekening Mandiri 132 001 819 6882 a/n Lino Walden Teknologi', 
+                22, (183 + 5*i));
+
+                // set lineFOOTER-upper
+                doc.setDrawColor(250, 88, 89);
+                doc.setLineWidth(0.8);
+                doc.line(22, 270, 181, 270);
+                
+                // FOOTER LAST
+                doc.setFontSize(13)
+                doc.setFontType('bold');
+                doc.setTextColor(250, 88, 89);
+                doc.text('THANK YOU', 22, 278, 'left');
+                doc.text('WWW.WHIZLIZ.COM', 100, 278, 'center');
+                doc.text('+62 818-211863', 181, 278, 'right');
+
+                // set lineFOOTER-bottom
+                doc.setDrawColor(250, 88, 89);
+                doc.setLineWidth(0.8);
+                doc.line(22, 282, 181, 282);
+
+                doc.save('invoice-merchant-#' + a);
+                console.log('Downloading Invoice...')
+            }
+        });
+    }
+
+    packingSlip(a) {
+        this.http.get(apiDescriptor.url + 'merchants/order/detail/' + a).subscribe(result => {
+            if (result.status === 200) {
+                var d = JSON.parse(result['_body']);
+                d = d.data;
+                console.log(d);
+
+                var doc = new jsPDF()
+
+                doc.setFontType('bold');
+                doc.setFontSize(22);
+                doc.setTextColor(250, 88, 89);
+                doc.text('PACKING SLIP', 22, 25);
+
+                doc.setFontSize(12);
+                doc.setTextColor(0, 0, 0);
+                doc.setFontStyle('bold');
+                doc.text(d.shipping_address.name, 22, 35);
+
+                // menu-left
+                doc.setFontSize(12);
+                doc.setFontStyle('normal');
+                doc.text(d.shipping_address.address, 22, 41);
+                doc.text(d.shipping_address.city, 22, 47);
+                doc.text(d.shipping_address.districts, 22, 53);
+                doc.text(d.shipping_address.postal_code, 22, 59);
+                doc.text('+62 ' + (d.shipping_address.phone), 22, 66);
+                doc.text(d.courier_name, 22, 71);
+
+                // menu-right
+                doc.text('Order Number :', 154, 35, 'right');
+                doc.setFontStyle('bold');
+                doc.text('# ' + (a), 181, 35, 'right');
+
+                doc.setFontStyle('normal');
+                doc.text('Order Date :' , 154, 41, 'right');
+                doc.text(d.sdate, 181, 41, 'right');
+                
+                doc.text('Shipping :', 154, 47, 'right');
+                doc.text('Rp ' + (d.shipping.toLocaleString('in')), 181, 47, 'right');
+
+                // menu-bottom
+                doc.setFontStyle('bold');
+                doc.setDrawColor(250, 88, 89);
+                doc.setLineWidth(12);
+                doc.line(22, 120, 181, 120);
+
+                doc.setTextColor(255, 255, 255);
+                doc.setFontSize(15);
+                doc.text('Product', 24, 122);
+
+                doc.setTextColor(255, 255, 255);
+                doc.setFontSize(15);
+                doc.text('Quantity', 170, 122, 'right');
+
+                // detail product
+                doc.setTextColor(0, 0, 0);
+                doc.setFontSize(12);
+                doc.setFontType('normal');
+                for (var p = 0; p < d.items.length; p++) {
+                    var item = d.items[p];
+                    doc.text((item.name), 24, 133 + 10*p);
+                    doc.text('' + (item.quantity), 160, 133 + 10*p, 'right');
+                } for (var p = 0; p < d.items.length; p++) {
+                    var item = d.items[p];
+                    doc.setFontSize(9);
+                    doc.text((d.order_number), 24, 137 + 10*p);
+                }
+
+                doc.save('packing-slip#-' + a);
+                console.log('Downloading Packing Slip');
+            }
+        });
     }
 
     showDetail(a) {
