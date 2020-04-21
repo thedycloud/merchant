@@ -6,6 +6,7 @@ import { AuthService } from '../../../services/auth';
 import { Subscription } from 'rxjs/Subscription';
 import { FormControl, FormGroup,FormBuilder, Validators } from '@angular/forms';
 import { ToasterContainerComponent, ToasterService } from 'angular2-toaster';
+import { passwordPattern, namePattern, accountNumberPattern, phonePattern } from '../../helpers/regex';
 
 declare var require: (any);
 declare var $: any;
@@ -84,22 +85,22 @@ export class ProfileComponent implements OnInit, OnDestroy {
 
         this.profileForm = new FormGroup( {
           email: new FormControl('', [Validators.required]),
-          postal_code: new FormControl('', [Validators.required]),
+          postal_code: new FormControl('', [Validators.required, Validators.maxLength(6), Validators.minLength(6)]),
           address: new FormControl('', [Validators.required]),
           url: new FormControl('', [Validators.required]),
           name: new FormControl('', [Validators.required]),
-          full_name: new FormControl('', [Validators.required]),
+          full_name: new FormControl('', [Validators.required, Validators.pattern(namePattern)]),
           gender: new FormControl('', [Validators.required]),
-          phone_number: new FormControl('', [Validators.required]),
+          phone_number: new FormControl('', [Validators.required, Validators.pattern(phonePattern)]),
           date_of_birth: new FormControl('', []),
           photo: new FormControl('', []),
           pickup_point: new FormControl('',[Validators.required]),
           region: new FormControl('',[Validators.required]),
           city: new FormControl('',[Validators.required]),
-          courier_id: new FormControl([],[]),
-          password: new FormControl('',[]),
-          account_number: new FormControl('', [Validators.required]),
-          account_alias: new FormControl('', [Validators.required])
+          courier_id: new FormControl([],[Validators.required]),
+          password: new FormControl('',[Validators.pattern(passwordPattern)]),
+          account_number: new FormControl('', [Validators.required, Validators.maxLength(10), Validators.minLength(10), Validators.pattern(accountNumberPattern)]),
+          account_alias: new FormControl('', [Validators.required, Validators.pattern(namePattern)])
         });
 
         this.get_profile();

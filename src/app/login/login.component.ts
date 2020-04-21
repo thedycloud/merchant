@@ -8,6 +8,7 @@ import { Router } from '@angular/router';
 declare var require:(any);
 import { AuthService } from '../../services/auth';
 import { Subscription } from 'rxjs/Subscription';
+
 @Component({
     // moduleId: module.id,
     selector: '[login]',
@@ -25,8 +26,10 @@ export class LoginComponent implements OnInit,OnDestroy {
     loginForm: FormGroup;
     errMsg:string = '';
     subscription: Subscription;
+    urlFE: String;
 
     constructor(private _translate: TranslateService, private http: HttpClient,private router: Router,private au: AuthService) {
+        this.urlFE = apiDescriptor.urlFE;
         this.subscription = this.au.auth().subscribe(message => {
             console.log('newAuth LoginComponent',message);
             if (message){

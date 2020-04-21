@@ -105,7 +105,7 @@ export class LeftContentComponent implements OnInit, OnDestroy {
             if (result.status === 200) {
                 var d = JSON.parse(result['_body'])
                 // console.log('profile',d.data);
-                this.logo = d.data.logo;
+                this.logo = "assets/img/shop_icon.png";
             }
         });
     }

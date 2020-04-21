@@ -457,8 +457,15 @@ export class ManageProductComponent implements OnInit, OnDestroy {
                             this.http.setToken(this.token);
                             this.http.del(apiDescriptor.url+'merchants/products/delete/'+id).subscribe(result => {
                                 if (result.status == 200){
+                                    this.popToast("success", "Delete Product", "Product Successfully Deleted")
                                     this.refreshList();
+                                } else {
+                                    var d = JSON.parse(result['_body']);
+                                    this.popToast("error", "Delete Product", d.message)
                                 }
+                            }, error => {
+                                var d = JSON.parse(error['_body']);
+                                this.popToast("error", "Delete Product", d.message)
                             });
                         },
                         () => {

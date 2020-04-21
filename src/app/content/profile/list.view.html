@@ -3,6 +3,9 @@
     margin-bottom: 20px;
     margin-left: 10px;
   }
+  .text-red {
+    color: red;
+  }
 </style>
 
                   <div class="tabs-on-profile order-tabs clearfix">
@@ -34,17 +37,40 @@
                           </div>
                           <div class="row box-inputs">
                             <div class="col-md-2"><label>Password</label></div>
-                            <div class="col-md-7"><input type="password" formControlName="password" placeholder="Leave blank to keep the current password" class="form-control"></div>
+                            <div class="col-md-7">
+                              <input type="password" formControlName="password" placeholder="Leave blank to keep the current password" class="form-control">
+                              <span class="text-red" *ngIf="profileForm.controls['password'].invalid && profileForm.controls['password'].touched">
+                                <p *ngIf="profileForm.controls['password'].errors.pattern">Password not valid (atleast
+                                  contains 1
+                                  letter, 1 number, and 1 special character)</p>
+                                <p *ngIf="profileForm.controls['password'].hasError('minlength')">Password too short atleast contains 6 or more character</p>
+                              </span>
+                            </div>
                           </div>
                           
                           <div class="row box-inputs">
                             <div class="col-md-2"><label>Bank Account Number *</label></div>
-                            <div class="col-md-7"><input type="text" formControlName="account_number" placeholder="Bank Account Number" class="form-control" required></div>
+                            <div class="col-md-7">
+                              <input type="text" formControlName="account_number" placeholder="Bank Account Number" class="form-control" required>
+                              <span class="text-red" *ngIf="profileForm.controls['account_number'].invalid && profileForm.controls['account_number'].touched">
+                                <p *ngIf="profileForm.controls['account_number'].errors.required">Account Number cannot be
+                                  empty</p>
+                                <p *ngIf="profileForm.controls['account_number'].errors.pattern && profileForm.controls['account_number'].hasError('minlength') && profileForm.controls['account_number'].hasError('maxlength')">Account Number not valid & must be 10 character long</p>
+                                <!-- <p *ngIf="profileForm.controls['account_number'].hasError('minlength') && profileForm.controls['account_number'].hasError('maxlength')">Account Number must be 10 character long</p> -->
+                              </span>
+                            </div>
                           </div>
 
                           <div class="row box-inputs">
                             <div class="col-md-2"><label>Bank Account Alias *</label></div>
-                            <div class="col-md-7"><input type="text" formControlName="account_alias" placeholder="Bank Account Alias" class="form-control"></div>
+                            <div class="col-md-7">
+                              <input type="text" formControlName="account_alias" placeholder="Bank Account Alias" class="form-control">
+                              <span class="text-red" *ngIf="profileForm.controls['account_alias'].invalid && profileForm.controls['account_alias'].touched">
+                                <p *ngIf="profileForm.controls['account_alias'].errors.required">Account Alias cannot be
+                                  empty</p>
+                                <p *ngIf="profileForm.controls['account_alias'].errors.pattern">Account Alias not valid</p>
+                              </span>
+                            </div>
                           </div>
 
                         <table class="table">
@@ -60,7 +86,13 @@
                           </div>
                           <div class="row box-inputs">
                             <div class="col-md-2"><label>Full Name *</label></div>
-                            <div class="col-md-7"><input type="text" formControlName="full_name" placeholder="Full Name" class="form-control"></div>
+                            <div class="col-md-7">
+                              <input type="text" formControlName="full_name" placeholder="Full Name" class="form-control">
+                              <span class="text-red" *ngIf="profileForm.controls['full_name'].invalid && profileForm.controls['full_name'].touched">
+                                <p *ngIf="profileForm.controls['full_name'].errors.required">Name cannot be empty</p>
+                                <p *ngIf="profileForm.controls['full_name'].errors.pattern">Are you sure that is your name?</p>
+                              </span>
+                            </div>
                           </div>
                           <div class="row box-inputs">
                             <div class="col-md-2"><label>Merchant URL *</label></div>
@@ -68,7 +100,19 @@
                           </div>
                           <div class="row box-inputs">
                             <div class="col-md-2"><label>Phone *</label></div>
-                            <div class="col-md-7"><input type="text" onkeypress='return event.charCode >= 48 && event.charCode <= 57 || event.charCode == 43' maxlength="16" minlength="10" formControlName="phone_number" placeholder="Phone Number" class="form-control" required></div>
+                            <div class="col-md-7">
+                              <input type="text" onkeypress='return event.charCode >= 48 && event.charCode <= 57 || event.charCode == 43' maxlength="16" minlength="10" formControlName="phone_number" placeholder="Phone Number" class="form-control" required>
+                              <span class="text-red" *ngIf="profileForm.controls['phone_number'].invalid && profileForm.controls['phone_number'].touched">
+                                <p *ngIf="profileForm.controls['phone_number'].errors.required">Phone Number cannot be
+                                  empty</p>profileForm
+                                <p *ngIf="profileForm.controls['phone_number'].errors.pattern">Phone number not valid (E.g:
+                                  +628xxxxxxxxxx)</p>
+                                <p *ngIf="profileForm.controls['phone_number'].hasError('minlength')">Phone number too
+                                  short atleast contains 12 character</p>
+                                <p *ngIf="profileForm.controls['phone_number'].hasError('maxlength')">Phone number too
+                                  long must shorter than 15 character</p>
+                              </span>
+                            </div>
                           </div>
                           <div class="row box-inputs">
                             <div class="col-md-2"><label>Gender</label></div>
@@ -91,7 +135,7 @@
                               </div>
                             </div>
                           </div>
-                          <div class="row box-inputs">
+                          <!-- <div class="row box-inputs">
                             <div class="col-md-2"><label>Profile Picture</label></div>
                             <div class="col-md-7">
                               <div class="crop-container1" style="width:70%;display:none;" >
@@ -104,13 +148,12 @@
                                 ></image-cropper>
                               </div>
                               <form id="form1" runat="server" class="form-product-img">
-                                <!-- <input type='file' id="imgInp-1" class="file-img" (change)="ru($event,'url1')" /> -->
                                 <input type='file' id="imgInp-1" class="file-img" (change)="fileChangeEvent1($event,'proimg-1')" />
                                 <img id="proimg-1" [src]="url1" alt="your image" width="150" height="150" />
                                 <img id="img-cropped1" [src]="croppedImage1" />
                               </form>
                             </div>
-                          </div>
+                          </div> -->
 
                         <table class="table">
                           <thead>
