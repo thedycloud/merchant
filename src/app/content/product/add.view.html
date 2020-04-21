@@ -233,7 +233,7 @@
                                     <input type="number" (keyup)="checkDiscount()" min="1" max="???" formControlName="discount" id="discount" class="form-control" placeholder="0">
                                   </div>
                                   <div class="col-md-9">
-                                    <select class="form-control" formControlName="discount_type" id="discount_type">
+                                    <select class="form-control" (change)="checkDiscount()" formControlName="discount_type" id="discount_type">
                                       <option value="0">No Discount</option>
                                       <option value="1">Nominal</option>
                                       <option value="2">Percentage</option>
@@ -242,7 +242,7 @@
                                 </div>
                               </div>
                             </div>
-                            <div class="row box-inputs">
+                            <div class="row box-inputs" id="discount_period">
 
                               <div class="col-md-2"><label>Discount Period</label></div>
                               <div class="col-md-7">
