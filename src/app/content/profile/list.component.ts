@@ -85,7 +85,7 @@ export class ProfileComponent implements OnInit, OnDestroy {
 
         this.profileForm = new FormGroup( {
           email: new FormControl('', [Validators.required]),
-          postal_code: new FormControl('', [Validators.required, Validators.maxLength(6), Validators.minLength(6)]),
+          postal_code: new FormControl('', [Validators.required, Validators.maxLength(5), Validators.minLength(5)]),
           address: new FormControl('', [Validators.required]),
           url: new FormControl('', [Validators.required]),
           name: new FormControl('', [Validators.required]),
@@ -97,7 +97,7 @@ export class ProfileComponent implements OnInit, OnDestroy {
           pickup_point: new FormControl('',[Validators.required]),
           region: new FormControl('',[Validators.required]),
           city: new FormControl('',[Validators.required]),
-          courier_id: new FormControl([],[Validators.required]),
+          courier_id: new FormControl([],[]),
           password: new FormControl('',[Validators.pattern(passwordPattern)]),
           account_number: new FormControl('', [Validators.required, Validators.maxLength(10), Validators.minLength(10), Validators.pattern(accountNumberPattern)]),
           account_alias: new FormControl('', [Validators.required, Validators.pattern(namePattern)])
@@ -179,12 +179,12 @@ export class ProfileComponent implements OnInit, OnDestroy {
     }
 
     public assignCourierIds(){
-        // console.log('coriers',this.couriers);
-        // console.log('corIds1',this.courier_ids);
+        console.log('corIds1',this.courier_ids);
         for (let c of this.couriers) {
+            console.log('coriers',this.couriers);
             this.courier_ids[c.id] = c.id;
         };
-        // console.log('corIds2',this.courier_ids);
+        console.log('corIds2',this.courier_ids);
     }
 
     public getListCity(township_id) {
@@ -260,10 +260,10 @@ export class ProfileComponent implements OnInit, OnDestroy {
 
     public update_profile(a) {
         console.log('a',a);
+        console.log('shippings',this.courier_ids);
         if (a.valid){
             var objAttr = this.courier_ids;
             var par_ids = [];
-            // console.log('shippings',objAttr);
     
             for (var key in objAttr) {
               if (objAttr.hasOwnProperty(key)) {
