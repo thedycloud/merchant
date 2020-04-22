@@ -677,11 +677,11 @@ export class OrderListComponent implements OnInit, OnDestroy {
                             '<div class="col-md-7">' + d.status + '</div>' +
                         '</div>' +
                         '<div class="row">' +
-                            '<div class="col-md-5">Sub Total</div>' +
+                            '<div class="col-md-5">Total Amount</div>' +
                             '<div class="col-md-7">' + 'Rp.' + ' ' + d.sub_total.toLocaleString('in') + '</div>' +
                         '</div>' +
                         '<div class="row">' +
-                            '<div class="col-md-5">Sub Total After Discount</div>' +
+                            '<div class="col-md-5">Total Amount After Discount</div>' +
                             '<div class="col-md-7">' + 'Rp.' + ' ' + d.sub_total_with_discount.toLocaleString('in') + '</div>' +
                         '</div>' +
                         '<div class="row">' +
