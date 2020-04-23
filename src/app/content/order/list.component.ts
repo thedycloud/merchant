@@ -385,9 +385,9 @@ export class OrderListComponent implements OnInit, OnDestroy {
                 for (var a = 0; a < d.items.length; a++) {
                     var item = d.items[a];
                     var this_address = (d.shipping_address.address + '\n' + d.shipping_address.city + ', ' + d.shipping_address.districts + ', ' + d.shipping_address.postal_code);
-                    var lines = doc.splitTextToSize(this_address, 150, 10 + '\n');
+                    var lines = doc.splitTextToSize(this_address, 85, 10 + '\n');
                     doc.text(180, 56, lines, 'right');
-                }
+                } 
                 
                 // create line to seperate
                 doc.setDrawColor(0, 0, 0);
@@ -420,9 +420,10 @@ export class OrderListComponent implements OnInit, OnDestroy {
                 doc.line(22, 97, 181, 97);
 
                 // totaling ammount discount to final amount
+                var tot_disc = 0;
                 for (var x = 0; x < d.items.length; x++) {
                     var item = d.items[x];
-                    var tot_disc = item.discount_amount * x;
+                    tot_disc += item.discount_amount;
                 }
 
                 // set TOTAL PAYMENT
@@ -430,7 +431,7 @@ export class OrderListComponent implements OnInit, OnDestroy {
                 doc.text('TOTAL PAYMENT', 180, 107, 'right');
                 doc.setFontType('bold');
                 doc.setFontSize(23);
-                doc.text((d.total_price + d.shipping - tot_disc - d.voucher).toLocaleString('in'), 181, 116, 'right');
+                doc.text('Rp' + (d.total_price + d.shipping - tot_disc - d.voucher).toLocaleString('in'), 181, 116, 'right');
 
                 // set description product
                 doc.setFontType('bold');
@@ -438,7 +439,7 @@ export class OrderListComponent implements OnInit, OnDestroy {
                 doc.text('Description', 22, 127);
                 doc.text('Price', 90, 127);
                 doc.text('Disc.', 120, 127);
-                doc.text('Qty.', 138, 127);
+                doc.text('Qty.', 145, 127);
                 doc.text('Total', 181, 127, 'right');
 
                 // line for description
@@ -456,9 +457,17 @@ export class OrderListComponent implements OnInit, OnDestroy {
                     doc.text((item.name) + '\n', 22, 135 + 5*i);
                     doc.text('Rp' + (item.price.toLocaleString('in')) + '\n', 90, 135 + 5*i);
                     doc.text('Rp' + (item.price.toLocaleString('in')) + '\n', 181, 135 + 5*i, 'right');
-                    doc.text((item.discount_amount) + '\n', 120, 135 + 5*i);
-                    doc.text(item.quantity + '\n', 138, 135 + 5*i);
+                    doc.text('- Rp' + (item.discount_amount.toLocaleString('in')) + '\n', 120, 135 + 5*i);
+                    doc.text(item.quantity + '\n', 145, 135 + 5*i);
                 }
+
+                // find discount amount :')
+                // var total_discount = 0;
+                // for (var y = 0; y < d.items.length; y++) {
+                //     var item = d.items[y];
+                //     total_discount += y;
+                //     doc.text('- Rp' + (item.discount_amount += y), 10, 10 + i*5);
+                // 
 
                 doc.setDrawColor(250, 88, 89);
                 doc.setLineWidth(0.8);
@@ -503,9 +512,9 @@ export class OrderListComponent implements OnInit, OnDestroy {
                 // set Total Due
                 doc.setFontSize(10);
                 doc.setFontType('bold');
-                doc.text('Total Due', 143, (166 + 5*i), 'right');
+                doc.text('Total Due**', 143, (166 + 5*i), 'right');
                 doc.setFontType('normal');
-                doc.text('Rp ' + (d.total_price + d.shipping - tot_disc - d.voucher).toLocaleString('in'), 181, (166 + 5*i), 'right');
+                doc.text('Rp' + (d.total_price + d.shipping - tot_disc - d.voucher).toLocaleString('in'), 181, (166 + 5*i), 'right');
 
                 // set bottom-line Total Due
                 doc.setDrawColor(250, 88, 89);
@@ -573,7 +582,7 @@ export class OrderListComponent implements OnInit, OnDestroy {
                     + d.shipping_address.postal_code + '\n' 
                     + '+62' + d.shipping_address.phone + '\n' 
                     + d.courier_name);
-                    var lines = doc.splitTextToSize(this_address, 120, 10 + '\n');
+                    var lines = doc.splitTextToSize(this_address, 70, 10 + '\n');
                     doc.text(22, 41, lines);
                 }
 
@@ -583,7 +592,7 @@ export class OrderListComponent implements OnInit, OnDestroy {
                 doc.text(d.sdate, 181, 35, 'right');
                 
                 doc.text('Shipping :', 154, 41, 'right');
-                doc.text('Rp ' + (d.shipping.toLocaleString('in')), 181, 41, 'right');
+                doc.text('Rp' + (d.shipping.toLocaleString('in')), 181, 41, 'right');
 
                 // menu-bottom
                 doc.setFontStyle('bold');
