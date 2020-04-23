@@ -367,40 +367,156 @@ export class EditProductComponent implements OnInit, OnDestroy {
     }
 
     fileChangeEvent1(event: any, imgid): void {
-        this.clearCropContainer();
-        $('.crop-container1').show();
-        $('#img-cropped1').show();
-        this.imageChangedEvent1 = event;
-        $('#' + imgid).hide();
+        for (let i = 0; i < event.target.files.length; i++) {
+            const fsize = event.target.files[i].size; 
+            const file = Math.round((fsize / 1024));
+
+            if(file > 300) {
+                this.popToast("warning", "Image", "File too Big, please select a file less than 300kb");
+            } else {
+                var img = new Image();
+                var imgHeight;
+                var imgWidth;
+                img.src = window.URL.createObjectURL( event.target.files[i] );
+                img.onload = (e) => {
+                    imgHeight = e['path'][0].naturalHeight;
+                    imgWidth = e['path'][0].naturalWidth;
+
+                    console.log(imgHeight, imgWidth)
+                    if((imgHeight == 600) && (imgWidth == 600)) {
+                        this.clearCropContainer();
+                        $('.crop-container1').show();
+                        $('#img-cropped1').show();
+                        this.imageChangedEvent1 = event;
+                        $('#' + imgid).hide();
+                    } else {
+                        this.popToast("warning", "Image", "File resolution too big or small, please select a file that have a resolution at 600x600");
+                    }
+                }
+            }
+        }
     }
     fileChangeEvent2(event: any, imgid): void {
-        this.clearCropContainer();
-        $('.crop-container2').show();
-        $('#img-cropped2').show();
-        this.imageChangedEvent2 = event;
-        $('#' + imgid).hide();
+        for (let i = 0; i < event.target.files.length; i++) {
+            const fsize = event.target.files[i].size; 
+            const file = Math.round((fsize / 1024));
+
+            if(file > 300) {
+                this.popToast("warning", "Image", "File too Big, please select a file less than 300kb");
+            } else {
+                var img = new Image();
+                var imgHeight;
+                var imgWidth;
+                img.src = window.URL.createObjectURL( event.target.files[i] );
+                img.onload = (e) => {
+                    imgHeight = e['path'][0].naturalHeight;
+                    imgWidth = e['path'][0].naturalWidth;
+
+                    console.log(imgHeight, imgWidth)
+                    if((imgHeight == 600) && (imgWidth == 600)) {
+                        this.clearCropContainer();
+                        $('.crop-container2').show();
+                        $('#img-cropped2').show();
+                        this.imageChangedEvent2 = event;
+                        $('#' + imgid).hide();
+                    } else {
+                        this.popToast("warning", "Image", "File resolution too big or small, please select a file that have a resolution at 600x600");
+                    }
+                }
+            }
+        }
     }
     fileChangeEvent3(event: any, imgid): void {
-        this.clearCropContainer();
-        $('.crop-container3').show();
-        $('#img-cropped3').show();
-        this.imageChangedEvent3 = event;
-        $('#' + imgid).hide();
+        for (let i = 0; i < event.target.files.length; i++) {
+            const fsize = event.target.files[i].size; 
+            const file = Math.round((fsize / 1024));
+
+            if(file > 300) {
+                this.popToast("warning", "Image", "File too Big, please select a file less than 300kb");
+            } else {
+                var img = new Image();
+                var imgHeight;
+                var imgWidth;
+                img.src = window.URL.createObjectURL( event.target.files[i] );
+                img.onload = (e) => {
+                    imgHeight = e['path'][0].naturalHeight;
+                    imgWidth = e['path'][0].naturalWidth;
+
+                    console.log(imgHeight, imgWidth)
+                    if((imgHeight == 600) && (imgWidth == 600)) {
+                        this.clearCropContainer();
+                        $('.crop-container3').show();
+                        $('#img-cropped3').show();
+                        this.imageChangedEvent3 = event;
+                        $('#' + imgid).hide();
+                    } else {
+                        this.popToast("warning", "Image", "File resolution too big or small, please select a file that have a resolution at 600x600");
+                    }
+                }
+            }
+        }
     }
     fileChangeEvent4(event: any, imgid): void {
-        this.clearCropContainer();
-        $('.crop-container4').show();
-        $('#img-cropped4').show();
-        this.imageChangedEvent4 = event;
-        $('#' + imgid).hide();
+        for (let i = 0; i < event.target.files.length; i++) {
+            const fsize = event.target.files[i].size; 
+            const file = Math.round((fsize / 1024));
+
+            if(file > 300) {
+                this.popToast("warning", "Image", "File too Big, please select a file less than 300kb");
+            } else {
+                var img = new Image();
+                var imgHeight;
+                var imgWidth;
+                img.src = window.URL.createObjectURL( event.target.files[i] );
+                img.onload = (e) => {
+                    imgHeight = e['path'][0].naturalHeight;
+                    imgWidth = e['path'][0].naturalWidth;
+
+                    console.log(imgHeight, imgWidth)
+                    if((imgHeight == 600) && (imgWidth == 600)) {
+                        this.clearCropContainer();
+                        $('.crop-container4').show();
+                        $('#img-cropped4').show();
+                        this.imageChangedEvent4 = event;
+                        $('#' + imgid).hide();
+                    } else {
+                        this.popToast("warning", "Image", "File resolution too big or small, please select a file that have a resolution at 600x600");
+                    }
+                }
+            }
+        }
     }
     fileChangeEvent5(event: any, imgid): void {
-        this.clearCropContainer();
-        $('.crop-container5').show();
-        $('#img-cropped5').show();
-        this.imageChangedEvent5 = event;
-        $('#' + imgid).hide();
+        for (let i = 0; i < event.target.files.length; i++) {
+            const fsize = event.target.files[i].size; 
+            const file = Math.round((fsize / 1024));
+
+            if(file > 300) {
+                this.popToast("warning", "Image", "File too Big, please select a file less than 300kb");
+            } else {
+                var img = new Image();
+                var imgHeight;
+                var imgWidth;
+                img.src = window.URL.createObjectURL( event.target.files[i] );
+                img.onload = (e) => {
+                    imgHeight = e['path'][0].naturalHeight;
+                    imgWidth = e['path'][0].naturalWidth;
+
+                    console.log(imgHeight, imgWidth)
+                    if((imgHeight == 600) && (imgWidth == 600)) {
+                        this.clearCropContainer();
+                        $('.crop-container5').show();
+                        $('#img-cropped5').show();
+                        this.imageChangedEvent5 = event;
+                        $('#' + imgid).hide();
+                    } else {
+                        this.popToast("warning", "Image", "File resolution too big or small, please select a file that have a resolution at 600x600");
+                    }
+                }
+            }
+        }
     }
+
     imageCropped1(image: string) {
         this.croppedImage1 = image;
     }
@@ -881,8 +997,8 @@ export class EditProductComponent implements OnInit, OnDestroy {
         console.log('param',param);
 
         if($('#discount_type').val() == 0) {
-            if (raw_files.length < 5){
-                this.popToast('error','Add product', 'All Image is Required');
+            if (raw_files.length < 2){
+                this.popToast('error','Add product', '2 image required');
                 $(window).scrollTop($('#form1').offset().top);    
             }else if (Object.keys(param.attribute).length==0) {
                 this.popToast('error','Add product', 'Attribute is Required');

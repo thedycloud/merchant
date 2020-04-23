@@ -378,13 +378,17 @@ export class OrderListComponent implements OnInit, OnDestroy {
                 doc.setFontSize(16);
                 doc.setFontType('bold');
                 doc.text((d.shipping_address.name), 181, 50, 'right');
+                
+                // address looping
                 doc.setFontSize(12);
                 doc.setFontType('normal');
-                doc.text((d.shipping_address.address), 181, 57, 'right');
-                doc.text((d.shipping_address.city), 181, 62, 'right');
-                doc.text((d.shipping_address.districts), 181, 67, 'right');
-                doc.text((d.shipping_address.postal_code), 181, 72, 'right');
-
+                for (var a = 0; a < d.items.length; a++) {
+                    var item = d.items[a];
+                    var this_address = (d.shipping_address.address + '\n' + d.shipping_address.city + ', ' + d.shipping_address.districts + ', ' + d.shipping_address.postal_code);
+                    var lines = doc.splitTextToSize(this_address, 85, 10 + '\n');
+                    doc.text(180, 56, lines, 'right');
+                } 
+                
                 // create line to seperate
                 doc.setDrawColor(0, 0, 0);
                 doc.setLineWidth(0.4);
@@ -397,19 +401,12 @@ export class OrderListComponent implements OnInit, OnDestroy {
                 doc.setFontType('normal');
                 doc.setFontSize(12);
                 doc.text((d.order_number), 22, 94);
-                // set order number
-                doc.setFontType('bold');
-                doc.setFontSize(11);
-                doc.text('Order Number', 70, 89);
-                doc.setFontSize(12);
-                doc.setFontType('normal');
-                doc.text('# ' + a, 70, 94);
                 // set order date
                 doc.setFontType('bold');
                 doc.setFontSize(11);
-                doc.text('Order Date', 112, 89);
+                doc.text('Order Date', 90, 89);
                 doc.setFontType('normal');
-                doc.text((d.sdate), 112, 94);
+                doc.text((d.sdate), 90, 94);
                 // set ship date
                 doc.setFontType('bold');
                 doc.setFontSize(11);
@@ -423,9 +420,10 @@ export class OrderListComponent implements OnInit, OnDestroy {
                 doc.line(22, 97, 181, 97);
 
                 // totaling ammount discount to final amount
+                var tot_disc = 0;
                 for (var x = 0; x < d.items.length; x++) {
                     var item = d.items[x];
-                    var tot_disc = item.discount_amount * x;
+                    tot_disc += item.discount_amount;
                 }
 
                 // set TOTAL PAYMENT
@@ -433,7 +431,7 @@ export class OrderListComponent implements OnInit, OnDestroy {
                 doc.text('TOTAL PAYMENT', 180, 107, 'right');
                 doc.setFontType('bold');
                 doc.setFontSize(23);
-                doc.text((d.total_price + d.shipping - tot_disc - d.voucher).toLocaleString('in'), 181, 116, 'right');
+                doc.text('Rp' + (d.total_price + d.shipping - tot_disc - d.voucher).toLocaleString('in'), 181, 116, 'right');
 
                 // set description product
                 doc.setFontType('bold');
@@ -441,7 +439,7 @@ export class OrderListComponent implements OnInit, OnDestroy {
                 doc.text('Description', 22, 127);
                 doc.text('Price', 90, 127);
                 doc.text('Disc.', 120, 127);
-                doc.text('Qty.', 138, 127);
+                doc.text('Qty.', 145, 127);
                 doc.text('Total', 181, 127, 'right');
 
                 // line for description
@@ -459,9 +457,17 @@ export class OrderListComponent implements OnInit, OnDestroy {
                     doc.text((item.name) + '\n', 22, 135 + 5*i);
                     doc.text('Rp' + (item.price.toLocaleString('in')) + '\n', 90, 135 + 5*i);
                     doc.text('Rp' + (item.price.toLocaleString('in')) + '\n', 181, 135 + 5*i, 'right');
-                    doc.text((item.discount_amount) + '\n', 120, 135 + 5*i);
-                    doc.text(item.quantity + '\n', 138, 135 + 5*i);
+                    doc.text('- Rp' + (item.discount_amount.toLocaleString('in')) + '\n', 120, 135 + 5*i);
+                    doc.text(item.quantity + '\n', 145, 135 + 5*i);
                 }
+
+                // find discount amount :')
+                // var total_discount = 0;
+                // for (var y = 0; y < d.items.length; y++) {
+                //     var item = d.items[y];
+                //     total_discount += y;
+                //     doc.text('- Rp' + (item.discount_amount += y), 10, 10 + i*5);
+                // 
 
                 doc.setDrawColor(250, 88, 89);
                 doc.setLineWidth(0.8);
@@ -472,7 +478,7 @@ export class OrderListComponent implements OnInit, OnDestroy {
                 doc.setFontType('bold');
                 doc.text('Subtotal Product Price', 143, 140 + 5*i, 'right');
                 doc.setFontType('normal');
-                doc.text('Rp ' + (d.total_price.toLocaleString('in')), 181, 140 + 5*i, 'right');
+                doc.text('Rp' + (d.total_price.toLocaleString('in')), 181, 140 + 5*i, 'right');
 
                 // set bottom-line subtotal
                 doc.setDrawColor(250, 88, 89);
@@ -496,7 +502,7 @@ export class OrderListComponent implements OnInit, OnDestroy {
                 doc.setFontType('bold');
                 doc.text('Shipping', 143, (157 + 5*i), 'right');
                 doc.setFontType('normal');
-                doc.text(d.shipping.toLocaleString('in'), 181, (157 + 5*i), 'right');
+                doc.text('Rp' + d.shipping.toLocaleString('in'), 181, (157 + 5*i), 'right');
 
                 // set bottom-line Shipping
                 doc.setDrawColor(250, 88, 89);
@@ -506,9 +512,9 @@ export class OrderListComponent implements OnInit, OnDestroy {
                 // set Total Due
                 doc.setFontSize(10);
                 doc.setFontType('bold');
-                doc.text('Total Due', 143, (166 + 5*i), 'right');
+                doc.text('Total Due**', 143, (166 + 5*i), 'right');
                 doc.setFontType('normal');
-                doc.text('Rp ' + (d.total_price + d.shipping - tot_disc - d.voucher).toLocaleString('in'), 181, (166 + 5*i), 'right');
+                doc.text('Rp' + (d.total_price + d.shipping - tot_disc - d.voucher).toLocaleString('in'), 181, (166 + 5*i), 'right');
 
                 // set bottom-line Total Due
                 doc.setDrawColor(250, 88, 89);
@@ -518,9 +524,9 @@ export class OrderListComponent implements OnInit, OnDestroy {
                 // footer text
                 doc.setFontSize(9);
                 doc.setFontType('normal');
+                doc.getTextWidth('Testing Testing');
                 doc.text('Pelunasan Via Bank Transfer ke nomor rekening BCA 777 163 5222 a/n Lino Walden Teknologi' 
-                + '\n' + 'Pelunasan Via Bank Transfer ke nomor rekening Mandiri 132 001 819 6882 a/n Lino Walden Teknologi', 
-                22, (183 + 5*i));
+                + '\n' + 'Pelunasan Via Bank Transfer ke nomor rekening Mandiri 132 001 819 6882 a/n Lino Walden Teknologi', 22, 175 + 5*i);
 
                 // set lineFOOTER-upper
                 doc.setDrawColor(250, 88, 89);
@@ -565,27 +571,28 @@ export class OrderListComponent implements OnInit, OnDestroy {
                 doc.setFontStyle('bold');
                 doc.text(d.shipping_address.name, 22, 35);
 
-                // menu-left
+                // address looping
                 doc.setFontSize(12);
-                doc.setFontStyle('normal');
-                doc.text(d.shipping_address.address, 22, 41);
-                doc.text(d.shipping_address.city, 22, 47);
-                doc.text(d.shipping_address.districts, 22, 53);
-                doc.text(d.shipping_address.postal_code, 22, 59);
-                doc.text('+62 ' + (d.shipping_address.phone), 22, 66);
-                doc.text(d.courier_name, 22, 71);
+                doc.setFontType('normal');
+                for (var a = 0; a < d.items.length; a++) {
+                    var item = d.items[a];
+                    var this_address = (d.shipping_address.address + '\n' 
+                    + d.shipping_address.city + ', ' 
+                    + d.shipping_address.districts + ', ' 
+                    + d.shipping_address.postal_code + '\n' 
+                    + '+62' + d.shipping_address.phone + '\n' 
+                    + d.courier_name);
+                    var lines = doc.splitTextToSize(this_address, 70, 10 + '\n');
+                    doc.text(22, 41, lines);
+                }
 
                 // menu-right
-                doc.text('Order Number :', 154, 35, 'right');
-                doc.setFontStyle('bold');
-                doc.text('# ' + (a), 181, 35, 'right');
-
                 doc.setFontStyle('normal');
-                doc.text('Order Date :' , 154, 41, 'right');
-                doc.text(d.sdate, 181, 41, 'right');
+                doc.text('Order Date :' , 154, 35, 'right');
+                doc.text(d.sdate, 181, 35, 'right');
                 
-                doc.text('Shipping :', 154, 47, 'right');
-                doc.text('Rp ' + (d.shipping.toLocaleString('in')), 181, 47, 'right');
+                doc.text('Shipping :', 154, 41, 'right');
+                doc.text('Rp' + (d.shipping.toLocaleString('in')), 181, 41, 'right');
 
                 // menu-bottom
                 doc.setFontStyle('bold');
@@ -663,75 +670,71 @@ export class OrderListComponent implements OnInit, OnDestroy {
                     .size('lg')
                     .showClose(true)
                     .body('<div class="row">' +
-                           '<div class="col-lg-7">' +
+                           '<div class="col-lg-6">' +
                            '<div class="row">' +
-                            '<div class="col-md-5">Order ID</div>' +
-                            '<div class="col-md-7">' + a + '</div>' +
+                            '<div class="col-md-3">Order ID</div>' +
+                            '<div class="col-md-9">' + a + '</div>' +
                         '</div>' +
                         '<div class="row">' +
-                            '<div class="col-md-5">Order Date</div>' +
-                            '<div class="col-md-7">' + d.date + '</div>' +
+                            '<div class="col-md-3">Order Date</div>' +
+                            '<div class="col-md-9">' + d.date + '</div>' +
                         '</div>' +
                         '<div class="row">' +
-                            '<div class="col-md-5">Status</div>' +
-                            '<div class="col-md-7">' + d.status + '</div>' +
+                            '<div class="col-md-3">Status</div>' +
+                            '<div class="col-md-9">' + d.status + '</div>' +
                         '</div>' +
                         '<div class="row">' +
-                            '<div class="col-md-5">Total Amount</div>' +
-                            '<div class="col-md-7">' + 'Rp.' + ' ' + d.sub_total.toLocaleString('in') + '</div>' +
+                            '<div class="col-md-3">Total Amount</div>' +
+                            '<div class="col-md-9">' + 'Rp.' + ' ' + d.total_price.toLocaleString('in') + '</div>' +
                         '</div>' +
                         '<div class="row">' +
-                            '<div class="col-md-5">Total Amount After Discount</div>' +
-                            '<div class="col-md-7">' + 'Rp.' + ' ' + d.sub_total_with_discount.toLocaleString('in') + '</div>' +
+                            '<div class="col-md-3">Voucher</div>' +
+                            '<div class="col-md-9">' + 'Rp.' + ' ' + d.voucher.toLocaleString('in') + '</div>' +
                         '</div>' +
                         '<div class="row">' +
-                            '<div class="col-md-5">Voucher</div>' +
-                            '<div class="col-md-7">' + 'Rp.' + ' ' + d.voucher.toLocaleString('in') + '</div>' +
+                            '<div class="col-md-3">Shipping</div>' +
+                            '<div class="col-md-9">' + 'Rp.' + ' ' + d.shipping.toLocaleString('in') + '</div>' +
                         '</div>' +
                         '<div class="row">' +
-                            '<div class="col-md-5">Shipping</div>' +
-                            '<div class="col-md-7">' + 'Rp.' + ' ' + d.shipping.toLocaleString('in') + '</div>' +
+                            '<div class="col-md-3">Dispatch Date</div>' +
+                            '<div class="col-md-9">' + (d.sdate !== '' ? d.sdate : '-') + '</div>' +
                         '</div>' +
                         '<div class="row">' +
-                            '<div class="col-md-5">Dispatch Date</div>' +
-                            '<div class="col-md-7">' + (d.sdate !== '' ? d.sdate : '-') + '</div>' +
-                        '</div>' +
-                        '<div class="row">' +
-                            '<div class="col-md-5">Buyer</div>' +
-                            '<div class="col-md-7">' + d.buyer_name + '<br>' + d.buyer_address + '</div>' +
+                            '<div class="col-md-3">Buyer</div>' +
+                            '<div class="col-md-9">' + d.buyer_name + '<br>' + d.buyer_address + '</div>' +
                         '</div></div>' +
-                        '<div class="col-lg-5">' +
+                        '<div class="col-lg-6">' +
                             '<div class="row">' +
                                 '<div class="col-md-12"><b>Ship To:</b></div>' +
                             '</div>' +
                             '<div class="row">' +
-                                '<div class="col-md-4">Name</div>' +
-                                '<div class="col-md-8">' + d.shipping_address.name + '</div>' +
+                                '<div class="col-md-3">Name</div>' +
+                                '<div class="col-md-9">' + d.shipping_address.name + '</div>' +
                             '</div>' +
                             '<div class="row">' +
-                                '<div class="col-md-4">Address</div>' +
-                                '<div class="col-md-8">' + d.shipping_address.address + '</div>' +
+                                '<div class="col-md-3">Address</div>' +
+                                '<div class="col-md-9">' + d.shipping_address.address + '</div>' +
                             '</div>' +
                             '<div class="row">' +
-                                '<div class="col-md-4">City</div>' +
-                                '<div class="col-md-8">' + d.shipping_address.districts + '</div>' +
+                                '<div class="col-md-3">City</div>' +
+                                '<div class="col-md-9">' + d.shipping_address.districts + '</div>' +
                             '</div>' +
                             '<div class="row">' +
-                                '<div class="col-md-4">Sub District</div>' +
-                                '<div class="col-md-8">' + d.shipping_address.city + '</div>' +
+                                '<div class="col-md-3">Sub District</div>' +
+                                '<div class="col-md-9">' + d.shipping_address.city + '</div>' +
                             '</div>' +
                             '<div class="row">' +
-                                '<div class="col-md-4">Post Code</div>' +
-                                '<div class="col-md-8">' + d.shipping_address.postal_code + '</div>' +
+                                '<div class="col-md-3">Post Code</div>' +
+                                '<div class="col-md-9">' + d.shipping_address.postal_code + '</div>' +
                             '</div>' +
                             '<div class="row">' +
-                                '<div class="col-md-4">Phone</div>' +
-                                '<div class="col-md-8">' + '+62' + d.shipping_address.phone + '</div>' +
+                                '<div class="col-md-3">Phone</div>' +
+                                '<div class="col-md-9">' + '+62' + d.shipping_address.phone + '</div>' +
                             '</div>' +
                             '<div class="row">' +
-                                '<div class="col-md-4">Courier</div>' +
-                                '<div class="col-md-8">' + d.courier_name + ' - ' + d.courier_service_name + '</div>' +
-                            '</div>' +
+                            '<div class="col-md-3">Courier</div>' +
+                            '<div class="col-md-9">' + d.courier_name + ' - ' + d.courier_service_name + '</div>' +
+                        '</div>' +
                         '</div>' + item_details
                     )
                 .open();
