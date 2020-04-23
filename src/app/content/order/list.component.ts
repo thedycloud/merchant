@@ -670,70 +670,74 @@ export class OrderListComponent implements OnInit, OnDestroy {
                     .size('lg')
                     .showClose(true)
                     .body('<div class="row">' +
-                           '<div class="col-lg-6">' +
+                           '<div class="col-lg-7">' +
                            '<div class="row">' +
-                            '<div class="col-md-3">Order ID</div>' +
-                            '<div class="col-md-9">' + a + '</div>' +
+                            '<div class="col-md-5">Order ID</div>' +
+                            '<div class="col-md-7">' + a + '</div>' +
                         '</div>' +
                         '<div class="row">' +
-                            '<div class="col-md-3">Order Date</div>' +
-                            '<div class="col-md-9">' + d.date + '</div>' +
+                            '<div class="col-md-5">Order Date</div>' +
+                            '<div class="col-md-7">' + d.date + '</div>' +
                         '</div>' +
                         '<div class="row">' +
-                            '<div class="col-md-3">Status</div>' +
-                            '<div class="col-md-9">' + d.status + '</div>' +
+                            '<div class="col-md-5">Status</div>' +
+                            '<div class="col-md-7">' + d.status + '</div>' +
                         '</div>' +
                         '<div class="row">' +
-                            '<div class="col-md-3">Total Amount</div>' +
-                            '<div class="col-md-9">' + 'Rp.' + ' ' + d.total_price.toLocaleString('in') + '</div>' +
+                            '<div class="col-md-5">Total Amount</div>' +
+                            '<div class="col-md-7">' + 'Rp.' + ' ' + d.sub_total.toLocaleString('in') + '</div>' +
                         '</div>' +
                         '<div class="row">' +
-                            '<div class="col-md-3">Voucher</div>' +
-                            '<div class="col-md-9">' + 'Rp.' + ' ' + d.voucher.toLocaleString('in') + '</div>' +
+                            '<div class="col-md-5">Total Amount After Discount</div>' +
+                            '<div class="col-md-7">' + 'Rp.' + ' ' + d.sub_total_with_discount.toLocaleString('in') + '</div>' +
                         '</div>' +
                         '<div class="row">' +
-                            '<div class="col-md-3">Shipping</div>' +
-                            '<div class="col-md-9">' + 'Rp.' + ' ' + d.shipping.toLocaleString('in') + '</div>' +
+                            '<div class="col-md-5">Voucher</div>' +
+                            '<div class="col-md-7">' + 'Rp.' + ' ' + d.voucher.toLocaleString('in') + '</div>' +
                         '</div>' +
                         '<div class="row">' +
-                            '<div class="col-md-3">Dispatch Date</div>' +
-                            '<div class="col-md-9">' + (d.sdate !== '' ? d.sdate : '-') + '</div>' +
+                            '<div class="col-md-5">Shipping</div>' +
+                            '<div class="col-md-7">' + 'Rp.' + ' ' + d.shipping.toLocaleString('in') + '</div>' +
                         '</div>' +
                         '<div class="row">' +
-                            '<div class="col-md-3">Buyer</div>' +
-                            '<div class="col-md-9">' + d.buyer_name + '<br>' + d.buyer_address + '</div>' +
+                            '<div class="col-md-5">Dispatch Date</div>' +
+                            '<div class="col-md-7">' + (d.sdate !== '' ? d.sdate : '-') + '</div>' +
+                        '</div>' +
+                        '<div class="row">' +
+                            '<div class="col-md-5">Buyer</div>' +
+                            '<div class="col-md-7">' + d.buyer_name + '<br>' + d.buyer_address + '</div>' +
                         '</div></div>' +
-                        '<div class="col-lg-6">' +
+                        '<div class="col-lg-5">' +
                             '<div class="row">' +
                                 '<div class="col-md-12"><b>Ship To:</b></div>' +
                             '</div>' +
                             '<div class="row">' +
-                                '<div class="col-md-3">Name</div>' +
-                                '<div class="col-md-9">' + d.shipping_address.name + '</div>' +
+                                '<div class="col-md-4">Name</div>' +
+                                '<div class="col-md-8">' + d.shipping_address.name + '</div>' +
                             '</div>' +
                             '<div class="row">' +
-                                '<div class="col-md-3">Address</div>' +
-                                '<div class="col-md-9">' + d.shipping_address.address + '</div>' +
+                                '<div class="col-md-4">Address</div>' +
+                                '<div class="col-md-8">' + d.shipping_address.address + '</div>' +
                             '</div>' +
                             '<div class="row">' +
-                                '<div class="col-md-3">City</div>' +
-                                '<div class="col-md-9">' + d.shipping_address.districts + '</div>' +
+                                '<div class="col-md-4">City</div>' +
+                                '<div class="col-md-8">' + d.shipping_address.districts + '</div>' +
                             '</div>' +
                             '<div class="row">' +
-                                '<div class="col-md-3">Sub District</div>' +
-                                '<div class="col-md-9">' + d.shipping_address.city + '</div>' +
+                                '<div class="col-md-4">Sub District</div>' +
+                                '<div class="col-md-8">' + d.shipping_address.city + '</div>' +
                             '</div>' +
                             '<div class="row">' +
-                                '<div class="col-md-3">Post Code</div>' +
-                                '<div class="col-md-9">' + d.shipping_address.postal_code + '</div>' +
+                                '<div class="col-md-4">Post Code</div>' +
+                                '<div class="col-md-8">' + d.shipping_address.postal_code + '</div>' +
                             '</div>' +
                             '<div class="row">' +
-                                '<div class="col-md-3">Phone</div>' +
-                                '<div class="col-md-9">' + '+62' + d.shipping_address.phone + '</div>' +
+                                '<div class="col-md-4">Phone</div>' +
+                                '<div class="col-md-8">' + '+62' + d.shipping_address.phone + '</div>' +
                             '</div>' +
                             '<div class="row">' +
-                            '<div class="col-md-3">Courier</div>' +
-                            '<div class="col-md-9">' + d.courier_name + ' - ' + d.courier_service_name + '</div>' +
+                            '<div class="col-md-4">Courier</div>' +
+                            '<div class="col-md-8">' + d.courier_name + ' - ' + d.courier_service_name + '</div>' +
                         '</div>' +
                         '</div>' + item_details
                     )
