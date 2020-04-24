@@ -497,36 +497,41 @@ export class OrderListComponent implements OnInit, OnDestroy {
                 doc.setLineWidth(0.8);
                 doc.line(22, (152 + 5*i), 181, (152 + 5*i));
 
-                // set Shipping
+                // voucher
                 doc.setFontSize(10);
                 doc.setFontType('bold');
-                doc.text('Shipping', 143, (157 + 5*i), 'right');
+                doc.text('Voucher', 143, (157 + 5*i), 'right');
                 doc.setFontType('normal');
-                doc.text('Rp' + d.shipping.toLocaleString('in'), 181, (157 + 5*i), 'right');
+                doc.text('- Rp' + (d.voucher).toLocaleString('in'), 181, (157 + 5*i), 'right');
 
-                // set bottom-line Shipping
+                // set bottom-line voucher
                 doc.setDrawColor(250, 88, 89);
                 doc.setLineWidth(0.8);
                 doc.line(22, (161 + 5*i), 181, (161 + 5*i));
 
-                // set Total Due
+                // set Shipping
                 doc.setFontSize(10);
                 doc.setFontType('bold');
-                doc.text('Total Due**', 143, (166 + 5*i), 'right');
+                doc.text('Shipping', 143, (166 + 5*i), 'right');
                 doc.setFontType('normal');
-                doc.text('Rp' + (d.total_price + d.shipping - tot_disc - d.voucher).toLocaleString('in'), 181, (166 + 5*i), 'right');
+                doc.text('Rp' + d.shipping.toLocaleString('in'), 181, (166 + 5*i), 'right');
 
-                // set bottom-line Total Due
+                // set bottom-line Shipping
                 doc.setDrawColor(250, 88, 89);
                 doc.setLineWidth(0.8);
                 doc.line(22, (170 + 5*i), 181, (170 + 5*i));
 
-                // footer text
-                doc.setFontSize(9);
+                // set Total Due
+                doc.setFontSize(10);
+                doc.setFontType('bold');
+                doc.text('Total Due**', 143, (175 + 5*i), 'right');
                 doc.setFontType('normal');
-                doc.getTextWidth('Testing Testing');
-                doc.text('Pelunasan Via Bank Transfer ke nomor rekening BCA 777 163 5222 a/n Lino Walden Teknologi' 
-                + '\n' + 'Pelunasan Via Bank Transfer ke nomor rekening Mandiri 132 001 819 6882 a/n Lino Walden Teknologi', 22, 175 + 5*i);
+                doc.text('Rp' + (d.total_price + d.shipping - tot_disc - d.voucher).toLocaleString('in'), 181, (175 + 5*i), 'right');
+
+                // set bottom-line Total Due
+                doc.setDrawColor(250, 88, 89);
+                doc.setLineWidth(0.8);
+                doc.line(22, (179 + 5*i), 181, (179 + 5*i));
 
                 // set lineFOOTER-upper
                 doc.setDrawColor(250, 88, 89);
