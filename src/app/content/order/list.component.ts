@@ -456,18 +456,10 @@ export class OrderListComponent implements OnInit, OnDestroy {
                     var item = d.items[i];
                     doc.text((item.name) + '\n', 22, 135 + 5*i);
                     doc.text('Rp' + (item.price.toLocaleString('in')) + '\n', 90, 135 + 5*i);
-                    doc.text('Rp' + (item.price.toLocaleString('in')) + '\n', 181, 135 + 5*i, 'right');
+                    doc.text('Rp' + ((item.price - item.discount_amount).toLocaleString('in')) + '\n', 181, 135 + 5*i, 'right');
                     doc.text('- Rp' + (item.discount_amount.toLocaleString('in')) + '\n', 120, 135 + 5*i);
                     doc.text(item.quantity + '\n', 145, 135 + 5*i);
                 }
-
-                // find discount amount :')
-                // var total_discount = 0;
-                // for (var y = 0; y < d.items.length; y++) {
-                //     var item = d.items[y];
-                //     total_discount += y;
-                //     doc.text('- Rp' + (item.discount_amount += y), 10, 10 + i*5);
-                // 
 
                 doc.setDrawColor(250, 88, 89);
                 doc.setLineWidth(0.8);
