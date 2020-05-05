@@ -733,9 +733,13 @@ export class OrderListComponent implements OnInit, OnDestroy {
                                 '<div class="col-md-8">' + '+62' + d.shipping_address.phone + '</div>' +
                             '</div>' +
                             '<div class="row">' +
-                            '<div class="col-md-4">Courier</div>' +
-                            '<div class="col-md-8">' + d.courier_name + ' - ' + d.courier_service_name + '</div>' +
-                        '</div>' +
+                                '<div class="col-md-4">Courier</div>' +
+                                '<div class="col-md-8">' + d.courier_name + ' - ' + d.courier_service_name + '</div>' +
+                            '</div>' +
+                            '<div class="row">' +
+                                '<div class="col-md-4">Order Notes</div>' +
+                                '<div class="col-md-8">' + d.order_notes + '</div>' +
+                            '</div>' +
                         '</div>' + item_details
                     )
                 .open();
