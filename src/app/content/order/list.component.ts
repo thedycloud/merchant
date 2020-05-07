@@ -362,11 +362,11 @@ export class OrderListComponent implements OnInit, OnDestroy {
                 doc.setFontType('normal')
                 doc.text('Name: ', 22, 43);
                 doc.setFontType('bold');
-                doc.setFontSize(16);
+                doc.setFontSize(13);
                 doc.text(d.buyer_name, 22, 50);
 
                 // set phone number buyer
-                doc.setFontSize(12);
+                doc.setFontSize(11);
                 doc.setFontType('normal');
                 doc.text('Phone:', 22, 59);
                 doc.text('+62' + (d.shipping_address.phone), 22, 65);
@@ -375,18 +375,18 @@ export class OrderListComponent implements OnInit, OnDestroy {
                 doc.setFontSize(12);
                 doc.setFontType('normal');
                 doc.text('Ship To:', 166, 43);
-                doc.setFontSize(16);
+                doc.setFontSize(13);
                 doc.setFontType('bold');
                 doc.text((d.shipping_address.name), 181, 50, 'right');
                 
                 // address looping
-                doc.setFontSize(12);
+                doc.setFontSize(11);
                 doc.setFontType('normal');
                 for (var a = 0; a < d.items.length; a++) {
                     var item = d.items[a];
                     var this_address = (d.shipping_address.address + '\n' + d.shipping_address.city + ', ' + d.shipping_address.districts + ', ' + d.shipping_address.postal_code);
                     var lines = doc.splitTextToSize(this_address, 85, 10 + '\n');
-                    doc.text(180, 56, lines, 'right');
+                    doc.text(180, 56 + 10*a, lines, 'right');
                 } 
                 
                 // create line to seperate
@@ -431,7 +431,7 @@ export class OrderListComponent implements OnInit, OnDestroy {
                 doc.text('TOTAL PAYMENT', 180, 107, 'right');
                 doc.setFontType('bold');
                 doc.setFontSize(23);
-                doc.text('Rp' + (d.total_price + d.shipping - tot_disc - d.voucher).toLocaleString('in'), 181, 116, 'right');
+                doc.text('Rp' + (d.total_price + d.shipping - tot_disc - d.voucher).toLocaleString('in').replace(/,\s?/g, " "), 181, 116, 'right');
 
                 // set description product
                 doc.setFontType('bold');
@@ -529,6 +529,15 @@ export class OrderListComponent implements OnInit, OnDestroy {
                 doc.setDrawColor(250, 88, 89);
                 doc.setLineWidth(0.8);
                 doc.line(22, 270, 181, 270);
+
+                // set order notes
+                doc.setFontType('bold');
+                doc.setFontSize(14)
+                doc.text("Order Notes:", 22, 190 + 5*i);
+                doc.setFontType('normal');
+                doc.setFontSize(10);
+                var lines = doc.splitTextToSize((d.order_notes), 85, 10 + '\n');
+                doc.text(22, 195 + 5*a, lines, 'left');
                 
                 // FOOTER LAST
                 doc.setFontSize(13)
