@@ -601,8 +601,8 @@ export class EditProductComponent implements OnInit, OnDestroy {
       var xhr = new XMLHttpRequest();
       xhr.onload = function() {
         var reader = new FileReader();
-        reader.onloadend = function() {
-            if(ind == 1) comp.croppedImage1 = reader.result;
+        reader.onloadend = () => {
+            if(ind == 1) console.log("edited", reader.result);
             else if(ind == 2) comp.croppedImage2 = reader.result;
             else if(ind == 3) comp.croppedImage3 = reader.result;
             else if(ind == 4) comp.croppedImage4 = reader.result;
@@ -615,6 +615,7 @@ export class EditProductComponent implements OnInit, OnDestroy {
       xhr.open('GET', url);
       xhr.responseType = 'blob';
       xhr.send();
+      console.log("edited", this.croppedImage1);
     }
 
 
@@ -624,32 +625,37 @@ export class EditProductComponent implements OnInit, OnDestroy {
                 if(i==0) {
                     var imgUrl = '';
                     this.url1 = this.productImages[i].thumbnail_image_url;
-                    this.toDataURL(this.url1,this,'1', function(dataUrl) {
-                    })
+                    this.croppedImage1 = this.productImages[i].thumbnail_image_url;
+                    // this.toDataURL(this.url1,this,'1', function(dataUrl) {
+                    // })
                 }
                 else if(i==1) {
                     let imgUrl = '';
                     this.url2 = this.productImages[i].thumbnail_image_url;
-                    this.toDataURL(this.url2,this,'2', function(dataUrl) {
-                    })
+                    this.croppedImage2 = this.productImages[i].thumbnail_image_url;
+                    // this.toDataURL(this.url2,this,'2', function(dataUrl) {
+                    // })
                 }
                 else if(i==2) {
                     let imgUrl = '';
                     this.url3 = this.productImages[i].thumbnail_image_url;
-                    this.toDataURL(this.url3,this,'3', function(dataUrl) {
-                    })
+                    this.croppedImage3 = this.productImages[i].thumbnail_image_url;
+                    // this.toDataURL(this.url3,this,'3', function(dataUrl) {
+                    // })
                 }
                 else if(i==3) {
                     let imgUrl = '';
                     this.url4 = this.productImages[i].thumbnail_image_url;
-                    this.toDataURL(this.url4,this,'4', function(dataUrl) {
-                    })
+                    this.croppedImage4 = this.productImages[i].thumbnail_image_url;
+                    // this.toDataURL(this.url4,this,'4', function(dataUrl) {
+                    // })
                 }
                 else if(i==4) {
                     let imgUrl = '';
                     this.url5 = this.productImages[i].thumbnail_image_url;
-                    this.toDataURL(this.url5,this,'5', function(dataUrl) {
-                    })
+                    this.croppedImage5 = this.productImages[i].thumbnail_image_url;
+                    // this.toDataURL(this.url5,this,'5', function(dataUrl) {
+                    // })
                 }
             }
         }
@@ -919,20 +925,44 @@ export class EditProductComponent implements OnInit, OnDestroy {
         };
 
         var raw_files = [];
-        if(this.croppedImage1 != ""){
+        if(this.croppedImage1.includes("http")) {
+            raw_files.push(null);
+        } else if(this.croppedImage1 != ""){
             raw_files.push(this.croppedImage1.replace(/^data:image\/(png|jpg);base64,/, ''));
+        } else {
+            raw_files.push(null);
         }
-        if(this.croppedImage2 != ""){
+
+        if(this.croppedImage2.includes("http")) {
+            raw_files.push(null);
+        } else if(this.croppedImage2 != ""){
             raw_files.push(this.croppedImage2.replace(/^data:image\/(png|jpg);base64,/, ''));
+        } else {
+            raw_files.push(null);
         }
-        if(this.croppedImage3 != ""){
+        
+        if(this.croppedImage3.includes("http")) {
+            raw_files.push(null);
+        } else if(this.croppedImage3 != ""){
             raw_files.push(this.croppedImage3.replace(/^data:image\/(png|jpg);base64,/, ''));
+        } else {
+            raw_files.push(null);
         }
-        if(this.croppedImage4!= ""){
+        
+        if(this.croppedImage4.includes("http")) {
+            raw_files.push(null);
+        } else if(this.croppedImage4 != ""){
             raw_files.push(this.croppedImage4.replace(/^data:image\/(png|jpg);base64,/, ''));
+        } else {
+            raw_files.push(null);
         }
-        if(this.croppedImage5!= ""){
+
+        if(this.croppedImage5.includes("http")) {
+            raw_files.push(null);
+        } else if(this.croppedImage5 != ""){
             raw_files.push(this.croppedImage5.replace(/^data:image\/(png|jpg);base64,/, ''));
+        } else {
+            raw_files.push(null);
         }
         // console.log(raw_files);
 
@@ -1006,15 +1036,11 @@ export class EditProductComponent implements OnInit, OnDestroy {
              else {
             // this.http.patchWithFile(apiDescriptor.url+'merchants/products/update',postData,files).then(result => {
                 this.http.patch(apiDescriptor.url+'merchants/products/update_json',param).subscribe(result => {
-                    // console.log(result);
-                    // var d = JSON.parse(result['_body']);
-                    // this.popToast('test','Edit product', d.message);
                     $('#edit-product').prop('disabled', true);
                     this.router.navigateByUrl('manage-product');
                     this.popToast('success','Success Edit product','Please wait for admin approval');
                 },
                 error => {
-                    // console.log(error);
                     var d = JSON.parse(error['_body']);
                     $('#edit-product').prop('disabled', false);
                     this.popToast('error','Edit product','An error occured. ' + d.message);
@@ -1029,16 +1055,13 @@ export class EditProductComponent implements OnInit, OnDestroy {
             //     $('#to_time').attr('required', true);
             //     this.popToast('error','Add product','Discount Date is required.');
             // } else 
-            if (raw_files.length < 5){
-                this.popToast('error','Add product', 'All Image is Required');
+            if (raw_files.length < 2){
+                this.popToast('error','Add product', '2 image required');
                 $(window).scrollTop($('#form1').offset().top);    
             }else if (Object.keys(param.attribute).length==0) {
                 this.popToast('error','Add product', 'Attribute is Required');
             } else {
                 this.http.patch(apiDescriptor.url+'merchants/products/update_json',param).subscribe(result => {
-                    // console.log(result);
-                    // var d = JSON.parse(result['_body']);
-                    // this.popToast('test','Edit product', d.message);
                     $('#edit-product').prop('disabled', true);
                     this.router.navigateByUrl('manage-product');
                     this.popToast('success','Success Edit product','Please wait for admin approval');
