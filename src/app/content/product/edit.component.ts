@@ -442,7 +442,7 @@ export class EditProductComponent implements OnInit, OnDestroy {
                     imgHeight = e['path'][0].naturalHeight;
                     imgWidth = e['path'][0].naturalWidth;
 
-                    console.log(imgHeight, imgWidth)
+                    console.log(event)
                     if((imgHeight == 600) && (imgWidth == 600)) {
                         this.clearCropContainer();
                         $('.crop-container3').show();
@@ -524,6 +524,7 @@ export class EditProductComponent implements OnInit, OnDestroy {
         this.croppedImage2 = image;
     }
     imageCropped3(image: string) {
+        console.log("Cropped", image);
         this.croppedImage3 = image;
     }
     imageCropped4(image: string) {
@@ -615,7 +616,7 @@ export class EditProductComponent implements OnInit, OnDestroy {
       xhr.open('GET', url);
       xhr.responseType = 'blob';
       xhr.send();
-      console.log("edited", this.croppedImage1);
+      console.log("edited", this.croppedImage3);
     }
 
 
@@ -925,7 +926,7 @@ export class EditProductComponent implements OnInit, OnDestroy {
         };
 
         var raw_files = [];
-        if(this.croppedImage1.includes("http")) {
+        if((this.croppedImage1.includes("https://")) || (this.croppedImage1.includes("http://"))) {
             raw_files.push(null);
         } else if(this.croppedImage1 != ""){
             raw_files.push(this.croppedImage1.replace(/^data:image\/(png|jpg);base64,/, ''));
@@ -933,15 +934,15 @@ export class EditProductComponent implements OnInit, OnDestroy {
             raw_files.push(null);
         }
 
-        if(this.croppedImage2.includes("http")) {
+        if((this.croppedImage2.includes("https://")) || (this.croppedImage2.includes("http://"))) {
             raw_files.push(null);
         } else if(this.croppedImage2 != ""){
             raw_files.push(this.croppedImage2.replace(/^data:image\/(png|jpg);base64,/, ''));
         } else {
             raw_files.push(null);
         }
-        
-        if(this.croppedImage3.includes("http")) {
+
+        if((this.croppedImage3.includes("https://")) || (this.croppedImage3.includes("http://"))) {
             raw_files.push(null);
         } else if(this.croppedImage3 != ""){
             raw_files.push(this.croppedImage3.replace(/^data:image\/(png|jpg);base64,/, ''));
@@ -949,7 +950,7 @@ export class EditProductComponent implements OnInit, OnDestroy {
             raw_files.push(null);
         }
         
-        if(this.croppedImage4.includes("http")) {
+        if((this.croppedImage4.includes("https://")) || (this.croppedImage4.includes("http://"))) {
             raw_files.push(null);
         } else if(this.croppedImage4 != ""){
             raw_files.push(this.croppedImage4.replace(/^data:image\/(png|jpg);base64,/, ''));
@@ -957,14 +958,14 @@ export class EditProductComponent implements OnInit, OnDestroy {
             raw_files.push(null);
         }
 
-        if(this.croppedImage5.includes("http")) {
+        if((this.croppedImage5.includes("https://")) || (this.croppedImage5.includes("http://"))) {
             raw_files.push(null);
         } else if(this.croppedImage5 != ""){
             raw_files.push(this.croppedImage5.replace(/^data:image\/(png|jpg);base64,/, ''));
         } else {
             raw_files.push(null);
         }
-        // console.log(raw_files);
+        console.log(raw_files);
 
         if (a._value.warranty == "") a._value.warranty = 0;
         // console.log(objAttr);
