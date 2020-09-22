@@ -342,7 +342,38 @@ export class ManageProductComponent implements OnInit, OnDestroy {
             }
         });
     }
-    private readFile(event) {
+
+    private readFile(files: FileList) {
+
+             var reader = new FileReader();
+         
+                    //  setTimeout(function(){
+
+                         this.http.setToken(this.token);
+                         this.http.postWithImportFile(apiDescriptor.url+'merchants/import/products',files.item(0),files.item(0)).then(result => {
+                             //this.router.navigateByUrl('manage-product');
+                             console.log(result);
+                 this.popToast('success','Import Success','Data has been inserted. Please check the result in list');
+
+                         },
+                         error => {
+                            var d = JSON.parse(error['_body']);
+    
+                            this.popToast('error','Import product','An error occured. ' + d.data.message);
+
+                             console.log(d.data.message);
+                         });
+                    //  }, 10);
+
+                 //console.log('readFile',this.importFile)
+             
+            //  reader.readAsText(event.target.files[0]);
+        
+    }
+
+
+
+    private readFile1(event) {
 
         if (event.target.files && event.target.files[0]) {
              var reader = new FileReader();
@@ -514,6 +545,18 @@ export class ManageProductComponent implements OnInit, OnDestroy {
         }
         if (this.oriPage_instock.length>10) this.dotPage_instock = true;
     }
+
+    templateList(){
+        const link = document.createElement('a');
+        link.setAttribute('target', '_blank');
+        link.setAttribute('href', apiDescriptor.url+'/merchants/product/download/template');
+        link.setAttribute('download', 'products.xlsx');
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+    }
+
 
     exportList(){
         let search: string = this.searchText;

@@ -104,6 +104,37 @@ export class HttpClient {
     return returnReponse;
   }
 
+  postWithImportFile (url: string, postData: any, files: File) {
+
+    let headers = new Headers();
+    headers.append('api_key', 'Basic 15cb7ebf9-3dcc-h28s-b056-2522c1eed03e');
+    if (this.token.length>0){
+        headers.append('token',this.token);
+    }
+
+    let formData:FormData = new FormData();
+    formData.append('import', files, 'product');
+
+
+    console.log('formData',formData);
+    var returnReponse = new Promise((resolve, reject) => {
+      this.http.post(url, formData, {
+        headers: headers
+      }).subscribe(
+          res => {
+            this.responseData = res.json();
+            resolve(this.responseData);
+          },
+          error => {
+            //this.router.navigate(['/login']);
+            reject(error);
+          }
+      );
+    });
+    return returnReponse;
+
+  }
+
   patchWithFile (url: string, postData: any, files: File[]) {
 
     let headers = new Headers();
