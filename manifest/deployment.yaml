@@ -18,7 +18,7 @@ spec:
       - name: __CI_PROJECT_NAME__-__CI_ENVIRONMENT_SLUG__
         image: __IMAGE__:__VERSION__
         ports:
-        - containerPort: 3000
+        - containerPort: 80
         imagePullPolicy: IfNotPresent
       restartPolicy: Always
       imagePullSecrets:
