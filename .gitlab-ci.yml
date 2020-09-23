@@ -14,7 +14,7 @@ prepare:
     - npm install
     - npm run-script build
   only:
-    - staging
+    - staging-cicd 
   artifacts:
     paths:
       - "dist"
@@ -34,7 +34,7 @@ build:
     - docker push "${CI_REGISTRY_IMAGE}:latest"
     - docker push "${CI_REGISTRY_IMAGE}:$CI_BUILD_REF"
   only:
-    - staging
+    - staging-cicd 
 
 deploy_staging:
   image: registry.cn-hangzhou.aliyuncs.com/haoshuwei24/kubectl:1.16.6
@@ -65,5 +65,5 @@ deploy_staging:
     - kubectl rollout status -f deployment.yaml
     - kubectl get all,ing  -n "${KUBE_NAMESPACE}"
   only:
-    - staging
+    - staging-cicd
 
