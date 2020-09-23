@@ -13,6 +13,7 @@ prepare:
   script:
     - npm install
     - npm run-script build
+    - cp src/.htaccess dist/
   only:
     - staging-cicd 
   artifacts:
