@@ -26,7 +26,6 @@ build:
   services:
     - name: docker:18.09.7-dind
   script:
-    - ls -lah target
     - docker info
     - docker login -u "${CI_REGISTRY_USER}" -p "${CI_REGISTRY_PASSWORD}" registry.stagingapps.net
     - docker build -t "${CI_REGISTRY_IMAGE}:latest" .
