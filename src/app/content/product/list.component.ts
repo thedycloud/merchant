@@ -9,6 +9,7 @@ import { ToasterContainerComponent, ToasterService} from 'angular2-toaster';
 import { Angular2Csv } from 'angular2-csv/Angular2-csv';
 import { Overlay } from 'angular2-modal';
 import { Modal } from 'angular2-modal/plugins/bootstrap';
+import * as fileSaver from 'file-saver';
 
 declare var require:(any);
 declare var $:any;
@@ -547,13 +548,30 @@ export class ManageProductComponent implements OnInit, OnDestroy {
     }
 
     templateList(){
-        const link = document.createElement('a');
-        link.setAttribute('target', '_blank');
-        link.setAttribute('href', apiDescriptor.url+'/merchants/product/download/template');
-        link.setAttribute('download', 'products.xlsx');
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
+
+        var today = new Date();
+        var day = today.getDate();
+        var month = today.getMonth()+1; 
+        var year = today.getFullYear();
+
+var todayFormat = day+''+month+''+year;
+        this.http.getBlob(apiDescriptor.url+'/merchants/product/download/template')
+        .subscribe(result => {
+        if (result.status === 200) {
+console.log(result);
+            const blob = new Blob([(<any>result)._body],
+                { type: 'application/vnd.ms-excel' });
+            const file = new File([blob], 'Import Product Template'+todayFormat+'.xlsx',
+                { type: 'application/vnd.ms-excel' });
+        
+            fileSaver.saveAs(file);
+        
+            
+        return result;
+        }
+    });
+    
+
 
     }
 
