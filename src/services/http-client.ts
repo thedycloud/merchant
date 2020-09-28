@@ -1,5 +1,5 @@
 import {Injectable} from '@angular/core';
-import {Http, Headers, RequestOptions} from '@angular/http';
+import {Http, Headers, RequestOptions, ResponseContentType} from '@angular/http';
 import { AuthService } from '../auth';
 
 @Injectable()
@@ -20,11 +20,31 @@ export class HttpClient {
       //headers.append('Access-Control-Allow-Origin','*');
   }
 
+  createAuthorizationHeaderBlob(headers: Headers) {
+    headers.append('api_key', 'Basic 15cb7ebf9-3dcc-h28s-b056-2522c1eed03e');
+    // headers.append('Content-Type','application/json');
+    // headers.append('Content-Disposition','attachment; filename=people-export.xlsx');
+    // headers.append('responseType','blob');
+    if (this.token.length>0){
+        headers.append('token',this.token);
+    }
+
+}
+
   get(url) {
     let headers = new Headers();
     this.createAuthorizationHeader(headers);
     return this.http.get(url, {
       headers: headers
+    });
+  }
+
+  getBlob(url) {
+    let headers = new Headers();
+    this.createAuthorizationHeaderBlob(headers);
+    return this.http.get(url, {
+      headers: headers,
+      responseType: ResponseContentType.Blob
     });
   }
 
