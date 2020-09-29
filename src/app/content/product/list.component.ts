@@ -555,7 +555,7 @@ export class ManageProductComponent implements OnInit, OnDestroy {
         var year = today.getFullYear();
 
 var todayFormat = day+''+month+''+year;
-        this.http.getBlob(apiDescriptor.url+'/merchants/product/download/template')
+        this.http.getBlob(apiDescriptor.url+'merchants/product/download/template')
         .subscribe(result => {
         if (result.status === 200) {
 console.log(result);
