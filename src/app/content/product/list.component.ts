@@ -351,7 +351,7 @@ export class ManageProductComponent implements OnInit, OnDestroy {
                     //  setTimeout(function(){
 
                          this.http.setToken(this.token);
-                         this.http.postWithImportFile(apiDescriptor.url+'merchants/import/products',files.item(0),files.item(0)).then(result => {
+                         this.http.postWithImportFile(apiDescriptor.url+'merchants/import/products',files.item(0),files.item(0)).then(result => {                                
                              //this.router.navigateByUrl('manage-product');
                              console.log(result);
                  this.popToast('success','Import Success','Data has been inserted. Please check the result in list');
@@ -359,8 +359,18 @@ export class ManageProductComponent implements OnInit, OnDestroy {
                          },
                          error => {
                             var d = JSON.parse(error['_body']);
+
+                            var comment = d.data.message;
+                            comment = comment.replaceAll(/\n/g, "<br>");
     
-                            this.popToast('error','Import product','An error occured. ' + d.data.message);
+                            this.modal.confirm()
+                            .body('Error<br>Import product <br> <p>'+comment+'</p>')
+                            .okBtn('Yes')
+                            .okBtnClass('btn btn-success')
+
+                            .open();
+
+                            // this.popToast('error','Import product','An error occured. ' + d.data.message);
 
                              console.log(d.data.message);
                          });
