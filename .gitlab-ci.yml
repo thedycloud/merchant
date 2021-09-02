@@ -40,7 +40,7 @@ deploy_staging:
   image: registry.cn-hangzhou.aliyuncs.com/haoshuwei24/kubectl:1.16.6
   stage: deploy
   environment:
-    name: staging2
+    name: staging-umkm-merchant
     url: https://${URL_STAGING}
   script:
     - kubectl version
