@@ -3,6 +3,12 @@ kind: Ingress
 metadata:
   name: __CI_PROJECT_NAME__-__CI_ENVIRONMENT_SLUG__-ingress
   annotations:
+     # type of authentication
+    nginx.ingress.kubernetes.io/auth-type: basic
+    # name of the secret that contains the user/password definitions
+    nginx.ingress.kubernetes.io/auth-secret: git-http-auth
+    # message to display with an appropriate context why the authentication is required
+    nginx.ingress.kubernetes.io/auth-realm: 'Authentication Required - wgs'
     nginx.ingress.kubernetes.io/rewrite-target: /
 spec:
   tls:
