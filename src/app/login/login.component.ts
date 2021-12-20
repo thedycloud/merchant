@@ -13,8 +13,9 @@ import { Subscription } from 'rxjs/Subscription';
     // moduleId: module.id,
     selector: '[login]',
     //templateUrl: './app/footer/footer.component.html'
-    template: require('./login.view.html')
-    // styleUrls: [ './home.component.css' ]
+    template: require('./login.view.html'),
+    // styleUrls: [ './home.component.css' ],
+    styleUrls: ['./login.view.css']
 })
 export class LoginComponent implements OnInit,OnDestroy {
     public orderStatusText: string;
@@ -71,7 +72,7 @@ export class LoginComponent implements OnInit,OnDestroy {
     login(a){
         console.log(a)
         var param = {
-            "email": a._value.emailLogin,
+            "userid": a._value.emailLogin,
               "password": a._value.emailPassword,
               "device_model": "WEB",
               "device_type": "WEB",

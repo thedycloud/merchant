@@ -37,6 +37,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
         private router: Router,
         private au: AuthService) {
             this.subscription = this.au.auth().subscribe(message => {
+                console.log("isi balikan", message);
                 // console.log('newAuth HeaderMain2',message);
                 if (message){
                     if (!message.error){

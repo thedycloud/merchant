@@ -2367,7 +2367,7 @@
  *{-o-transition:all .3s ease-in-out;-moz-transition:all .3s ease-in-out;-webkit-transition:all .3s ease-in-out;-ms-transition:all .3s ease-in-out;transition:all .3s ease-in-out}
  .b-top-line .nav ul li a{font-size:13px;color:#333;padding-top:10px;padding-bottom:10px;position:relative}
  .b-top-line .nav ul li a:hover{font-size:13px;color:#3f6faf;text-decoration:none}
- header .b-header-main{padding:20px 0;position:relative;background:#000}
+ /* header .b-header-main{padding:20px 0;position:relative;background:#000} */
  .b-logo{display:inline-block}
  .b-logo a{display:inline-block}
  a{transition:color .5s ease}
@@ -4438,3 +4438,194 @@
  }:not(.no-enter)#toast-container>div.ng-enter,:not(.no-leave)#toast-container>div.ng-leave{-webkit-transition:1000ms cubic-bezier(0.250,0.250,0.750,0.750) all;-moz-transition:1000ms cubic-bezier(0.250,0.250,0.750,0.750) all;-ms-transition:1000ms cubic-bezier(0.250,0.250,0.750,0.750) all;-o-transition:1000ms cubic-bezier(0.250,0.250,0.750,0.750) all;transition:1000ms cubic-bezier(0.250,0.250,0.750,0.750) all}
  :not(.no-enter)#toast-container>div.ng-enter.ng-enter-active,:not(.no-leave)#toast-container>div.ng-leave{opacity:.8}
  :not(.no-leave)#toast-container>div.ng-leave.ng-leave-active,:not(.no-enter)#toast-container>div.ng-enter{opacity:0}
+ 
+ /* added by leo, css from WD */
+
+ 
+ 
+ header .header-main {
+    padding: 12px 0;
+    position: relative;
+    background: #ffffff;
+}
+
+.login-modal.single-login, .lost-password.text-center.single-login {
+    width: 400px;
+    margin: 0 auto;
+    /* background: #fff!important; */
+    background: #FFFFFF;
+    box-shadow: 0px 20px 30px rgb(239 129 34 / 11%);
+    border-radius: 10px;
+    padding: 30px;
+    padding: 80px 30px 50px 30px;
+    background-image: url(https://previews.dropbox.com/p/thumb/ABWCL_U_XfCYGpjUxAPYK8HS6WJDeG0wpI0Q4TkaG2R4lVfLXmmBBBU7gtjSxzO1pKFZ0l8Pg2DbS7PS9oVWcEEL8Py5kItXl_jqdiHLUDUSjXgKXjID3wOcJ85Hw1kHYiezhC25kOfrI3yAd1s8t5HqSdMAVJqpzkQ8jP9ZSTSMq5VVeVsUN0Db07MLXZH8-n0VN73X0E-225MYsdnrZITYeD0DCXuVbgSRMyM9jCuj3hv8tVr1OebOuQaZjQgyVKhkylLrtk6oU_G5wTXHbIP5UMIZAuzitN91U2wRppuDGC3diOF0eaDohwHeYtNNutaF62md7A-HFphnxc0FA1pjMFlFSRLTqK-XkRz6qZlZbA/p.png);
+    background-repeat: no-repeat;
+    background-position: center 15px;
+}
+
+.lost-password.text-center.single-login .log-btn {
+    padding: 12px 18px 12px 18px;
+    background-color: #EF8122;
+    background: #EF8122;
+}
+
+.lost-password h3 {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.box-sellerRegister h3 {
+    font-size: 36px;
+    color: #222E33;
+        text-align: left;
+ }
+
+ .lost-password p {
+    margin-bottom: 40px;
+    text-align: left;
+}
+
+.box-sellerRegister p {
+    font-size: 14px;
+    color: #222E33;
+ }
+
+ 
+/* .login-section {
+    position: relative;
+    height: 100%;
+    display: block;
+    margin: 0;
+} */
+
+ section.main-section {
+    background: #FFFDFC;
+}
+
+.grey-reg-bg {
+    height: 100%;
+    /* width: 500px; */
+    background: #FFFDFC;
+    background: url(https://previews.dropbox.com/p/thumb/ABUQYyJmZmnM1Zxnx63ncPmpxoWojzTLwZDOCIY8GADHjpCS987d-cPPD1XaoGNZLxrzqF9O7QG-zjxWXXaBbWwiUfchtuwbfPRMxP0nUn1vPdD3SUlUpbD87mrY9tX1Sa2gKzsxgs3UVox3QfZVhG-g838AxgD7VqzNlZzgguIrh-8MInV5yMb2YW1cBqR4HYwyErwIVOMgSfNatlDZ6dtwzFIo734BrjyJAcZvzZ7CtWSbeyi2lyUBgS33t6GRF87SPS1-nIszCUhUEBrUnAtYhmaP31F2irGtqQa8GhGS7xpTW0vxt7LgaI7o1Kwg7Y21itpnaYu5G-4pOxpkxtzs-raAToUOo8G_isHpp3Be7w/p.png);
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+}
+
+form.login-form {
+    padding-bottom: 0px;
+}
+
+/* add products */
+.order-tabs.tabs-on-profile .nav li.active, .order-tabs.tabs-on-profile .nav li:hover {
+    border-bottom: 2px solid #EF8122!important;
+}
+
+.order-tabs.tabs-on-profile .nav li.active a {
+    color: #EF8122;
+    font-weight: 400;
+    background: transparent;
+}
+
+.info-profile h4 {
+    font-size: 14px;
+    color: #222E33;
+    margin-top: 0;
+    margin-bottom: 0;
+    line-height: normal;
+    margin-top: -3px;
+    font-weight: bold;
+}
+
+.seller-menu li a.active-menu, .seller-menu li a:hover, .seller-menu li a:focus {
+    text-decoration: none;
+    border-left: 2px solid #EF8122;
+    font-weight: 600;
+    color: #EF8122;
+}
+
+/* order */
+.green-btn {
+    background: #A6CC46;
+
+ }
+
+ .green-btn.approve-btn:hover {
+    background: #A6CC46;
+}
+
+.right-box-shadow.new-order-info .order-sales-summary h5 {
+    font-size: 14px;
+    margin-bottom: 0px;
+    margin-top: 0px; 
+    color: #222E33;
+    text-align: center;
+}
+
+.right-box-shadow.new-order-info .order-sales-summary h5:active {
+	color: #EF8122;
+}
+
+/* payment */
+.text-blue {
+    color: #EF8122!important;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.summary-order table tbody td strong {
+    display: block;
+    font-weight: 300;
+}
+
+.box-left.no-padding {
+    margin-left: 20px;
+}
+
+/* promotions */
+.top-action-promotions .nav.nav-tabs li a {
+    color: #222E33;
+    border-radius: 4px;
+    padding: 7px 15px;
+}
+
+.top-action-promotions .nav.nav-tabs li.active a {
+    color: #fff;
+    background: #EF8122;
+}
+
+/* add by leo(custom css) */
+
+.login-modal.single-login{
+    width: 100%;
+}
+.login-modal.single-login .row.tab-content{
+    max-width: 400px;
+    margin: auto;
+}
+.b-header-main{
+    padding: 20px 0;
+    position: relative;
+    /* background: #EF8122; */
+    background: #ffa655;
+}
+
+.clearfix.box-profile{
+    background: #EF8122;
+    border-radius: 25px;
+    margin-bottom: -15px;
+}
+
+.percent-transaction{
+    background: #ffa655!important;
+    margin: 0px -15px;
+    padding: 25px 0px;
+    border-radius: 25px;
+
+}
+.right-box-shadow.no-margin{
+    margin-top: 0px!important;
+    
+}
+.seller-title-page.clearfix .pull-left{
+    padding-left: 15px;
+}
