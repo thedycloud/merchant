@@ -7559,3 +7559,39 @@ output#list {
 .nav.nav-tabs.no-hover-border li:hover {
   border-bottom: none !important;
 }
+
+/* add by leo, css from wd */
+.right-section {
+	background-image: url(https://previews.dropbox.com/p/thumb/ABU4iFzZ2zkkw3wB3NwFsca1VNoF7qwNE1Iwl4CDzwXvTxjz-h7vJWBwXauiPDevKIbdYQ-P_lD03jUuSTgFRFgjxzGlfr7WXTycpzk5EEQvYcMdXcxsPu_xaGJ6ccxBWwvMyFErK9A0lTYubbOajQYfW6uzNcD0B5397L4viWkii1lVJrSuqGkvtB4YcYQHEJQqym8Gk-ws6Mphdmw6aqJMnnnv3AdETVmMDEtFWnRuaQjzz8UzBqFpspHA7UeUO0fD_xUU-rpS8xB9LKLfJuZIvB8h9VQxbu2t0fVasguTXybM4Sv9xPiHGOulxAR76DxK30HGi5hlyxzgaw3aaWV65al4L5tlz7dGfUSuzihYIg/p.png);
+    background-size: ;
+    background-repeat: no-repeat;
+    /* margin-right: 60px; */
+    background-position: center bottom;
+}
+
+.login-section {
+    position: relative;
+    height: 100vh;
+    display: block;
+    margin: 0;
+    box-shadow: 0px 20px 30px rgb(239 129 34 / 11%);
+    border-radius: 30px;
+    background-color: #fff;
+    margin: 30px;
+}
+
+.back-home {
+    color: #ef8123;;
+    display: block;
+    position: absolute;
+    top: -35px;
+    left: 1px;
+}
+
+.left-side-content {
+	background: #FFFDFC;
+	    background-image: url(https://previews.dropbox.com/p/thumb/ABVBAULE4XHRySYUXgdm0qGA0K8KECn3sH3e_p217uy3kK2HeLIRtFrceeMyADO4LNZ2CqlSDU3acdvEsOtRDXC_m-mX9SCsMPMdAU4RkvCw9YsY9VYunXhSaLnK_SjZYbLTXVafV7kZ0WcMYDJ23Q9u0Hr7oHjiCzreb8MpcFiRAOSJ6fwXm4_2dDapgk6L_V7vbXBOUoqBbkbD6iZofuu3gXjVmru4KCRl4JXArgxQlaWsul695Y9mQ8e3CZbbIRtI_ljLr4BN89PuWVfXRCSeuDlGLbM_kbDAoPWoDSjvfEzXsmIut6yn4yqZoCWRemtap3E_x5mf3IniK7IM2zzMHpOLHvhYQABD-GOFtfIovA/p.png);
+    margin-left: 63px;
+    margin-top: 63px;
+    background-repeat: no-repeat;
+}

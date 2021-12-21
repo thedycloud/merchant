@@ -26,7 +26,7 @@ export class AuthService implements OnInit{
         let exp_date;
             exp_date =  new Date(this._cookieService.get('merchant_expired_date'));
 
-        if (this._cookieService.get('merchant_access_token') && this._cookieService.get('merchant_access_token').length>0 && (this.date < exp_date) ){
+        if (this._cookieService.get('merchant_access_token') && this._cookieService.get('merchant_access_token').length>0 ){
             let at = {
                 merchant_id: this._cookieService.get('merchant_id'),
                 merchant_access_token: this._cookieService.get('merchant_access_token'),
@@ -129,11 +129,11 @@ export class AuthService implements OnInit{
     }
     loginWithEmail(par:Object){
         var param = par;
-        param['device_model'] = 'WEB';
+        param['device_model'] = 'linux';
         param['device_type'] = 'WEB';
-        param['device_id'] = '';
+        param['device_id'] = '123';
         // console.log(param)
-        this.http.post(apiDescriptor.url+'merchants/session/login',param).subscribe(result => {
+        this.http.post(apiDescriptor.url+'login',param).subscribe(result => {
             if (result.status == 200){
                 var d = JSON.parse(result['_body']);
                 console.log('authapi',d.data);
