@@ -9,7 +9,7 @@ cache:
     - node_modules/
 prepare:
   stage: prepare
-  image: registry.stagingapps.net/build/node:12.18.0
+  image: node:13.3.0
   script:
     - npm install
     - npm run-script build
@@ -23,9 +23,9 @@ prepare:
 
 build:
   stage: build
-  image: buildregistry.stagingapps.net/build/docker:18.09.7
+  image: docker:18.09.7
   services:
-    - name: registry.stagingapps.net/build/docker:18.09.7-dind
+    - name: docker:18.09.7-dind
   script:
     - docker info
     - docker login -u "${CI_REGISTRY_USER}" -p "${CI_REGISTRY_PASSWORD}" registry.stagingapps.net
@@ -37,7 +37,7 @@ build:
     - staging-cicd 
 
 deploy_staging:
-  image: registry.stagingapps.net/build/kubectl:1.16.6
+  image: registry.cn-hangzhou.aliyuncs.com/haoshuwei24/kubectl:1.16.6
   stage: deploy
   environment:
     name: stg-solubis-merchant
@@ -55,6 +55,7 @@ deploy_staging:
       fi 
     - sed -i "s/__CI_ENVIRONMENT_SLUG__/${CI_ENVIRONMENT_SLUG}/" deployment.yaml service.yaml ingress.yaml secret.yaml
     - sed -i "s/__CI_PROJECT_NAME__/${CI_PROJECT_NAME}/" deployment.yaml service.yaml ingress.yaml pvc.yaml secret.yaml
+#    - sed -i "s/__VERSION__/$CI_BUILD_REF/" deployment.yaml
     - sed -i "s/__URL_STAGING__/${URL_STAGING}/" ingress.yaml
     - sed -i "s,__IMAGE__:__VERSION__,${CI_REGISTRY_IMAGE}:$CI_BUILD_REF," deployment.yaml
     - kubectl apply -f secret.yaml
