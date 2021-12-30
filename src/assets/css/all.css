@@ -4707,6 +4707,9 @@ span.icon-box-orange {
 .left-side-login {
     background-position: center center;
 }
+
+
+
 }
 
 @media (max-width: 768px){
@@ -4715,11 +4718,20 @@ span.icon-box-orange {
     top: 20%;
 }
 
+
+
+
 @media (max-width: 425px){
     .login-modal.single-login{
         padding: 0px;
         top: 10%;
         transform: none;
+    }
+
+
+    .user .dropdown-custcare:after {
+        left: auto;
+        right: 5px;
     }
 
     .login-section{
@@ -4731,4 +4743,12 @@ span.icon-box-orange {
     height: 20vh;
     background-image: none;
 }
+.merchant-name {
+    display: none;
+}
+
+.b-header-main .for-text-left .basket{
+    padding-right: 25px;
+}
+
 }
