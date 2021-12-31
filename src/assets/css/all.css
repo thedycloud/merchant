@@ -4357,7 +4357,7 @@
  .box-sellerRegister{height:100vh;margin-bottom:0}
  .grey-reg-bg{height:100%;background:transparent}
  .login-modal.single-login{width:100%;margin:0 auto;background:transparent!important;padding:0 75px 0}
- .left-side-login{height:100vh}
+ /* .left-side-login{height:100vh} */
  .left-side-content{width:100%;padding:0 50px;height:100%;background:-moz-linear-gradient(45deg,rgba(252,25,233,0.26) 1%,rgba(252,25,233,0.26) 2%,rgba(69,179,247,0.36) 100%);background:-webkit-linear-gradient(45deg,rgba(252,25,233,0.26) 1%,rgba(252,25,233,0.26) 2%,rgba(69,179,247,0.36) 100%);background:linear-gradient(45deg,rgba(252,25,233,0.26) 1%,rgba(252,25,233,0.26) 2%,rgba(69,179,247,0.36) 100%);filter:progid:DXImageTransform.Microsoft.gradient(startColorstr='#42fc19e9',endColorstr='#5c45b3f7',GradientType=1);position:relative}
  .lorem-content img{width:200px;margin-bottom:8px;webkit-filter:brightness(10);filter:brightness(10)}
  .lorem-content,.login-modal.single-login{position:absolute;top:48%;transform:translateY(-50%)}
@@ -4628,4 +4628,127 @@ form.login-form {
 }
 .seller-title-page.clearfix .pull-left{
     padding-left: 15px;
+}
+
+span.icon-box-orange {
+    width: 60px;
+    height: 60px;
+    background: #ffefe0;
+    text-align: center;
+    line-height: 60px;
+    border-radius: 15px;
+    margin-right: 10px;
+    display: block;
+    flex: 0 0 auto;
+}
+
+.benefit-list h2 {
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 30px;
+    letter-spacing: .1px;
+    color: #ef8122;
+    margin: 20px 0;
+}
+
+.benefit-list ul {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    list-style: none;
+    padding: 0;
+    margin-right: 10px;
+}
+
+.benefit-list ul li {
+    max-width: 50%;
+    flex: 0 0 auto;
+    width: 50%;
+    padding: 15px 0;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 21px;
+    letter-spacing: .1px;
+    color: #222e33;
+    display: flex;
+    align-items: center;
+}
+
+.left-side-login {
+    max-width: 1240px;
+    position: relative;
+    background: url(../img/bg-illust-01.6e3e0dc3.png) 0 100% no-repeat;
+    background-position:center bottom;
+    height: 700px;
+}
+
+@media (max-width: 1024px){
+    .left-side-content{
+        margin:  63px 20px!important;
+    }
+
+    
+span.icon-box-orange {
+    width: 40px;
+    height: 40px;
+    line-height: 36px;
+}
+
+.benefit-list h2 {
+    margin: 5px 0;
+    font-size: 18px;
+}
+.benefit-list ul li {
+    font-size: 13px;
+    padding: 5px 0;
+    text-align: left;
+}
+
+.left-side-login {
+    background-position: center center;
+}
+
+
+
+}
+
+@media (max-width: 768px){
+.login-modal.single-login{
+    padding: 0px;
+    top: 20%;
+}
+
+
+
+
+@media (max-width: 425px){
+    .login-modal.single-login{
+        padding: 0px;
+        top: 10%;
+        transform: none;
+    }
+
+
+    .user .dropdown-custcare:after {
+        left: auto;
+        right: 5px;
+    }
+
+    .login-section{
+        height: 20vh!important;
+    }
+
+    
+.left-side-login {
+    height: 20vh;
+    background-image: none;
+}
+.merchant-name {
+    display: none;
+}
+
+.b-header-main .for-text-left .basket{
+    padding-right: 25px;
+}
+
 }
