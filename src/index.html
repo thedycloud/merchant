@@ -43,18 +43,13 @@
 </head>
 
 <body app>
-  <body class="bg-loader">
-    <div class="logo-loader">
-      <img src="assets/img/logo_solubis.svg">
-    </div>
+  <div class="login pt-5 pb-5 d-flex align-items-center justify-content-center">
 
-    <div class="progress-bar-initiative">
-      <span class="bar-initiative">
-        <span class="progress-initiative"></span>
-      </span>
+    <div class="container text-center">
+      <h1 class="mb-0"><img class="blink-image" src="assets/img/logo-slashscreen.png"></h1>
     </div>
-	</body>
-  </body>
+  </div>
+
 
   <!-- Google Analytics: change UA-71073175-1 to be your site's ID -->
   <script>
@@ -107,80 +102,6 @@
 
   <!-- script for generate PDF Invoice at order -->
   <script type="text/javascript" src="assets/js/jspdf/dist/jspdf.min.js"></script>
-  <script>
-    /* 
-* (class)Progress<nowValue, minValue, maxValue>
-*/
-
-//helper function-> return <DOMelement>
-function elt(type, prop, ...childrens) {
-let elem = document.createElement(type);
-if (prop) Object.assign(elem, prop);
-for (let child of childrens) {
-  if (typeof child == "string") elem.appendChild(document.createTextNode(child));
-  else elem.appendChild(elem);
-}
-return elem;
-}
-
-//Progress class
-class Progress {
-constructor(now, min, max, options) {
-  this.dom = elt("div", {
-    className: "progress-bar-initiative"
-  });
-  this.min = min;
-  this.max = max;
-  this.intervalCode = 0;
-  this.now = now;
-  console.log(this.now);
-  this.syncState();
-  if(options.parent){
-    document.querySelector(options.parent).appendChild(this.dom);
-  } 
-  else document.body.appendChild(this.dom)
-}
-
-syncState() {
-  this.dom.style.width = this.now + "%";
-  console.log("persentase", this.dom.style.width);
-}
-
-startTo(step, time) {
-  if (this.intervalCode !== 0) return;
-  this.intervalCode = setInterval(() => {
-    console.log("sss")
-    if (this.now + step > this.max) {
-      this.now = this.max;
-      this.syncState();
-      clearInterval(this.interval);
-      this.intervalCode = 0;
-      return;
-    }
-    this.now += step;
-    this.syncState()
-  }, time)
-}
-end() {
-  this.now = this.max;
-  clearInterval(this.intervalCode);
-  this.intervalCode = 0;
-  this.syncState();
-}
-}
-
-
-let pb = new Progress(15, 0, 100, {parent : ".progress-initiative"});
-
-//arg1 -> step length
-//arg2 -> time(ms)
-pb.startTo(5, 500);
-
-//end to progress after 5s
-setTimeout( () => {
-pb.end()
-}, 5000)
-  </script>
-
-
+  
+</body>
 </html>
