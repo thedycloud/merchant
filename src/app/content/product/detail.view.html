@@ -18,23 +18,23 @@
                 <hr>
                 <div class="row box-inputs">
                   <div class="col-md-2"><label>Product Name</label></div>
-                  <div class="col-md-7">{{product.name}}</div>
+                  <div class="col-md-7"><label>{{product.name}}</label></div>
                 </div>
                 <div class="row box-inputs">
                   <div class="col-md-2"><label>Meta Title</label></div>
-                  <div class="col-md-7">{{product.metaTitle}}</div>
+                  <div class="col-md-7"><label>{{"product".metaTitle}}</label></div>
                 </div>
                 <div class="row box-inputs">
                   <div class="col-md-2"><label>Meta Keyword</label></div>
-                  <div class="col-md-7">{{product.metaKeyword}}</div>
+                  <div class="col-md-7"><label>{{product.metaKeyword}}</label></div>
                 </div>
                 <div class="row box-inputs">
                   <div class="col-md-2"><label>Meta Description</label></div>
-                  <div class="col-md-7">{{product.metaDescription}}</div>
+                  <div class="col-md-7"><label>{{product.metaDescription}}</label></div>
                 </div>
                 <div class="row box-inputs">
                   <div class="col-md-2"><label>Category</label></div>
-                  <div class="col-md-9">{{product.category_1}}</div>
+                  <div class="col-md-9"><label>{{product.category_1}}</label></div>
                 </div>
                 <!-- <div class="row box-inputs">
                   <div class="col-md-2"><label>Brand</label></div>
@@ -76,7 +76,7 @@
                     <div class="col-md-2"><label>Price ({{product.currency}})</label></div>
                     <div class="col-md-7">
                         <div class="row">
-                            <div class="col-md-12">{{product.price | number:'3.2-5'}}</div>
+                            <div class="col-md-12"><label>{{product.price | number:'3.2-5'}}</label></div>
                         </div>
                     </div>
                 </div>
@@ -84,7 +84,7 @@
                     <div class="col-md-2"><label>Discount</label></div>
                     <div class="col-md-7">
                         <div class="row">
-                            <div class="col-md-12">{{product.discount_type}}</div>
+                            <div class="col-md-12"><label>{{product.discount_type}}</label></div>
                         </div>
                     </div>
                 </div>
@@ -92,7 +92,7 @@
                     <div class="col-md-2"><label>Discount Period</label></div>
                     <div class="col-md-7">
                         <div class="row">
-                            <div class="col-md-12">{{product.discount_period}} </div>
+                            <div class="col-md-12"><label>{{product.discount_period}}</label></div>
                         </div>
                     </div>
                 </div>
@@ -100,7 +100,7 @@
                 <div class="col-md-2"><label>Weight (Gr)</label></div>
                 <div class="col-md-7">
                     <div class="row">
-                        <div class="col-md-12">{{product.weight}}</div>
+                        <div class="col-md-12"><label>{{product.weight}}</label></div>
                     </div>
                 </div>
             </div>
@@ -221,19 +221,19 @@
 
             <div class="row box-inputs">
                 <div class="col-md-2"><label>Long Description</label></div>
-                <div class="col-md-7" [innerHTML]="product.long_desc"></div>
+                <label><div class="col-md-7" [innerHTML]="product.long_desc"></div></label>
             </div>
             <div class="row box-inputs">
                 <div class="col-md-2"><label>Short Description</label></div>
                 <div class="col-md-7">
                     <ul>
-                        <li *ngFor="let sdesc of product.short_desc">{{sdesc}}</li>
+                        <li *ngFor="let sdesc of product.short_desc"><label>{{sdesc}}</label></li>
                     </ul>
                 </div>
             </div>
             <div class="row box-inputs">
                 <div class="col-md-2"><label>What's in the box</label></div>
-                <div class="col-md-7">{{product.inside_box}}</div>
+                <div class="col-md-7"><label>{{product.inside_box}}</label></div>
             </div>
         </div>
     </div>
