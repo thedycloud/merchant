@@ -54,6 +54,8 @@ export class AddProductComponent implements OnInit, OnDestroy {
     warranty_type: any;
 
     price: any;
+    min_price: any;
+    max_price: any;
     brands: any[];
     sizes: any[] = [];
     list_sizes: any[];
@@ -212,6 +214,8 @@ export class AddProductComponent implements OnInit, OnDestroy {
           brand: new FormControl('', [Validators.required]),
           currency: new FormControl('', [Validators.required]),
           price: new FormControl('', [Validators.required]),
+          min_price: new FormControl('', [Validators.required]),
+          max_price: new FormControl('', [Validators.required]),
           discount: new FormControl(''),
           discount_type: new FormControl('', [Validators.required]),
           discount_date: new FormControl(''),
@@ -282,6 +286,20 @@ export class AddProductComponent implements OnInit, OnDestroy {
 
         //Validate Price
         $('#price').keyup(function(e){ 
+            if (this.value.length == 0 && e.which == 48 || e.which == 45 || e.which == 46){
+                return false;
+            }
+            this.value = this.value.replace(/[^0-9\.]/g,'');
+        });
+
+        $('#min_price').keyup(function(e){ 
+            if (this.value.length == 0 && e.which == 48 || e.which == 45 || e.which == 46){
+                return false;
+            }
+            this.value = this.value.replace(/[^0-9\.]/g,'');
+        });
+
+        $('#max_price').keyup(function(e){ 
             if (this.value.length == 0 && e.which == 48 || e.which == 45 || e.which == 46){
                 return false;
             }
@@ -634,14 +652,35 @@ export class AddProductComponent implements OnInit, OnDestroy {
         return nStr ;
     }
 
-    public onAmountChange(amount: string) {  
+    public onAmountChange(pricetype:string ,amount: string) {  
         // explicitly update state (one way data flow)
         // console.log(amount);
-        this.price = this.addCommas(amount);
+        if(pricetype == 'price'){
+            this.price = this.addCommas(amount);
+        }
+
+        if(pricetype == 'min_price'){
+            this.min_price = this.addCommas(amount);
+        }
+
+        if(pricetype == 'max_price'){
+            this.max_price = this.addCommas(amount);
+        }
+
     }
-    public onAmountFocus(amount: string) {  
+    public onAmountFocus(pricetype:string, amount: string) {  
         // console.log(amount);
-        this.price = this.removeCommas(amount);
+        if(pricetype == 'price'){
+            this.price = this.removeCommas(amount);
+        }
+
+        if(pricetype == 'min_price'){
+            this.min_price = this.removeCommas(amount);
+        }
+
+        if(pricetype == 'max_price'){
+            this.max_price = this.removeCommas(amount);
+        }
     }
     public fillInMetaKeyword(amount: string) {
         // console.log(amount);
@@ -807,6 +846,8 @@ export class AddProductComponent implements OnInit, OnDestroy {
             dimension3: parseInt(a._value.dimension_z),
             // currency: 'IDR',
             price: this.removeCommas(a._value.price),
+            min_price: this.removeCommas(a._value.min_price),
+            max_price: this.removeCommas(a._value.max_price),
             discount: (a._value.discount == "" ? 0 : a._value.discount),
             discount_type: (a._value.discount_type == "" ? 0 : a._value.discount_type),
             from_date: (a._value.discount_type == 0 ? null : a._value.discount_valid_from),
@@ -816,7 +857,7 @@ export class AddProductComponent implements OnInit, OnDestroy {
             // stock: a._value.stock,
             warranty: a._value.warranty,
             warranty_period: parseInt(a._value.warranty_period),
-            attribute: this.attr_val,
+            // attribute: this.attr_val,
             short_description: [a._value.short_desc],
             long_description: a._value.long_desc,
             whats_in_the_box: a._value.inside_box,
@@ -833,14 +874,15 @@ export class AddProductComponent implements OnInit, OnDestroy {
             // console.log('files',files);
 
         if($('#discount_type').val() == 0) {
-            if(Object.keys(param.attribute).length==0){
-                this.popToast('error','Add product', 'Attribute is Required');
-            } else if (raw_files.length < 2){
+            // if(Object.keys(param.attribute).length==0){
+            //     this.popToast('error','Add product', 'Attribute is Required');
+            // } 
+             if (raw_files.length < 2){
                 this.popToast('error','Add product', '2 image required');
                 $(window).scrollTop($('#form1').offset().top);    
             }
              else {
-                this.http.post(apiDescriptor.url+'merchants/products/save_json',param).subscribe(result => {
+                this.http.post(apiDescriptor.url+'merchants/products/save',param).subscribe(result => {
                     // console.log(result);
                     //   var d = JSON.parse(result);
                       // if (result.message == "Success create new record"){
@@ -878,14 +920,15 @@ export class AddProductComponent implements OnInit, OnDestroy {
             //     $('#to_time').attr('required', true);
             //     this.popToast('error','Add product','Discount Date is required.');
             // } else 
-            if (Object.keys(param.attribute).length==0) {
-                this.popToast('error','Add product', 'Attribute is Required');
-            } else if (raw_files.length < 5){
-                this.popToast('error','Add product', 'All Image is Required');
+            // if (Object.keys(param.attribute).length==0) {
+            //     this.popToast('error','Add product', 'Attribute is Required');
+            // } else 
+            if (raw_files.length < 2){
+                this.popToast('error','Add product', '2 image required');
                 $(window).scrollTop($('#form1').offset().top);    
             }
             else {
-                this.http.post(apiDescriptor.url+'merchants/products/save_json',param).subscribe(result => {
+                this.http.post(apiDescriptor.url+'merchants/products/save',param).subscribe(result => {
                     // console.log(result);
                     //   var d = JSON.parse(result);
                       // if (result.message == "Success create new record"){

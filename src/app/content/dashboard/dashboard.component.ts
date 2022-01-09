@@ -82,7 +82,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
                 var d = JSON.parse(result['_body'])
                 // console.log('dashboard',d.data);
                 this.products = d.data.products;
-                this.orders = d.data.order_summary;
+                this.orders = d.data.order_summary2;
                 this.best_selling = d.data.recommendations.best_selling;
                 this.recent_additions = d.data.recommendations.recent_additions;
                 this.top_trending = d.data.recommendations.top_trending;

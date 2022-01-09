@@ -34,12 +34,14 @@ export class AuthService implements OnInit{
                 merchant_first_name: this._cookieService.get('merchant_first_name'),
                 merchant_last_name: this._cookieService.get('merchant_last_name'),
                 merchant_full_name: this._cookieService.get('merchant_full_name'),
+                merchant_name: this._cookieService.get('merchant_name'),
                 merchant_email: this._cookieService.get('merchant_email'),
                 merchant_provider: this._cookieService.get('merchant_provider')
             }
             //this.token = this._cookieService.get('access_token');
             this.http.setToken(this._cookieService.get('merchant_access_token'));
             this.subject.next(at);
+            console.log("testat", at);
         }
         else {
             this.subject.next();
@@ -145,6 +147,7 @@ export class AuthService implements OnInit{
                     merchant_last_name: d.data.profile_data.last_name,
                     merchant_full_name: d.data.profile_data.full_name,
                     merchant_email: d.data.profile_data.email,
+                    merchant_name: d.data.profile_data.name,
                     merchant_provider: 'email'
                 }
                 //me.token = d.data.access_token;
@@ -220,6 +223,7 @@ export class AuthService implements OnInit{
         this._cookieService['remove']('merchant_first_name');
         this._cookieService['remove']('merchant_last_name');
         this._cookieService['remove']('merchant_full_name');
+        this._cookieService['remove']('merchant_name');
         this._cookieService['remove']('merchant_email');
         this._cookieService['remove']('merchant_provider');
     }

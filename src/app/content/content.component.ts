@@ -26,6 +26,7 @@ export class ContentComponent implements OnInit, OnDestroy {
          merchant_first_name: '',
          merchant_full_name: '',
          merchant_last_name: '',
+         merchant_name: '',
          merchant_provider: ''
      };
     private content: any[];
@@ -56,6 +57,7 @@ export class ContentComponent implements OnInit, OnDestroy {
                     };
                     this.router.navigateByUrl('login');
                 }
+                console.log("msg",message);
 
             });
         }

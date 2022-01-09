@@ -117,12 +117,14 @@
                         <th>Name</th>
                         <th>SKU</th>
                         <th width="100">Created</th>
-                        <th>Retail Price</th>
-                        <th>Promo Price</th>
-                        <th>Comission</th>
+                        <!-- <th>Price</th> -->
+                        <th>Min Price</th>
+                        <th>Max Price</th>
+                        <!-- <th>Promo Price</th> -->
+                        <!-- <th>Comission</th> -->
                         <!-- <th>Retur Replace</th>
                         <th>Available</th> -->
-                        <th>Variance</th>
+                        <!-- <th>Variance</th> -->
                         <th>Active</th>
                         <!-- <th>Notes</th> -->
                         <th></th>
@@ -133,12 +135,14 @@
                         <td>{{m.name}}</td>
                         <td>{{m.sku}}</td>
                         <td>{{m.created_date}}</td>
-                        <td>{{m.price | number:'3.2-5'}}</td>
-                        <td class="text-blue">{{m.promo_price | number:'3.2-5'}}</td>
-                        <td>{{m.fee_price | number:'3.2-5'}}</td>
+                        <!-- <td>{{m.price | number:'3.2-5'}}</td> -->
+                        <td>{{m.min_price | number:'3.2-5'}}</td>
+                        <td class="text-blue">{{m.max_price | number:'3.2-5'}}</td>
+                        <!-- <td class="text-blue">{{m.promo_price | number:'3.2-5'}}</td> -->
+                        <!-- <td>{{m.fee_price | number:'3.2-5'}}</td> -->
                         <!-- <td>{{m.retur_qty}}</td>
                         <td class="text-blue">{{m.stock}}</td> -->
-                        <td><a [routerLink]="['/manage-product-variance/'+m.id]" style="color: white;" class="btn btn-sm btn-info">See Variance</a></td>
+                        <!-- <td><a [routerLink]="['/manage-product-variance/'+m.id]" style="color: white;" class="btn btn-sm btn-info">See Variance</a></td> -->
                         <td>
                           <label class="switch">
                             <input type="checkbox" [checked]="m.is_active" (change)="updateStatus($event,m.id)">
@@ -225,7 +229,7 @@
                         <th width="100">Created</th>
                         <th>Retail Price</th>
                         <th>Promo Price</th>
-                        <th>Comission</th>
+                        <!-- <th>Comission</th> -->
                         <th>Retur Replace</th>
                         <!-- <th>Available</th> -->
                         <th>Variance</th>
@@ -241,7 +245,7 @@
                         <td>{{m.created_date}}</td>
                         <td>{{m.price | number:'3.2-5'}}</td>
                         <td class="text-blue">{{m.promo_price | number:'3.2-5'}}</td>
-                        <td>{{m.fee_price | number:'3.2-5'}}</td>
+                        <!-- <td>{{m.fee_price | number:'3.2-5'}}</td> -->
                         <td>{{m.retur_qty}}</td>
                         <!-- <td class="text-blue">{{m.stock}}</td> -->
                         <td><a [routerLink]="['/manage-product-variance/'+m.id]" style="color: white;" class="btn btn-sm btn-info">See Variance</a></td>

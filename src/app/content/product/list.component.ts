@@ -145,11 +145,7 @@ export class ManageProductComponent implements OnInit, OnDestroy {
         }
 
     public ngOnInit() {
-        $("#importLink").on('click', function(e){
-            // console.log('click')
-            e.preventDefault();
-            $("#importFile:hidden").trigger('click');
-        });
+        console.log('test');
 
         this.au.checkCredential();
 
@@ -173,7 +169,8 @@ export class ManageProductComponent implements OnInit, OnDestroy {
     private setPage(p,type){
         this.http.get(apiDescriptor.url+'merchants/products/lists?type='+type+'&limit='+p.target.value+'&offset='+(this.config_all['currentPage']-1)+'&query='+this.searchText).subscribe(result => {
             if (result.status == 200){
-                var d = JSON.parse(result['_body'])
+                var d = JSON.parse(result['_body']);
+                console.log("data",d);
                 // console.log('products_'+type,d.meta.total);
                 if(type == 'all') {
                     this.list_all = d.data; 
@@ -340,6 +337,8 @@ export class ManageProductComponent implements OnInit, OnDestroy {
                     this.total_rejected = d.meta.total;
                     this.config_rejected['totalItems'] = this.total_rejected; 
                 }
+
+                console.log("data seller", d.data)
             }
         });
     }
@@ -425,7 +424,9 @@ export class ManageProductComponent implements OnInit, OnDestroy {
                                  attribute: attr,
                                  short_description: [s[i].split(',')[20]],
                                  long_description: s[i].split(',')[21],
-                                 whats_in_the_box: s[i].split(',')[22]
+                                 whats_in_the_box: s[i].split(',')[22],
+                                 min_price: s[i].split(',')[23],
+                                 max_price: s[i].split(',')[24]
                              })
                          }
                          catch(e){
@@ -599,6 +600,8 @@ console.log(result);
                         sku: "SKU",
                         created_date: "Created Date",
                         price: "Price",
+                        min_price: "Min Price",
+                        max_price: "Max Price",
                         promo_price: "Promo Price",
                         fee_price: "Comission",
                         stock: "Stock",
@@ -611,6 +614,8 @@ console.log(result);
                         sku: d.data[i].sku,
                         created_date: d.data[i].created_date,
                         price: d.data[i].price,
+                        min_price: d.data[i].min_price,
+                        max_price: d.data[i].max_price,
                         promo_price: d.data[i].promo_price,
                         fee_price: d.data[i].fee_price,
                         stock: d.data[i].stock,
