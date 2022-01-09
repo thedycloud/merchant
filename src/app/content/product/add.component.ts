@@ -923,8 +923,8 @@ export class AddProductComponent implements OnInit, OnDestroy {
             // if (Object.keys(param.attribute).length==0) {
             //     this.popToast('error','Add product', 'Attribute is Required');
             // } else 
-            if (raw_files.length < 5){
-                this.popToast('error','Add product', 'All Image is Required');
+            if (raw_files.length < 2){
+                this.popToast('error','Add product', '2 image required');
                 $(window).scrollTop($('#form1').offset().top);    
             }
             else {
