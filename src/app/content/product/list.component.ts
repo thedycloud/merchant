@@ -145,11 +145,7 @@ export class ManageProductComponent implements OnInit, OnDestroy {
         }
 
     public ngOnInit() {
-        $("#importLink").on('click', function(e){
-            // console.log('click')
-            e.preventDefault();
-            $("#importFile:hidden").trigger('click');
-        });
+        console.log('test');
 
         this.au.checkCredential();
 
@@ -173,7 +169,8 @@ export class ManageProductComponent implements OnInit, OnDestroy {
     private setPage(p,type){
         this.http.get(apiDescriptor.url+'merchants/products/lists?type='+type+'&limit='+p.target.value+'&offset='+(this.config_all['currentPage']-1)+'&query='+this.searchText).subscribe(result => {
             if (result.status == 200){
-                var d = JSON.parse(result['_body'])
+                var d = JSON.parse(result['_body']);
+                console.log("data",d);
                 // console.log('products_'+type,d.meta.total);
                 if(type == 'all') {
                     this.list_all = d.data; 
