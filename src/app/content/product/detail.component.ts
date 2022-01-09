@@ -82,7 +82,7 @@ export class DetailProductComponent implements OnInit, OnDestroy {
                 this.product.metaTitle = dt.meta_title;
                 this.product.metaKeyword = dt.meta_keyword;
                 this.product.metaDescription = dt.meta_description;
-                this.product.brand = dt.brand.name;
+                // this.product.brand = dt.brand.name;
                 this.product.currency = dt.currency;
                 this.product.price = dt.price;
                 this.product.discount = dt.discount;
@@ -109,8 +109,8 @@ export class DetailProductComponent implements OnInit, OnDestroy {
                 this.product.long_desc = dt.product_details[0].description;
                 this.product.inside_box = dt.product_details[0].what_in_the_box;
                 this.product.category_1 = dt.categories1[0].name;
-                this.product.category_2 = dt.categories2[0].name;
-                this.product.category_3 = dt.categories[0].name;
+                // this.product.category_2 = dt.categories2[0].name;
+                // this.product.category_3 = dt.categories[0].name;
                 this.product.prod_attributes = dt.product_details[0].attributes_s;
                 this.product.warranty = dt.product_details[0].warranty;
 
