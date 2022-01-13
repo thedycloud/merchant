@@ -31,6 +31,7 @@ export class LeftContentComponent implements OnInit, OnDestroy {
          merchant_expired_date: '',
          merchant_first_name: '',
          merchant_full_name: '',
+         merchant_name: '',
          merchant_last_name: '',
          merchant_provider: ''
      };
@@ -58,6 +59,7 @@ export class LeftContentComponent implements OnInit, OnDestroy {
                         merchant_expired_date: '',
                         merchant_first_name: '',
                         merchant_full_name: '',
+                        merchant_name: '',
                         merchant_last_name: '',
                         merchant_provider: ''
                     }

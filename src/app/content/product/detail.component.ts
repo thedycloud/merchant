@@ -85,6 +85,8 @@ export class DetailProductComponent implements OnInit, OnDestroy {
                 // this.product.brand = dt.brand.name;
                 this.product.currency = dt.currency;
                 this.product.price = dt.price;
+                this.product.min_price = dt.min_price;
+                this.product.max_price = dt.max_price;
                 this.product.discount = dt.discount;
                 this.product.discount_type = dt.discount_type_s === '' ? ' - ' : dt.discount_type_s === '1' ? dt.currency + ' ' + dt.discount : dt.discount + '%' ;
                 this.product.discount_valid_from = dt.discount_active_from_s;
