@@ -195,7 +195,7 @@ export class OrderListComponent implements OnInit, OnDestroy {
     }
 
     get_list_data(type, limit, offset, search) {
-        this.http.get(apiDescriptor.url + 'merchants/order/lists?type=' + type + '&limit=' + limit + '&offset=' + offset + '&query=' + search).subscribe(result => {
+        this.http.get(apiDescriptor.url + 'supplier/transactions/lists?type=' + type + '&limit=' + limit + '&offset=' + offset + '&query=' + search).subscribe(result => {
             if (result.status === 200) {
                 var d = JSON.parse(result['_body']);
                 console.log(d.data);
@@ -238,7 +238,7 @@ export class OrderListComponent implements OnInit, OnDestroy {
     }
 
     changePage(e, type){
-        this.http.get(apiDescriptor.url + 'merchants/order/lists?type=' + type + '&limit=' + this.configAll['itemsPerPage'] + '&offset=' + (e-1)).subscribe(result => {
+        this.http.get(apiDescriptor.url + 'supplier/transactions/lists?type=' + type + '&limit=' + this.configAll['itemsPerPage'] + '&offset=' + (e-1)).subscribe(result => {
             if (result.status === 200) {
                 var d = JSON.parse(result['_body']);
                 console.log(d.data);
@@ -312,7 +312,7 @@ export class OrderListComponent implements OnInit, OnDestroy {
             var param = {
                 status: sts
                 };
-            this.http.patch(apiDescriptor.url + 'merchants/order/update/' + id, param).subscribe(result => {
+            this.http.patch(apiDescriptor.url + 'supplier/transactions/update/' + id, param).subscribe(result => {
                 if (result.status === 200) {
                     this.refreshList();
                     // var d = JSON.parse(result['_body']);
@@ -327,7 +327,7 @@ export class OrderListComponent implements OnInit, OnDestroy {
                 status: 2,
                 tracking_number: no
                 };
-            this.http.patch(apiDescriptor.url + 'merchants/order/update/' + id, param).subscribe(result => {
+            this.http.patch(apiDescriptor.url + 'supplier/transactions/update/' + id, param).subscribe(result => {
                 if (result.status === 200) {
                     this.refreshList();
                     // var d = JSON.parse(result['_body']);
@@ -337,7 +337,7 @@ export class OrderListComponent implements OnInit, OnDestroy {
 
     // plugin jsPDF for convert HTML to PDF Invoices
     downloadPdf(a) {
-        this.http.get(apiDescriptor.url + 'merchants/order/detail/' + a).subscribe(result => {
+        this.http.get(apiDescriptor.url + 'supplier/transactions/detail/' + a).subscribe(result => {
             if (result.status === 200) {
                 var d = JSON.parse(result['_body']);
                 d = d.data;
@@ -559,7 +559,7 @@ export class OrderListComponent implements OnInit, OnDestroy {
     }
 
     packingSlip(a) {
-        this.http.get(apiDescriptor.url + 'merchants/order/detail/' + a).subscribe(result => {
+        this.http.get(apiDescriptor.url + 'supplier/transactions/detail/' + a).subscribe(result => {
             if (result.status === 200) {
                 var d = JSON.parse(result['_body']);
                 d = d.data;
@@ -635,7 +635,7 @@ export class OrderListComponent implements OnInit, OnDestroy {
     }
 
     showDetail(a) {
-        this.http.get(apiDescriptor.url + 'merchants/order/detail/' + a).subscribe(result => {
+        this.http.get(apiDescriptor.url + 'supplier/transactions/detail/' + a).subscribe(result => {
             if (result.status === 200) {
                 var d = JSON.parse(result['_body']);
                 d = d.data;
@@ -763,7 +763,7 @@ export class OrderListComponent implements OnInit, OnDestroy {
     
     private setPage(p,type){
 
-        this.http.get(apiDescriptor.url + 'merchants/order/lists?type=' + type + '&limit=' + p.target.value + '&offset=' + (this.configAll['currentPage']-1)).subscribe(result => {
+        this.http.get(apiDescriptor.url + 'supplier/transactions/lists?type=' + type + '&limit=' + p.target.value + '&offset=' + (this.configAll['currentPage']-1)).subscribe(result => {
             if (result.status === 200) {
                 var d = JSON.parse(result['_body']);
                 console.log(d.data);

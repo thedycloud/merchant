@@ -1,0 +1,177 @@
+<div class="tabs-on-profile order-tabs clearfix">
+    <ul class="nav nav-tabs">
+      <li>
+        <div class="seller-title-page">
+          <h2 style="margin-bottom: 25px;">Orders</h2>
+        </div>
+      </li>
+  <!--                       <li class="pull-right">
+        <form class="input-help">
+          <input type="text" placeholder="Search product/SKU">
+        </form>
+      </li> -->
+    </ul>
+  
+    <div class="tab-content">
+        
+      <div class="">
+  
+        <div class="tab-content">
+  
+          <div id="all-order" class="tab-pane fade {{ tab_all }}">
+            <div class="right-box-shadow">
+                <div style="margin-bottom: 25px;">
+                <table>
+                    <tbody>
+                        <tr>
+                            <td width="33%"><strong>Inquiry No:</strong><div class="text-blue">{{inquiryNumber}}</div></td>
+                            <td width="33%"><strong>Name:</strong><div class="text-blue">{{member_name}}</div></td>
+                        </tr>
+                    </tbody>
+                </table>
+                </div>
+              <div class="table-responsive summary-order seller-products-table td-without-border">
+                <table class="table">
+                  <thead>
+                    <tr>
+                        <th>No.</th>
+                      <th width="20%">Goods</th>
+                      <th width="15%">Inquiry Price</th>
+                      <th width="10%">Inquiry Qty</th>
+                      <th width="15%">Inquiry Sub Total</th>
+                      <th width="15%">Quotation Price</th>
+                      <th width="10%">Quotation Qty</th>
+                      <th width="15%">Quotation Subtotal</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let item of list_detail | paginate: configAll ; let i= index ">
+                      <td>{{i+1}}</td>
+                      <td>{{item.detailorder[i].product.name}}</td>
+                      <td>{{item.detailorder[i].inquiryPrice}}</td>
+                      <td>{{item.detailorder[i].inquiryQty}}</td>
+                      <td>{{item.detailorder[i].inquirySubtotal}}</td>
+                      <td>{{item.detailorder[i].quotationPrice}}</td>
+                      <td>{{item.detailorder[i].quotationQty}}</td>
+                      <td>{{item.detailorder[i].quotationSubtotal}}</td>
+                      <td>
+                        <div class="dropdown dots-ellipsis">
+                          <button class="btn dropdown-toggle" type="button" data-toggle="dropdown"><i class="fa fa-ellipsis-v" aria-hidden="true"></i></button>
+                          <ul class="dropdown-menu">
+                            <li><a href="javascript:void(0)" [routerLink]="['/detail-order',item.id]">View</a></li>
+                            <li><a href="javascript:void(0)" (click)="downloadPdf(item.id)">Invoice PDF</a></li>
+                            <li><a href="javascript:void(0)" (click)="packingSlip(item.id)">Packing Slip PDF</a></li>
+                          </ul>
+                        </div>
+                      </td>
+  
+                    </tr>
+                  </tbody>
+                </table>
+  
+                <div class="clearfix box-pagination">
+                  <div class="pull-right">
+                    <p class="pull-left">Items per pages</p>
+                    <select class="form-control" name="selectItem" (change)="setPage($event,'all')">
+                      <option value="5">5</option>
+                      <option value="10">10</option>
+                      <option value="20">20</option>
+                      <option value="30">30</option>
+                      <option value="40">40</option>
+                      <option value="50">50</option>
+                    </select>
+                    <pagination-template #pAll="paginationApi" [id]="configAll.id"
+                            (pageChange)="changePage($event,'all')">
+                      <ul class="pagination pagination-large">
+                          <li [class.disabled]="pAll.isFirstPage()" class="prev">
+                              <a *ngIf="!pAll.isFirstPage()" (click)="pAll.previous()" class="prev">
+                                  <i class="fa fa-caret-left" aria-hidden="true">
+                                  </i>
+                              </a>
+                          </li>
+                          <li *ngFor="let page of pAll.pages" [class.current]="pAll.getCurrent() === page.value">
+                              <a (click)="pAll.setCurrent(page.value)" *ngIf="pAll.getCurrent() !== page.value">
+                                  <span>{{ page.label }}</span>
+                              </a>
+                              <a *ngIf="pAll.getCurrent() == page.value">
+                                  <span>{{ page.label }}</span>
+                              </a>
+                          </li>
+                          <li [class.disabled]="pAll.isLastPage()"><a *ngIf="!pAll.isLastPage()" (click)="pAll.next()" class="next"><i class="fa fa-caret-right" aria-hidden="true"></i></a></li>
+                      </ul>
+                    </pagination-template>
+                  </div>
+                </div>
+              </div>
+
+              <form id="form_add_product" [formGroup]="quotationDataForm" >
+                    
+                    <div class="clearfix" style="margin-top: 10px;">
+                        <div class="col-md-12">
+                            <div class="row box-inputs col-md-4">
+                                <div class="col-md-10">
+                                    <div>
+                                        <strong>Shipping Fee *</strong>
+                                    </div>
+                                    <div>
+                                        <input type="number" formControlName="shippingFee" (input)="updateTotal()" maxlength="50" required class="form-control" [(ngModel)]="quotation.shippingFee">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row box-inputs col-md-4">
+                                <div class="col-md-10">
+                                    <div>
+                                        <strong>Quotation Subtotal *</strong>
+                                    </div>
+                                    <div>
+                                        <input type="number" formControlName="quotationSubtotal" maxlength="50" readonly class="form-control" [(ngModel)]="quotation.quotationSubtotal">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row box-inputs col-md-4">
+                                <div class="col-md-10">
+                                    <div>
+                                        <strong>Quotation Total *</strong>
+                                    </div>
+                                    <div>
+                                        <input type="number" formControlName="totalQuotation" maxlength="50" readonly class="form-control" [(ngModel)]="quotation.totalQuotation">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row box-inputs col-md-4">
+                                <div class="col-md-10">
+                                    <div>
+                                        <strong>Shipping Method *</strong>
+                                    </div>
+                                    <div>
+                                        <input type="text" formControlName="shippingMethod" maxlength="50" required class="form-control" [(ngModel)]="quotation.shippingMethod">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row box-inputs col-md-8">
+                                <div class="col-md-10">
+                                    <div>
+                                        <strong>Ship To</strong>
+                                    </div>
+                                    <div>
+                                        {{quotation.shippingAddress}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clearfix">
+                        <ul class="add-product-btn pull-right">
+                          <li><button type="submit" class="blue-btn" (click)="addQuotation(quotationDataForm)" id="save-quotation">Update</button></li>
+                          <li><a href="javascipt:void(0)" [routerLink]="['/order-list']" class="default-btn">Cancel</a></li>
+                        </ul>
+                      </div>
+                </form>
+                            
+            </div>
+          </div>
