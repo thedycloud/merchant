@@ -92,8 +92,8 @@
                     <td>{{item.inquiryNumber}}</td>
                     <td>{{item.inquiry_date}}</td>
                     <td>{{item.member.full_name}}</td>
-                    <td>{{item.inquirySubtotal}}</td>
-                    <td>{{item.total}}</td>
+                    <td>Rp.{{item.inquirySubtotal | number:'3.2-5'}}</td>
+                    <td>Rp.{{item.total | number:'3.2-5'}}</td>
                     <td>
                       <div class="dropdown dots-ellipsis">
                         <button class="btn dropdown-toggle" type="button" data-toggle="dropdown"><i class="fa fa-ellipsis-v" aria-hidden="true"></i></button>

@@ -882,9 +882,8 @@ export class OrderDetailComponent implements OnInit, OnDestroy {
     else {
         console.log("notvalid");
     }
-       
-
-        
     }
+
+    
 
 }

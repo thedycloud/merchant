@@ -49,12 +49,12 @@
                     <tr *ngFor="let item of list_detail | paginate: configAll ; let i= index ">
                       <td>{{i+1}}</td>
                       <td>{{item.detailorder[i].product.name}}</td>
-                      <td>{{item.detailorder[i].inquiryPrice}}</td>
+                      <td>Rp.{{item.detailorder[i].inquiryPrice | number:'3.2-5'}}</td>
                       <td>{{item.detailorder[i].inquiryQty}}</td>
-                      <td>{{item.detailorder[i].inquirySubtotal}}</td>
-                      <td>{{item.detailorder[i].quotationPrice}}</td>
+                      <td>Rp.{{item.detailorder[i].inquirySubtotal| number:'3.2-5'}}</td>
+                      <td>Rp.{{item.detailorder[i].quotationPrice | number:'3.2-5'}}</td>
                       <td>{{item.detailorder[i].quotationQty}}</td>
-                      <td>{{item.detailorder[i].quotationSubtotal}}</td>
+                      <td>Rp.{{item.detailorder[i].quotationSubtotal | number:'3.2-5'}}</td>
                       <td>
                         <div class="dropdown dots-ellipsis">
                           <button class="btn dropdown-toggle" type="button" data-toggle="dropdown"><i class="fa fa-ellipsis-v" aria-hidden="true"></i></button>
@@ -115,7 +115,7 @@
                                         <strong>Shipping Fee *</strong>
                                     </div>
                                     <div>
-                                        <input type="number" formControlName="shippingFee" (input)="updateTotal()" maxlength="50" required class="form-control" [(ngModel)]="quotation.shippingFee">
+                                        <input type="number" formControlName="shippingFee" (input)="onChanges()" maxlength="50" required class="form-control" [(ngModel)]="quotation.shippingFee">
                                     </div>
                                 </div>
                             </div>
