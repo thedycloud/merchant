@@ -198,7 +198,7 @@ export class OrderListComponent implements OnInit, OnDestroy {
         this.http.get(apiDescriptor.url + 'supplier/transactions/lists?type=' + type + '&limit=' + limit + '&offset=' + offset + '&query=' + search).subscribe(result => {
             if (result.status === 200) {
                 var d = JSON.parse(result['_body']);
-                console.log(d.data);
+                // console.log(d.data);
                 if (type === 'all') {
                     this.list_all = d.data;
                     this.num_all = d.meta.total;
@@ -241,7 +241,7 @@ export class OrderListComponent implements OnInit, OnDestroy {
         this.http.get(apiDescriptor.url + 'supplier/transactions/lists?type=' + type + '&limit=' + this.configAll['itemsPerPage'] + '&offset=' + (e-1)).subscribe(result => {
             if (result.status === 200) {
                 var d = JSON.parse(result['_body']);
-                console.log(d.data);
+                // console.log(d.data);
                 if (type === 'all') {
                     this.list_all = d.data;
                     this.num_all = d.meta.total;
@@ -563,7 +563,7 @@ export class OrderListComponent implements OnInit, OnDestroy {
             if (result.status === 200) {
                 var d = JSON.parse(result['_body']);
                 d = d.data;
-                console.log(d);
+                // console.log(d);
 
                 var doc = new jsPDF()
 
@@ -639,7 +639,7 @@ export class OrderListComponent implements OnInit, OnDestroy {
             if (result.status === 200) {
                 var d = JSON.parse(result['_body']);
                 d = d.data;
-                console.log(d);
+                // console.log(d);
 
                 var item_details = '<table class="table">' +
                         '<thead>' +
@@ -766,7 +766,7 @@ export class OrderListComponent implements OnInit, OnDestroy {
         this.http.get(apiDescriptor.url + 'supplier/transactions/lists?type=' + type + '&limit=' + p.target.value + '&offset=' + (this.configAll['currentPage']-1)).subscribe(result => {
             if (result.status === 200) {
                 var d = JSON.parse(result['_body']);
-                console.log(d.data);
+                // console.log(d.data);
                 if (type === 'all') {
                     this.list_all = d.data;
                     this.num_all = d.meta.total;

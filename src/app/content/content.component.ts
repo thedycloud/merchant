@@ -40,7 +40,7 @@ export class ContentComponent implements OnInit, OnDestroy {
             this.subscription = this.au.auth().subscribe(message => {
                 if (message) {
                     if (!message.error) {
-                        console.log(message);
+                        // console.log(message);
                         this.user = message;
                         this.get_notification();
                     }
@@ -57,7 +57,7 @@ export class ContentComponent implements OnInit, OnDestroy {
                     };
                     this.router.navigateByUrl('login');
                 }
-                console.log("msg",message);
+                // console.log("msg",message);
 
             });
         }

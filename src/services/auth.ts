@@ -41,7 +41,6 @@ export class AuthService implements OnInit{
             //this.token = this._cookieService.get('access_token');
             this.http.setToken(this._cookieService.get('merchant_access_token'));
             this.subject.next(at);
-            console.log("testat", at);
         }
         else {
             this.subject.next();
