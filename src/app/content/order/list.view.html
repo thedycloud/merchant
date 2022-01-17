@@ -78,61 +78,27 @@
               <table class="table">
                 <thead>
                   <tr>
-<!--                                       <th>
-                      <div class="checkbox no-margin">
-                        <input id="checkbox-all" type="checkbox" name="checkbox-summaryorder">
-                        <label for="checkbox-all"><span><span></span></span></label>
-                      </div>
-                    </th>
--->                                      <th width="20%">Order Summary</th>
-                    <th width="30%">Order Status</th>
-                    <th width="20%">Qty &amp; Price</th>
-                    <th width="15%">Buyer Details</th>
-                    <th width="15%">Dispatch Date</th>
+                    <th width="20%">Transaction No</th>
+                    <th width="30%">Inquiry Date</th>
+                    <th width="20%">Member</th>
+                    <th width="15%">Inquiry Total(IDR)</th>
+                    <th width="15%">Quotation Total(IDR)</th>
                     <th></th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr *ngFor="let item of list_all | paginate: configAll">
-<!--                                       <td>
-                      <div class="checkbox no-margin">
-                        <input id="checkbox-1" type="checkbox" name="checkbox-summaryorder">
-                        <label for="checkbox-1"><span><span></span></span></label>
-                      </div>
-                    </td>
--->                                      <td>
-                        Order No: {{item.order_number}}<br>
-                        Date: {{item.date}}
-                    </td>
-                    <td>
-                      {{item.status}}
-                      <div *ngIf="item.status == ''">
-                        Waiting Payment Confirmation
-                      </div>
-                      <br>
-                      <div *ngIf="item.status == 'On Delivery'">
-                      Tracking No: {{item.tracking_number}}
-                      </div>
-
-                      <button *ngIf="item.status == 'Order Verified'" class="green-btn approve-btn" (click)="updateStatus(1,item.id)">Set To Be Packed</button>
-                      <button *ngIf="item.status == 'Packing'" class="green-btn approve-btn" (click)="updateStatus(2,item.id)">Set Ready To Deliver</button>
-                      <button *ngIf="item.status == 'On Delivery'" class="green-btn approve-btn" (click)="updateStatus(2,item.id)">Edit Tracking Number</button></td>
-                    <td>
-                      Variance : {{item.items.length}}<br>
-                      Amount (Rp): {{item.total | number:'3.2-5'}}<br>
-                    </td>
-                    <td>
-                      <div [innerHTML]="item.buyer_name"></div>
-                      <div [innerHTML]="item.buyer_address"></div>
-                    </td>
-                    <td>
-                      {{item.sdate}}
-                    </td>
+                    
+                    <td>{{item.inquiryNumber}}</td>
+                    <td>{{item.inquiry_date}}</td>
+                    <td>{{item.member.full_name}}</td>
+                    <td>Rp.{{item.inquirySubtotal | number:'3.2-5'}}</td>
+                    <td>Rp.{{item.total | number:'3.2-5'}}</td>
                     <td>
                       <div class="dropdown dots-ellipsis">
                         <button class="btn dropdown-toggle" type="button" data-toggle="dropdown"><i class="fa fa-ellipsis-v" aria-hidden="true"></i></button>
                         <ul class="dropdown-menu">
-                          <li><a href="javascript:void(0)" (click)="showDetail(item.id)">View</a></li>
+                          <li><a href="javascript:void(0)" [routerLink]="['/detail-order',item.id]">View</a></li>
                           <li><a href="javascript:void(0)" (click)="downloadPdf(item.id)">Invoice PDF</a></li>
                           <li><a href="javascript:void(0)" (click)="packingSlip(item.id)">Packing Slip PDF</a></li>
                         </ul>
@@ -219,7 +185,7 @@
                       <button class="green-btn approve-btn" (click)="updateStatus(1,item.id)">Set To Be Packed</button>
                     </td>
                     <td>
-                      Variance: {{item.items.length}}<br>
+                      <!-- Variance: {{item.items.length}}<br> -->
                       Amount (Rp): {{item.total | number:'3.2-5'}}<br>
                     </td>
                     <td>
@@ -317,7 +283,7 @@
                       <button class="green-btn approve-btn" (click)="updateStatus(2,item.id)">Set Ready To Deliver</button>
                     </td>
                     <td>
-                      Variance: {{item.items.length}}<br>
+                      <!-- Variance: {{item.items.length}}<br> -->
                       Amount (Rp): {{item.total | number:'3.2-5'}}<br>
                     </td>
                     <td>
@@ -417,7 +383,7 @@
                       <button class="green-btn approve-btn" (click)="updateStatus(2,item.id)">Edit Tracking Number</button>
                     </td>
                     <td>
-                      Variance: {{item.items.length}}<br>
+                      <!-- Variance: {{item.items.length}}<br> -->
                       Amount (Rp): {{item.total | number:'3.2-5'}}<br>
                     </td>
                     <td>
@@ -513,7 +479,7 @@
                       {{item.status}}
                     </td>
                     <td>
-                      Variance: {{item.items.length}}<br>
+                      <!-- Variance: {{item.items.length}}<br> -->
                       Amount (Rp): {{item.total | number:'3.2-5'}}<br>
                     </td>
                     <td>

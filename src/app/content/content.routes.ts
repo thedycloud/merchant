@@ -5,6 +5,8 @@ import { AddProductComponent } from './product/add.component';
 import { EditProductComponent } from './product/edit.component';
 import { DetailProductComponent } from './product/detail.component';
 import { OrderListComponent } from './order/list.component';
+import { OrderDetailComponent } from './order/detail.component';
+import { UpdateInquiryComponent } from './order/update.component';
 import { WalletListComponent } from './wallet/list.component';
 import { PromotionComponent } from './promotion/list.component';
 import { ApplyPromotionComponent } from './promotion/apply.component';
@@ -30,6 +32,8 @@ export const routes = [
     { path: 'add-product-variance/:idm', component: AddProductVarianceComponent},
     { path: 'edit-product-variance/:idm/:id', component: EditProductVarianceComponent},
     { path: 'order-list', component: OrderListComponent},
+    { path: 'detail-order/:id', component: OrderDetailComponent},
+    { path: 'update-inquiry/:id', component: UpdateInquiryComponent},
     { path: 'my-wallet', component: WalletListComponent},
     { path: 'promotion', component: PromotionComponent},
     { path: 'apply-product-promotion/:id', component: ApplyPromotionComponent},

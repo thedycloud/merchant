@@ -1,0 +1,68 @@
+<div class="tabs-on-profile order-tabs clearfix">
+    <ul class="nav nav-tabs">
+      <li>
+        <div class="seller-title-page">
+          <h2 style="margin-bottom: 25px;">Orders</h2>
+        </div>
+      </li>
+    </ul>
+
+  
+    <div class="tab-content">
+        <div class="seller-title-page">
+            <h2>Update Inquiry</h2>
+        </div>
+        
+      <div class="">
+  
+        <div class="tab-content">
+            <div class="right-box-shadow">
+                <h2>Product Details</h2>
+                <hr>
+                <div class="row box-inputs">
+                  <div class="col-md-2"><label>Product Name</label></div>
+                  <div class="col-md-7"><label>{{product_name}}</label></div>
+                </div>
+                <div class="row box-inputs">
+                  <div class="col-md-2"><label>Short Description</label></div>
+                  <div class="col-md-7"><label>{{inquiry.short_description}}</label></div>
+                </div>
+                <div class="row box-inputs">
+                  <div class="col-md-2"><label>Product QTY</label></div>
+                  <div class="col-md-7"><label>{{quantity}}</label></div>
+                </div>
+
+                <form id="form_update_inquiry" [formGroup]="inquiryDataForm" >
+                    
+                    <div class="clearfix" style="margin-top: 35px;">
+                        <div class="col-md-12">
+                                <div class="col-md-6 col-sm-12 col-lg-6">
+                                    <div>
+                                        <strong>Quotation Price *</strong>
+                                    </div>
+                                    <div>
+                                        <input type="number" formControlName="price" maxlength="50" required class="form-control" [(ngModel)]="inquiry.price">
+                                    </div>
+                                </div>
+                            
+                                <div class="col-md-6 col-sm-12 col-lg-6">
+                                    <div>
+                                        <strong>Quotation QTY *</strong>
+                                    </div>
+                                    <div>
+                                        <input type="number" formControlName="quantity" maxlength="50" required class="form-control" [(ngModel)]="inquiry.quantity">
+                                    </div>
+                                </div>
+
+
+                        </div>
+                    </div>
+
+                    <div class="clearfix">
+                        <ul class="add-product-btn pull-right">
+                          <li><button type="submit" class="blue-btn" (click)="updateInquiry(inquiryDataForm)" id="save-quotation">Save</button></li>
+                          <li><a href="javascipt:void(0)" [routerLink]="['/detail-order',transaction_id]" class="default-btn">Cancel</a></li>
+                        </ul>
+                      </div>
+                </form>
+            </div>
