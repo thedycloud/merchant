@@ -95,6 +95,7 @@ export class OrderDetailComponent implements OnInit, OnDestroy {
     num_packed: any = 0;
     num_delivered: any = 0;
     private quotation: any = {};
+    statusAddQuotation: boolean = false;
     sub: any;
     id: any;
     inquiryNumber: any;
@@ -169,12 +170,13 @@ export class OrderDetailComponent implements OnInit, OnDestroy {
         this.quotationDataForm = new FormGroup({
             
             shippingFee: new FormControl('',[Validators.required]),
-            quotationSubtotal: new FormControl('',[Validators.required]),
+            quotationSubtotal: new FormControl(''),
             shippingMethod: new FormControl('',[Validators.required]),
             shippingAddress: new FormControl(''),
             totalQuotation: new FormControl('',[Validators.required]),
         });
-
+        
+        
         // this.onChanges();
         
 
@@ -226,11 +228,13 @@ export class OrderDetailComponent implements OnInit, OnDestroy {
             if (result.status === 200) {
                 var d = JSON.parse(result['_body']);
                 console.log("data detail", d.data);
-                this.list_detail = d.data;
+                this.list_detail = d.data[0].detailorder;
+                console.log("listdetailall", this.list_detail);
+
                 this.inquiryNumber = d.data[0].inquiryNumber;
                 this.member_name = d.data[0].member.full_name;
                 this.quotation.shippingFee = d.data[0].shippingFee;
-                this.quotation.quotationSubtotal = d.data[0].detailorder[0].quotationSubtotal;
+                this.quotation.quotationSubtotal = d.data[0].quotationSubtotal;
                 this.quotation.shippingMethod = d.data[0].shippingMethod;
                 this.quotation.shippingAddress = d.data[0].shippingAddress;
                 this.quotation.totalQuotation = d.data[0].total;
@@ -847,9 +851,17 @@ export class OrderDetailComponent implements OnInit, OnDestroy {
 
     private addQuotation(a){
         console.log(a);
+        // this.list_detail.forEach(function (item, index) {
+        //     console.log("abc", item.id, index);
+        //     if(!item.quotationPrice || !item.quotationQty){
+        //         this.popToast("warning", "Quotation Data", "Please fill all Quotation Price and Quotation Quantity first");
+        //     }
+        // });
         
   if (this.quotationDataForm.valid) {
     console.log("VALID");
+    
+    // this.popToast('error','Add product','An error occured. ');
   
         var param = {
             inquiry_number: this.inquiryNumber,
@@ -861,22 +873,35 @@ export class OrderDetailComponent implements OnInit, OnDestroy {
         console.log('param',param);
 
         this.http.setToken(this.token);
+        const statusArray = [];
+        var arraycoba = this.list_detail;
+        var arrayLength = this.list_detail.length;
+        for (var i = 0; i < arrayLength; i++) {
+            console.log(arraycoba[i]);
+            if(!arraycoba[i].quotationPrice){
+                this.statusAddQuotation = false;
+                statusArray.push("false");
+            }else{
+                statusArray.push("true");
+            }
+        }
+        if(statusArray.indexOf("false") !== -1){
+            this.popToast("warning", "Quotation Data", "Please fill all Quotation Price and Quotation Quantity first");
+        } 
+        else{
          this.http.post(apiDescriptor.url+'supplier/create_quotation',param).subscribe(result => {
             
             $('#save-quotation').prop('disabled', true);
             this.router.navigateByUrl('order-list');
-            this.popToast('success','Add product','Data has been added');
+            this.popToast('success','Quotation Product','Data has been added');
         },
         error => 
         {
             console.log(error);
             var d = JSON.parse(error['_body']);
-            this.popToast('error','Add product','An error occured. ' + d.message);
-            $('#save').prop('disabled', false);
-            $('#save-new').prop('disabled', false);
-            $('#save-duplicate').prop('disabled', false);
+            this.popToast('error','Quotation Product','An error occured. ' + d.message);
         });
-            
+        }
            
     }
     else {

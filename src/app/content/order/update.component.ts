@@ -99,8 +99,8 @@ export class UpdateInquiryComponent implements OnInit, OnDestroy {
         });
 
         this.inquiryDataForm = new FormGroup({
-            price: new FormControl('',[Validators.required]),
-            quantity: new FormControl('',[Validators.required]),
+            price: new FormControl(''),
+            quantity: new FormControl(''),
         });
 
         this.get_list_data();
@@ -118,6 +118,7 @@ export class UpdateInquiryComponent implements OnInit, OnDestroy {
                 var d = JSON.parse(result['_body']);
                 this.transaction_id = d.data[0].transaction_id
                 this.idDetailOrder = d.data[0].id;
+                console.log(this.idDetailOrder);
                 this.product_name = d.data[0].product.name;
                 this.inquiry.price = d.data[0].price;
                 this.quantity = d.data[0].quantity;
@@ -126,6 +127,45 @@ export class UpdateInquiryComponent implements OnInit, OnDestroy {
             }
         });
     }
+
+    private updateInquiry(a){
+        console.log(a);
+        if (this.inquiryDataForm.valid) {
+            console.log("VALID");
+          
+                var param = {
+                    id_detailorder: this.idDetailOrder,
+                    price: a._value.price,
+                    quantity: a._value.quantity
+                }
+                console.log('param',param);
+        
+                this.http.setToken(this.token);
+                 this.http.post(apiDescriptor.url+'supplier/update_inquiry',param).subscribe(result => {
+                    
+                    $('#save-quotation').prop('disabled', true);
+                    const url = 'detail-order/'+this.transaction_id;
+                    this.router.navigateByUrl(url);
+                    this.popToast('success','Inquiry','Inquiry has been added');
+                },
+                error => 
+                {
+                    console.log(error);
+                    var d = JSON.parse(error['_body']);
+                    this.popToast('error','Add product','An error occured. ' + d.message);
+                    $('#save').prop('disabled', false);
+                    $('#save-new').prop('disabled', false);
+                    $('#save-duplicate').prop('disabled', false);
+                });
+                    
+                   
+            }
+            else {
+                console.log("notvalid");
+            }
+  
+    }
+
 
     ngOnDestroy() {
           // unsubscribe to ensure no memory leaks

@@ -87,9 +87,15 @@
                   </tr>
                 </thead>
                 <tbody>
+                  <tr *ngIf= "num_all <= 0">
+                  <td colspan="100%" style="text-align: center;">No Data Found</td>
+                  </tr>
                   <tr *ngFor="let item of list_all | paginate: configAll">
                     
-                    <td>{{item.inquiryNumber}}</td>
+                    
+                    <td>{{item.inquiryNumber}}<br>
+                      ({{item.status}})    
+                    </td>
                     <td>{{item.inquiry_date}}</td>
                     <td>{{item.member.full_name}}</td>
                     <td>Rp.{{item.inquirySubtotal | number:'3.2-5'}}</td>
@@ -364,6 +370,10 @@
                   </tr>
                 </thead>
                 <tbody>
+                  
+                  <tr *ngIf= "num_packed <= 0">
+                    <td colspan="100%" style="text-align: center;">No Data Found</td>
+                    </tr>
                   <tr *ngFor="let item of list_packed | paginate: configPacked">
 <!--                                       <td>
                       <div class="checkbox no-margin">
@@ -371,7 +381,11 @@
                         <label for="checkbox-1"><span><span></span></span></label>
                       </div>
                     </td>
--->                                      <td>
+                    
+-->
+
+                    <!-- <td *ngIf= "num_packed === 0" colspan="100%" style="text-align: center;">No data found</td> -->
+                    <td>
                         Order No: {{item.order_number}}<br>
                         Date: {{item.date}}
                     </td>
