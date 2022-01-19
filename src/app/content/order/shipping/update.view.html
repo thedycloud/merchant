@@ -1,0 +1,154 @@
+<div class="tabs-on-profile order-tabs clearfix">
+    <ul class="nav nav-tabs">
+      <li>
+        <div class="seller-title-page">
+          <h2 style="margin-bottom: 25px;">Order</h2>
+        </div>
+      </li>
+  <!--                       <li class="pull-right">
+        <form class="input-help">
+          <input type="text" placeholder="Search product/SKU">
+        </form>
+      </li> -->
+    </ul>
+  
+    <div class="tab-content">
+        
+      <div class="">
+          
+        <form id="form_add_product" [formGroup]="shippingDataForm" >
+                    
+            <div class="clearfix" style="margin-top: 10px;">
+                <div class="col-md-12"  style="margin-top: -10px;">
+                    <div class="row box-inputs col-md-9">
+                        <div class="col-md-10">
+                            <div>
+                                <strong>Update status shipping (text) *</strong>
+                            </div>
+                            <div>
+                                <input type="text" formControlName="status"required class="form-control">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-12" style="margin-top: -10px;">
+                    <div class="row box-inputs col-md-9">
+                        <div class="col-md-10">
+                            <div>
+                                <strong>No Resi Pengiriman *</strong>
+                            </div>
+                            <div>
+                                <input type="text" formControlName="no_resi" class="form-control">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12" style="margin-top: -10px;">
+                    <div class="row box-inputs col-md-5">
+                        <div class="col-md-10">
+                            <div>
+                                
+                            </div>
+                            <div class="checkbox"><strong>Barang Telah Sampai</strong>
+                              <input type="checkbox" [(ngModel)]="cbStatus" formControlName="is_delivered" style="opacity: 1!important;margin-left: 10px; height: 20px;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12" style="margin-top: -10px;">
+                  <div class="row box-inputs col-md-5">
+                      <div class="col-md-10">
+                          <div>
+                              <strong>Image Upload</strong>
+                          </div>
+                          <div>
+                            <input style="margin-top: 5px;" type="file" formControlName="photo" name="myImage" accept="image/*" (change)="changeListener($event)" />
+                          </div>
+                      </div>
+                  </div>
+              </div>
+            </div>
+            <div class="col-md-12">
+                <ul class="add-product-btn pull-right" style="margin: 0px!important;">
+                  <li><button type="submit" class="blue-btn" (click)="updateShipping(shippingDataForm)" id="save-quotation">Update</button></li>
+                  <li><a href="javascipt:void(0)" [routerLink]="['/order-list']" class="default-btn">Cancel</a></li>
+                </ul>
+              </div>
+        </form>
+  
+        <div class="tab-content">
+  
+          <div id="all-order" class="tab-pane fade {{ tab_all }}">
+            <div class="right-box-shadow">
+              <div class="table-responsive summary-order seller-products-table td-without-border">
+                <table class="table">
+                  <thead>
+                    <tr>
+                        <th>No.</th>
+                      <th width="10%">Order No</th>
+                      <th width="20%">Member Name</th>
+                      <th width="20%">Status</th>
+                      <th width="20%">No Resi</th>
+                      <th width="20%" style="text-align: center;">Image</th>
+                      <th width="10%">Date Updated</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let item of list_detail | paginate: configAll ; let i= index ">
+                      <td>{{i+1}}</td>
+                      <td>{{item.invoiceNumber}}</td>
+                      <td>{{item.member_name}}</td>
+                      <td>{{item.status}}</td>
+                      <td>{{item.noResi}}</td>
+                      <td>
+                        <ul class="list-product-img">
+                          <div *ngIf="item.packagingUpload"  style="text-align: center;">
+                            <img id="proimg-1" [src]="item.packagingUpload" alt="" style="max-width: 150px; max-height: 150px;">
+                          </div>
+                        </ul>
+                      </td>
+                      <td>{{item.updated_at}}</td>
+  
+                    </tr>
+                  </tbody>
+                </table>
+  
+                <div class="clearfix box-pagination">
+                  <div class="pull-right">
+                    <p class="pull-left">Items per pages</p>
+                    <select class="form-control" name="selectItem" (change)="setPage($event,'all')">
+                      <option value="5">5</option>
+                      <option value="10">10</option>
+                      <option value="20">20</option>
+                      <option value="30">30</option>
+                      <option value="40">40</option>
+                      <option value="50">50</option>
+                    </select>
+                    <pagination-template #pAll="paginationApi" [id]="configAll.id"
+                            (pageChange)="changePage($event,'all')">
+                      <ul class="pagination pagination-large">
+                          <li [class.disabled]="pAll.isFirstPage()" class="prev">
+                              <a *ngIf="!pAll.isFirstPage()" (click)="pAll.previous()" class="prev">
+                                  <i class="fa fa-caret-left" aria-hidden="true">
+                                  </i>
+                              </a>
+                          </li>
+                          <li *ngFor="let page of pAll.pages" [class.current]="pAll.getCurrent() === page.value">
+                              <a (click)="pAll.setCurrent(page.value)" *ngIf="pAll.getCurrent() !== page.value">
+                                  <span>{{ page.label }}</span>
+                              </a>
+                              <a *ngIf="pAll.getCurrent() == page.value">
+                                  <span>{{ page.label }}</span>
+                              </a>
+                          </li>
+                          <li [class.disabled]="pAll.isLastPage()"><a *ngIf="!pAll.isLastPage()" (click)="pAll.next()" class="next"><i class="fa fa-caret-right" aria-hidden="true"></i></a></li>
+                      </ul>
+                    </pagination-template>
+                  </div>
+                </div>
+              </div>
+                            
+            </div>
+          </div>>
