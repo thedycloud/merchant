@@ -46,7 +46,7 @@
                     </tr>
                   </thead>
                   <tbody>
-                    <tr *ngFor="let item of list_detail | paginate: configAll ; let i= index ">
+                    <tr *ngFor="let item of list_detail | paginate: configPage ; let i= index ">
                       <td>{{i+1}}</td>
                       <td>{{item.product.name}}</td>
                       <td>Rp.{{item.inquiryPrice | number:'3.2-5'}}</td>
@@ -73,7 +73,7 @@
                 <div class="clearfix box-pagination">
                   <div class="pull-right">
                     <p class="pull-left">Items per pages</p>
-                    <select class="form-control" name="selectItem" (change)="setPage($event,'all')">
+                    <select class="form-control" name="selectItem" (change)="setPage($event)">
                       <option value="5">5</option>
                       <option value="10">10</option>
                       <option value="20">20</option>
@@ -81,7 +81,7 @@
                       <option value="40">40</option>
                       <option value="50">50</option>
                     </select>
-                    <pagination-template #pAll="paginationApi" [id]="configAll.id"
+                    <pagination-template #pAll="paginationApi" [id]="configPage.id"
                             (pageChange)="changePage($event,'all')">
                       <ul class="pagination pagination-large">
                           <li [class.disabled]="pAll.isFirstPage()" class="prev">

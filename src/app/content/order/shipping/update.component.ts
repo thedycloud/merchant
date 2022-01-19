@@ -71,6 +71,7 @@ export class ShippingDetailComponent implements OnInit, OnDestroy {
     private configPacked: Object = {id: 'packed', itemsPerPage: 5, currentPage: 1};
     private configPaid: Object = {id: 'paid', itemsPerPage: 5, currentPage: 1};
     private configDelivered: Object = {id: 'delivered', itemsPerPage: 5, currentPage: 1};
+    private configPage: Object = {id: 'page', itemsPerPage: 5, currentPage: 1};
 
     private toasterService: ToasterService;
     private content: any[];
@@ -212,6 +213,7 @@ export class ShippingDetailComponent implements OnInit, OnDestroy {
     }
 
     resetAllList() {
+        this.list_detail = [];
         this.list_all = [];
         this.list_detail = [];
         this.list_new = [];
@@ -261,46 +263,27 @@ export class ShippingDetailComponent implements OnInit, OnDestroy {
         this.listType = type;
     }
 
-    changePage(e, type){
-        this.http.get(apiDescriptor.url + 'supplier/transactions/lists?type=' + type + '&limit=' + this.configAll['itemsPerPage'] + '&offset=' + (e-1)).subscribe(result => {
+    changePage(e){
+        this.http.get(apiDescriptor.url + 'supplier/transactions/detail_shipping/'+this.id+'?limit=' + this.configPage['itemsPerPage'] + '&offset=' + (e-1)).subscribe(result => {
             if (result.status === 200) {
                 var d = JSON.parse(result['_body']);
                 console.log(d.data);
-                if (type === 'all') {
-                    this.list_all = d.data;
                     this.num_all = d.meta.total;
                     this.totalAll = d.meta.total;
-                    this.configAll['totalItems'] = this.totalAll;
-                    this.configAll['currentPage'] = e;
-                }
-                else if (type === 'new') { 
-                    this.list_new = d.data;
-                    this.num_new = d.meta.total;
-                    this.totalNew = d.meta.total;
-                    this.configNew['totalItems'] = this.totalNew;
-                    this.configNew['currentPage'] = e;
-                }
-                else if (type === 'paid') { 
-                    this.list_paid = d.data; 
-                    this.num_paid = d.meta.total;
-                    this.totalPaid = d.meta.total;
-                    this.configPaid['totalItems'] = this.totalPaid;
-                    this.configPaid['currentPage'] = e;
-                }
-                else if (type === 'packed') { 
-                    this.list_packed = d.data; 
-                    this.num_packed = d.meta.total;
-                    this.totalPacked = d.meta.total;
-                    this.configPacked['totalItems'] = this.totalPacked;
-                    this.configPacked['currentPage'] = e;
-                }
-                else if (type === 'delivered') { 
-                    this.list_delivered = d.data; 
-                    this.num_delivered = d.meta.total;  
-                    this.totalPacked = d.meta.total;
-                    this.configDelivered['totalItems'] = this.totalDelivered;
-                    this.configDelivered['currentPage'] = e;
-                }
+                    this.configPage['totalItems'] = this.totalAll;
+                    this.configPage['currentPage'] = e;
+            }
+        });
+    }
+    private setPage(p){
+
+        this.http.get(apiDescriptor.url + 'supplier/transactions/detail_shipping/'+this.id+'?limit=' + p.target.value + '&offset=' + (this.configPage['currentPage']-1)).subscribe(result => {
+            if (result.status === 200) {
+                var d = JSON.parse(result['_body']);
+                    this.num_all = d.meta.total;
+                    this.totalAll = d.meta.total;
+                    this.configPage['totalItems'] = this.totalAll;
+                    this.configPage['itemsPerPage'] = p.target.value;
             }
         });
     }
