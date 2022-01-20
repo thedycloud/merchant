@@ -71,6 +71,8 @@ export class OrderDetailComponent implements OnInit, OnDestroy {
     private configPacked: Object = {id: 'packed', itemsPerPage: 5, currentPage: 1};
     private configPaid: Object = {id: 'paid', itemsPerPage: 5, currentPage: 1};
     private configDelivered: Object = {id: 'delivered', itemsPerPage: 5, currentPage: 1};
+    
+    private configPage: Object = {id: 'page', itemsPerPage: 5, currentPage: 1};
 
     private toasterService: ToasterService;
     private content: any[];
@@ -95,6 +97,7 @@ export class OrderDetailComponent implements OnInit, OnDestroy {
     num_packed: any = 0;
     num_delivered: any = 0;
     private quotation: any = {};
+    statusAddQuotation: boolean = false;
     sub: any;
     id: any;
     inquiryNumber: any;
@@ -169,12 +172,13 @@ export class OrderDetailComponent implements OnInit, OnDestroy {
         this.quotationDataForm = new FormGroup({
             
             shippingFee: new FormControl('',[Validators.required]),
-            quotationSubtotal: new FormControl('',[Validators.required]),
+            quotationSubtotal: new FormControl(''),
             shippingMethod: new FormControl('',[Validators.required]),
             shippingAddress: new FormControl(''),
             totalQuotation: new FormControl('',[Validators.required]),
         });
-
+        
+        
         // this.onChanges();
         
 
@@ -226,11 +230,13 @@ export class OrderDetailComponent implements OnInit, OnDestroy {
             if (result.status === 200) {
                 var d = JSON.parse(result['_body']);
                 console.log("data detail", d.data);
-                this.list_detail = d.data;
+                this.list_detail = d.data[0].detailorder;
+                console.log("listdetailall", this.list_detail);
+
                 this.inquiryNumber = d.data[0].inquiryNumber;
                 this.member_name = d.data[0].member.full_name;
                 this.quotation.shippingFee = d.data[0].shippingFee;
-                this.quotation.quotationSubtotal = d.data[0].detailorder[0].quotationSubtotal;
+                this.quotation.quotationSubtotal = d.data[0].quotationSubtotal;
                 this.quotation.shippingMethod = d.data[0].shippingMethod;
                 this.quotation.shippingAddress = d.data[0].shippingAddress;
                 this.quotation.totalQuotation = d.data[0].total;
@@ -256,49 +262,6 @@ export class OrderDetailComponent implements OnInit, OnDestroy {
         this.listType = type;
     }
 
-    changePage(e, type){
-        this.http.get(apiDescriptor.url + 'supplier/transactions/lists?type=' + type + '&limit=' + this.configAll['itemsPerPage'] + '&offset=' + (e-1)).subscribe(result => {
-            if (result.status === 200) {
-                var d = JSON.parse(result['_body']);
-                console.log(d.data);
-                if (type === 'all') {
-                    this.list_all = d.data;
-                    this.num_all = d.meta.total;
-                    this.totalAll = d.meta.total;
-                    this.configAll['totalItems'] = this.totalAll;
-                    this.configAll['currentPage'] = e;
-                }
-                else if (type === 'new') { 
-                    this.list_new = d.data;
-                    this.num_new = d.meta.total;
-                    this.totalNew = d.meta.total;
-                    this.configNew['totalItems'] = this.totalNew;
-                    this.configNew['currentPage'] = e;
-                }
-                else if (type === 'paid') { 
-                    this.list_paid = d.data; 
-                    this.num_paid = d.meta.total;
-                    this.totalPaid = d.meta.total;
-                    this.configPaid['totalItems'] = this.totalPaid;
-                    this.configPaid['currentPage'] = e;
-                }
-                else if (type === 'packed') { 
-                    this.list_packed = d.data; 
-                    this.num_packed = d.meta.total;
-                    this.totalPacked = d.meta.total;
-                    this.configPacked['totalItems'] = this.totalPacked;
-                    this.configPacked['currentPage'] = e;
-                }
-                else if (type === 'delivered') { 
-                    this.list_delivered = d.data; 
-                    this.num_delivered = d.meta.total;  
-                    this.totalPacked = d.meta.total;
-                    this.configDelivered['totalItems'] = this.totalDelivered;
-                    this.configDelivered['currentPage'] = e;
-                }
-            }
-        });
-    }
 
     updateStatus(sts, id) {
         // console.log(id);
@@ -787,69 +750,44 @@ export class OrderDetailComponent implements OnInit, OnDestroy {
           // unsubscribe to ensure no memory leaks
           this.subscription.unsubscribe();
     }
-    
-    private setPage(p,type){
-
-        this.http.get(apiDescriptor.url + 'supplier/transactions/lists?type=' + type + '&limit=' + p.target.value + '&offset=' + (this.configAll['currentPage']-1)).subscribe(result => {
+    changePage(e){
+        this.http.get(apiDescriptor.url + 'supplier/transactions/detail/'+ this.id +'?limit=' + this.configPage['itemsPerPage'] + '&offset=' + (e-1)).subscribe(result => {
             if (result.status === 200) {
                 var d = JSON.parse(result['_body']);
                 console.log(d.data);
-                if (type === 'all') {
-                    this.list_all = d.data;
                     this.num_all = d.meta.total;
                     this.totalAll = d.meta.total;
-                    this.configAll['totalItems'] = this.totalAll;
-                    this.configAll['itemsPerPage'] = p.target.value;
-                }
-                else if (type === 'new') { 
-                    this.list_new = d.data;
-                    this.num_new = d.meta.total;
-                    this.totalNew = d.meta.total;
-                    this.configNew['totalItems'] = this.totalNew;
-                    this.configAll['itemsPerPage'] = p.target.value;
-                }
-                else if (type === 'paid') { 
-                    this.list_paid = d.data; 
-                    this.num_paid = d.meta.total;
-                    this.totalPaid = d.meta.total;
-                    this.configPaid['totalItems'] = this.totalPaid;
-                    this.configAll['itemsPerPage'] = p.target.value;
-                }
-                else if (type === 'packed') { 
-                    this.list_packed = d.data; 
-                    this.num_packed = d.meta.total;
-                    this.totalPacked = d.meta.total;
-                    this.configPacked['totalItems'] = this.totalPacked;
-                    this.configAll['itemsPerPage'] = p.target.value;
-                }
-                else if (type === 'delivered') { 
-                    this.list_delivered = d.data; 
-                    this.num_delivered = d.meta.total;  
-                    this.totalPacked = d.meta.total;
-                    this.configDelivered['totalItems'] = this.totalDelivered;
-                    this.configAll['itemsPerPage'] = p.target.value;
-                }
+                    this.configPage['totalItems'] = this.totalAll;
+                    this.configPage['currentPage'] = e;
             }
+        });
+    }
+    private setPage(p){
 
-        // if (type == 'all') {
-        //     this.configAll['itemsPerPage'] = p.target.value;
-        // } else if (type == 'new') {
-        //     this.configNew['itemsPerPage'] = p.target.value;
-        // } else if (type == 'paid') {
-        //     this.configPaid['itemsPerPage'] = p.target.value;
-        // } else if (type == 'packed') {
-        //     this.configPacked['itemsPerPage'] = p.target.value;
-        // } else if (type == 'delivered') {
-        //     this.configDelivered['itemsPerPage'] = p.target.value;
-        // }
+        this.http.get(apiDescriptor.url + 'supplier/transactions/detail/'+ this.id +'?limit=' + p.target.value + '&offset=' + (this.configPage['currentPage']-1)).subscribe(result => {
+            if (result.status === 200) {
+                var d = JSON.parse(result['_body']);
+                    this.num_all = d.meta.total;
+                    this.totalAll = d.meta.total;
+                    this.configPage['totalItems'] = this.totalAll;
+                    this.configPage['itemsPerPage'] = p.target.value;
+            }
         });
     }
 
     private addQuotation(a){
         console.log(a);
+        // this.list_detail.forEach(function (item, index) {
+        //     console.log("abc", item.id, index);
+        //     if(!item.quotationPrice || !item.quotationQty){
+        //         this.popToast("warning", "Quotation Data", "Please fill all Quotation Price and Quotation Quantity first");
+        //     }
+        // });
         
   if (this.quotationDataForm.valid) {
     console.log("VALID");
+    
+    // this.popToast('error','Add product','An error occured. ');
   
         var param = {
             inquiry_number: this.inquiryNumber,
@@ -861,22 +799,35 @@ export class OrderDetailComponent implements OnInit, OnDestroy {
         console.log('param',param);
 
         this.http.setToken(this.token);
+        const statusArray = [];
+        var arraycoba = this.list_detail;
+        var arrayLength = this.list_detail.length;
+        for (var i = 0; i < arrayLength; i++) {
+            console.log(arraycoba[i]);
+            if(!arraycoba[i].quotationPrice){
+                this.statusAddQuotation = false;
+                statusArray.push("false");
+            }else{
+                statusArray.push("true");
+            }
+        }
+        if(statusArray.indexOf("false") !== -1){
+            this.popToast("warning", "Quotation Data", "Please fill all Quotation Price and Quotation Quantity first");
+        } 
+        else{
          this.http.post(apiDescriptor.url+'supplier/create_quotation',param).subscribe(result => {
             
             $('#save-quotation').prop('disabled', true);
             this.router.navigateByUrl('order-list');
-            this.popToast('success','Add product','Data has been added');
+            this.popToast('success','Quotation Product','Data has been added');
         },
         error => 
         {
             console.log(error);
             var d = JSON.parse(error['_body']);
-            this.popToast('error','Add product','An error occured. ' + d.message);
-            $('#save').prop('disabled', false);
-            $('#save-new').prop('disabled', false);
-            $('#save-duplicate').prop('disabled', false);
+            this.popToast('error','Quotation Product','An error occured. ' + d.message);
         });
-            
+        }
            
     }
     else {

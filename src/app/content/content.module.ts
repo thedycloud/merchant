@@ -14,6 +14,7 @@ import { DetailProductComponent } from './product/detail.component';
 import { OrderListComponent } from './order/list.component';
 import { OrderDetailComponent } from './order/detail.component';
 import { UpdateInquiryComponent } from './order/update.component';
+import { ShippingDetailComponent } from './order/shipping/update.component';
 import { WalletListComponent } from './wallet/list.component';
 import { PromotionComponent } from './promotion/list.component';
 import { CKEditorModule } from 'ng2-ckeditor';
@@ -46,6 +47,7 @@ import { ManageProductVarianceComponent, AddProductVarianceComponent, EditProduc
     OrderListComponent,
     OrderDetailComponent,
     UpdateInquiryComponent,
+    ShippingDetailComponent,
     WalletListComponent,
     PromotionComponent,
     ApplyPromotionComponent,

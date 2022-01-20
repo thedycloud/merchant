@@ -220,6 +220,7 @@ export class OrderListComponent implements OnInit, OnDestroy {
                 else if (type === 'packed') { 
                     this.list_packed = d.data; 
                     this.num_packed = d.meta.total;
+                    console.log("numpacked",this.num_packed);
                     this.totalPacked = d.meta.total;
                     this.configPacked['totalItems'] = this.totalPacked;
                 }

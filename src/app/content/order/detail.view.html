@@ -46,20 +46,20 @@
                     </tr>
                   </thead>
                   <tbody>
-                    <tr *ngFor="let item of list_detail | paginate: configAll ; let i= index ">
+                    <tr *ngFor="let item of list_detail | paginate: configPage ; let i= index ">
                       <td>{{i+1}}</td>
-                      <td>{{item.detailorder[i].product.name}}</td>
-                      <td>Rp.{{item.detailorder[i].inquiryPrice | number:'3.2-5'}}</td>
-                      <td>{{item.detailorder[i].inquiryQty}}</td>
-                      <td>Rp.{{item.detailorder[i].inquirySubtotal| number:'3.2-5'}}</td>
-                      <td>Rp.{{item.detailorder[i].quotationPrice | number:'3.2-5'}}</td>
-                      <td>{{item.detailorder[i].quotationQty}}</td>
-                      <td>Rp.{{item.detailorder[i].quotationSubtotal | number:'3.2-5'}}</td>
+                      <td>{{item.product.name}}</td>
+                      <td>Rp.{{item.inquiryPrice | number:'3.2-5'}}</td>
+                      <td>{{item.inquiryQty}}</td>
+                      <td>Rp.{{item.inquirySubtotal| number:'3.2-5'}}</td>
+                      <td>{{item.quotationPrice? "Rp."+(item.quotationPrice | number:'3.2-5') : "-"}}</td>
+                      <td>{{item.quotationQty? item.quotationQty : "-"}}</td>
+                      <td>{{item.quotationSubtotal ? "Rp."+(item.quotationSubtotal | number:'3.2-5') : "-" }}</td>
                       <td>
                         <div class="dropdown dots-ellipsis">
                           <button class="btn dropdown-toggle" type="button" data-toggle="dropdown"><i class="fa fa-ellipsis-v" aria-hidden="true"></i></button>
                           <ul class="dropdown-menu">
-                            <li><a href="javascript:void(0)" [routerLink]="['/update-inquiry',item.detailorder[i].id]">Update Inquiry</a></li>
+                            <li><a href="javascript:void(0)" [routerLink]="['/update-inquiry',item.id]">Update Inquiry</a></li>
                             <li><a href="javascript:void(0)" (click)="downloadPdf(item.id)">Invoice PDF</a></li>
                             <li><a href="javascript:void(0)" (click)="packingSlip(item.id)">Packing Slip PDF</a></li>
                           </ul>
@@ -73,7 +73,7 @@
                 <div class="clearfix box-pagination">
                   <div class="pull-right">
                     <p class="pull-left">Items per pages</p>
-                    <select class="form-control" name="selectItem" (change)="setPage($event,'all')">
+                    <select class="form-control" name="selectItem" (change)="setPage($event)">
                       <option value="5">5</option>
                       <option value="10">10</option>
                       <option value="20">20</option>
@@ -81,7 +81,7 @@
                       <option value="40">40</option>
                       <option value="50">50</option>
                     </select>
-                    <pagination-template #pAll="paginationApi" [id]="configAll.id"
+                    <pagination-template #pAll="paginationApi" [id]="configPage.id"
                             (pageChange)="changePage($event,'all')">
                       <ul class="pagination pagination-large">
                           <li [class.disabled]="pAll.isFirstPage()" class="prev">

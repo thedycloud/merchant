@@ -458,8 +458,8 @@ export class AddProductComponent implements OnInit, OnDestroy {
             const fsize = event.target.files[i].size; 
             const file = Math.round((fsize / 1024));
 
-            if(file > 300) {
-                this.popToast("warning", "Image", "File too Big, please select a file less than 300kb");
+            if(file > 2024) {
+                this.popToast("warning", "Image", "File too Big, please select a file less than 2 MB");
                 $('imgInp-1').click();
             } else {
                 var img = new Image();
@@ -471,14 +471,14 @@ export class AddProductComponent implements OnInit, OnDestroy {
                     imgWidth = e['path'][0].naturalWidth;
 
                     console.log(imgHeight, imgWidth)
-                    if((imgHeight == 600) && (imgWidth == 600)) {
+                    if((imgHeight >= 250 && imgHeight <= 2000 ) && (imgWidth >= 250 && imgWidth <= 2000)) {
                         this.clearCropContainer();
                         $('.crop-container1').show();
                         $('#img-cropped1').show();
                         this.imageChangedEvent1 = event;
                         $('#' + imgid).hide();
                     } else {
-                        this.popToast("warning", "Image", "File resolution too big or small, please select a file that have a resolution at 600x600");
+                        this.popToast("warning", "Image", "File resolution too big or small, please select a file that have a resolution at least minimum of width or heigt 250px and maximum of width or heigt 2000px");
                     }
                 }
             }
@@ -489,8 +489,8 @@ export class AddProductComponent implements OnInit, OnDestroy {
             const fsize = event.target.files[i].size; 
             const file = Math.round((fsize / 1024));
 
-            if(file > 300) {
-                this.popToast("warning", "Image", "File too Big, please select a file less than 300kb");
+            if(file > 2024) {
+                this.popToast("warning", "Image", "File too Big, please select a file less than 2 MB");
             } else {
                 var img = new Image();
                 var imgHeight;
@@ -501,14 +501,14 @@ export class AddProductComponent implements OnInit, OnDestroy {
                     imgWidth = e['path'][0].naturalWidth;
 
                     console.log(imgHeight, imgWidth)
-                    if((imgHeight == 600) && (imgWidth == 600)) {
+                    if((imgHeight >= 250 && imgHeight <= 2000 ) && (imgWidth >= 250 && imgWidth <= 2000)) {
                         this.clearCropContainer();
                         $('.crop-container2').show();
                         $('#img-cropped2').show();
                         this.imageChangedEvent2 = event;
                         $('#' + imgid).hide();
                     } else {
-                        this.popToast("warning", "Image", "File resolution too big or small, please select a file that have a resolution at 600x600");
+                        this.popToast("warning", "Image", "File resolution too big or small, please select a file that have a resolution at least minimum of width or heigt 250px and maximum of width or heigt 2000px");
                     }
                 }
             }
@@ -519,8 +519,8 @@ export class AddProductComponent implements OnInit, OnDestroy {
             const fsize = event.target.files[i].size; 
             const file = Math.round((fsize / 1024));
 
-            if(file > 300) {
-                this.popToast("warning", "Image", "File too Big, please select a file less than 300kb");
+            if(file > 2024) {
+                this.popToast("warning", "Image", "File too Big, please select a file less than 2 MB");
             } else {
                 var img = new Image();
                 var imgHeight;
@@ -531,14 +531,14 @@ export class AddProductComponent implements OnInit, OnDestroy {
                     imgWidth = e['path'][0].naturalWidth;
 
                     console.log(imgHeight, imgWidth)
-                    if((imgHeight == 600) && (imgWidth == 600)) {
+                    if((imgHeight >= 250 && imgHeight <= 2000 ) && (imgWidth >= 250 && imgWidth <= 2000)) {
                         this.clearCropContainer();
                         $('.crop-container3').show();
                         $('#img-cropped3').show();
                         this.imageChangedEvent3 = event;
                         $('#' + imgid).hide();
                     } else {
-                        this.popToast("warning", "Image", "File resolution too big or small, please select a file that have a resolution at 600x600");
+                        this.popToast("warning", "Image", "File resolution too big or small, please select a file that have a resolution at least minimum of width or heigt 250px and maximum of width or heigt 2000px");
                     }
                 }
             }
@@ -549,8 +549,8 @@ export class AddProductComponent implements OnInit, OnDestroy {
             const fsize = event.target.files[i].size; 
             const file = Math.round((fsize / 1024));
 
-            if(file > 300) {
-                this.popToast("warning", "Image", "File too Big, please select a file less than 300kb");
+            if(file > 2024) {
+                this.popToast("warning", "Image", "File too Big, please select a file less than 2 MB");
             } else {
                 var img = new Image();
                 var imgHeight;
@@ -561,14 +561,14 @@ export class AddProductComponent implements OnInit, OnDestroy {
                     imgWidth = e['path'][0].naturalWidth;
 
                     console.log(imgHeight, imgWidth)
-                    if((imgHeight == 600) && (imgWidth == 600)) {
+                    if((imgHeight >= 250 && imgHeight <= 2000 ) && (imgWidth >= 250 && imgWidth <= 2000)) {
                         this.clearCropContainer();
                         $('.crop-container4').show();
                         $('#img-cropped4').show();
                         this.imageChangedEvent4 = event;
                         $('#' + imgid).hide();
                     } else {
-                        this.popToast("warning", "Image", "File resolution too big or small, please select a file that have a resolution at 600x600");
+                        this.popToast("warning", "Image", "File resolution too big or small, please select a file that have a resolution at least minimum of width or heigt 250px and maximum of width or heigt 2000px");
                     }
                 }
             }
@@ -579,8 +579,8 @@ export class AddProductComponent implements OnInit, OnDestroy {
             const fsize = event.target.files[i].size; 
             const file = Math.round((fsize / 1024));
 
-            if(file > 300) {
-                this.popToast("warning", "Image", "File too Big, please select a file less than 300kb");
+            if(file > 2024) {
+                this.popToast("warning", "Image", "File too Big, please select a file less than 2 MB");
             } else {
                 var img = new Image();
                 var imgHeight;
@@ -591,14 +591,14 @@ export class AddProductComponent implements OnInit, OnDestroy {
                     imgWidth = e['path'][0].naturalWidth;
 
                     console.log(imgHeight, imgWidth)
-                    if((imgHeight == 600) && (imgWidth == 600)) {
+                    if((imgHeight >= 250 && imgHeight <= 2000 ) && (imgWidth >= 250 && imgWidth <= 2000)) {
                         this.clearCropContainer();
                         $('.crop-container5').show();
                         $('#img-cropped5').show();
                         this.imageChangedEvent5 = event;
                         $('#' + imgid).hide();
                     } else {
-                        this.popToast("warning", "Image", "File resolution too big or small, please select a file that have a resolution at 600x600");
+                        this.popToast("warning", "Image", "File resolution too big or small, please select a file that have a resolution at least minimum of width or heigt 250px and maximum of width or heigt 2000px");
                     }
                 }
             }

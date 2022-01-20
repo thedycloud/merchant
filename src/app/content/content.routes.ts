@@ -6,6 +6,7 @@ import { EditProductComponent } from './product/edit.component';
 import { DetailProductComponent } from './product/detail.component';
 import { OrderListComponent } from './order/list.component';
 import { OrderDetailComponent } from './order/detail.component';
+import { ShippingDetailComponent } from './order/shipping/update.component';
 import { UpdateInquiryComponent } from './order/update.component';
 import { WalletListComponent } from './wallet/list.component';
 import { PromotionComponent } from './promotion/list.component';
@@ -34,6 +35,7 @@ export const routes = [
     { path: 'order-list', component: OrderListComponent},
     { path: 'detail-order/:id', component: OrderDetailComponent},
     { path: 'update-inquiry/:id', component: UpdateInquiryComponent},
+    { path: 'update-shipping/:id/:idmember', component: ShippingDetailComponent},
     { path: 'my-wallet', component: WalletListComponent},
     { path: 'promotion', component: PromotionComponent},
     { path: 'apply-product-promotion/:id', component: ApplyPromotionComponent},
