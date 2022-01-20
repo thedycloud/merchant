@@ -751,7 +751,7 @@ export class OrderDetailComponent implements OnInit, OnDestroy {
           this.subscription.unsubscribe();
     }
     changePage(e){
-        this.http.get(apiDescriptor.url + 'supplier/transactions/detail/'+ this.id +'?&limit=' + this.configPage['itemsPerPage'] + '&offset=' + (e-1)).subscribe(result => {
+        this.http.get(apiDescriptor.url + 'supplier/transactions/detail/'+ this.id +'?limit=' + this.configPage['itemsPerPage'] + '&offset=' + (e-1)).subscribe(result => {
             if (result.status === 200) {
                 var d = JSON.parse(result['_body']);
                 console.log(d.data);

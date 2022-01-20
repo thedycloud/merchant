@@ -179,6 +179,10 @@
                   </tr>
                 </thead>
                 <tbody>
+                  
+                  <tr *ngIf= "num_new <= 0">
+                    <td colspan="100%" style="text-align: center;">No Data Found</td>
+                    </tr>
                   <tr *ngFor="let item of list_new | paginate: configNew">
                     <!-- <td>
                         Order No: {{item.order_number}}<br>
@@ -291,6 +295,10 @@
                   </tr>
                 </thead>
                 <tbody>
+                  
+                  <tr *ngIf= "num_paid <= 0">
+                    <td colspan="100%" style="text-align: center;">No Data Found</td>
+                    </tr>
                   <tr *ngFor="let item of list_paid | paginate: configPaid">
                     <td>{{item.inquiryNumber}}<br>
                       ({{item.status}})    
@@ -376,7 +384,6 @@
                   </tr>
                 </thead>
                 <tbody>
-                  
                   <tr *ngIf= "num_packed <= 0">
                     <td colspan="100%" style="text-align: center;">No Data Found</td>
                     </tr>
@@ -466,6 +473,10 @@
                   </tr>
                 </thead>
                 <tbody>
+                  
+                  <tr *ngIf= "num_delivered <= 0">
+                    <td colspan="100%" style="text-align: center;">No Data Found</td>
+                    </tr>
                   <tr *ngFor="let item of list_delivered | paginate: configDelivered">
                     <td>{{item.inquiryNumber}}<br>
                       ({{item.status}})    
