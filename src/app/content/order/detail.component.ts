@@ -102,6 +102,8 @@ export class OrderDetailComponent implements OnInit, OnDestroy {
     id: any;
     inquiryNumber: any;
     member_name: any;
+    statusOrder: any;
+    disableFieldOrder: boolean = false;
     shippingFee: any;
     quotationSubtotal: any;
     total: any;
@@ -235,6 +237,13 @@ export class OrderDetailComponent implements OnInit, OnDestroy {
 
                 this.inquiryNumber = d.data[0].inquiryNumber;
                 this.member_name = d.data[0].member.full_name;
+                this.statusOrder = d.data[0].status;
+                if(this.statusOrder == 'Succeed' || this.statusOrder == 'Shipping Process') { 
+                    this.disableFieldOrder = true;
+                }
+                else{
+                    this.disableFieldOrder = false;
+                }
                 this.quotation.shippingFee = d.data[0].shippingFee;
                 this.quotation.quotationSubtotal = d.data[0].quotationSubtotal;
                 this.quotation.shippingMethod = d.data[0].shippingMethod;
