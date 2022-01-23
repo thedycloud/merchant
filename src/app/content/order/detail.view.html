@@ -24,8 +24,9 @@
                 <table>
                     <tbody>
                         <tr>
-                            <td width="33%"><strong>Inquiry No:</strong><div class="text-blue">{{inquiryNumber}}</div></td>
-                            <td width="33%"><strong>Name:</strong><div class="text-blue">{{member_name}}</div></td>
+                            <td width="25%"><strong>Inquiry No:</strong><div class="text-blue">{{inquiryNumber}}</div></td>
+                            <td width="25%"><strong>Name:</strong><div class="text-blue">{{member_name}}</div></td>
+                            <td width="25%"><strong>Status:</strong><div class="text-blue">{{statusOrder}}</div></td>
                         </tr>
                     </tbody>
                 </table>
@@ -59,7 +60,7 @@
                         <div class="dropdown dots-ellipsis">
                           <button class="btn dropdown-toggle" type="button" data-toggle="dropdown"><i class="fa fa-ellipsis-v" aria-hidden="true"></i></button>
                           <ul class="dropdown-menu">
-                            <li><a href="javascript:void(0)" [routerLink]="['/update-inquiry',item.id]">Update Inquiry</a></li>
+                            <li *ngIf="!disableFieldOrder"><a href="javascript:void(0)" [routerLink]="['/update-inquiry',item.id]">Update Inquiry</a></li>
                             <li><a href="javascript:void(0)" (click)="downloadPdf(item.id)">Invoice PDF</a></li>
                             <li><a href="javascript:void(0)" (click)="packingSlip(item.id)">Packing Slip PDF</a></li>
                           </ul>
@@ -115,7 +116,7 @@
                                         <strong>Shipping Fee *</strong>
                                     </div>
                                     <div>
-                                        <input type="number" formControlName="shippingFee" (input)="onChanges()" maxlength="50" required class="form-control" [(ngModel)]="quotation.shippingFee">
+                                        <input [readonly]="this.disableFieldOrder" type="number" formControlName="shippingFee" (input)="onChanges()" maxlength="50" required class="form-control" [(ngModel)]="quotation.shippingFee">
                                     </div>
                                 </div>
                             </div>
@@ -148,7 +149,7 @@
                                         <strong>Shipping Method *</strong>
                                     </div>
                                     <div>
-                                        <input type="text" formControlName="shippingMethod" maxlength="50" required class="form-control" [(ngModel)]="quotation.shippingMethod">
+                                        <input [readonly]="this.disableFieldOrder" type="text" formControlName="shippingMethod" maxlength="50" required class="form-control" [(ngModel)]="quotation.shippingMethod">
                                     </div>
                                 </div>
                             </div>
@@ -165,7 +166,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="clearfix">
+                    <div *ngIf="!disableFieldOrder" class="clearfix">
                         <ul class="add-product-btn pull-right">
                           <li><button type="submit" class="blue-btn" (click)="addQuotation(quotationDataForm)" id="save-quotation">Update</button></li>
                           <li><a href="javascipt:void(0)" [routerLink]="['/order-list']" class="default-btn">Cancel</a></li>
