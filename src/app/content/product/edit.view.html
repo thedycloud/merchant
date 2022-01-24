@@ -246,7 +246,7 @@
 
                             </div> -->
                             <div class="row box-inputs">
-                              <div class="col-md-2"><label>Weight (Gr) *</label></div>
+                              <div class="col-md-2"><label>Weight (kilograms) *</label></div>
                               <div class="col-md-7">
                                 <div class="row">
 <!--                                   <div class="col-md-3">
@@ -255,7 +255,7 @@
                                     </select>
                                   </div> -->
                                   <div class="col-md-3">
-                                    <input type="number" step="0.01" formControlName="weight" maxlength="3" required id="weight" [(ngModel)]="product.weight" class="form-control" placeholder="0">
+                                    <input type="number" step="0.001" ng-pattern="/^[0-9]+(\.[0-9]{1,3})?$/" formControlName="weight" maxlength="3" required id="weight" [(ngModel)]="product.weight" class="form-control" placeholder="0">
                                   </div>
                                 </div>
                               </div>
