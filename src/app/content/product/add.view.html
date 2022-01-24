@@ -46,22 +46,26 @@
                             </div>
                             <div class="row box-inputs">
                               <div class="col-md-2"><label>Meta Title *</label></div>
-                              <div class="col-md-7"><input type="text" formControlName="metaTitle" maxlength="50" required
-                                  [ngModel]="meta_title" placeholder="Enter Meta Title" class="form-control"><span class="add-form-info">Maximum
-                                    <strong>50</strong> characters.</span> </div>
+                              <div class="col-md-7"><input type="text" formControlName="metaTitle" maxlength="60" required
+                                  [ngModel]="meta_title" placeholder="Enter Meta Title" class="form-control">
+                                  <span class="add-form-info">Meta titles specifies the main title of the webpage & help search engines match your content to search queries, so they must be clear.
+                                    <br><strong>Tips: </strong> It's important to keep your title concise, as search engines limit how much text they display. Your meta title length should be between 50 and 60 characters.</span> </div>
                             </div>
                             <div class="row box-inputs">
                               <div class="col-md-2"><label>Meta Keyword *</label></div>
-                              <div class="col-md-7"><input type="text" formControlName="metaKeyword" max="50" required
-                                  [ngModel]="meta_keyword" placeholder="Enter Meta Keyword" class="form-control"><span class="add-form-info">Maximum
-                                    <strong>50</strong> characters.</span></div>
+                              <div class="col-md-7"><input type="text" formControlName="metaKeyword" max="40" required
+                                  [ngModel]="meta_keyword" placeholder="Enter Meta Keyword" class="form-control">
+                                  <span class="add-form-info">Meta keywords are meta tags that you can use to give search engines more information about a page's content by using keywords 
+                                    <br><strong>Tips: </strong> Ensure the use of keywords is minimal, Use a maximum of three words. </span></div>
                             </div>
                             <div class="row box-inputs">
                               <div class="col-md-2"><label>Meta Description *</label></div>
-                              <div class="col-md-7"><textarea formControlName="metaDescription" maxlength="50" required
+                              <div class="col-md-7"><textarea formControlName="metaDescription" maxlength="160" required
                                   [ngModel]="meta_description" placeholder="Enter Meta Description"
-                                  class="form-control"></textarea><span class="add-form-info">Maximum
-                                    <strong>50</strong> characters.</span></div>
+                                  class="form-control"></textarea>
+                                    <span class="add-form-info">The meta description appears below the title in the metadata. It's a snippet of information which summarises the content of the webpage. 
+                                      <br><strong>Tips: </strong>Try to get your main point across in the first 160 characters to ensure it is shown.</span>
+                                    </div>
                             </div>
                             <div class="row box-inputs">
                               <div class="col-md-2"><label>Category</label></div>
