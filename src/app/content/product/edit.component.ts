@@ -127,6 +127,8 @@ export class EditProductComponent implements OnInit, OnDestroy {
         
         this.au.checkCredential();
 
+        console.log("test")
+
         this.sub = this.route.params.subscribe(params => {
             this.id = params['id'];
             // console.log('edit_id',this.id);
@@ -143,69 +145,72 @@ export class EditProductComponent implements OnInit, OnDestroy {
                 this.product.metaTitle = dt.meta_title;
                 this.product.metaKeyword = dt.meta_keyword;
                 this.product.metaDescription = dt.meta_description;
-                this.product.brand = dt.brand.id;
-                this.product.currency = dt.currency;
-                this.product.price = this.addCommas(dt.price);
-                this.product.discount_type = dt.discount_type;
+                // this.product.brand = dt.brand.id;
+                // this.product.currency = dt.currency;
+                // this.product.price = this.addCommas(dt.price);
+                // this.product.discount_type = dt.discount_type;
+                
                 // this.product.discount_valid_to = (arrayTo[1]+'/'+arrayTo[0]+'/'+arrayTo[2]);
                 // this.product.discount_valid_from = (arrayFrom[1]+'/'+arrayFrom[0]+'/'+arrayFrom[2]);
-                if((dt.discount_active_from_s != '') && (dt.discount_active_to_s != '')){     
-                    var arrayFrom = dt.discount_active_from_s.split('/');  
-                    var arrayTo = dt.discount_active_to_s.split('/');
-                    var dateFrom = new Date(dt.discount_active_from);  
-                    var dateTo = new Date(dt.discount_active_to);
-                      
-                    $('#discount_valid_from').datepicker('setDate', new Date(arrayFrom[1]+'/'+arrayFrom[0]+'/'+arrayFrom[2]));
-                    $('#discount_valid_to').datepicker('setDate', new Date(arrayTo[1]+'/'+arrayTo[0]+'/'+arrayTo[2]));
-                    this.product.from_time = (dateFrom.getHours()+":"+("0" + dateFrom.getMinutes()).substr(-2));
-                    this.product.to_time = (dateTo.getHours()+":"+("0" + dateTo.getMinutes()).substr(-2));
-                    console.log(dateFrom);
-                }
-                if(this.product.discount_type == 0){
-                    $('#discount-period').hide();
-                    $('#discount').val('');
-                    $('#discount').removeAttr('maxlength');
-                    $('#discount').attr('disabled', true);
-                    $('#discount_valid_from').attr('disabled', true);
-                    $('#discount_valid_to').attr('disabled', true);
-                    $('#from_time').attr('disabled', true);
-                    $('#to_time').attr('disabled', true);
-                    this.product.discount = 0;
-                } else {
-                    $('#discount-period').show();
-                    $('#discount_valid_from').attr('disabled', false);
-                    $('#discount_valid_to').attr('disabled', false);
-                    $('#from_time').attr('disabled', false);
-                    $('#to_time').attr('disabled', false);
-                    this.product.discount = dt.discount;
-                }
-                this.product.weight_type = 'gram';
-                this.product.weight = dt.product_details[0].weight;
-                this.product.dimension_x = dt.product_details[0].dimension_x;
-                this.product.dimension_y = dt.product_details[0].dimension_y;
-                this.product.dimension_z = dt.product_details[0].dimension_z;
-                this.product.diameter = dt.product_details[0].diameter;
-                this.product.number_of_diamond = dt.product_details[0].number_of_diamond;
-                this.product.diamond_color = dt.product_details[0].diamond_color;
-                this.product.diamond_clarity = dt.product_details[0].diamond_clarity;
-                this.product.stamp = dt.product_details[0].stamp;
-                this.product.kadar = dt.product_details[0].kadar;
-                this.product.weight_of_gold = dt.product_details[0].weight_of_gold;
-                this.product.sum_carat_of_gold = dt.product_details[0].sum_carat_of_gold;
-                this.product.weight_of_gold_plus_diamond = dt.product_details[0].weight_of_gold_plus_diamond;
-                this.product.certificate = dt.product_details[0].certificate;
-                this.product.short_desc = dt.product_details[0].short_description[0];
-                this.product.long_desc = dt.product_details[0].description;
-                this.product.size_guide = dt.product_details[0].size_guide;
-                this.product.inside_box = dt.product_details[0].what_in_the_box;
-                this.product.warranty = dt.product_details[0].warranty_type;
-                this.product.warranty_period = dt.product_details[0].warranty_period;
-                this.product.category_1 = '';
-                this.product.category_2 = '';
-                this.product.category_3 = '';
-                this.categories1Selected = dt.categories1[0].id;
-                this.categories2Selected = dt.categories2[0].id;
-                this.categories3Selected = dt.categories[0].id;
+                
+                // if((dt.discount_active_from_s != '') && (dt.discount_active_to_s != '')){     
+                    //     var arrayFrom = dt.discount_active_from_s.split('/');  
+                    //     var arrayTo = dt.discount_active_to_s.split('/');
+                    //     var dateFrom = new Date(dt.discount_active_from);  
+                    //     var dateTo = new Date(dt.discount_active_to);
+                    
+                    //     $('#discount_valid_from').datepicker('setDate', new Date(arrayFrom[1]+'/'+arrayFrom[0]+'/'+arrayFrom[2]));
+                    //     $('#discount_valid_to').datepicker('setDate', new Date(arrayTo[1]+'/'+arrayTo[0]+'/'+arrayTo[2]));
+                    //     this.product.from_time = (dateFrom.getHours()+":"+("0" + dateFrom.getMinutes()).substr(-2));
+                    //     this.product.to_time = (dateTo.getHours()+":"+("0" + dateTo.getMinutes()).substr(-2));
+                    //     console.log(dateFrom);
+                    // }
+                    // if(this.product.discount_type == 0){
+                        //     $('#discount-period').hide();
+                        //     $('#discount').val('');
+                //     $('#discount').removeAttr('maxlength');
+                //     $('#discount').attr('disabled', true);
+                //     $('#discount_valid_from').attr('disabled', true);
+                //     $('#discount_valid_to').attr('disabled', true);
+                //     $('#from_time').attr('disabled', true);
+                //     $('#to_time').attr('disabled', true);
+                //     this.product.discount = 0;
+                // } else {
+                    //     $('#discount-period').show();
+                    //     $('#discount_valid_from').attr('disabled', false);
+                    //     $('#discount_valid_to').attr('disabled', false);
+                    //     $('#from_time').attr('disabled', false);
+                    //     $('#to_time').attr('disabled', false);
+                    //     this.product.discount = dt.discount;
+                    // }
+                    this.product.weight_type = 'gram';
+                    this.product.weight = dt.product_details[0].weight;
+                    // this.product.dimension_x = dt.product_details[0].dimension_x;
+                    // this.product.dimension_y = dt.product_details[0].dimension_y;
+                    // this.product.dimension_z = dt.product_details[0].dimension_z;
+                    // this.product.diameter = dt.product_details[0].diameter;
+                    // this.product.number_of_diamond = dt.product_details[0].number_of_diamond;
+                    // this.product.diamond_color = dt.product_details[0].diamond_color;
+                    // this.product.diamond_clarity = dt.product_details[0].diamond_clarity;
+                    // this.product.stamp = dt.product_details[0].stamp;
+                    // this.product.kadar = dt.product_details[0].kadar;
+                    // this.product.weight_of_gold = dt.product_details[0].weight_of_gold;
+                    // this.product.sum_carat_of_gold = dt.product_details[0].sum_carat_of_gold;
+                    // this.product.weight_of_gold_plus_diamond = dt.product_details[0].weight_of_gold_plus_diamond;
+                    // this.product.certificate = dt.product_details[0].certificate;
+                    this.product.short_desc = dt.product_details[0].short_description[0];
+                    console.log("ok");
+                    this.product.long_desc = dt.product_details[0].description;
+                    this.product.size_guide = dt.product_details[0].size_guide;
+                    this.product.inside_box = dt.product_details[0].what_in_the_box;
+                    // this.product.warranty = dt.product_details[0].warranty_type;
+                    // this.product.warranty_period = dt.product_details[0].warranty_period;
+                    this.product.category_1 = dt.categories1[0].name;
+                    this.product.category_2 = '';
+                    this.product.category_3 = '';
+                    this.categories1Selected = dt.categories1[0].id;
+                    this.categories2Selected = dt.categories2[0].id;
+                    this.categories3Selected = dt.categories[0].id;
                 this.productImages = dt.product_details[0].product_images;
                 this.productAttr = dt.product_details[0].attributes_s;
             }
@@ -624,6 +629,7 @@ export class EditProductComponent implements OnInit, OnDestroy {
         for (var i=0;i<this.productImages.length;i++){
             if(this.productImages[i].thumbnail_image_url != ""){
                 if(i==0) {
+                    console.log("masuk sini");
                     var imgUrl = '';
                     this.url1 = this.productImages[i].thumbnail_image_url;
                     this.croppedImage1 = this.productImages[i].thumbnail_image_url;
@@ -664,6 +670,7 @@ export class EditProductComponent implements OnInit, OnDestroy {
     }
 
     private getListCat1(){
+        console.log("masuk getlistcat")
         this.category = []
         this.http.get(apiDescriptor.url+'users/cms/categories').subscribe(result => {
             if (result.status == 200){
@@ -681,11 +688,13 @@ export class EditProductComponent implements OnInit, OnDestroy {
 
 
     private patchForm() {
+        console.log("masuk patchform")
       this.editProductForm.patchValue({
         category_1: this.categories1Selected,
         category_2: this.categories2Selected,
         category_3: this.categories3Selected
-      });
+    });
+    console.log
       // this.attr_val{1} = 5;
       this.loadProductImages();
       this.loadAttr();
