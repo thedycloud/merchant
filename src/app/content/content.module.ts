@@ -23,6 +23,8 @@ import { ApplyPromotionComponent } from './promotion/apply.component';
 import { JoinedPromotionComponent } from './promotion/joinedproduct.component';
 import { OrderReturnListComponent } from './orderReturn/list.component';
 import { PaymentListComponent } from './payment/list.component';
+import { BankListComponent } from './payment/banks/list.component';
+import { AddBankComponent } from './payment/banks/add.component';
 import { RptOrderComponent } from './reports/rptorder.component';
 import { RptTopSalesComponent } from './reports/rpttopsales.component';
 import { ProfileComponent } from './profile/list.component';
@@ -54,6 +56,8 @@ import { ManageProductVarianceComponent, AddProductVarianceComponent, EditProduc
     JoinedPromotionComponent,
     OrderReturnListComponent,
     PaymentListComponent,
+    BankListComponent,
+    AddBankComponent,
     RptOrderComponent,
     RptTopSalesComponent,
     ProfileComponent,

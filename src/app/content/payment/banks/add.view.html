@@ -1,0 +1,53 @@
+<div class="tabs-on-profile order-tabs clearfix">
+    <ul class="nav nav-tabs">
+      <li><a href="javascript:void(0)" [routerLink]="['/bank-list']">Bank List</a></li>
+      <li class="active"><a href="javascript:void(0)" [routerLink]="['/add-bank']">Add Bank</a>
+      </li>
+    </ul>
+
+    <div class="tab-content">
+      <div id="add-product" class="tab-pane fade in active">
+
+        <div class="seller-title-page clearfix">
+          <div class="pull-left">
+            <h2>Add Bank</h2>
+          </div>
+        </div>
+
+        <form class="form add-product" id="form_add_product" [formGroup]="addBankForm">
+          <div class="right-box-shadow no-margin">
+            <div class="row box-inputs">
+              <div class="col-md-2"><label>Bank Name *</label></div>
+              <div class="col-md-7"><input type="text" formControlName="bankName" required
+                  placeholder="Insert Bank Name" class="form-control" maxlength="50">
+              </div>
+            </div>
+            <div class="row box-inputs">
+              <div class="col-md-2"><label>Account Name</label></div>
+              <div class="col-md-7"><input type="text" formControlName="accountName" maxlength="60" 
+                required placeholder="Insert Account Name" class="form-control">
+              </div>
+            </div>
+            <div class="row box-inputs">
+              <div class="col-md-2"><label>Account Number *</label></div>
+              <div class="col-md-7"><input type="text" formControlName="accountNumber" max="20" required
+                  [ngModel]="meta_keyword" placeholder="Enter Account Number" class="form-control">
+              </div>
+            </div>
+
+          <div class="clearfix">
+            <ul class="add-product-btn pull-right">
+              <li><button type="submit" class="blue-btn"
+                  (click)="addBank(addBankForm)" id="save">Save</button></li>
+              <li><a href="javascipt:void(0)" [routerLink]="['/bank-list']"
+                  class="default-btn">Cancel</a></li>
+            </ul>
+          </div>
+          </div>
+
+        </form>
+
+      </div>
+
+    </div>
+  </div>

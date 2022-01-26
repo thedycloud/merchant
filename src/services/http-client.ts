@@ -83,6 +83,16 @@ export class HttpClient {
     return this.http.delete(url, opt);
   }
 
+  deletee(url,body) {
+    let headers = new Headers();
+    //this.createAuthorizationHeader(headers);
+    headers.append('api_key', 'Basic 15cb7ebf9-3dcc-h28s-b056-2522c1eed03e');
+    headers.append('Authorization', 'Basic aG9rZWJhOmhva2ViYVdHUzEwNA==' );
+    headers.append('token',this.token);
+    let opt = new RequestOptions({ headers: headers ,body:body });
+    return this.http.delete(url, opt);
+  }
+
   responseData: any;
   postWithFile (url: string, postData: any, files: File[]) {
 
