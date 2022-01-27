@@ -39,7 +39,7 @@
                                 <strong>No Resi Pengiriman *</strong>
                             </div>
                             <div>
-                                <input type="text" formControlName="no_resi" class="form-control">
+                                <input type="text" [readonly]="this.disableFieldResi" formControlName="no_resi" class="form-control" [(ngModel)]="shippingModel.lastResi">
                             </div>
                         </div>
                     </div>

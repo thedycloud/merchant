@@ -33,41 +33,28 @@
                             </div>
                             <div class="row box-inputs">
                               <div class="col-md-2"><label>Meta Title *</label></div>
-                              <div class="col-md-7"><input type="text" required formControlName="metaTitle" maxlength="50" [(ngModel)]="product.metaTitle" placeholder="Enter Meta Title" class="form-control"><span class="add-form-info">Maximum <strong>50</strong> characters.</span></div>
+                              <div class="col-md-7"><input type="text" required formControlName="metaTitle" maxlength="60" [(ngModel)]="product.metaTitle" placeholder="Enter Meta Title" class="form-control">
+                                <span class="add-form-info">Meta titles specifies the main title of the webpage & help search engines match your content to search queries, so they must be clear.
+                                  <br><strong>Tips: </strong> It's important to keep your title concise, as search engines limit how much text they display. Your meta title length should be between 50 and 60 characters.</span> </div>
                             </div>
                             <div class="row box-inputs">
                               <div class="col-md-2"><label>Meta Keyword *</label></div>
-                              <div class="col-md-7"><input type="text" maxlength="50" required formControlName="metaKeyword" [(ngModel)]="product.metaKeyword" placeholder="Enter Meta Keyword" class="form-control"><span class="add-form-info">Maximum
-                                <strong>50</strong> characters.</span></div>
+                              <div class="col-md-7"><input type="text" maxlength="40" required formControlName="metaKeyword" [(ngModel)]="product.metaKeyword" placeholder="Enter Meta Keyword" class="form-control">
+                                <span class="add-form-info">Meta keywords are meta tags that you can use to give search engines more information about a page's content by using keywords 
+                                  <br><strong>Tips: </strong> Ensure the use of keywords is minimal, Use a maximum of three words. </span></div>
                             </div>
                             <div class="row box-inputs">
                               <div class="col-md-2"><label>Meta Description *</label></div>
-                              <div class="col-md-7"><textarea required formControlName="metaDescription" maxlength="50" [(ngModel)]="product.metaDescription" placeholder="Enter Meta Description" class="form-control"></textarea><span class="add-form-info">Maximum
-                                <strong>50</strong> characters.</span></div>
+                              <div class="col-md-7"><textarea required formControlName="metaDescription" maxlength="160" [(ngModel)]="product.metaDescription" placeholder="Enter Meta Description" class="form-control"></textarea>
+                                <span class="add-form-info">The meta description appears below the title in the metadata. It's a snippet of information which summarises the content of the webpage. 
+                                  <br><strong>Tips: </strong>Try to get your main point across in the first 160 characters to ensure it is shown.</span>
+                              </div>
                             </div>
                             <div class="row box-inputs">
                               <div class="col-md-2"><label>Category</label></div>
                               <div class="col-md-3">
                                 <select class="form-control" required formControlName="category_1" [(ngModel)]="product.category_1" (change)="setCategory2($event.target.value)">
                                   <option *ngFor="let cat1 of categories1" [value]="cat1.id" [selected]="categories1Selected == cat1.id">{{cat1.name}}</option>
-                                </select>
-                              </div>
-                              <div class="col-md-3">
-                                <select class="form-control" required formControlName="category_2" [(ngModel)]="product.category_2" (change)="setCategory3($event.target.value)">
-                                  <option *ngFor="let cat2 of categories2" value="{{cat2.id}}" [selected]="categories2Selected == cat2.id">{{cat2.name}}</option>
-                                </select>
-                              </div>
-                              <div class="col-md-3">
-                                <select class="form-control" required formControlName="category_3" [(ngModel)]="product.category_3" (change)="categories3Selected=$event.target.value">
-                                  <option *ngFor="let cat3 of categories3" value="{{cat3.id}}" [selected]="categories3Selected == cat3.id">{{cat3.name}}</option>
-                                </select>
-                              </div>
-                            </div>
-                            <div class="row box-inputs">
-                              <div class="col-md-2"><label>Brand</label></div>
-                              <div class="col-md-3">
-                                <select class="form-control" required formControlName="brand" [(ngModel)]="product.brand">
-                                  <option *ngFor="let b of brands" value="{{b.id}}">{{b.name}}</option>
                                 </select>
                               </div>
                             </div>
@@ -194,24 +181,14 @@
                               <div class="col-md-2"><label>Sell Price *</label></div>
                               <div class="col-md-7">
                                 <div class="row">
-<!--                                   <div class="col-md-3">
-                                    <select class="form-control" formControlName="currency" name="currency" id="currency" [(ngModel)]="product.currency" >
-                                      <option [value]="IDR" [selected]="product.currency == 'IDR'" >IDR</option>
-                                      <option [value]="USD" [selected]="product.currency == 'USD'" >USD</option>
-                                    </select>
-                                  </div> -->
                                   <div class="col-md-6">
                                     <input type="hidden" formControlName="currency" maxlength="13" class="form-control" id="currency">
                                     <input type="text" formControlName="price" id="price" required class="form-control" placeholder="0" [(ngModel)]="product.price" (blur)="onAmountChange($event.target.value)" (focus)="onAmountFocus($event.target.value)">
                                   </div>
                                 </div>
                               </div>
-                              <!-- <div class="col-md-3">
-                                <p class="add-form-info">The price in IDR without comma and dot. Example: 125000</p>
-                                <p class="add-form-info">The price in USD can use decimal. Example: 125.50</p>
-                              </div> -->
                             </div>
-                            <div class="row box-inputs">
+                            <!-- <div class="row box-inputs">
                               <div class="col-md-2"><label>Discount</label></div>
                               <div class="col-md-7">
                                 <div class="row">
@@ -227,8 +204,9 @@
                                   </div>
                                 </div>
                               </div>
-                            </div>
-                            <div class="row box-inputs" id="discount-period">
+                            </div> -->
+
+                            <!-- <div class="row box-inputs" id="discount-period">
 
                               <div class="col-md-2"><label>Discount Period</label></div>
                               <div class="col-md-7">
@@ -271,10 +249,9 @@
                                 </div>
                               </div>
 
-                            </div>
-                            <hr>
+                            </div> -->
                             <div class="row box-inputs">
-                              <div class="col-md-2"><label>Weight (Gr) *</label></div>
+                              <div class="col-md-2"><label>Weight (kilograms) *</label></div>
                               <div class="col-md-7">
                                 <div class="row">
 <!--                                   <div class="col-md-3">
@@ -283,12 +260,12 @@
                                     </select>
                                   </div> -->
                                   <div class="col-md-3">
-                                    <input type="number" step="0.01" formControlName="weight" maxlength="3" required id="weight" [(ngModel)]="product.weight" class="form-control" placeholder="0">
+                                    <input type="number" step="0.001" ng-pattern="/^[0-9]+(\.[0-9]{1,3})?$/" formControlName="weight" maxlength="3" required id="weight" [(ngModel)]="product.weight" class="form-control" placeholder="0">
                                   </div>
                                 </div>
                               </div>
                             </div>
-                            <div class="row box-inputs">
+                            <!-- <div class="row box-inputs">
                               <div class="col-md-2"><label>Dimensions</label></div>
                               <div class="col-md-7">
                                 <div class="row">
@@ -315,8 +292,8 @@
                               <div class="col-md-3">
                                 <p class="add-form-info">Set dimension package for the product.</p>
                               </div>
-                            </div>
-                            <div class="row">
+                            </div> -->
+                            <!-- <div class="row">
                               <div class="col-md-6">
                                 <div class="row box-inputs">
                                   <div class="col-md-4"><label>Diameter</label></div>
@@ -457,11 +434,11 @@
                                   </div>
                                 </div>
                               </div>
-                            </div>
+                            </div> -->
 
                           </div>
 
-                          <div class="right-box-shadow">
+                          <!-- <div class="right-box-shadow">
                             <h2>Attribute</h2>
                             <hr>
                             <div class="row box-inputs" *ngFor="let attr of prodAttr">
@@ -472,58 +449,11 @@
                                     <select class="form-control" required id="attribute_{{attr.id}}" required [(ngModel)]="attr_val[attr.id]" [ngModelOptions]="{standalone: true}" >
                                       <option *ngFor="let attrV of attr.data" [value]="attrV.id" [(selected)]="attr_val[attr.id] == attrV.id">{{attrV.name}}</option>
                                     </select>
-<!--                                     <select class="form-control" *ngIf="!attr_val[attr.id]">
-                                      <option *ngFor="let attrV of attr.data" [ngValue]="attrV.id" >{{attrV.name}}</option>
-                                    </select>
- -->                                  </div>
+                                  </div>
                                 </div>
                               </div>
                             </div>
-
-<!--
-                            <div class="row box-inputs">
-                                <div class="col-md-1"><label>Name</label></div>
-                                <div class="col-md-4">
-                                    <select class="form-control" formControlName="prod_attributes" (change)="setAttrVal($event.target)" [(ngModel)]="attr_name">
-                                      <option *ngFor="let attr of prodAttr" [ngValue]="attr">{{attr.name}}</option>
-                                    </select>
-
-                                </div>
-                                <div class="col-md-1"><label>Value</label></div>
-                                <div class="col-md-4">
-                                    <select class="form-control" formControlName="prod_attributes_val" [(ngModel)]="attr_val">
-                                      <option *ngFor="let attr of prodAttrVal" [ngValue]="attr">{{attr.name}}</option>
-                                    </select>
-
-
-                                </div>
-                                <div class="pull-right"><button type="button" class="green-btn" (click)="addListAttribute()">Add</button></div>
-                            </div>
-
-                            <div class="row " *ngIf="regAttr?.length > 0">
-                                <div class="col-md-12">
-                                <table class="table">
-                                    <thead><tr>
-                                        <th>No</th>
-                                        <th>Name</th>
-                                        <th>Value</th>
-                                        <th>Action</th>
-                                    </tr></thead>
-                                    <tbody>
-                                        <tr *ngFor="let a of regAttr">
-                                            <td>{{a.no}}</td>
-                                            <td>{{a.name}}</td>
-                                            <td>{{a.value}}</td>
-                                            <td text-align="left"><button (click)="remListAttribute(a.no)">delete</button></td>
-                                        </tr>
-
-
-                                    </tbody>
-                                </table>
-                                </div>
-                            </div>
--->
-                          </div>
+                          </div> -->
 
                           <div class="right-box-shadow">
                             <h2>Product Description</h2>

@@ -105,7 +105,7 @@
                         <button class="btn dropdown-toggle" type="button" data-toggle="dropdown"><i class="fa fa-ellipsis-v" aria-hidden="true"></i></button>
                         <ul class="dropdown-menu">
                           <li><a href="javascript:void(0)" [routerLink]="['/detail-order',item.id]">View</a></li>
-                          <li *ngIf="item.status == 'Shipping Process' "><a href="javascript:void(0)" [routerLink]="['/update-shipping',item.invoiceNumber,item.member.id]">Update Shipping</a></li>
+                          <li *ngIf="item.status == 'Shipping Process' || item.status == 'Succeed'"><a href="javascript:void(0)" [routerLink]="['/update-shipping',item.invoiceNumber,item.member.id]">Update Shipping</a></li>
                           <li><a href="javascript:void(0)" (click)="downloadPdf(item.id)">Invoice PDF</a></li>
                           <li><a href="javascript:void(0)" (click)="packingSlip(item.id)">Packing Slip PDF</a></li>
                         </ul>

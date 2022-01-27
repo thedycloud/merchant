@@ -82,6 +82,8 @@ export class ShippingDetailComponent implements OnInit, OnDestroy {
     photoStatus: any = '';
     photo: any = "";
     cbStatus: boolean = false;
+    lastResi: any;
+    disableFieldResi: boolean = false;
     shippingDataForm: FormGroup;
     tab: any;
     tab_all: any;
@@ -101,10 +103,11 @@ export class ShippingDetailComponent implements OnInit, OnDestroy {
     num_paid: any = 0;
     num_packed: any = 0;
     num_delivered: any = 0;
-    private quotation: any = {};
+    private shippingModel: any = {};
     private shipping: any = {};
     statusAddQuotation: boolean = false;
     sub: any;
+    sub2: any;
     id: any;
     idmember: any;
     inquiryNumber: any;
@@ -173,6 +176,11 @@ export class ShippingDetailComponent implements OnInit, OnDestroy {
             // console.log('edit_id',this.id);
         });
 
+        this.sub2 = this.route.data.subscribe(data => {
+            console.log("dataa kiriman", data);
+            // console.log('edit_id',this.id);
+        });
+
         this.searchForm = new FormGroup({
           query: new FormControl('')
         });
@@ -180,7 +188,7 @@ export class ShippingDetailComponent implements OnInit, OnDestroy {
         this.shippingDataForm = new FormGroup({
             
             status: new FormControl('',[Validators.required]),
-            no_resi: new FormControl('',[Validators.required]),
+            no_resi: new FormControl(''),
             photo: new FormControl(''),
             is_delivered: new FormControl(''),
         });
@@ -240,22 +248,28 @@ export class ShippingDetailComponent implements OnInit, OnDestroy {
                 console.log("data detail", d.data);
                 this.list_detail = d.data;
                 console.log("listdetailall", this.list_detail);
-
-
-                    // this.inquiryNumber = d.data[0].inquiryNumber;
-                    // this.member_name = d.data[0].member.full_name;
-                    // this.quotation.shippingFee = d.data[0].shippingFee;
-                    // this.quotation.quotationSubtotal = d.data[0].quotationSubtotal;
-                    // this.quotation.shippingMethod = d.data[0].shippingMethod;
-                    // this.quotation.shippingAddress = d.data[0].shippingAddress;
-                    // this.quotation.totalQuotation = d.data[0].total;
-                    
-
-                console.log("data shipping", this.quotation.shippingMethod)
+                var dataShippingLength = d.data.length;
+                
+                if(dataShippingLength >= 0){
+                this.checkResi(dataShippingLength);
+                }
                 this.num_all = d.meta.total;
                 this.totalAll = d.meta.total;
             }
         });
+    }
+
+    checkResi(length){
+            var latest = this.list_detail.reduce((a, b) => {
+                return new Date(a.updated_at) > new Date(b.updated_at) ? a : b;
+            });
+            this.shippingModel.lastResi = latest.noResi;
+            console.log("latest",latest);
+            console.log("latest resi",latest.noResi);
+            
+        if(latest.noResi){
+            this.disableFieldResi = true;
+        }
     }
 
 
