@@ -131,6 +131,12 @@
                       </tr>
                     </thead>
                     <tbody>
+                      <tr *ngIf="loader">
+                        <td colspan="100%"><div class="loader"></div></td>
+                      </tr>
+                      <tr *ngIf= "total_all == 0">
+                        <td colspan="100%" style="text-align: center;">No Data Found</td>
+                      </tr>
                       <tr *ngFor="let m of list_all | paginate: config_all">
                         <td>{{m.name}}</td>
                         <td>{{m.sku}}</td>
@@ -239,6 +245,13 @@
                       </tr>
                     </thead>
                     <tbody>
+                      
+                      <tr *ngIf="loaderInstock">
+                        <td colspan="100%"><div class="loader"></div></td>
+                      </tr>
+                      <tr *ngIf= "total_instock == 0">
+                        <td colspan="100%" style="text-align: center;">No Data Found</td>
+                      </tr>
                       <tr *ngFor="let m of list_instock | paginate: config_instock">
                         <td>{{m.name}}</td>
                         <td>{{m.sku}}</td>
@@ -343,6 +356,12 @@
                       </tr>
                     </thead>
                     <tbody>
+                      <tr *ngIf="loader">
+                        <td colspan="100%"><div class="loader"></div></td>
+                      </tr>
+                      <tr *ngIf= "total_inactive == 0">
+                        <td colspan="100%" style="text-align: center;">No Data Found</td>
+                      </tr>
                       <tr *ngFor="let m of list_inactive | paginate: config_inactive">
                         <td>{{m.name}}</td>
                         <td>{{m.sku}}</td>
@@ -448,6 +467,12 @@
                       </tr>
                     </thead>
                     <tbody>
+                      <tr *ngIf="loader">
+                        <td colspan="100%"><div class="loader"></div></td>
+                      </tr>
+                      <tr *ngIf= "total_approval_pending == 0">
+                        <td colspan="100%" style="text-align: center;">No Data Found</td>
+                      </tr>
                       <tr *ngFor="let m of list_approval_pending | paginate: config_approval_pending">
                         <td>{{m.name}}</td>
                         <td>{{m.sku}}</td>
@@ -547,6 +572,12 @@
                       </tr>
                     </thead>
                     <tbody>
+                      <tr *ngIf="loader">
+                        <td colspan="100%"><div class="loader"></div></td>
+                      </tr>
+                      <tr *ngIf= "total_rejected == 0">
+                        <td colspan="100%" style="text-align: center;">No Data Found</td>
+                      </tr>
                       <tr *ngFor="let m of list_rejected | paginate: config_rejected">
                         <td>{{m.name}}</td>
                         <td>{{m.sku}}</td>
@@ -645,6 +676,13 @@
                       </tr>
                     </thead>
                     <tbody>
+                      
+                      <tr *ngIf="loader">
+                        <td colspan="100%"><div class="loader"></div></td>
+                      </tr>
+                      <tr *ngIf= "total_outstock == 0">
+                        <td colspan="100%" style="text-align: center;">No Data Found</td>
+                      </tr>
                       <tr *ngFor="let m of list_outstock | paginate: config_outstock">
                         <td>{{m.name}}</td>
                         <td>{{m.sku}}</td>
