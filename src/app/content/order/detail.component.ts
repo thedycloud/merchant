@@ -91,7 +91,7 @@ export class OrderDetailComponent implements OnInit, OnDestroy {
     list_paid: any[];
     list_packed: any[];
     list_delivered: any[];
-    num_all: any = 0;
+    num_all: any;
     num_new: any = 0;
     num_paid: any = 0;
     num_packed: any = 0;
@@ -109,6 +109,7 @@ export class OrderDetailComponent implements OnInit, OnDestroy {
     total: any;
     shippingMethod: any;
     shippingAddress:any;
+    loader: boolean = false;
     subscription: Subscription;
     token: string = '';
     user: Object = {
@@ -228,6 +229,7 @@ export class OrderDetailComponent implements OnInit, OnDestroy {
     }
 
     get_list_data(type, limit, offset, search) {
+        this.loader = true;
         this.http.get(apiDescriptor.url + 'supplier/transactions/detail/' +this.id).subscribe(result => {
             if (result.status === 200) {
                 var d = JSON.parse(result['_body']);
@@ -254,6 +256,7 @@ export class OrderDetailComponent implements OnInit, OnDestroy {
                 console.log("data shipping", this.quotation.shippingMethod)
                 this.num_all = d.meta.total;
                 this.totalAll = d.meta.total;
+                this.loader = false;
             }
         });
     }

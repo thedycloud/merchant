@@ -1,0 +1,148 @@
+<div class="tabs-on-profile order-tabs clearfix">
+    <ul class="nav nav-tabs">
+        <li class="active"><a href="javascript:void(0)" [routerLink]="['/bank-list']">List Bank</a></li>
+        <li><a href="javascript:void(0)" [routerLink]="['/add-bank']">Add Bank</a></li>
+    </ul>
+  
+    <div class="tab-content">
+      <div id="add-product" class="tab-pane fade in active">
+        <div class="seller-title-page clearfix">
+          <div class="pull-left">
+            <h2>Banks List</h2>
+          </div>
+          <div class="pull-right">
+            <button class="green-btn approve-btn" href="javascipt:void(0)" [routerLink]="['/add-bank']"
+            type="submit" >Add Bank</button>    
+            </div>
+        </div>
+      </div>
+    </div>
+  
+  <!--                     <ul class="nav nav-tabs">
+      <li>
+        <div class="seller-title-page clearfix">
+          <div class="pull-left">
+            <h2>Manage product</h2>
+          </div>
+        </div>
+      </li>
+      <li class="pull-right">
+        <div class="seller-title-page add-product clearfix pull-left">
+          <ul class="clearfix">
+            <li>
+              <a href="javascript:void(0)" [routerLink]="['/add-product']" class="" style="background: #39b54a"><img src="assets/img/icon-duplicate.png">Add Product</a>
+            </li>
+          </ul>
+        </div>
+  
+        <div class="clearfix link-liveproduct pull-left">
+          <ul class="clearfix">
+            <li>
+              <select>
+                <option>Export</option>
+              </select>
+            </li>
+            <li><a href="">Import</a></li>
+            <li>
+              <select>
+                <option>History</option>
+              </select>
+            </li>
+          </ul>
+        </div>
+  
+        <div class="input-help pull-left">
+          <input type="text" placeholder="Search by Product Name, SKU...">
+        </div>
+  
+      </li>
+    </ul> -->
+  
+    <div class="clearfix">
+        <div class="right-box-shadow no-margin">
+  
+          <div class="manage-product-stock">
+  
+            <div class="tab-content">
+              <div id="all-stock" class="tab-pane fade in active">
+  
+                <div class="right-box-shadow no-padding">
+                  <div class="table-responsive summary-order seller-products-table td-without-border">
+                    <table class="table">
+                      <thead>
+                        <tr>
+                          <th>Bank Name</th>
+                          <th>Account Name</th>
+                          <th>Account Number</th>
+                          <th></th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let m of list_all | paginate: config_all">
+                          <td>{{m.bank_name}}</td>
+                          <td>{{m.account_name}}</td>
+                          <td>{{m.account_number}}</td>
+                          <td style="padding: 2% 2% 0px 0px;">
+                            <div class="dropdown dots-ellipsis">
+                              <!-- <button class="btn dropdown-toggle" type="button" data-toggle="dropdown"><i class="fa fa-ellipsis-v" aria-hidden="true"></i></button> -->
+                              <button class="btn dropdown-toggle" type="button" data-toggle="dropdown">
+                                <img src="assets/img/three_dots.png" alt="">
+                              </button>
+                              <ul class="dropdown-menu">
+                                <li><a href="javascript:void(0)" [routerLink]="['/edit-product',m.id]">Edit</a></li>
+                                <li><a href="javascript:void(0)" (click)="deleteProduct(m.id)">Delete</a></li>
+                                <li><a href="javascript:void(0)" [routerLink]="['/detail-product',m.id]">View</a></li>
+                              </ul>
+                            </div>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+  
+                    <div class="clearfix box-pagination">
+                      <div class="pull-right">
+                        <p class="pull-left">Items per pages</p>
+                        <select class="form-control" name="selectItem" (change)="setPage($event)">
+                          <option value="5">5</option>
+                          <option value="10">10</option>
+                          <option value="20">20</option>
+                          <option value="30">30</option>
+                          <option value="40">40</option>
+                          <option value="50">50</option>
+                        </select>
+  
+                            <pagination-template #p_all="paginationApi"
+                                 [id]="config_all.id"
+                                 (pageChange)="changePage($event)">
+  
+  
+                                <ul class="pagination pagination-large">
+                                    <li [class.disabled]="p_all.isFirstPage()" class="prev">
+                                        <a *ngIf="!p_all.isFirstPage()" (click)="p_all.previous()" class="prev">
+                                            <i class="fa fa-caret-left" aria-hidden="true">
+                                            </i>
+                                        </a>
+                                    </li>
+                                    <li *ngFor="let page of p_all.pages" [class.current]="p_all.getCurrent() === page.value">
+                                        <a (click)="p_all.setCurrent(page.value)" *ngIf="p_all.getCurrent() !== page.value">
+                                            <span>{{ page.label }}</span>
+                                        </a>
+                                        <a *ngIf="p_all.getCurrent() == page.value">
+                                            <span>{{ page.label }}</span>
+                                        </a>
+                                    </li>
+                                    <li [class.disabled]="p_all.isLastPage()"><a *ngIf="!p_all.isLastPage()" (click)="p_all.next()" class="next"><i class="fa fa-caret-right" aria-hidden="true"></i></a></li>
+                                </ul>
+                            </pagination-template>
+                        </div>
+                    </div>
+  
+                  </div>
+                </div>
+  
+              </div>
+  
+            </div>
+          </div>
+        </div>
+  

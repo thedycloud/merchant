@@ -77,7 +77,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
     }
 
     public get_dashboard(){
-        this.http.get(apiDescriptor.url + 'merchants/dashboard').subscribe(result => {
+        this.http.get(apiDescriptor.url + 'supplier/dashboard').subscribe(result => {
             if (result.status == 200){
                 var d = JSON.parse(result['_body'])
                 // console.log('dashboard',d.data);

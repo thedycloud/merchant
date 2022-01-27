@@ -85,11 +85,16 @@ export class OrderListComponent implements OnInit, OnDestroy {
     list_paid: any[];
     list_packed: any[];
     list_delivered: any[];
-    num_all: any = 0;
-    num_new: any = 0;
-    num_paid: any = 0;
-    num_packed: any = 0;
-    num_delivered: any = 0;
+    num_all: any;
+    num_new: any;
+    num_paid: any;
+    num_packed: any;
+    num_delivered: any;
+    loader_all: boolean = false;
+    loader_new: boolean = false;
+    loader_paid: boolean = false;
+    loader_packed: boolean = false;
+    loader_delivered: boolean = false;
     sub: any;
     subscription: Subscription;
     token: string = '';
@@ -195,6 +200,12 @@ export class OrderListComponent implements OnInit, OnDestroy {
     }
 
     get_list_data(type, limit, offset, search) {
+        
+        this.loader_all = true;
+        this.loader_new = true;
+        this.loader_packed = true;
+        this.loader_paid = true;
+        this.loader_delivered = true; 
         this.http.get(apiDescriptor.url + 'supplier/transactions/lists?type=' + type + '&limit=' + limit + '&offset=' + offset + '&query=' + search).subscribe(result => {
             if (result.status === 200) {
                 var d = JSON.parse(result['_body']);
@@ -204,18 +215,21 @@ export class OrderListComponent implements OnInit, OnDestroy {
                     this.num_all = d.meta.total;
                     this.totalAll = d.meta.total;
                     this.configAll['totalItems'] = this.totalAll;
+                    this.loader_all = false; 
                 }
                 else if (type === 'new') { 
                     this.list_new = d.data;
                     this.num_new = d.meta.total;
                     this.totalNew = d.meta.total;
                     this.configNew['totalItems'] = this.totalNew;
+                    this.loader_new = false;
                 }
                 else if (type === 'paid') { 
                     this.list_paid = d.data; 
                     this.num_paid = d.meta.total;
                     this.totalPaid = d.meta.total;
                     this.configPaid['totalItems'] = this.totalPaid;
+                    this.loader_paid = false;
                 }
                 else if (type === 'packed') { 
                     this.list_packed = d.data; 
@@ -223,12 +237,14 @@ export class OrderListComponent implements OnInit, OnDestroy {
                     console.log("numpacked",this.num_packed);
                     this.totalPacked = d.meta.total;
                     this.configPacked['totalItems'] = this.totalPacked;
+                    this.loader_packed = false;
                 }
                 else if (type === 'delivered') { 
                     this.list_delivered = d.data; 
                     this.num_delivered = d.meta.total;  
                     this.totalPacked = d.meta.total;
                     this.configDelivered['totalItems'] = this.totalDelivered;
+                    this.loader_delivered= false;
                 }
             }
         });

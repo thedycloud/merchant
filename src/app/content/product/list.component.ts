@@ -54,12 +54,12 @@ export class ManageProductComponent implements OnInit, OnDestroy {
     private limit_approval_pending: number = 5;
     private limit_rejected: number = 5;
 
-    private total_all: number = 0;
-    private total_instock: number = 0;
-    private total_outstock: number = 0;
-    private total_inactive: number = 0;
-    private total_approval_pending: number = 0;
-    private total_rejected: number = 0;
+    private total_all: number;
+    private total_instock: number;
+    private total_outstock: number;
+    private total_inactive: number;
+    private total_approval_pending: number;
+    private total_rejected: number;
 
     private dotPage_all: boolean = false;
     private dotPage_instock: boolean = false;
@@ -87,7 +87,8 @@ export class ManageProductComponent implements OnInit, OnDestroy {
     list_inactive: any[];
     list_approval_pending: any[];
     list_rejected: any[];
-
+    loader: boolean = false;
+    loaderInstock: boolean = false;
     sub: any;
     subscription: Subscription;
     token: string = '';
@@ -302,6 +303,8 @@ export class ManageProductComponent implements OnInit, OnDestroy {
     }
 
     get_list_data(type,limit,offset,search){
+        this.loader = true; 
+        this.loaderInstock = true;
 
         this.http.get(apiDescriptor.url+'merchants/products/lists?type='+type+'&limit='+limit+'&offset='+offset+'&query='+search).subscribe(result => {
             if (result.status == 200){
@@ -311,28 +314,37 @@ export class ManageProductComponent implements OnInit, OnDestroy {
                     this.list_all = d.data; 
                     this.total_all = d.meta.total;
                     this.config_all['totalItems'] = this.total_all; 
+                    this.loader = false;
+                    console.log("total all",this.total_all)
                 }
                 else if (type == 'in_stock') {
+                    
                     this.list_instock = d.data;
                     this.total_instock = d.meta.total;
+                    console.log("total_instock", this.total_instock);
                     this.config_instock['totalItems'] = this.total_instock; 
+                    this.loaderInstock = false;
                 }
                 else if (type == 'out_stock') {
+                    
                     this.list_outstock = d.data;
                     this.total_outstock = d.meta.total;
                     this.config_outstock['totalItems'] = this.total_outstock; 
                 } 
                 else if (type == 'inactive') {
+                    
                     this.list_inactive = d.data;
                     this.total_inactive = d.meta.total;
                     this.config_inactive['totalItems'] = this.total_inactive; 
                 } 
                 else if (type == 'approval_pending') {
+                    
                     this.list_approval_pending = d.data;
                     this.total_approval_pending = d.meta.total;
                     this.config_approval_pending['totalItems'] = this.total_approval_pending; 
                 }
                 else if (type == 'rejected') {
+                    
                     this.list_rejected = d.data;
                     this.total_rejected = d.meta.total;
                     this.config_rejected['totalItems'] = this.total_rejected; 
@@ -535,6 +547,7 @@ export class ManageProductComponent implements OnInit, OnDestroy {
     }
 
     paginationHandler_all(){
+        
         this.oriPage_all = [];
         // this.total_all = 23;
         // console.log('totalll',this.total_all);
@@ -546,6 +559,7 @@ export class ManageProductComponent implements OnInit, OnDestroy {
             })
         }
         if (this.oriPage_all.length>10) this.dotPage_all = true;
+        console.log("in",this.limit_all);
     }
     paginationHandler_instock(){
         this.oriPage_instock = []

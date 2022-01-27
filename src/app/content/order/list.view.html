@@ -19,7 +19,7 @@
         <ul class="nav nav-tabs clearfix order-sales-summary no-margin-top">
           <li class="{{ tab_all }}">
             <a data-toggle="tab" href="#all-order">
-              <h5>All Orders ({{num_all}})</h5>
+              <h5>All Orders ({{num_all? num_all : "0"}})</h5>
 <!--                                 <div class="progress">
                 <div class="progress-bar" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="width: 100%;">
                   <span class="sr-only">100% Complete</span>
@@ -29,7 +29,7 @@
           </li>
           <li class="{{ tab_new }}">
             <a data-toggle="tab" href="#new-order">
-              <h5>New ({{num_new}})</h5>
+              <h5>New ({{num_new? num_new : "0"}})</h5>
 <!--                                 <div class="progress">
                 <div class="progress-bar" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="width: 100%;">
                   <span class="sr-only">80% Complete</span>
@@ -39,7 +39,7 @@
           </li>
           <li class="{{ tab_paid }}">
             <a data-toggle="tab" href="#paid-order">
-              <h5>To be Packed ({{num_paid}})</h5>
+              <h5>To be Packed ({{num_paid? num_paid : "0"}})</h5>
 <!--                                 <div class="progress">
                 <div class="progress-bar" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="width: 100%;">
                   <span class="sr-only">40% Complete</span>
@@ -49,7 +49,7 @@
           </li>
           <li class="{{ tab_packed }}">
             <a data-toggle="tab" href="#packed-order">
-              <h5>Ready to Deliver ({{num_packed}})</h5>
+              <h5>Ready to Deliver ({{num_packed? num_packed : "0"}})</h5>
 <!--                                 <div class="progress">
                 <div class="progress-bar" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="width: 100%;">
                   <span class="sr-only">70% Complete</span>
@@ -59,7 +59,7 @@
           </li>
           <li class="{{ tab_delivered }}">
             <a data-toggle="tab" href="#delivered-order">
-              <h5>Delivered ({{num_delivered}})</h5>
+              <h5>Delivered ({{num_delivered? num_delivered: "0"}})</h5>
 <!--                                 <div class="progress">
                 <div class="progress-bar" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="width: 100%;">
                   <span class="sr-only">70% Complete</span>
@@ -87,8 +87,12 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr *ngIf= "num_all <= 0">
-                  <td colspan="100%" style="text-align: center;">No Data Found</td>
+                  
+                  <tr *ngIf="loader_all">
+                    <td colspan="100%"><div class="loader"></div></td>
+                  </tr>
+                  <tr *ngIf= "num_all == 0">
+                    <td colspan="100%" style="text-align: center;">No Data Found</td>
                   </tr>
                   <tr *ngFor="let item of list_all | paginate: configAll">
                     
@@ -179,10 +183,15 @@
                   </tr>
                 </thead>
                 <tbody>
+
                   
-                  <tr *ngIf= "num_new <= 0">
+                  <tr *ngIf="loader_new">
+                    <td colspan="100%"><div class="loader"></div></td>
+                  </tr>
+                  <tr *ngIf= "num_new == 0">
                     <td colspan="100%" style="text-align: center;">No Data Found</td>
-                    </tr>
+                  </tr>
+                  
                   <tr *ngFor="let item of list_new | paginate: configNew">
                     <!-- <td>
                         Order No: {{item.order_number}}<br>
@@ -296,9 +305,12 @@
                 </thead>
                 <tbody>
                   
-                  <tr *ngIf= "num_paid <= 0">
+                  <tr *ngIf="loader_paid">
+                    <td colspan="100%"><div class="loader"></div></td>
+                  </tr>
+                  <tr *ngIf= "num_paid == 0">
                     <td colspan="100%" style="text-align: center;">No Data Found</td>
-                    </tr>
+                  </tr>
                   <tr *ngFor="let item of list_paid | paginate: configPaid">
                     <td>{{item.inquiryNumber}}<br>
                       ({{item.status}})    
@@ -384,9 +396,12 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr *ngIf= "num_packed <= 0">
+                  <tr *ngIf="loader_packed">
+                    <td colspan="100%"><div class="loader"></div></td>
+                  </tr>
+                  <tr *ngIf= "num_packed == 0">
                     <td colspan="100%" style="text-align: center;">No Data Found</td>
-                    </tr>
+                  </tr>
                   <tr *ngFor="let item of list_packed | paginate: configPacked">
                     <td>{{item.inquiryNumber}}<br>
                       ({{item.status}})    
@@ -473,10 +488,12 @@
                   </tr>
                 </thead>
                 <tbody>
-                  
-                  <tr *ngIf= "num_delivered <= 0">
+                  <tr *ngIf="loader_delivered">
+                    <td colspan="100%"><div class="loader"></div></td>
+                  </tr>
+                  <tr *ngIf= "num_delivered == 0">
                     <td colspan="100%" style="text-align: center;">No Data Found</td>
-                    </tr>
+                  </tr>
                   <tr *ngFor="let item of list_delivered | paginate: configDelivered">
                     <td>{{item.inquiryNumber}}<br>
                       ({{item.status}})    

@@ -13,6 +13,8 @@ import { PromotionComponent } from './promotion/list.component';
 import { ApplyPromotionComponent } from './promotion/apply.component';
 import { OrderReturnListComponent } from './orderReturn/list.component';
 import { PaymentListComponent } from './payment/list.component';
+import { BankListComponent } from './payment/banks/list.component';
+import { AddBankComponent } from './payment/banks/add.component';
 import { RptOrderComponent } from './reports/rptorder.component';
 import { RptTopSalesComponent } from './reports/rpttopsales.component';
 import { JoinedPromotionComponent } from './promotion/joinedproduct.component';
@@ -42,6 +44,8 @@ export const routes = [
     { path: 'joined-product-promotion/:id', component: JoinedPromotionComponent},
     { path: 'order-return', component: OrderReturnListComponent},
     { path: 'payment-list', component: PaymentListComponent},
+    { path: 'bank-list', component: BankListComponent},
+    { path: 'add-bank', component: AddBankComponent},
     { path: 'order-report', component: RptOrderComponent},
     { path: 'top-sales-report', component: RptTopSalesComponent},
     { path: 'my-profile', component: ProfileComponent},
