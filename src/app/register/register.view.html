@@ -1,0 +1,232 @@
+<style>
+    .image1 {
+      filter: invert(100%);
+      -webkit-filter: invert(100%);
+    }
+  </style>
+  <section class="" id="main">
+    <div id="main-content">
+      <div class="container-fluid no-padding">
+        <div class="seller-page login">
+          <div class="row clearfix no-margin">
+            <div class="col-md-12 no-padding">
+              
+              <!-- <div class="box-sellerTop clearfix">
+                <div class="pull-left">
+                  <h2>OPEN SHOP ONLINE FREE!</h2>
+                  <p>Learn the advantages of online sales in Hokeba</p>
+                </div>
+                <div class="pull-right">
+                  <img src="img/icon-on-register.png">
+                </div>
+              </div> -->
+              <div class="box-sellerRegister no-margin-top no-padding">
+                <div class="grey-reg-bg no-padding">
+                  <div class="row no-margin">
+                    <div class="col-md-7 col-sm-12 no-padding">
+                      <div class="left-side-login">
+                        <!-- <div class="left-side-content" style="background: url(assets/img/solubi.png) no-repeat;"> -->
+                        <div class="left-side-content">
+                          <img src="assets/img/logo_solubis.svg" alt="" class="img-fluid mb-2 mt-3">
+                          <a href="{{urlFE}}" class="back-home"><i class="fa fa-angle-left" aria-hidden="true"></i>Back to Home</a>
+                          
+                          <div class="benefit-list">
+                            <h2>Why choose Solubis for  B2B Solutions</h2>
+                            <ul class="col-md-10 col-sm-9">
+                              <li>
+                                <span class="icon-box-orange"><img src="assets/img/ic-benefit-01.png" alt=""></span>
+                                <span>Request a Quotation</span>
+                              </li>
+                              <li>
+                                <span class="icon-box-orange"><img src="assets/img/ic-benefit-02.png" alt=""></span>
+                                <span>Easy Access to Finacing &amp; Competitive Interest</span>
+                              </li>
+                              <li>
+                                <span class="icon-box-orange"><img src="assets/img/ic-benefit-03.png" alt=""></span>
+                                <span>Payment Facility</span>
+                              </li>
+                              <li>
+                                <span class="icon-box-orange"><img src="assets/img/ic-benefit-04.png" alt=""></span>
+                                <span>Latest Process Information</span>
+                              </li>
+                            </ul>  
+                          </div>
+                          
+                          <!-- <div class="lorem-content">
+                            <h2>Why choose Solubis for  B2B Solutions</h2>
+                            <ul>
+                              <li>
+                                <span class="icon-box-orange"><img src="assets/img/icon/ic-benefit-01.png" alt=""></span>
+                                <span>Request a Quotation</span>
+                              </li>
+                              <li>
+                                <span class="icon-box-orange"><img src="assets/img/icon/ic-benefit-02.png" alt=""></span>
+                                <span>Easy Access to Finacing &amp; Competitive Interest</span>
+                              </li>
+                              <li>
+                                <span class="icon-box-orange"><img src="assets/img/icon/ic-benefit-03.png" alt=""></span>
+                                <span>Payment Facility</span>
+                              </li>
+                              <li>
+                                <span class="icon-box-orange"><img src="assets/img/icon/ic-benefit-04.png" alt=""></span><span>Latest Process Information</span>
+                              </li>
+                            </ul>
+                          </div> -->
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-5 col-sm-12 right-section" style="background: url(assets/img/bg.png) center center no-repeat; background-size: cover;">
+                      <div class="login-section">
+                        <div class="clearfix">
+                        
+                          <div class="login-modal single-login">
+
+                            <div class="row tab-content">
+                              <div class="col-md-12">
+                                <h3 class="text-start">Register Supplier</h3>
+                                <p style="text-align:left; margin-bottom: 25px;margin-top: 0; font-weight: 300;">Sign up to  Solubis Account</p>
+                                
+                                <form class="form login-form" id="form1" [formGroup]="registerForm" (ngSubmit)="register(registerForm)">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group mb-3">
+                                            <label class="mb-2">First Name</label>
+                                            <input type="text" required formControlName="firstName" name="firstName" placeholder="Enter First Name" class="form-control" />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group mb-3">
+                                            <label class="mb-2">Last Name</label>
+                                            <input type="text" required formControlName="lastName" name="lastName" placeholder="Enter Last Name" class="form-control " />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="form-group mb-3">
+                                            <label class="mb-2">Supplier Name</label>
+                                            <input type="text" required formControlName="supplierName" name="supplierName" placeholder="Enter Supplier Name" class="form-control " />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12 mb-3">
+                                        <label class="mb-3">Company Type</label>
+                                        <div class="styled-select w-100 input-effect">
+                                            <select required formControlName="supplierType" name="supplierType" class="input-focus form-control" style="margin-bottom: 10px;">
+                                                <option value="">Choose Company Type</option>
+                                                <option value="PT">PT</option>
+                                                <option value="CV">CV</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-12">
+                                        <label class="mb-2">Country</label>
+                                        <div class="styled-select w-100 input-effect" style="margin-bottom: 10px;">
+                                            <select style="margin-bottom: 10px;" required formControlName="country" name="country" class="input-focus form-control">
+                                                <option value="">Choose Country</option>
+                                                <option *ngFor="let m of country" [ngValue]="m.numcode">{{m.name}}</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="form-group mb-3">
+                                            <label class="mb-2">Full Address</label>
+                                            <input type="text" required formControlName="address" name="address"  placeholder="Enter Address" class="form-control" autocomplete="chrome-off" />
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                      <div class="form-group mb-3">
+                                          <label class="mb-2">Zip Code</label>
+                                          <input type="text" required formControlName="zipCode" name="zipCode" id="zipcode" placeholder="Zip Code" class="form-control" />
+                                      </div>
+                                  </div>
+                                                                      
+                                  <div class="col-md-8">
+                                    <div class="form-group mb-3">
+                                        <label class="mb-2">Phone Number</label>
+                                        <input type="tel" required formControlName="phone" name="phone" id="phone" placeholder="Enter Phone" class="form-control" />
+                                    </div>
+                                </div>
+                                    <div class="col-md-12">
+                                        <div class="form-group mb-3">
+                                            <label class="mb-2">Email</label>
+                                            <input type="text" required formControlName="email" name="email"  placeholder="Enter Email" class="form-control " />
+                                            <small class="text-danger" *ngIf="registerForm.get('email').errors?.pattern">Email address is invalid</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group mb-3">
+                                    <label class="mb-2">Password</label>
+                                    <div class="row">
+        
+                                        <div class="col-md-10">
+                                            <div class=" position-relative">
+                                                <input type="password" required formControlName="password" name="password" placeholder="Enter Password"
+                                                    class="form-control input-password" />
+                                                    
+                                            <small class="text-danger" *ngIf="registerForm.get('password').errors?.pattern">Password is invalid</small>
+                                                <!-- <a href="" class="show-password"><img src="assets/img/ic-eyes.svg"></a> -->
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2 text-center d-flex align-items-center">
+                                            <a href="#" data-toggle="tooltip" data-html="true" title="The password must contain: 
+        Uppercase characters (A-Z)
+        Lowercase characters (a-z)
+        Digits (0-9)
+        Special characters " class="info-tooltip">
+                                                <img src="assets/img/ic-info.svg" />
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group mb-3">
+                                    <label class="mb-2">Confirm Password</label>
+        
+                                    <div class="row">
+        
+                                        <div class="col-md-10">
+                                            <div class=" position-relative">
+                                                <input type="password" required formControlName="confirm_password" name="confirm_password" placeholder="Enter Password"
+                                                    class="form-control input-password" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2 text-center d-flex align-items-center">
+                                            <a href="#" data-toggle="tooltip" data-html="true" title="The password must contain: 
+        Uppercase characters (A-Z)
+        Lowercase characters (a-z)
+        Digits (0-9)
+        Special characters" class="info-tooltip">
+                                                <img src="assets/img/ic-info.svg" />
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-label mb-3 d-flex justify-content-center text-center">
+                                    <p style="margin-bottom: 10px;">
+                                        By clicking Register you agree to the <a href="" class="text-orange">terms and
+                                            conditions</a> and <a href="" class="text-orange">privacy policy</a> by Solubis
+                                    </p>
+                                </div>
+                                <button type="submit" class="btn yellow-btn log-btn" style="min-width: -webkit-fill-available;">Register</button>
+                                </form>
+                                
+                                <br></div>
+                            </div>
+
+                          </div>
+                          
+
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>

@@ -38,3 +38,10 @@
     background: #ef8123;
     color: #333;
 }
+
+.registerLink{
+    color: #EF8122!important;
+    font-weight: 700;
+    background: transparent;
+    margin-left: -5px;
+}

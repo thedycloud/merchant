@@ -94,8 +94,13 @@
                                       <input type="password" formControlName="emailPassword" name="emailPassword" class="form-control" id="exampleInputEmail1" placeholder="Enter your password">
                                     </div>
                                     <div class="form-group text-center">
+                                      <button type="submit" class="btn yellow-btn log-btn" style="min-width: -webkit-fill-available; margin-bottom: 10px;">Login</button>
                                       <a data-dismiss="modal" data-toggle="modal" href="javascript:void(0)" [routerLink]="['/forgot_password']" class="link" >Lost your Password?</a>
-                                      <button type="submit" class="btn yellow-btn log-btn">Login</button>
+                                    </div>
+                                    <hr>
+                                    <div class="form-group text-center">
+                                      <a data-dismiss="modal" data-toggle="modal" href="javascript:void(0)" [routerLink]="['/register']" class="link" >Dont Have an Account?</a> 
+                                      <a href="javascript:void(0)" [routerLink]="['/register']" class="link registerLink" >Register</a>
                                     </div>
                                   </form>
 
