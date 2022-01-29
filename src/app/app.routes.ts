@@ -4,6 +4,7 @@ import { AboutComponent } from './about';
 import { NoContentComponent } from './no-content';
 import { TrackOrderComponent } from './trackOrder';
 import { LoginComponent } from './login';
+import { RegisterComponent } from './register';
 import { ActivateComponent } from './activate';
 import { ForgotPasswordComponent } from './forgotPassword';
 import { ResetPasswordComponent } from './resetPassword';
@@ -13,6 +14,7 @@ import { DataResolver } from './app.resolver';
 export const ROUTES: Routes = [
     { path: '', redirectTo: '/', pathMatch: 'full' },
     { path: 'login', component: LoginComponent, pathMatch: 'full' },
+    { path: 'register', component: RegisterComponent, pathMatch: 'full' },
     { path: 'forgot_password', component: ForgotPasswordComponent, pathMatch: 'full' },
     { path: 'activate/:id', component: ActivateComponent, pathMatch: 'full' },
     { path: 'reset-password/:key', component: ResetPasswordComponent,  pathMatch: 'full' }

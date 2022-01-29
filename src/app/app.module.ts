@@ -36,6 +36,7 @@ import { OwlModule } from 'ng2-owl-carousel';
 import { CookieService } from 'angular2-cookie/services/cookies.service';
 import { AuthService } from "../services/auth";
 import { LoginComponent } from './login';
+import { RegisterComponent } from './register';
 import { ForgotPasswordComponent } from './forgotPassword';
 import { ResetPasswordComponent } from './resetPassword';
 import { FaqModule } from './faq';
@@ -77,6 +78,7 @@ export const firebaseAuthConfig = {
   declarations: [
     AppComponent,
     LoginComponent,
+    RegisterComponent,
     ForgotPasswordComponent,
     ResetPasswordComponent,
     ActivateComponent
