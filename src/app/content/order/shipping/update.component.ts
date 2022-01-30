@@ -250,9 +250,9 @@ export class ShippingDetailComponent implements OnInit, OnDestroy {
                 console.log("data detail", d.data);
                 this.list_detail = d.data;
                 console.log("listdetailall", this.list_detail);
-                var dataShippingLength = d.data.length;
+                var dataShippingLength = d.meta.total;
                 
-                if(dataShippingLength >= 0){
+                if(dataShippingLength > 0){
                 this.checkResi(dataShippingLength);
                 }
                 this.num_all = d.meta.total;
