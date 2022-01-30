@@ -55,6 +55,14 @@ export class HttpClient {
       headers: headers
     });
   }
+
+  postBlob(url, data) {
+    let headers = new Headers();
+    this.createAuthorizationHeaderBlob(headers);
+    return this.http.post(url, data, {
+      headers: headers
+    });
+  }
   patch(url, data) {
     let headers = new Headers();
     this.createAuthorizationHeader(headers);
