@@ -85,6 +85,7 @@ export class PaymentListComponent implements OnInit {
 
         this.au.checkCredential();
         this.get_payment_list_all();
+        this.get_payment_list_saldo();
 
     }
 
@@ -100,13 +101,31 @@ export class PaymentListComponent implements OnInit {
     public get_payment_list_all(){
 
         this.applyPeriod();
-        this.http.get(apiDescriptor.url + 'supplier/get_saldo').subscribe(result => {
+        this.http.get(apiDescriptor.url + 'supplier/dashboard/payment').subscribe(result => {
             if (result.status == 200){
                 // console.log(apiDescriptor.url+'merchants/payment?period=' + this.eDate + '&period2=' this.eDate + '&limit=1000&offset=0');
                 var d = JSON.parse(result['_body'])
                 this.totalUnpaid = d.data.total_unpaid;
                 this.unpaid = d.data.unpaid;
                 this.paid = d.data.paid;
+                this.list_payment = d.data.lists;
+                
+                // this.totalPayment = 0;
+                // for (let i = 0; i < d.data.lists.length; i++) {
+                //     this.totalPayment = this.totalPayment + d.data.lists[i].amount;
+                // }
+                console.log('payments', d.data);
+            }
+        });
+    }
+
+    public get_payment_list_saldo(){
+
+        this.applyPeriod();
+        this.http.get(apiDescriptor.url + 'supplier/get_saldo').subscribe(result => {
+            if (result.status == 200){
+                // console.log(apiDescriptor.url+'merchants/payment?period=' + this.eDate + '&period2=' this.eDate + '&limit=1000&offset=0');
+                var d = JSON.parse(result['_body'])
                 this.saldo = d.data.saldo;
                 this.list_payment = d.data.lists;
                 
