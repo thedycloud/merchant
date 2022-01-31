@@ -22,17 +22,20 @@
                         <table class="table">
                           <thead>
                             <tr>
-                              <th colspan="4">Total Payment Amount</th>
+                              <th colspan="5">Total Payment Amount</th>
                             </tr>
                           </thead>
                           <tbody>
                             <tr>
-                              <td width="25%"><strong>Unpaid From Customer</strong><div class="text-blue">Rp. {{totalUnpaid? totalUnpaid : "-"}}</div></td>
-                              <td width="25%"><strong>Unpaid From solubis</strong><div class="text-blue">Rp. {{unpaid? unpaid : "-"}}</div></td>
-                              <td width="25%"><strong>Paid From solubis</strong><div class="text-blue">Rp. {{paid? paid : "-"}}</div></td>
-                              <td width="25%"><strong>Saldo</strong><div class="text-blue">Rp. {{saldo? saldo : "-"}}</div> 
+                              <td width="20%"><strong>Unpaid From Customer</strong><div class="text-blue">Rp. {{totalUnpaid? totalUnpaid : "-"}}</div></td>
+                              <td width="20%"><strong>Unpaid From solubis</strong><div class="text-blue">Rp. {{unpaid? unpaid : "-"}}</div></td>
+                              <td width="20%"><strong>Paid From solubis</strong><div class="text-blue">Rp. {{paid? paid : "-"}}</div></td>
+                              <td width="20%"><strong>Saldo</strong><div class="text-blue">Rp. {{saldo? saldo : "-"}}</div> 
+                              <td width='20%'>
+                                   <button width="100%" class="green-btn topup-balance download-btn" style="height: 50px; margin-top: 10px;" tupe="button">Request Withdrawal</button>
+                              </td>
                               
-                            <button tupe="button" class="green-btn topup-balance download-btn" (click)="procWithdrawal(true)" style="height:50px; margin-top: 10px;">Request Withdraw</button></td>
+                            <!-- <button tupe="button" class="green-btn topup-balance download-btn" (click)="procWithdrawal(true)" style="height:50px; margin-top: 10px;">Request Withdraw</button></td> -->
                             </tr>
                           </tbody>
                         </table>
