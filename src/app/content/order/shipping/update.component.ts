@@ -108,8 +108,11 @@ export class ShippingDetailComponent implements OnInit, OnDestroy {
     statusAddQuotation: boolean = false;
     sub: any;
     sub2: any;
+    sub3: any;
     id: any;
     idmember: any;
+    statusShip: any;
+    hideForm: boolean = false;
     inquiryNumber: any;
     member_name: any;
     shippingFee: any;
@@ -174,13 +177,18 @@ export class ShippingDetailComponent implements OnInit, OnDestroy {
         this.sub = this.route.params.subscribe(params => {
             this.id = params['id'];
             this.idmember = params['idmember'];
+            this.statusShip = params['status'];
+        console.log("statusship",this.statusShip);
             // console.log('edit_id',this.id);
         });
-
-        this.sub2 = this.route.data.subscribe(data => {
-            console.log("dataa kiriman", data);
-            // console.log('edit_id',this.id);
-        });
+        
+        if(this.statusShip == 'S'){
+            this.hideForm = true;
+        }
+        else{
+            this.hideForm = false;
+        }
+        console.log("statusship",this.statusShip);
 
         this.searchForm = new FormGroup({
           query: new FormControl('')
@@ -250,9 +258,9 @@ export class ShippingDetailComponent implements OnInit, OnDestroy {
                 console.log("data detail", d.data);
                 this.list_detail = d.data;
                 console.log("listdetailall", this.list_detail);
-                var dataShippingLength = d.data.length;
+                var dataShippingLength = d.meta.total;
                 
-                if(dataShippingLength >= 0){
+                if(dataShippingLength > 0){
                 this.checkResi(dataShippingLength);
                 }
                 this.num_all = d.meta.total;
