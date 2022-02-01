@@ -235,6 +235,7 @@ export class AddProductComponent implements OnInit, OnDestroy {
           weight_of_gold_plus_diamond: new FormControl(''),
           weight_type: new FormControl('', [Validators.required]),
           weight: new FormControl('', [Validators.required]),
+          minimumQty: new FormControl('', [Validators.required]),
           dimension_x: new FormControl('', [Validators.required]),
           dimension_y: new FormControl('', [Validators.required]),
           dimension_z: new FormControl('', [Validators.required]),
@@ -336,6 +337,13 @@ export class AddProductComponent implements OnInit, OnDestroy {
 
         //Validate Weight
         $('#weight').keyup(function(e){ 
+            if (this.value.length == 0 && e.which == 48 || e.which == 45 || e.which == 46){
+                return false;
+            }
+            this.value = this.value.replace(/[^0-9\.]/g,'');
+        });
+
+        $('#minimumQty').keyup(function(e){ 
             if (this.value.length == 0 && e.which == 48 || e.which == 45 || e.which == 46){
                 return false;
             }
@@ -831,6 +839,7 @@ export class AddProductComponent implements OnInit, OnDestroy {
             sub_sub_category_id: a._value.category_3,
             brand_id: a._value.brand,
             weight: a._value.weight * 1000,
+            min_order: a._value.minimumQty * 1000,
             weight_of_gold: parseInt(a._value.weight_of_gold),
             sum_carat_of_gold: parseInt(a._value.sum_carat_of_gold),
             weight_of_gold_plus_diamond: parseInt(a._value.weight_of_gold_plus_diamond),

@@ -75,6 +75,8 @@ export class EditProductComponent implements OnInit, OnDestroy {
      meta_keyword: any;
      meta_description: any;
      meta_title: any;
+     min_price: any;
+     max_price: any;
 
      imgCount: number = 0;
 
@@ -198,21 +200,26 @@ export class EditProductComponent implements OnInit, OnDestroy {
                     // this.product.sum_carat_of_gold = dt.product_details[0].sum_carat_of_gold;
                     // this.product.weight_of_gold_plus_diamond = dt.product_details[0].weight_of_gold_plus_diamond;
                     // this.product.certificate = dt.product_details[0].certificate;
-                    this.product.short_desc = dt.product_details[0].short_description[0];
-                    console.log("ok");
+
+                    // this.product.short_desc = dt.product_details[0].short_description[0];
+
                     this.product.long_desc = dt.product_details[0].description;
                     this.product.size_guide = dt.product_details[0].size_guide;
                     this.product.inside_box = dt.product_details[0].what_in_the_box;
                     // this.product.warranty = dt.product_details[0].warranty_type;
                     // this.product.warranty_period = dt.product_details[0].warranty_period;
                     this.product.category_1 = dt.categories1[0].name;
+                    console.log("cat1", this.product.category_1)
                     this.product.category_2 = '';
                     this.product.category_3 = '';
+                    console.log("err1");
                     this.categories1Selected = dt.categories1[0].id;
-                    this.categories2Selected = dt.categories2[0].id;
-                    this.categories3Selected = dt.categories[0].id;
+                    // this.categories2Selected = dt.categories2[0].id;
+                    // this.categories3Selected = dt.categories[0].id;
                 this.productImages = dt.product_details[0].product_images;
                 this.productAttr = dt.product_details[0].attributes_s;
+                this.product.max_price = dt.max_price;
+                this.product.min_price = dt.min_price;
             }
         });
 
@@ -255,6 +262,8 @@ export class EditProductComponent implements OnInit, OnDestroy {
             brand: new FormControl('', [Validators.required]),
             currency: new FormControl('', [Validators.required]),
             price: new FormControl('', [Validators.required]),
+            min_price: new FormControl('', [Validators.required]),
+            max_price: new FormControl('', [Validators.required]),
             discount: new FormControl(''),
             discount_type: new FormControl(''),
             discount_date: new FormControl(''),
@@ -571,14 +580,28 @@ export class EditProductComponent implements OnInit, OnDestroy {
         return nStr ;
     }
 
-    onAmountChange(amount: string) {
+    public onAmountChange(pricetype:string ,amount: string) {  
         // explicitly update state (one way data flow)
         // console.log(amount);
-        this.product.price = this.addCommas(amount);
+        if(pricetype == 'min_price'){
+            this.min_price = this.addCommas(amount);
+        }
+
+        if(pricetype == 'max_price'){
+            this.max_price = this.addCommas(amount);
+        }
+
     }
-    onAmountFocus(amount: string) {
+    public onAmountFocus(pricetype:string, amount: string) {  
         // console.log(amount);
-        this.product.price = this.removeCommas(amount);
+
+        if(pricetype == 'min_price'){
+            this.min_price = this.removeCommas(amount);
+        }
+
+        if(pricetype == 'max_price'){
+            this.max_price = this.removeCommas(amount);
+        }
     }
     fillInMetaKeyword(amount: string) {
         // console.log(amount);
@@ -775,6 +798,18 @@ export class EditProductComponent implements OnInit, OnDestroy {
 
                 //Validate Price
                 $('#price').keyup(function(e){ 
+                    if (this.value.length == 0 && e.which == 48 || e.which == 45 || e.which == 46){
+                        return false;
+                    }
+                    this.value = this.value.replace(/[^0-9\.]/g,'');
+                });
+                $('#min_price').keyup(function(e){ 
+                    if (this.value.length == 0 && e.which == 48 || e.which == 45 || e.which == 46){
+                        return false;
+                    }
+                    this.value = this.value.replace(/[^0-9\.]/g,'');
+                });
+                $('#max_price').keyup(function(e){ 
                     if (this.value.length == 0 && e.which == 48 || e.which == 45 || e.which == 46){
                         return false;
                     }

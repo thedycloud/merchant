@@ -11,19 +11,43 @@
         </form>
       </li> -->
     </ul>
+
+    <div class="tab-content">
+      <div id="add-product" class="tab-pane fade in active">
+        <div class="seller-title-page clearfix">
+          <div class="pull-left" style="margin-bottom: -30px;">
+            <h2>Shipping Detail</h2>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div *ngIf="hideForm" class="tab-content">
+      <div id="add-product" class="tab-pane fade in active">
+        <div class="seller-title-page clearfix">
+          <div class="pull-left" style="margin-bottom: -30px;">
+            
+        <table>
+            <tbody>
+                <tr>
+                    <td width="50%"><strong>Status:</strong><div class="text-blue">Succeed</div></td>
+                </tr>
+            </tbody>
+        </table>
+          </div>
+        </div>
+      </div>
+    </div>
   
     <div class="tab-content">
-        
-      <div class="">
           
-        <form id="form_add_product" [formGroup]="shippingDataForm" >
+        <form *ngIf="!hideForm" id="form_add_product" [formGroup]="shippingDataForm" >
                     
             <div class="clearfix" style="margin-top: 10px;">
                 <div class="col-md-12"  style="margin-top: -10px;">
                     <div class="row box-inputs col-md-9">
                         <div class="col-md-10">
                             <div>
-                                <strong>Update status shipping (text) *</strong>
+                                <strong>Status shipping (text) *</strong>
                             </div>
                             <div>
                                 <input type="text" formControlName="status"required class="form-control">
@@ -69,7 +93,7 @@
                   </div>
               </div>
             </div>
-            <div class="col-md-12">
+            <div *ngIf="!hideForm" class="col-md-12">
                 <ul class="add-product-btn pull-right" style="margin: 0px!important;">
                   <li><button type="submit" class="blue-btn" (click)="updateShipping(shippingDataForm)" id="save-quotation">Update</button></li>
                   <li><a href="javascipt:void(0)" [routerLink]="['/order-list']" class="default-btn">Cancel</a></li>

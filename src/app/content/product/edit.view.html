@@ -177,13 +177,37 @@
                             <p>Explain About Your Product</p>
                             <hr>
 
-                            <div class="row box-inputs">
+                            <!-- <div class="row box-inputs">
                               <div class="col-md-2"><label>Sell Price *</label></div>
                               <div class="col-md-7">
                                 <div class="row">
                                   <div class="col-md-6">
                                     <input type="hidden" formControlName="currency" maxlength="13" class="form-control" id="currency">
                                     <input type="text" formControlName="price" id="price" required class="form-control" placeholder="0" [(ngModel)]="product.price" (blur)="onAmountChange($event.target.value)" (focus)="onAmountFocus($event.target.value)">
+                                  </div>
+                                </div>
+                              </div>
+                            </div> -->
+
+                            <div class="row box-inputs">
+                              <div class="col-md-2"><label>Min Price *</label></div>
+                              <div class="col-md-7">
+                                <div class="row">
+                                  <div class="col-md-6">
+                                    <input type="hidden" formControlName="currency" maxlength="13" class="form-control" id="currency">
+                                    <input type="text" formControlName="min_price" id="min_price" required class="form-control" placeholder="0" [(ngModel)]="product.min_price" (blur)="onAmountChange('min_price', $event.target.value)" (focus)="onAmountFocus($event.target.value)">
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+
+                            <div class="row box-inputs">
+                              <div class="col-md-2"><label>Max Price *</label></div>
+                              <div class="col-md-7">
+                                <div class="row">
+                                  <div class="col-md-6">
+                                    <input type="hidden" formControlName="currency" maxlength="13" class="form-control" id="currency">
+                                    <input type="text" formControlName="max_price" id="max_price" required class="form-control" placeholder="0" [(ngModel)]="product.max_price" (blur)="onAmountChange('max_price',$event.target.value)" (focus)="onAmountFocus($event.target.value)">
                                   </div>
                                 </div>
                               </div>

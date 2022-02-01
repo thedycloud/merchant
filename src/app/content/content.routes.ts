@@ -38,7 +38,7 @@ export const routes = [
     { path: 'order-list', component: OrderListComponent},
     { path: 'detail-order/:id', component: OrderDetailComponent},
     { path: 'update-inquiry/:id', component: UpdateInquiryComponent},
-    { path: 'update-shipping/:id/:idmember', component: ShippingDetailComponent},
+    { path: 'update-shipping/:id/:status/:idmember', component: ShippingDetailComponent},
     { path: 'my-wallet', component: WalletListComponent},
     { path: 'promotion', component: PromotionComponent},
     { path: 'apply-product-promotion/:id', component: ApplyPromotionComponent},
