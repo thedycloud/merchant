@@ -8,24 +8,6 @@ import { FormControl, FormGroup, FormArray, FormBuilder, Validators, ReactiveFor
 import { ToasterContainerComponent, ToasterService} from 'angular2-toaster';
 
 import {CookieService} from 'angular2-cookie/core';
-// import { TextMaskModule } from 'angular2-text-mask';
-// import createNumberMask from 'text-mask-addons/dist/createNumberMask';
-
-// First, you need to create the `numberMask` with your desired configurations
-// const numberMask = createNumberMask({
-//   prefix: '',
-//   suffix: '', // This will put the dollar sign at the end, with a space.
-//   includeThousandsSeparator: true,
-//   thousandsSeparatorSymbol: ',',
-//   allowDecimal: true,
-//   decimalSymbol: '.',
-//   decimalLimit: 2,
-//   requireDecimal: false,
-//   allowNegative: false,
-//   allowLeadingZeroes: false,
-//   integerLimit: null
-// })
-
 declare var require:(any);
 declare var $:any;
 
@@ -46,6 +28,7 @@ export class AddDocumentsComponent implements OnInit, OnDestroy {
     addDocumentsForm: FormGroup;
     sub: any;
     token: string = '';
+    loader: boolean = false;
 
     abcd: any;
     ktp: any;
@@ -103,7 +86,15 @@ export class AddDocumentsComponent implements OnInit, OnDestroy {
     croppedImage3: any = '';
     croppedImage4: any = '';
     croppedImage5: any = '';
-
+    
+    selectedKtp: File = null;
+    selectedNpwp: File = null;
+    selectedSiup: File = null;
+    selectedNib: File = null;
+    selectedHalalStatement: File = null;
+    selectedHalalMui: File = null;
+    selectedCompanyProfile = null;
+    
     constructor(
         private http: HttpClient,
         private route: ActivatedRoute,
@@ -148,19 +139,20 @@ export class AddDocumentsComponent implements OnInit, OnDestroy {
         }
         
         this.addDocumentsForm = new FormGroup({
-            ktp: new FormControl('', [Validators.required]),
-            npwp: new FormControl('', [Validators.required]),
-            nib: new FormControl('', [Validators.required]),
-            siup: new FormControl('', [Validators.required]),
-            halalStatement: new FormControl('', [Validators.required]),
-            halalMui: new FormControl('', [Validators.required]),
-            companyProfile: new FormControl('', [Validators.required]),
-        });
+            ktp: new FormControl(''),
+            npwp: new FormControl(''),
+            nib: new FormControl(''),
+            siup: new FormControl(''),
+            halalStatement: new FormControl(''),
+            halalMui: new FormControl(''),
+            companyProfile: new FormControl(''),
+        }, this.requireOneControl());
         this.get_profile();
     }
-
+    
     
     public get_profile() {
+        this.loader = true;
         this.http.setToken(this.token);
         this.http.get(apiDescriptor.url + 'merchants/session/profile').subscribe(result => {
             if (result.status === 200) {
@@ -172,37 +164,101 @@ export class AddDocumentsComponent implements OnInit, OnDestroy {
                 this.halalStatement = d.data.halal_statement_doc_url;
                 this.halalMui = d.data.halal_mui_doc_url;
                 this.companyProfile = d.data.company_profile_doc_url;
+                this.loader = false;
             }
         });
     }
+    requireOneControl() {
+  return addDocumentsForm => {
+    if (addDocumentsForm.get('ktp').value === '' 
+    && addDocumentsForm.get('npwp').value === '' 
+    && addDocumentsForm.get('nib').value === '' 
+    && addDocumentsForm.get('siup').value === '' 
+    && addDocumentsForm.get('halalStatement').value === '' 
+    && addDocumentsForm.get('halalMui').value === '' 
+    && addDocumentsForm.get('companyProfile').value === ''
+    ) {
+      return {required: 'at least one of the items is required'}
+    }
+    return null;
+  } 
+}
 
     public popToast(type:string,title:string,content:string) {
         this.toasterService.pop(type, title, content);
     }
 
-    private add_documents(a,submit_type){
-        var formData: any = new FormData();
-        if(this.countryStatus == "local"){
-        formData.append("npwp_doc", this.addDocumentsForm.get('npwp').value);
-        formData.append("ktp_doc", this.addDocumentsForm.get('ktp').value);
-        formData.append("nib_doc", this.addDocumentsForm.get('nib').value);
-        formData.append("siup_doc", this.addDocumentsForm.get('siup').value);
-        
-        }else{
-        formData.append("ktp_doc", this.addDocumentsForm.get('ktp').value);
-        formData.append("siup_doc", this.addDocumentsForm.get('siup').value);
-        formData.append("halal_statement_doc", this.addDocumentsForm.get('halalStatement').value);
-        formData.append("halal_mui_doc", this.addDocumentsForm.get('halalMui').value);
-        formData.append("company_profile_doc", this.addDocumentsForm.get('CompanyProfile').value);
-        }
-        console.log("formData",formData);
+    refreshList(){
+        this.get_profile()
+    }
 
+    
+    handleFile(event,fieldname) {
+        if(fieldname == 'ktp'){
+            this.selectedKtp = <File>event.target.files[0];
+        }
+
+        if(fieldname == 'npwp'){
+        this.selectedNpwp = <File>event.target.files[0];
+        }
+        
+        if(fieldname == 'siup'){
+            this.selectedSiup = <File>event.target.files[0];
+        }
+
+        if(fieldname == 'nib'){
+            this.selectedNib = <File>event.target.files[0];
+        }
+
+        if(fieldname == 'companyProfile'){
+            this.selectedCompanyProfile = <File>event.target.files[0];
+        }
+
+        if(fieldname == 'halalStatement'){
+            this.selectedHalalStatement = <File>event.target.files[0];
+        }
+
+        if(fieldname == 'halalMui'){
+            this.selectedHalalMui = <File>event.target.files[0];
+        }
+    }
+
+    private add_documents(a,submit_type){
+        if(this.addDocumentsForm.errors){
+            this.popToast('error','Update Documents','Insert at least 1 document before submit');
+        }
+        else{
+        const fd = new FormData();
+        if(this.selectedKtp){
+            fd.append('ktp_doc', this.selectedKtp, this.selectedKtp.name)
+        }
+        if(this.selectedNpwp){
+            fd.append('npwp_doc', this.selectedNpwp, this.selectedNpwp.name)
+        }
+        if(this.selectedNib){
+            fd.append('nib_doc', this.selectedNib, this.selectedNib.name)
+        }
+        if(this.selectedSiup){
+            fd.append('siup_doc', this.selectedSiup, this.selectedSiup.name)
+        }
+        if(this.selectedHalalStatement){
+            fd.append('halal_statement_doc', this.selectedHalalStatement, this.selectedHalalStatement.name)
+        }
+        if(this.selectedHalalMui){
+            fd.append('halal_mui_doc', this.selectedHalalMui, this.selectedHalalMui.name)
+        }
+        if(this.selectedCompanyProfile){
+            fd.append('company_profile_doc', this.selectedCompanyProfile, this.selectedCompanyProfile.name)
+        }
         this.http.setToken(this.token);
         
-                this.http.postBlob(apiDescriptor.url+'merchants/session/updatedoc',formData).subscribe(result => {
+                this.http.postBlob(apiDescriptor.url+'merchants/session/updatedoc', fd).subscribe(result => {
                     if (result.status === 200) {
                     this.popToast('success','Update Documents','Document Updated');
-                            //   window.location.reload();
+                              this.get_profile();
+                      
+                var d = JSON.parse(result['_body']);
+                console.log("data", d.data);
                     }
                       else{
                           var d = JSON.parse(result['_body']);
@@ -217,11 +273,11 @@ export class AddDocumentsComponent implements OnInit, OnDestroy {
                       $('#save-new').prop('disabled', false);
                       $('#save-duplicate').prop('disabled', false);
                   });
-            
-           
-
+    }
         
     }
+
+
     ru(event,type) {
 
         if (event.target.files && event.target.files[0]) {
@@ -235,6 +291,15 @@ export class AddDocumentsComponent implements OnInit, OnDestroy {
              reader.readAsDataURL(event.target.files[0]);
         }
     }
+
+    onFileSelect(event) {
+        if (event.target.files.length > 0) {
+
+          const file = event.target.files[0];
+          this.addDocumentsForm.get('npwp').value(file);
+          console.log("isionfileselect", this.addDocumentsForm.get('npwp').value(file))
+        }
+      }
 
     changeListener($event) : void {
         this.readThis($event.target);

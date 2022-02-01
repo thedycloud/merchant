@@ -18,34 +18,43 @@
             <table class="table">
               <thead>
                 <tr>
-                  <th width="25%">Documents</th>
-                  <th width="40%">URL Documents</th>
-                  <th width="35%">Update</th>
+                  <th width="20%">Documents</th>
+                  <th width="35%">URL Documents</th>
+                  <th width="15%">Allowed Format File</th>
+                  <th width="25%">Update</th>
                 </tr>
               </thead>
+              
+              <tr *ngIf="loader">
+                <td colspan="100%"><div class="loader"></div></td>
+              </tr>
               <tbody *ngIf="countryStatus == 'local' ">
                 <tr>
                   <td>KTP</td>
                   <td>{{ktp}}</td>
+                  <td>Image</td>
                   <td>
-                      <input style="margin-top: 5px;" type="file" formControlName="ktp" name="ktp" accept="image/*" (change)="changeListener($event)"/>
+                    <input style="margin-top: 5px;" type="file" formControlName="ktp" name="ktp" accept="image/*" (change)="handleFile($event, 'ktp')"/>
                     </td>
                 </tr>
                 <tr>
                   <td>NPWP Company</td>
                   <td>{{npwp}}</td>
-                  <td><input style="margin-top: 5px;" type="file" formControlName="npwp" name="npwp" accept="image/*" /></td>
+                  <td>Image</td>
+                  <td><input style="margin-top: 5px;" type="file" formControlName="npwp" name="npwp" accept="image/*" (change)="handleFile($event, 'npwp')" /></td>
                 </tr>
                 <tr>
                   <td>SIUP TDP</td>
                   <td>{{siup}}</td>
-                  <td><input style="margin-top: 5px;" type="file" formControlName="siup" name="siup" accept="application/pdf" /></td>
+                  <td>PDF</td>
+                  <td><input style="margin-top: 5px;" type="file" formControlName="siup" name="siup" accept="application/pdf" (change)="handleFile($event, 'siup')" /></td>
                 </tr>
 
                 <tr>
                   <td>NIB</td>
                   <td>{{nib}}</td>
-                  <td><input style="margin-top: 5px;" type="file" formControlName="nib" name="nib" accept="application/pdf" /></td>
+                  <td>PDF</td>
+                  <td><input style="margin-top: 5px;" type="file" formControlName="nib" name="nib" accept="application/pdf" (change)="handleFile($event, 'nib')" /></td>
                 </tr>
                 </tbody>
 
@@ -53,8 +62,9 @@
                 <tr>
                   <td>ID Card</td>
                   <td>{{ktp}}</td>
+                  <td>Image</td>
                   <td>
-                      <input style="margin-top: 5px;" type="file" formControlName="ktp" name="ktp" accept="image/*" (change)="changeListener($event)"/>
+                      <input style="margin-top: 5px;" type="file" formControlName="ktp" name="ktp" accept="image/*" (change)="handleFile($event, 'ktp')"/>
                     </td>
                 </tr>
 
@@ -62,23 +72,27 @@
                 <tr>
                   <td>Company Profile / Catalogue Product</td>
                   <td>{{companyProfile}}</td>
-                  <td><input style="margin-top: 5px;" type="file" formControlName="companyProfile" name="companyProfile" accept="application/pdf" /></td>
+                  <td>PDF</td>
+                  <td><input style="margin-top: 5px;" type="file" formControlName="companyProfile" name="companyProfile" accept="application/pdf" (change)="handleFile($event, 'companyProfile')" /></td>
                 </tr>
 
                 <tr>
                   <td>Business License</td>
                   <td>{{siup}}</td>
-                  <td><input style="margin-top: 5px;" type="file" formControlName="siup" name="siup" accept="application/pdf" /></td>
+                  <td>PDF</td>
+                  <td><input style="margin-top: 5px;" type="file" formControlName="siup" name="siup" accept="application/pdf" (change)="handleFile($event, 'siup')" /></td>
                 </tr>
                 <tr>
                   <td>Halal Certificate From Local/ Region Authorities/ Statement Letter</td>
                   <td>{{halalStatement}}</td>
-                  <td><input style="margin-top: 5px;" type="file" formControlName="halalStatement" name="halalStatement" accept="application/pdf" /></td>
+                  <td>PDF</td>
+                  <td><input style="margin-top: 5px;" type="file" formControlName="halalStatement" name="halalStatement" accept="application/pdf" (change)="handleFile($event, 'halalStatement') " /></td>
                 </tr>
                 <tr>
                   <td>Halal MUI</td>
                   <td>{{halalMui}}</td>
-                  <td><input style="margin-top: 5px;" type="file" formControlName="halalMui" name="halalMui" accept="application/pdf" /></td>
+                  <td>PDF</td>
+                  <td><input style="margin-top: 5px;" type="file" formControlName="halalMui" name="halalMui" accept="application/pdf" (change)="handleFile($event, 'halalMui')" /></td>
                 </tr>
               </tbody>
             </table>

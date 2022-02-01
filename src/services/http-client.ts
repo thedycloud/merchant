@@ -7,6 +7,8 @@ export class HttpClient {
     private token:string = '';
 
   constructor(private http: Http) {}
+  
+
 
   createAuthorizationHeader(headers: Headers) {
       headers.append('api_key', 'Basic 15cb7ebf9-3dcc-h28s-b056-2522c1eed03e');
@@ -19,6 +21,17 @@ export class HttpClient {
       }
       //headers.append('Access-Control-Allow-Origin','*');
   }
+
+  createAuthorizationHeaderPostBlob(headers: Headers) {
+    headers.append('api_key', 'Basic 15cb7ebf9-3dcc-h28s-b056-2522c1eed03e');
+    
+    headers.append('Content-Type','multipart/form-data');
+    if (this.token.length>0){
+      headers.append('token',this.token);
+  }
+    
+  }
+
 
   createAuthorizationHeaderBlob(headers: Headers) {
     headers.append('api_key', 'Basic 15cb7ebf9-3dcc-h28s-b056-2522c1eed03e');
