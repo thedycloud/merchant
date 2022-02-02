@@ -93,7 +93,9 @@ export class DetailProductComponent implements OnInit, OnDestroy {
                 this.product.discount_valid_to = dt.discount_active_to_s;
                 this.product.discount_period = dt.discount_type_s === '' ? ' - ' : 'From ' + dt.discount_active_from_s + ' until ' + dt.discount_active_to_s;
                 this.product.weight_type = 'gram';
-                this.product.weight = dt.product_details[0].weight;
+                this.product.weight = dt.product_details[0].weight/1000;
+                this.product.min_order = dt.min_order/1000;
+                console.log("minorder",this.product.min_order);
                 this.product.dimension_x = dt.product_details[0].dimension_x;
                 this.product.dimension_y = dt.product_details[0].dimension_y;
                 this.product.dimension_z = dt.product_details[0].dimension_z;

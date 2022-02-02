@@ -60,6 +60,11 @@ export class AddProductComponent implements OnInit, OnDestroy {
     sizes: any[] = [];
     list_sizes: any[];
 
+    
+    selectedMsdsFile: File = null;
+    selectedMsdsImg: File = null;
+
+
     prodAttr: any[] = [];
     prodAttrSelected: string = '';
     prodAttrVal: any[] = [];
@@ -247,8 +252,10 @@ export class AddProductComponent implements OnInit, OnDestroy {
           warranty_period: new FormControl('', [Validators.required]),
           inside_box: new FormControl('', [Validators.required]),
           prod_attributes: new FormControl('', [Validators.required]),
-          prod_attributes_val: new FormControl('', [Validators.required])
-        });
+          prod_attributes_val: new FormControl('', [Validators.required]),
+          msdsdocfile: new FormControl(''),
+          msdsdocimage: new FormControl('')
+        },this.requireMsdsControl());
 
         this.clearImgCroppedContainer();
 
@@ -642,6 +649,27 @@ export class AddProductComponent implements OnInit, OnDestroy {
         $('#img-cropped5').hide();
     }
 
+    handleFile(event,fieldname) {
+        if(fieldname == 'msdsdocfile'){
+            this.selectedMsdsFile = <File>event.target.files[0];
+        }
+
+        if(fieldname == 'msdsdocimage'){
+        this.selectedMsdsImg = <File>event.target.files[0];
+        }
+    }
+    requireMsdsControl() {
+        return addProductForm => {
+          if (addProductForm.get('msdsdocfile').value === '' || addProductForm.get('msdsdocimage').value === '' 
+          ) {
+            return {required: 'msds still empty'}
+          }
+          return null;
+        } 
+      }
+      
+
+
     public addCommas(nStr: string)
     {
         nStr += '';
@@ -790,7 +818,7 @@ export class AddProductComponent implements OnInit, OnDestroy {
     }
 
     private add_product(a,submit_type){
-
+        console.log("test",a._value.minimumQty);
         // a._value.discount_date = $('#discount-date').val();
         a._value.discount_valid_from = $('#discount_valid_from').val();
         a._value.discount_valid_to = $('#discount_valid_to').val();
@@ -827,7 +855,6 @@ export class AddProductComponent implements OnInit, OnDestroy {
 
         if (a._value.warranty == "") a._value.warranty = 0;
 
-        
 
         var param = {
             name: a._value.name,
@@ -839,7 +866,6 @@ export class AddProductComponent implements OnInit, OnDestroy {
             sub_sub_category_id: a._value.category_3,
             brand_id: a._value.brand,
             weight: a._value.weight * 1000,
-            min_order: a._value.minimumQty * 1000,
             weight_of_gold: parseInt(a._value.weight_of_gold),
             sum_carat_of_gold: parseInt(a._value.sum_carat_of_gold),
             weight_of_gold_plus_diamond: parseInt(a._value.weight_of_gold_plus_diamond),
@@ -854,7 +880,7 @@ export class AddProductComponent implements OnInit, OnDestroy {
             dimension2: parseInt(a._value.dimension_y),
             dimension3: parseInt(a._value.dimension_z),
             // currency: 'IDR',
-            price: this.removeCommas(a._value.price),
+            // price: this.removeCommas(a._value.price),
             min_price: this.removeCommas(a._value.min_price),
             max_price: this.removeCommas(a._value.max_price),
             discount: (a._value.discount == "" ? 0 : a._value.discount),
@@ -872,7 +898,11 @@ export class AddProductComponent implements OnInit, OnDestroy {
             whats_in_the_box: a._value.inside_box,
             // size: size_ids,
             size_guide: a._value.size_guide,
-            images: raw_files
+            min_order: a._value.minimumQty * 1000,
+            min_price_usd: 1,
+            max_price_usd: 2,
+            hs_code: "hscode",
+            images: ["iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAHElEQVQI12P4//8/w38GIAXDIBKE0DHxgljNBAAO9TXL0Y4OHwAAAABJRU5ErkJggg==","iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAHElEQVQI12P4//8/w38GIAXDIBKE0DHxgljNBAAO9TXL0Y4OHwAAAABJRU5ErkJggg=="]
         }
         console.log('param',param);
 
@@ -890,8 +920,23 @@ export class AddProductComponent implements OnInit, OnDestroy {
                 this.popToast('error','Add product', '2 image required');
                 $(window).scrollTop($('#form1').offset().top);    
             }
+
+            if(this.addProductForm.errors){
+                this.popToast('error','Add product','Insert MSDS document first');
+            }
+    
+
+            
              else {
-                this.http.post(apiDescriptor.url+'merchants/products/save',param).subscribe(result => {
+                 
+                const formData = new FormData(); 
+                var parameterdata = JSON.stringify(param);
+                
+                console.log
+                formData.append("data", checkupl);
+                formData.append('msds_doc', this.selectedMsdsFile, this.selectedMsdsFile.name);
+                formData.append('msds_doc_image', this.selectedMsdsImg, this.selectedMsdsImg.name)
+                this.http.postBlob(apiDescriptor.url+'merchants/products/save',formData).subscribe(result => {
                     // console.log(result);
                     //   var d = JSON.parse(result);
                       // if (result.message == "Success create new record"){
@@ -921,6 +966,7 @@ export class AddProductComponent implements OnInit, OnDestroy {
                   });    
             }
         } 
+        
         else {
             // if ($('#discount_valid_from').val() == '' || $('#discount_valid_to').val() == '' || $('#from_time').val() == '' || $('#to_time').val() == ''){
             //     $('#discount_valid_from').attr('required', true);
@@ -936,8 +982,19 @@ export class AddProductComponent implements OnInit, OnDestroy {
                 this.popToast('error','Add product', '2 image required');
                 $(window).scrollTop($('#form1').offset().top);    
             }
+            if(this.addProductForm.errors){
+                this.popToast('error','Add product','Insert MSDS document first');
+            }
             else {
-                this.http.post(apiDescriptor.url+'merchants/products/save',param).subscribe(result => {
+                const formData = new FormData(); 
+                var parameterdata = JSON.stringify(param);
+                var checkupl = '{"name":"Teh Celup Sosro 20 pcs","meta_title":"Teh Celup Sosro 20 pcs","meta_keyword":"Teh Celup Sosro 20 pcs","meta_description":"<p>Teh Celup Sosro 20 pcs</p>\\n","category_id":"201","sub_category_id":"","sub_sub_category_id":"","brand_id":"","weight":200,"weight_of_gold":null,"sum_carat_of_gold":null,"weight_of_gold_plus_diamond":null,"kadar":"","diameter":"","number_of_diamond":null,"diamond_color":"","diamond_clarity":"","stamp":"","certificate":"","dimension1":null,"dimension2":null,"dimension3":null,"min_price":"150000","max_price":"200000","discount":0,"discount_type":0,"from_date":null,"to_date":null,"from_time":null,"to_time":null,"warranty":0,"warranty_period":null,"short_description":["asdasd"],"long_description":"<p>asdasd</p>\\n","whats_in_the_box":"asda","size_guide":"<p>asdasd</p>\\n","min_order": 25,"min_price_usd":2,"max_price_usd": 5, "hs_code": "hscode","images":["iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAHElEQVQI12P4//8/w38GIAXDIBKE0DHxgljNBAAO9TXL0Y4OHwAAAABJRU5ErkJggg==","iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAHElEQVQI12P4//8/w38GIAXDIBKE0DHxgljNBAAO9TXL0Y4OHwAAAABJRU5ErkJggg=="]}'
+                console.log("checkupl", checkupl);
+                console.log("paramdata",parameterdata); 
+                formData.append("data", parameterdata);
+                formData.append('msds_doc', this.selectedMsdsFile, this.selectedMsdsFile.name)
+                formData.append('msds_doc_image', this.selectedMsdsImg, this.selectedMsdsImg.name)
+                this.http.postBlob(apiDescriptor.url+'merchants/products/save',formData).subscribe(result => {
                     // console.log(result);
                     //   var d = JSON.parse(result);
                       // if (result.message == "Success create new record"){
