@@ -38,6 +38,7 @@ export class RegisterComponent implements OnInit,OnDestroy {
     subscription: Subscription;
     urlFE: String;
     country: any;
+    errStt: any;
 
     constructor(
         toasterService: ToasterService,
@@ -75,11 +76,9 @@ export class RegisterComponent implements OnInit,OnDestroy {
             password: new FormControl('', [Validators.required, Validators.pattern('^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}$')]),
             confirm_password: new FormControl('', [Validators.required, Validators.minLength(9)]),
             supplierType: new FormControl('', [Validators.required, Validators.minLength(2)]),
-        });
+        }, this.checkConfirmPassword());
 
         this.getcountry();
-
-        
 
         
         //Validate Price
@@ -100,12 +99,23 @@ export class RegisterComponent implements OnInit,OnDestroy {
     private isCurrentLang(lang: string) {
         return lang === this._translate.currentLang;
     }
-
     
+    checkConfirmPassword() {
+        return registerForm => {
+          if (registerForm.get('password').value !== registerForm.get('confirm_password').value) 
+          {
+            return {required: 'at least one of the items is required'}
+          }
+          return null;
+        } 
+      }
+      
 
     popToast(type: string, title: string, content: string) {
         this.toasterService.pop(type, title, content);
     }
+
+    
     getcountry(){
         this.http.get(apiDescriptor.url + 'general/country').subscribe(result => {
             if (result.status === 200) {
@@ -147,10 +157,15 @@ export class RegisterComponent implements OnInit,OnDestroy {
             console.log(this.registerForm.get('phone').errors);
             this.popToast('warning','Register','Phone Number is invalid');
         }
-        if(a._value.password != a._value.confirm_password){
+        // if(a._value.password != a._value.confirm_password){
             
-            console.log(this.registerForm.get('email').errors);
-            this.popToast('warning','Register','Password and confirmation password not match');
+        //     console.log(this.registerForm.get('email').errors);
+        //     this.popToast('warning','Register','Password and confirmation password not match');
+        // }
+
+        if(this.registerForm.errors){
+            console.log(this.registerForm.errors);
+            this.popToast('error','Register','Password and confirmation password not match');
         }
 
         if(this.registerForm.valid){
@@ -170,6 +185,7 @@ export class RegisterComponent implements OnInit,OnDestroy {
         }
         console.log("registerParam", param);
         this.http.post(apiDescriptor.url+'supplier/register',param).subscribe(result => {
+            this.errStt = result.status;
             if (result.status == 200){
                 var d = JSON.parse(result['_body']);
                 console.log('authapi',d.data);
@@ -177,8 +193,14 @@ export class RegisterComponent implements OnInit,OnDestroy {
                 this.router.navigateByUrl('/login');
             }
         }, error =>{
+            console.log("error",error);
+            if(error.status == 500){
+                this.popToast('error','Register',"Something Wrong, Register Can't be processed. Please Check Input");
+            }
+            else{
             var d = JSON.parse(error['_body']);
             this.popToast('error','Register',d.message);
+        }
         });
         }
 
