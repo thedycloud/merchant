@@ -122,10 +122,10 @@ export class ProfileComponent implements OnInit, OnDestroy {
                 this.couriers = d.data.couriers;
                 this.logo = d.data.logo;
                 // console.log(d);
-                this.getListCourier();
+                // this.getListCourier();
                 this.getListTownship();
-                this.getListCity(d.data.region.id);
-                this.getListPickupPoint(d.data.district.id);
+                // this.getListCity(d.data.region.id);
+                // this.getListPickupPoint(d.data.district.id);
                 
                 this.profileForm.controls['email'].setValue(d.data.email);
                 this.profileForm.controls['name'].setValue(d.data.name);
@@ -137,9 +137,9 @@ export class ProfileComponent implements OnInit, OnDestroy {
                 this.profileForm.controls['gender'].setValue(d.data.gender);
                 this.profileForm.controls['date_of_birth'].setValue(d.data.birth_date);
                 $('#date_of_birth').datepicker('setDate', d.data.birth_date);
-                this.profileForm.controls['region'].setValue(d.data.region.id);
-                this.profileForm.controls['city'].setValue(d.data.district.id);
-                this.profileForm.controls['pickup_point'].setValue(d.data.township.id);
+                // this.profileForm.controls['region'].setValue(d.data.region.id);
+                // this.profileForm.controls['city'].setValue(d.data.district.id);
+                // this.profileForm.controls['pickup_point'].setValue(d.data.township.id);
                 this.profileForm.controls['account_number'].setValue(d.data.account_number);
                 this.profileForm.controls['account_alias'].setValue(d.data.account_alias);
                 this.loadProductImages();
@@ -164,19 +164,19 @@ export class ProfileComponent implements OnInit, OnDestroy {
     }
 
 
-    public getListCourier() {
-        this.http.setToken('');
-        this.http.get(apiDescriptor.url+'users/cms/couriers').subscribe(result => {
-           if (result.status == 200){
-                var d = JSON.parse(result['_body']);
-                this.list_courier = d.data;
-                this.assignCourierIds();
-           }
-        },
-        error => {
-            console.log(error);
-        });
-    }
+    // public getListCourier() {
+    //     this.http.setToken('');
+    //     this.http.get(apiDescriptor.url+'users/cms/couriers').subscribe(result => {
+    //        if (result.status == 200){
+    //             var d = JSON.parse(result['_body']);
+    //             this.list_courier = d.data;
+    //             this.assignCourierIds();
+    //        }
+    //     },
+    //     error => {
+    //         console.log(error);
+    //     });
+    // }
 
     public assignCourierIds(){
         console.log('corIds1',this.courier_ids);
