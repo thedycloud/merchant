@@ -147,6 +147,7 @@ export class AuthService implements OnInit{
                     merchant_full_name: d.data.profile_data.full_name,
                     merchant_email: d.data.profile_data.email,
                     merchant_name: d.data.profile_data.name,
+                    merchant_country_id: d.data.profile_data.country_id,
                     merchant_provider: 'email'
                 }
                 //me.token = d.data.access_token;
@@ -225,5 +226,7 @@ export class AuthService implements OnInit{
         this._cookieService['remove']('merchant_name');
         this._cookieService['remove']('merchant_email');
         this._cookieService['remove']('merchant_provider');
+        this._cookieService['remove']('merchant_id');
+        this._cookieService['remove']('merchant_country_id');
     }
 }

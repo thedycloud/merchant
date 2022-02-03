@@ -100,20 +100,23 @@
                                             <input type="text" required formControlName="lastName" name="lastName" placeholder="Enter Last Name" class="form-control " />
                                         </div>
                                     </div>
+
+                                    
+                                    <div class="col-md-12 mb-3">
+                                      <label class="mb-3">Company Type</label>
+                                      <div class="styled-select w-100 input-effect">
+                                          <select required formControlName="supplierType" name="supplierType" class="input-focus form-control" style="margin-bottom: 10px;">
+                                              <option value="">Choose Company Type</option>
+                                              <option value="PT">PT</option>
+                                              <option value="CV">CV</option>
+                                          </select>
+                                      </div>
+                                  </div>
+
                                     <div class="col-md-12">
                                         <div class="form-group mb-3">
                                             <label class="mb-2">Supplier Name</label>
                                             <input type="text" required formControlName="supplierName" name="supplierName" placeholder="Enter Supplier Name" class="form-control " />
-                                        </div>
-                                    </div>
-                                    <div class="col-md-12 mb-3">
-                                        <label class="mb-3">Company Type</label>
-                                        <div class="styled-select w-100 input-effect">
-                                            <select required formControlName="supplierType" name="supplierType" class="input-focus form-control" style="margin-bottom: 10px;">
-                                                <option value="">Choose Company Type</option>
-                                                <option value="PT">PT</option>
-                                                <option value="CV">CV</option>
-                                            </select>
                                         </div>
                                     </div>
                                     
@@ -129,7 +132,7 @@
                                     <div class="col-md-12">
                                         <div class="form-group mb-3">
                                             <label class="mb-2">Full Address</label>
-                                            <input type="text" required formControlName="address" name="address"  placeholder="Enter Address" class="form-control" autocomplete="chrome-off" />
+                                            <input type="text" required formControlName="address" placeholder="Enter Address" class="form-control" autocomplete="nope" />
                                         </div>
                                     </div>
 
