@@ -28,6 +28,7 @@ import { AddBankComponent } from './payment/banks/add.component';
 import { RptOrderComponent } from './reports/rptorder.component';
 import { RptTopSalesComponent } from './reports/rpttopsales.component';
 import { ProfileComponent } from './profile/list.component';
+import { AddDocumentsComponent } from './profile/documents/add.component';
 import { TncComponent } from './tnc/tnc.component';
 import { NgxPaginationModule } from 'ngx-pagination';
 import { TestComponent } from './test/test.component';
@@ -61,6 +62,7 @@ import { ManageProductVarianceComponent, AddProductVarianceComponent, EditProduc
     RptOrderComponent,
     RptTopSalesComponent,
     ProfileComponent,
+    AddDocumentsComponent,
     TncComponent,
     TestComponent
   ],
