@@ -19,6 +19,7 @@ import { RptOrderComponent } from './reports/rptorder.component';
 import { RptTopSalesComponent } from './reports/rpttopsales.component';
 import { JoinedPromotionComponent } from './promotion/joinedproduct.component';
 import { ProfileComponent } from './profile/list.component';
+import { AddDocumentsComponent } from './profile/documents/add.component';
 import { TncComponent } from './tnc/tnc.component';
 import { TestComponent } from './test/test.component';
 import { ManageProductVarianceComponent, AddProductVarianceComponent, EditProductVarianceComponent } from './product-variance';
@@ -49,6 +50,7 @@ export const routes = [
     { path: 'order-report', component: RptOrderComponent},
     { path: 'top-sales-report', component: RptTopSalesComponent},
     { path: 'my-profile', component: ProfileComponent},
+    { path: 'add-documents', component: AddDocumentsComponent},
     { path: 'term-and-condition', component: TncComponent},
     { path: 'test', component: TestComponent}
   ]},

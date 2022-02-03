@@ -1,0 +1,117 @@
+<div class="tabs-on-profile order-tabs clearfix">
+    <ul class="nav nav-tabs">
+        <li><a href="javascript:void(0)" [routerLink]="['/my-profile']">My Profile</a></li>
+        <li class="active"><a href="javascript:void(0)" [routerLink]="['/add-documents']">Documents</a></li>
+    </ul>
+
+    <div class="tab-content">
+      <div id="add-documents" class="tab-pane fade in active">
+
+        <div class="seller-title-page clearfix" style="margin-top: -25px;">
+          <div class="pull-left">
+            <h2>Update Documents</h2>
+          </div>
+        </div>
+        <form class="form add-documents" [formGroup]="addDocumentsForm">
+            
+          <div class="table-responsive summary-order seller-products-table td-without-border">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th width="20%">Documents</th>
+                  <th width="35%">URL Documents</th>
+                  <th width="15%">Allowed Format File</th>
+                  <th width="25%">Update</th>
+                </tr>
+              </thead>
+              
+              <tr *ngIf="loader">
+                <td colspan="100%"><div class="loader"></div></td>
+              </tr>
+              <tbody *ngIf="countryStatus == 'local' ">
+                <tr>
+                  <td>KTP</td>
+                  <td>{{ktp}}</td>
+                  <td>Image</td>
+                  <td>
+                    <input style="margin-top: 5px;" type="file" formControlName="ktp" name="ktp" accept="image/*" (change)="handleFile($event, 'ktp')"/>
+                    </td>
+                </tr>
+                <tr>
+                  <td>NPWP Company</td>
+                  <td>{{npwp}}</td>
+                  <td>Image</td>
+                  <td><input style="margin-top: 5px;" type="file" formControlName="npwp" name="npwp" accept="image/*" (change)="handleFile($event, 'npwp')" /></td>
+                </tr>
+                <tr>
+                  <td>SIUP TDP</td>
+                  <td>{{siup}}</td>
+                  <td>PDF</td>
+                  <td><input style="margin-top: 5px;" type="file" formControlName="siup" name="siup" accept="application/pdf" (change)="handleFile($event, 'siup')" /></td>
+                </tr>
+
+                <tr>
+                  <td>NIB</td>
+                  <td>{{nib}}</td>
+                  <td>PDF</td>
+                  <td><input style="margin-top: 5px;" type="file" formControlName="nib" name="nib" accept="application/pdf" (change)="handleFile($event, 'nib')" /></td>
+                </tr>
+                </tbody>
+
+              <tbody *ngIf="countryStatus == 'international' ">
+                <tr>
+                  <td>ID Card</td>
+                  <td>{{ktp}}</td>
+                  <td>Image</td>
+                  <td>
+                      <input style="margin-top: 5px;" type="file" formControlName="ktp" name="ktp" accept="image/*" (change)="handleFile($event, 'ktp')"/>
+                    </td>
+                </tr>
+
+                
+                <tr>
+                  <td>Company Profile / Catalogue Product</td>
+                  <td>{{companyProfile}}</td>
+                  <td>PDF</td>
+                  <td><input style="margin-top: 5px;" type="file" formControlName="companyProfile" name="companyProfile" accept="application/pdf" (change)="handleFile($event, 'companyProfile')" /></td>
+                </tr>
+
+                <tr>
+                  <td>Business License</td>
+                  <td>{{siup}}</td>
+                  <td>PDF</td>
+                  <td><input style="margin-top: 5px;" type="file" formControlName="siup" name="siup" accept="application/pdf" (change)="handleFile($event, 'siup')" /></td>
+                </tr>
+                <tr>
+                  <td>Halal Certificate From Local/ Region Authorities/ Statement Letter</td>
+                  <td>{{halalStatement}}</td>
+                  <td>PDF</td>
+                  <td><input style="margin-top: 5px;" type="file" formControlName="halalStatement" name="halalStatement" accept="application/pdf" (change)="handleFile($event, 'halalStatement') " /></td>
+                </tr>
+                <tr>
+                  <td>Halal MUI</td>
+                  <td>{{halalMui}}</td>
+                  <td>PDF</td>
+                  <td><input style="margin-top: 5px;" type="file" formControlName="halalMui" name="halalMui" accept="application/pdf" (change)="handleFile($event, 'halalMui')" /></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          
+
+
+          <div class="clearfix">
+            <ul class="add-product-btn pull-right">
+              <li><button type="submit" class="blue-btn"
+                  (click)="add_documents(addDocumentsForm,'default')" id="save">Save</button></li>
+              <li><a href="javascipt:void(0)" [routerLink]="['/manage-product']"
+                  class="default-btn">Cancel</a></li>
+            </ul>
+          </div>
+
+        </form>
+
+      </div>
+
+    </div>
+  </div>
