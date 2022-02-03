@@ -914,7 +914,7 @@ export class AddProductComponent implements OnInit, OnDestroy {
             sub_category_id: a._value.category_2,
             sub_sub_category_id: a._value.category_3,
             brand_id: a._value.brand,
-            weight: a._value.weight * 1000,
+            weight: a._value.weight,
             weight_of_gold: parseInt(a._value.weight_of_gold),
             sum_carat_of_gold: parseInt(a._value.sum_carat_of_gold),
             weight_of_gold_plus_diamond: parseInt(a._value.weight_of_gold_plus_diamond),
@@ -947,9 +947,9 @@ export class AddProductComponent implements OnInit, OnDestroy {
             whats_in_the_box: a._value.inside_box,
             // size: size_ids,
             size_guide: a._value.size_guide,
-            min_order: a._value.minimumQty * 1000,
-            min_price_usd: 1,
-            max_price_usd: 2,
+            min_order: a._value.minimumQty,
+            // min_price_usd: 1,
+            // max_price_usd: 2,
             hs_code: "hscode",
             // images: ["iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAHElEQVQI12P4//8/w38GIAXDIBKE0DHxgljNBAAO9TXL0Y4OHwAAAABJRU5ErkJggg==","iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAHElEQVQI12P4//8/w38GIAXDIBKE0DHxgljNBAAO9TXL0Y4OHwAAAABJRU5ErkJggg=="]
         }
