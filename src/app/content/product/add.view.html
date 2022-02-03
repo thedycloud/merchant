@@ -546,8 +546,8 @@
                           </div>
 
                           <div class="right-box-shadow">
-                            <h2>MSDS Documents</h2>
-                            <p>MSDS Documents</p>
+                            <h2>Product Spesification</h2>
+                            <p>Input Product Spesification</p>
                             <hr>
                             <div class="row box-inputs">
                               <div class="col-md-2"><label>MSDS File</label></div>
@@ -653,7 +653,7 @@
                               <div class="col-md-2"><label>Long Description</label></div>
                               <div class="col-md-7">
                                 <ckeditor formControlName="long_desc" id="long_desc" [ngModel]="long_desc"
-                                  (blur)="fillInMetaDesc($event.editor._.data)"></ckeditor>
+                                  ></ckeditor>
                                 <!-- <textarea formControlName="long_desc" class="form-control" placeholder="Enter Long Description" maxlength="300"></textarea> -->
                               </div>
                             </div>
@@ -673,7 +673,7 @@
                                   <input type="text" formControlName="short_description6" placeholder="" class="form-control"> -->
                                 <textarea formControlName="short_desc" class="form-control"
                                   placeholder="Enter Short Description" [ngModel]="short_desc" maxlength="300"
-                                  (blur)="fillInMetaKeyword($event.target.value)"></textarea>
+                                  ></textarea>
                               </div>
                             </div>
                             <div class="row box-inputs">

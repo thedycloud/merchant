@@ -626,7 +626,8 @@ export class AddProductComponent implements OnInit, OnDestroy {
     }
 
     
-    imageCropped1(image: string) {
+    imageCropped1(image: File) {
+        console.log("pic", image)
         this.croppedImage1 = image;
     }
     imageCropped2(image: string) {
@@ -985,19 +986,19 @@ export class AddProductComponent implements OnInit, OnDestroy {
                 formData.append('msds_doc', this.selectedMsdsFile, this.selectedMsdsFile.name);
                 formData.append('msds_doc_image', this.selectedMsdsImg, this.selectedMsdsImg.name);
                 if(this.imageFile1){ 
-                    formData.append('msds_doc_image', this.imageFile1, this.imageFile1.name);
+                    formData.append('img1', this.imageFile1, this.imageFile1.name);
                 }
                 if(this.imageFile2){ 
-                    formData.append('msds_doc_image', this.imageFile2, this.imageFile2.name);
+                    formData.append('img2', this.imageFile2, this.imageFile2.name);
                 }
                 if(this.imageFile3){ 
-                    formData.append('msds_doc_image', this.imageFile3, this.imageFile3.name);
+                    formData.append('img3', this.imageFile3, this.imageFile3.name);
                 }
                 if(this.imageFile4){ 
-                    formData.append('msds_doc_image', this.imageFile4, this.imageFile4.name);
+                    formData.append('img4', this.imageFile4, this.imageFile4.name);
                 }
                 if(this.imageFile5){ 
-                    formData.append('msds_doc_image', this.imageFile5, this.imageFile5.name);
+                    formData.append('img5', this.imageFile5, this.imageFile5.name);
                 }
                 
 
@@ -1043,10 +1044,10 @@ export class AddProductComponent implements OnInit, OnDestroy {
             // if (Object.keys(param.attribute).length==0) {
             //     this.popToast('error','Add product', 'Attribute is Required');
             // } else 
-            if (raw_files.length < 2){
-                this.popToast('error','Add product', '2 image required');
-                $(window).scrollTop($('#form1').offset().top);    
-            }
+            // if (raw_files.length < 2){
+            //     this.popToast('error','Add product', '2 image required');
+            //     $(window).scrollTop($('#form1').offset().top);    
+            // }
             if(this.addProductForm.errors){
                 this.popToast('error','Add product','Insert MSDS document first');
             }
