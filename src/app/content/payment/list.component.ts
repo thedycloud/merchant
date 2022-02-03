@@ -7,6 +7,9 @@ import { Subscription } from 'rxjs/Subscription';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ToasterContainerComponent, ToasterService } from 'angular2-toaster';
 
+import {CookieService} from 'angular2-cookie/core';
+
+
 import { Overlay } from 'angular2-modal';
 import { Modal } from 'angular2-modal/plugins/bootstrap';
 
@@ -44,6 +47,7 @@ export class PaymentListComponent implements OnInit {
     public saldo: any;
     public list_payment: any[];
     public requestWithdrawal: any;
+    public countryStatus: any;
 
     public toasterService: ToasterService;
     totalPayment: number;
@@ -52,6 +56,7 @@ export class PaymentListComponent implements OnInit {
         private route: ActivatedRoute, 
         private router: Router, 
         private au: AuthService, 
+        private cookieServices: CookieService,
         overlay: Overlay,
         vcRef: ViewContainerRef,
         public modal: Modal,
@@ -84,6 +89,14 @@ export class PaymentListComponent implements OnInit {
     public ngOnInit() {
 
         this.au.checkCredential();
+        var country = this.cookieServices.get('merchant_country_id');
+        if(country == '100'){
+            this.countryStatus = "local";
+        }
+        else{
+            this.countryStatus = "international";
+        }
+
         this.get_payment_list_all();
         this.get_payment_list_saldo();
 
