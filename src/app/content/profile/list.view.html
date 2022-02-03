@@ -86,6 +86,25 @@
                             <div class="col-md-2"><label>Name *</label></div>
                             <div class="col-md-7"><input type="text" formControlName="name" placeholder="Name" class="form-control" required></div>
                           </div>
+
+                          <div class="row box-inputs">
+                            <div class="col-md-2"><label>Country *</label></div>
+                            <div class="col-md-7">
+                              <input type="text" formControlName="countryy" placeholder="countryy" class="form-control" readonly required>
+                          </div>
+                          </div>
+
+                          
+
+                          <!-- <div class="col-md-12">
+                            <label class="mb-2">Country</label>
+                            <div class="styled-select w-100 input-effect" style="margin-bottom: 10px;">
+                                <select style="margin-bottom: 10px;" required formControlName="country" name="country" class="input-focus form-control">
+                                    <option value="">Choose Country</option>
+                                    <option *ngFor="let m of country" [ngValue]="m.id">{{m.name}}</option>
+                                </select>
+                            </div>
+                        </div> -->
                           <!-- <div class="row box-inputs">
                             <div class="col-md-2"><label>Full Name *</label></div>
                             <div class="col-md-7">
@@ -104,7 +123,7 @@
                             <div class="col-md-2"><label>Phone *</label></div>
                             <div class="col-md-7">
                               <input type="text" onkeypress='return event.charCode >= 48 && event.charCode <= 57 || event.charCode == 43' maxlength="16" minlength="10" formControlName="phone_number" placeholder="Phone Number" class="form-control" required>
-                              <span class="text-red" *ngIf="profileForm.controls['phone_number'].invalid && profileForm.controls['phone_number'].touched">
+                              <!-- <span class="text-red" *ngIf="profileForm.controls['phone_number'].invalid && profileForm.controls['phone_number'].touched">
                                 <p *ngIf="profileForm.controls['phone_number'].errors.required">Phone Number cannot be
                                   empty</p>profileForm
                                 <p *ngIf="profileForm.controls['phone_number'].errors.pattern">Phone number not valid (E.g:
@@ -113,7 +132,7 @@
                                   short atleast contains 12 character</p>
                                 <p *ngIf="profileForm.controls['phone_number'].hasError('maxlength')">Phone number too
                                   long must shorter than 15 character</p>
-                              </span>
+                              </span> -->
                             </div>
                           </div>
                           <!-- <div class="row box-inputs">

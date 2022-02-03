@@ -43,6 +43,11 @@ export class ProfileComponent implements OnInit, OnDestroy {
     private list_pickup_point: any[] = [];
     private list_city: any[] = [];
 
+    
+    country: any;
+    countryNow: any;
+    countryName: any;
+
     constructor(
         private http: HttpClient,
         private route: ActivatedRoute,
@@ -87,29 +92,57 @@ export class ProfileComponent implements OnInit, OnDestroy {
           email: new FormControl('', [Validators.required]),
           postal_code: new FormControl('', [Validators.required, Validators.maxLength(5), Validators.minLength(5)]),
           address: new FormControl('', [Validators.required]),
-          url: new FormControl('', [Validators.required]),
+        //   url: new FormControl('', [Validators.required]),
           name: new FormControl('', [Validators.required]),
-          full_name: new FormControl('', [Validators.required, Validators.pattern(namePattern)]),
-          gender: new FormControl('', [Validators.required]),
-          phone_number: new FormControl('', [Validators.required, Validators.pattern(phonePattern)]),
-          date_of_birth: new FormControl('', []),
-          photo: new FormControl('', []),
-          pickup_point: new FormControl('',[Validators.required]),
-          region: new FormControl('',[Validators.required]),
-          city: new FormControl('',[Validators.required]),
-          courier_id: new FormControl([],[]),
-          password: new FormControl('',[Validators.pattern(passwordPattern)]),
-          account_number: new FormControl('', [Validators.required, Validators.maxLength(10), Validators.minLength(10), Validators.pattern(accountNumberPattern)]),
-          account_alias: new FormControl('', [Validators.required, Validators.pattern(namePattern)])
+        //   full_name: new FormControl('', [Validators.required, Validators.pattern(namePattern)]),
+        //   gender: new FormControl('', [Validators.required]),
+          phone_number: new FormControl('', [Validators.required]),
+        //   date_of_birth: new FormControl('', []),
+        //   photo: new FormControl('', []),
+        //   pickup_point: new FormControl('',[Validators.required]),
+        //   region: new FormControl('',[Validators.required]),
+        //   city: new FormControl('',[Validators.required]),
+        //   courier_id: new FormControl([],[]),
+        //   password: new FormControl('',[Validators.pattern(passwordPattern)]),
+        //   account_number: new FormControl('', [Validators.required, Validators.maxLength(10), Validators.minLength(10), Validators.pattern(accountNumberPattern)]),
+        //   account_alias: new FormControl('', [Validators.required, Validators.pattern(namePattern)]),
+          countryy: new FormControl('', [Validators.required]),
         });
 
         this.get_profile();
+        
         this.clearImgCroppedContainer();
     }
 
     public popToast(type: string, title: string, content: string) {
         this.toasterService.pop(type, title, content);
     }
+
+    
+    getcountry(){
+        this.http.get(apiDescriptor.url + 'general/country').subscribe(result => {
+            if (result.status === 200) {
+                var d = JSON.parse(result['_body']);
+                this.country = d.data;
+                var cid = this.getDimensions(this.countryNow);
+                this.countryName = cid[0].name;
+                console.log("cccccccccccccccccc", this.countryName);
+                this.profileForm.controls['countryy'].setValue(this.countryName);
+                
+                // this.profileForm.controls['countryy'].setValue(this.countryName);
+                console.log("countryName",this.countryName);
+                // console.log("country", this.country);
+            }
+        });
+    }
+    getDimensions(id) {
+        var obj = this.country.filter(function(node) {
+            return node.id==id;
+        });
+    
+        return obj;   
+    }
+
 
     public get_profile() {
         this.http.setToken(this.token);
@@ -126,22 +159,24 @@ export class ProfileComponent implements OnInit, OnDestroy {
                 this.getListTownship();
                 // this.getListCity(d.data.region.id);
                 // this.getListPickupPoint(d.data.district.id);
+                this.countryNow = d.data.country_id;
+                this.getcountry();
                 
                 this.profileForm.controls['email'].setValue(d.data.email);
                 this.profileForm.controls['name'].setValue(d.data.name);
-                this.profileForm.controls['full_name'].setValue(d.data.full_name);
+                // this.profileForm.controls['full_name'].setValue(d.data.full_name);
                 this.profileForm.controls['address'].setValue(d.data.address);
-                this.profileForm.controls['url'].setValue(d.data.url);
+                // this.profileForm.controls['url'].setValue(d.data.url);
                 this.profileForm.controls['postal_code'].setValue(d.data.postal_code);
                 this.profileForm.controls['phone_number'].setValue(d.data.phone);
-                this.profileForm.controls['gender'].setValue(d.data.gender);
-                this.profileForm.controls['date_of_birth'].setValue(d.data.birth_date);
-                $('#date_of_birth').datepicker('setDate', d.data.birth_date);
+                // this.profileForm.controls['gender'].setValue(d.data.gender);
+                // this.profileForm.controls['date_of_birth'].setValue(d.data.birth_date);
+                // $('#date_of_birth').datepicker('setDate', d.data.birth_date);
                 // this.profileForm.controls['region'].setValue(d.data.region.id);
                 // this.profileForm.controls['city'].setValue(d.data.district.id);
                 // this.profileForm.controls['pickup_point'].setValue(d.data.township.id);
-                this.profileForm.controls['account_number'].setValue(d.data.account_number);
-                this.profileForm.controls['account_alias'].setValue(d.data.account_alias);
+                // this.profileForm.controls['account_number'].setValue(d.data.account_number);
+                // this.profileForm.controls['account_alias'].setValue(d.data.account_alias);
                 this.loadProductImages();
                 
             }
@@ -261,45 +296,48 @@ export class ProfileComponent implements OnInit, OnDestroy {
     public update_profile(a) {
         console.log('a',a);
         console.log('shippings',this.courier_ids);
+        console.log("validitas",a)
         if (a.valid){
-            var objAttr = this.courier_ids;
-            var par_ids = [];
+            // var objAttr = this.courier_ids;
+            // var par_ids = [];
     
-            for (var key in objAttr) {
-              if (objAttr.hasOwnProperty(key)) {
-                if(objAttr[key] != undefined && objAttr[key] != ""){
-                  par_ids.push({"shipping_id":key});
-                }
-              }
-            };
+            // for (var key in objAttr) {
+            //   if (objAttr.hasOwnProperty(key)) {
+            //     if(objAttr[key] != undefined && objAttr[key] != ""){
+            //       par_ids.push({"shipping_id":key});
+            //     }
+            //   }
+            // };
     
-            var raw_files = "";
-            if(this.croppedImage1 != ""){
-                raw_files = this.croppedImage1.replace(/^data:image\/(png|jpg);base64,/, '');
-            }
+            // var raw_files = "";
+            // if(this.croppedImage1 != ""){
+            //     raw_files = this.croppedImage1.replace(/^data:image\/(png|jpg);base64,/, '');
+            // }
 
             this.http.setToken(this.token);
-            a._value.date_of_birth = $('#date_of_birth').val();
+            // a._value.date_of_birth = $('#date_of_birth').val();
             var param = {
-                domain: this.domain,
-                url: a._value.url,
+                // domain: this.domain,
+                // url: a._value.url,
                 address: a._value.address,
-                postal_code: a._value.postal_code,
-                email: a._value.email,
-                name: a._value.name,
-                full_name: a._value.name,
+                zipcode: a._value.postal_code,
+                // email: a._value.email,
+                supplierName: a._value.name,
+                // full_name: a._value.name,
                 phone: a._value.phone_number,
-                gender: a._value.gender,
-                birth_date: a._value.date_of_birth,
-                password: a._value.password,
-                region_id: a._value.region,
-                district_id: a._value.city,
-                township_id: a._value.pickup_point,
-                confirm_password: a._value.password,
-                shippings : par_ids,
-                photo : raw_files,
-                account_number: a._value.account_number,
-                account_alias: a._value.account_alias
+                country: this.countryNow,
+                
+                // gender: a._value.gender,
+                // birth_date: a._value.date_of_birth,
+                // password: a._value.password,
+                // region_id: a._value.region,
+                // district_id: a._value.city,
+                // township_id: a._value.pickup_point,
+                // confirm_password: a._value.password,
+                // shippings : par_ids,
+                // photo : raw_files,
+                // account_number: a._value.account_number,
+                // account_alias: a._value.account_alias
               };
             console.log('submit', a);
             console.log('param', param);
