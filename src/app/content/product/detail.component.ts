@@ -93,8 +93,8 @@ export class DetailProductComponent implements OnInit, OnDestroy {
                 this.product.discount_valid_to = dt.discount_active_to_s;
                 this.product.discount_period = dt.discount_type_s === '' ? ' - ' : 'From ' + dt.discount_active_from_s + ' until ' + dt.discount_active_to_s;
                 this.product.weight_type = 'gram';
-                this.product.weight = dt.product_details[0].weight/1000;
-                this.product.min_order = dt.min_order/1000;
+                this.product.weight = dt.product_details[0].weight;
+                this.product.min_order = dt.min_order;
                 console.log("minorder",this.product.min_order);
                 this.product.dimension_x = dt.product_details[0].dimension_x;
                 this.product.dimension_y = dt.product_details[0].dimension_y;
@@ -112,6 +112,11 @@ export class DetailProductComponent implements OnInit, OnDestroy {
                 this.product.short_desc = dt.product_details[0].short_description;
                 this.product.long_desc = dt.product_details[0].description;
                 this.product.inside_box = dt.product_details[0].what_in_the_box;
+                this.product.size_guide = dt.product_details[0].size_guide;
+                this.product.msds_doc_image_url = dt.msds_doc_image_url;
+                this.product.msds_doc_url = dt.msds_doc_url;
+                console.log("broc",this.product.msds_doc_image_url);
+                console.log("pdf",this.product.msds_doc_url);
                 this.product.category_1 = dt.categories1[0].name;
                 // this.product.category_2 = dt.categories2[0].name;
                 // this.product.category_3 = dt.categories[0].name;

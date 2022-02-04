@@ -44,6 +44,13 @@ export class EditProductComponent implements OnInit, OnDestroy {
     prodAttrVal: any[] = [];
     prodAttrValSelected: string = '';
 
+    
+    imageFile1: File = null;
+    imageFile2: File = null;
+    imageFile3: File = null;
+    imageFile4: File = null;
+    imageFile5: File = null;
+
     private subscription: Subscription;
     category: any[] = [];
     user:Object = {
@@ -79,6 +86,10 @@ export class EditProductComponent implements OnInit, OnDestroy {
      max_price: any;
 
      imgCount: number = 0;
+
+     
+    selectedMsdsFile: File = null;
+    selectedMsdsImg: File = null;
 
     imageChangedEvent1: any = '';
     imageChangedEvent2: any = '';
@@ -128,9 +139,6 @@ export class EditProductComponent implements OnInit, OnDestroy {
     public ngOnInit() {
         
         this.au.checkCredential();
-
-        console.log("test")
-
         this.sub = this.route.params.subscribe(params => {
             this.id = params['id'];
             // console.log('edit_id',this.id);
@@ -185,8 +193,10 @@ export class EditProductComponent implements OnInit, OnDestroy {
                     //     $('#to_time').attr('disabled', false);
                     //     this.product.discount = dt.discount;
                     // }
-                    this.product.weight_type = 'gram';
+                    // this.product.weight_type = 'gram';
                     this.product.weight = dt.product_details[0].weight;
+                    this.product.min_order = dt.min_order;
+                    console.log("min order",this.product.min_order);
                     // this.product.dimension_x = dt.product_details[0].dimension_x;
                     // this.product.dimension_y = dt.product_details[0].dimension_y;
                     // this.product.dimension_z = dt.product_details[0].dimension_z;
@@ -217,35 +227,35 @@ export class EditProductComponent implements OnInit, OnDestroy {
                     // this.categories2Selected = dt.categories2[0].id;
                     // this.categories3Selected = dt.categories[0].id;
                 this.productImages = dt.product_details[0].product_images;
-                this.productAttr = dt.product_details[0].attributes_s;
+                // this.productAttr = dt.product_details[0].attributes_s;
                 this.product.max_price = dt.max_price;
                 this.product.min_price = dt.min_price;
             }
         });
 
         //get api with token
-        this.http.get(apiDescriptor.url+'merchants/products/attributes').subscribe(result => {
-            if (result.status == 200){
-                var d = JSON.parse(result['_body'])
-                this.prodAttr = [];
-                // this.prodAttr = d.data;
-        // console.log('attr_val',this.attr_val);
-        // console.log('prod_attr',this.prodAttr);
-                for (var i=0;i<d.data.length;i++){
-                    if(d.data[i].name != "Operating System" &&
-                        d.data[i].name != "Others" &&
-                        d.data[i].name != "screen size (inches)" &&
-                        d.data[i].name != "storage capacity"){
-                        this.prodAttr.push({id:d.data[i].id,name:d.data[i].name});
-                        this.setAttrVal2(d.data[i].id);
-                        // this.attr_val[d.data[i].id] = "";
-                    }
-                    // this.prodAttr.push({id:d.data[i].id,name:d.data[i].name});
-                    // this.setAttrVal2(d.data[i].id);
-                    // this.attr_val[d.data[i].id] = "";
-                }
-            }
-        });
+        // this.http.get(apiDescriptor.url+'merchants/products/attributes').subscribe(result => {
+        //     if (result.status == 200){
+        //         var d = JSON.parse(result['_body'])
+        //         this.prodAttr = [];
+        //         // this.prodAttr = d.data;
+        // // console.log('attr_val',this.attr_val);
+        // // console.log('prod_attr',this.prodAttr);
+        //         for (var i=0;i<d.data.length;i++){
+        //             if(d.data[i].name != "Operating System" &&
+        //                 d.data[i].name != "Others" &&
+        //                 d.data[i].name != "screen size (inches)" &&
+        //                 d.data[i].name != "storage capacity"){
+        //                 this.prodAttr.push({id:d.data[i].id,name:d.data[i].name});
+        //                 this.setAttrVal2(d.data[i].id);
+        //                 // this.attr_val[d.data[i].id] = "";
+        //             }
+        //             // this.prodAttr.push({id:d.data[i].id,name:d.data[i].name});
+        //             // this.setAttrVal2(d.data[i].id);
+        //             // this.attr_val[d.data[i].id] = "";
+        //         }
+        //     }
+        // });
 
 
         //get api without token
@@ -281,7 +291,7 @@ export class EditProductComponent implements OnInit, OnDestroy {
             weight_of_gold: new FormControl(''),
             sum_carat_of_gold: new FormControl(''),
             weight_of_gold_plus_diamond: new FormControl(''),
-            weight_type: new FormControl('', [Validators.required]),
+            // weight_type: new FormControl('', [Validators.required]),
             weight: new FormControl('', [Validators.required]),
             dimension_x: new FormControl('', [Validators.required]),
             dimension_y: new FormControl('', [Validators.required]),
@@ -293,8 +303,11 @@ export class EditProductComponent implements OnInit, OnDestroy {
             warranty: new FormControl('', [Validators.required]),
             warranty_period: new FormControl('', [Validators.required]),
             inside_box: new FormControl('', [Validators.required]),
-            prod_attributes: new FormControl('', [Validators.required]),
-            prod_attributes_val: new FormControl('', [Validators.required])
+            // prod_attributes: new FormControl('', [Validators.required]),
+            // prod_attributes_val: new FormControl('', [Validators.required]),
+            minimumQty: new FormControl('', [Validators.required]),
+            msdsdocfile: new FormControl(''),
+            msdsdocimage: new FormControl('')
         });
 
         this.list_sizes = [];
@@ -321,15 +334,15 @@ export class EditProductComponent implements OnInit, OnDestroy {
         this.getListCat1();
 
 
-        this.http.get(apiDescriptor.url+'users/cms/brand/all').subscribe(result => {
-            if (result.status == 200){
-                var d = JSON.parse(result['_body'])
-                this.brands = [];
-                for (var i=0;i<d.data.length;i++){
-                    this.brands.push({id:d.data[i].id,name:d.data[i].name});
-                }
-            }
-        });
+        // this.http.get(apiDescriptor.url+'users/cms/brand/all').subscribe(result => {
+        //     if (result.status == 200){
+        //         var d = JSON.parse(result['_body'])
+        //         this.brands = [];
+        //         for (var i=0;i<d.data.length;i++){
+        //             this.brands.push({id:d.data[i].id,name:d.data[i].name});
+        //         }
+        //     }
+        // });
         this.clearImgCroppedContainer();
         this.setDiscountValid();
 
@@ -369,6 +382,16 @@ export class EditProductComponent implements OnInit, OnDestroy {
         }
     }
 
+    handleFile(event,fieldname) {
+        if(fieldname == 'msdsdocfile'){
+            this.selectedMsdsFile = <File>event.target.files[0];
+        }
+
+        if(fieldname == 'msdsdocimage'){
+        this.selectedMsdsImg = <File>event.target.files[0];
+        }
+    }
+
     popToast(type:string,title:string,content:string) {
         this.toasterService.pop(type, title, content);
     }
@@ -385,8 +408,8 @@ export class EditProductComponent implements OnInit, OnDestroy {
             const fsize = event.target.files[i].size; 
             const file = Math.round((fsize / 1024));
 
-            if(file > 300) {
-                this.popToast("warning", "Image", "File too Big, please select a file less than 300kb");
+            if(file > 2024) {
+                this.popToast("warning", "Image", "File too Big, please select a file less than 2 MB");
             } else {
                 var img = new Image();
                 var imgHeight;
@@ -397,7 +420,7 @@ export class EditProductComponent implements OnInit, OnDestroy {
                     imgWidth = e['path'][0].naturalWidth;
 
                     console.log(imgHeight, imgWidth)
-                    if((imgHeight == 600) && (imgWidth == 600)) {
+                    if((imgHeight >= 250 && imgHeight <= 2000 ) && (imgWidth >= 250 && imgWidth <= 2000)) {
                         this.clearCropContainer();
                         $('.crop-container1').show();
                         $('#img-cropped1').show();
@@ -415,8 +438,8 @@ export class EditProductComponent implements OnInit, OnDestroy {
             const fsize = event.target.files[i].size; 
             const file = Math.round((fsize / 1024));
 
-            if(file > 300) {
-                this.popToast("warning", "Image", "File too Big, please select a file less than 300kb");
+            if(file > 2024) {
+                this.popToast("warning", "Image", "File too Big, please select a file less than 2 MB");
             } else {
                 var img = new Image();
                 var imgHeight;
@@ -427,7 +450,7 @@ export class EditProductComponent implements OnInit, OnDestroy {
                     imgWidth = e['path'][0].naturalWidth;
 
                     console.log(imgHeight, imgWidth)
-                    if((imgHeight == 600) && (imgWidth == 600)) {
+                    if((imgHeight >= 250 && imgHeight <= 2000 ) && (imgWidth >= 250 && imgWidth <= 2000)) {
                         this.clearCropContainer();
                         $('.crop-container2').show();
                         $('#img-cropped2').show();
@@ -445,8 +468,8 @@ export class EditProductComponent implements OnInit, OnDestroy {
             const fsize = event.target.files[i].size; 
             const file = Math.round((fsize / 1024));
 
-            if(file > 300) {
-                this.popToast("warning", "Image", "File too Big, please select a file less than 300kb");
+            if(file > 2024) {
+                this.popToast("warning", "Image", "File too Big, please select a file less than 2 MB");
             } else {
                 var img = new Image();
                 var imgHeight;
@@ -457,7 +480,7 @@ export class EditProductComponent implements OnInit, OnDestroy {
                     imgWidth = e['path'][0].naturalWidth;
 
                     console.log(event)
-                    if((imgHeight == 600) && (imgWidth == 600)) {
+                    if((imgHeight >= 250 && imgHeight <= 2000 ) && (imgWidth >= 250 && imgWidth <= 2000)) {
                         this.clearCropContainer();
                         $('.crop-container3').show();
                         $('#img-cropped3').show();
@@ -475,8 +498,8 @@ export class EditProductComponent implements OnInit, OnDestroy {
             const fsize = event.target.files[i].size; 
             const file = Math.round((fsize / 1024));
 
-            if(file > 300) {
-                this.popToast("warning", "Image", "File too Big, please select a file less than 300kb");
+            if(file > 2024) {
+                this.popToast("warning", "Image", "File too Big, please select a file less than 2 MB");
             } else {
                 var img = new Image();
                 var imgHeight;
@@ -487,7 +510,7 @@ export class EditProductComponent implements OnInit, OnDestroy {
                     imgWidth = e['path'][0].naturalWidth;
 
                     console.log(imgHeight, imgWidth)
-                    if((imgHeight == 600) && (imgWidth == 600)) {
+                    if((imgHeight >= 250 && imgHeight <= 2000 ) && (imgWidth >= 250 && imgWidth <= 2000)) {
                         this.clearCropContainer();
                         $('.crop-container4').show();
                         $('#img-cropped4').show();
@@ -505,8 +528,8 @@ export class EditProductComponent implements OnInit, OnDestroy {
             const fsize = event.target.files[i].size; 
             const file = Math.round((fsize / 1024));
 
-            if(file > 300) {
-                this.popToast("warning", "Image", "File too Big, please select a file less than 300kb");
+            if(file > 2024) {
+                this.popToast("warning", "Image", "File too Big, please select a file less than 2 MB");
             } else {
                 var img = new Image();
                 var imgHeight;
@@ -517,7 +540,7 @@ export class EditProductComponent implements OnInit, OnDestroy {
                     imgWidth = e['path'][0].naturalWidth;
 
                     console.log(imgHeight, imgWidth)
-                    if((imgHeight == 600) && (imgWidth == 600)) {
+                    if((imgHeight >= 250 && imgHeight <= 2000 ) && (imgWidth >= 250 && imgWidth <= 2000)) {
                         this.clearCropContainer();
                         $('.crop-container5').show();
                         $('#img-cropped5').show();
@@ -618,13 +641,13 @@ export class EditProductComponent implements OnInit, OnDestroy {
         // console.log('txt',amount.editor._.data);
     }
 
-    private loadAttr(){
-        for (var i=0;i<this.productAttr.length;i++){
-            this.attr_val[this.productAttr[i].group_attribute_id] = this.productAttr[i].attribute_id;
-            // this.attr_val2[this.productAttr[i].group_attribute_id] = this.productAttr[i].attribute_id;
-        }
-        // console.log('attr_val2',this.attr_val2);
-    }
+    // private loadAttr(){
+    //     for (var i=0;i<this.productAttr.length;i++){
+    //         this.attr_val[this.productAttr[i].group_attribute_id] = this.productAttr[i].attribute_id;
+    //         // this.attr_val2[this.productAttr[i].group_attribute_id] = this.productAttr[i].attribute_id;
+    //     }
+    //     // console.log('attr_val2',this.attr_val2);
+    // }
 
     private toDataURL(url,comp,ind, callback) {
       var xhr = new XMLHttpRequest();
@@ -652,7 +675,6 @@ export class EditProductComponent implements OnInit, OnDestroy {
         for (var i=0;i<this.productImages.length;i++){
             if(this.productImages[i].thumbnail_image_url != ""){
                 if(i==0) {
-                    console.log("masuk sini");
                     var imgUrl = '';
                     this.url1 = this.productImages[i].thumbnail_image_url;
                     this.croppedImage1 = this.productImages[i].thumbnail_image_url;
@@ -689,38 +711,32 @@ export class EditProductComponent implements OnInit, OnDestroy {
                 }
             }
         }
-                    // console.log('this',this);
     }
 
     private getListCat1(){
-        console.log("masuk getlistcat")
         this.category = []
         this.http.get(apiDescriptor.url+'users/cms/categories').subscribe(result => {
             if (result.status == 200){
                 var d = JSON.parse(result['_body'])
                 this.category = d.data;
                 this.setCategory1();
-                this.setCategory2(this.categories1Selected);
-                this.setCategory3(this.categories2Selected);
+                // this.setCategory2(this.categories1Selected);
+                // this.setCategory3(this.categories2Selected);
                 this.patchForm();
-                // console.log('attr_val',this.attr_val);
-                // console.log('prod_attr',this.prodAttr);
             }
         });
     }
 
 
     private patchForm() {
-        console.log("masuk patchform")
       this.editProductForm.patchValue({
         category_1: this.categories1Selected,
         category_2: this.categories2Selected,
         category_3: this.categories3Selected
     });
-    console.log
       // this.attr_val{1} = 5;
       this.loadProductImages();
-      this.loadAttr();
+    //   this.loadAttr();
     }
 
     private setCategory1(){
@@ -730,52 +746,52 @@ export class EditProductComponent implements OnInit, OnDestroy {
         }
     }
 
-    private setCategory2(a){
-        this.categories2 = [];
-        this.categories3 = [];
-        for (var i=0;i<this.category.length;i++){
-            if (this.category[i].id == a){
-                this.categories1Selected = a;
-                for (var j=0;j<this.category[i].sub_category.length;j++){
-                    this.categories2.push({id:this.category[i].sub_category[j].id,name:this.category[i].sub_category[j].name})
-                }
-            }
+    // private setCategory2(a){
+    //     this.categories2 = [];
+    //     this.categories3 = [];
+    //     for (var i=0;i<this.category.length;i++){
+    //         if (this.category[i].id == a){
+    //             this.categories1Selected = a;
+    //             for (var j=0;j<this.category[i].sub_category.length;j++){
+    //                 this.categories2.push({id:this.category[i].sub_category[j].id,name:this.category[i].sub_category[j].name})
+    //             }
+    //         }
 
-        }
+    //     }
 
-    }
-    private setCategory3(a){
-        this.categories3 = [];
-        for (var i=0;i<this.category.length;i++){
-            if (this.category[i].id == this.categories1Selected){
-                for (var j=0;j<this.category[i].sub_category.length;j++){
-                    if(this.category[i].sub_category[j].id == a){
-                        this.categories2Selected = a;
-                        for (var k=0;k<this.category[i].sub_category[j].sub_category.length;k++){
-                            this.categories3.push({id:this.category[i].sub_category[j].sub_category[k].id,name:this.category[i].sub_category[j].sub_category[k].name})
-                        }
-                    }
+    // }
+    // private setCategory3(a){
+    //     this.categories3 = [];
+    //     for (var i=0;i<this.category.length;i++){
+    //         if (this.category[i].id == this.categories1Selected){
+    //             for (var j=0;j<this.category[i].sub_category.length;j++){
+    //                 if(this.category[i].sub_category[j].id == a){
+    //                     this.categories2Selected = a;
+    //                     for (var k=0;k<this.category[i].sub_category[j].sub_category.length;k++){
+    //                         this.categories3.push({id:this.category[i].sub_category[j].sub_category[k].id,name:this.category[i].sub_category[j].sub_category[k].name})
+    //                     }
+    //                 }
 
-                }
-            }
+    //             }
+    //         }
 
-        }
+    //     }
 
-    }
+    // }
 
-    private setAttrVal(a){
-      // var user = this.user;
-        this.http.setToken(this.token);
-        this.http.get(apiDescriptor.url+'merchants/products/attributes/'+this.attr_name.id).subscribe(result => {
-            if (result.status == 200){
-                var d = JSON.parse(result['_body'])
-                this.prodAttrVal = [];
-                for (var i=0;i<d.data.length;i++){
-                    this.prodAttrVal.push({id:d.data[i].id,name:d.data[i].name});
-                }
-            }
-        });
-    }
+    // private setAttrVal(a){
+    //   // var user = this.user;
+    //     this.http.setToken(this.token);
+    //     this.http.get(apiDescriptor.url+'merchants/products/attributes/'+this.attr_name.id).subscribe(result => {
+    //         if (result.status == 200){
+    //             var d = JSON.parse(result['_body'])
+    //             this.prodAttrVal = [];
+    //             for (var i=0;i<d.data.length;i++){
+    //                 this.prodAttrVal.push({id:d.data[i].id,name:d.data[i].name});
+    //             }
+    //         }
+    //     });
+    // }
 
     private setAttrVal2(a){
       // var user = this.user;
@@ -846,6 +862,12 @@ export class EditProductComponent implements OnInit, OnDestroy {
         
                 //Validate Weight
                 $('#weight').keyup(function(e){ 
+                    if (this.value.length == 0 && e.which == 48 || e.which == 45 || e.which == 46){
+                        return false;
+                    }
+                    this.value = this.value.replace(/[^0-9\.]/g,'');
+                });
+                $('#minimumQty').keyup(function(e){ 
                     if (this.value.length == 0 && e.which == 48 || e.which == 45 || e.which == 46){
                         return false;
                     }
@@ -933,9 +955,17 @@ export class EditProductComponent implements OnInit, OnDestroy {
     //         }
     //     });
     // }
-
+    dataURItoBlob(dataURI) {
+        const byteString = window.atob(dataURI);
+        const arrayBuffer = new ArrayBuffer(byteString.length);
+        const int8Array = new Uint8Array(arrayBuffer);
+        for (let i = 0; i < byteString.length; i++) {
+          int8Array[i] = byteString.charCodeAt(i);
+        }
+        const blob = new Blob([int8Array], { type: 'image/png' });    
+        return blob;
+     }
     edit_product(a){
-        // console.log('a',a);
         this.http.setToken(this.token);
         a._value.discount_valid_from = $('#discount_valid_from').val();
         a._value.discount_valid_to = $('#discount_valid_to').val();
@@ -943,20 +973,16 @@ export class EditProductComponent implements OnInit, OnDestroy {
         a._value.to_time = $('#to_time').val();
         var objAttr = this.attr_val;
         // console.log('attr_val',this.attr_val);
-        for (var key in objAttr) {
-          if (objAttr.hasOwnProperty(key)) {
-            // if(objAttr[key] != undefined && objAttr[key] != ""){
-            //   delete objAttr[key]; 
-            //   // this.attr_val[key] = objAttr[key];
-            // }
-            if(objAttr[key] == undefined || objAttr[key] == ""){
-              delete objAttr[key];
-            }
-          }
-        }
+        // for (var key in objAttr) {
+        //   if (objAttr.hasOwnProperty(key)) {
+        //     if(objAttr[key] == undefined || objAttr[key] == ""){
+        //       delete objAttr[key];
+        //     }
+        //   }
+        // }
 
         // console.log('attr_val2',this.attr_val2);
-        console.log('obj_attr',objAttr);
+        // console.log('obj_attr',objAttr);
 
 
         var objSizes = this.sizes;
@@ -971,43 +997,72 @@ export class EditProductComponent implements OnInit, OnDestroy {
 
         var raw_files = [];
         if((this.croppedImage1.includes("https://")) || (this.croppedImage1.includes("http://"))) {
-            raw_files.push(null);
+            this.imageFile1 = this.imageFile1;
         } else if(this.croppedImage1 != ""){
             raw_files.push(this.croppedImage1.replace(/^data:image\/(png|jpg);base64,/, ''));
+            var base64 = (this.croppedImage1.replace(/^data:image\/(png|jpg);base64,/, ''));
+            console.log("croppedImage1",this.croppedImage1);
+            const imageName = 'prodpic1.png';
+            const imageBlob = this.dataURItoBlob(base64);
+            this.imageFile1 = new File([imageBlob], imageName, { type: 'image/png' });
+            console.log(this.imageFile1);
         } else {
-            raw_files.push(null);
+            this.imageFile1 = this.imageFile1;
         }
 
         if((this.croppedImage2.includes("https://")) || (this.croppedImage2.includes("http://"))) {
-            raw_files.push(null);
+            this.imageFile2 = this.imageFile2;
         } else if(this.croppedImage2 != ""){
             raw_files.push(this.croppedImage2.replace(/^data:image\/(png|jpg);base64,/, ''));
+            var base64 = (this.croppedImage2.replace(/^data:image\/(png|jpg);base64,/, ''));
+            console.log("croppedImage2",this.croppedImage1);
+            const imageName = 'prodpic2.png';
+            const imageBlob = this.dataURItoBlob(base64);
+            this.imageFile2 = new File([imageBlob], imageName, { type: 'image/png' });
+            console.log(this.imageFile2);
         } else {
-            raw_files.push(null);
+            this.imageFile2 = this.imageFile2;
         }
 
         if((this.croppedImage3.includes("https://")) || (this.croppedImage3.includes("http://"))) {
-            raw_files.push(null);
+            this.imageFile3 = this.imageFile3;
         } else if(this.croppedImage3 != ""){
             raw_files.push(this.croppedImage3.replace(/^data:image\/(png|jpg);base64,/, ''));
+            var base64 = (this.croppedImage3.replace(/^data:image\/(png|jpg);base64,/, ''));
+            console.log("croppedImage3",this.croppedImage1);
+            const imageName = 'prodpic3.png';
+            const imageBlob = this.dataURItoBlob(base64);
+            this.imageFile3 = new File([imageBlob], imageName, { type: 'image/png' });
+            console.log(this.imageFile3);
         } else {
-            raw_files.push(null);
+            this.imageFile3 = this.imageFile3;
         }
         
         if((this.croppedImage4.includes("https://")) || (this.croppedImage4.includes("http://"))) {
-            raw_files.push(null);
+            this.imageFile4 = null;
         } else if(this.croppedImage4 != ""){
-            raw_files.push(this.croppedImage4.replace(/^data:image\/(png|jpg);base64,/, ''));
+            raw_files.push(this.croppedImage4.replace(/^data:image\/(png|jpg);base64,/, ''));var base64 = (this.croppedImage4.replace(/^data:image\/(png|jpg);base64,/, ''));
+            console.log("croppedImage4",this.croppedImage4);
+            const imageName = 'prodpic4.png';
+            const imageBlob = this.dataURItoBlob(base64);
+            this.imageFile4 = new File([imageBlob], imageName, { type: 'image/png' });
+            console.log(this.imageFile4);
         } else {
-            raw_files.push(null);
+            this.imageFile4 = this.imageFile4;
         }
 
         if((this.croppedImage5.includes("https://")) || (this.croppedImage5.includes("http://"))) {
-            raw_files.push(null);
+            this.imageFile5 = null;
         } else if(this.croppedImage5 != ""){
             raw_files.push(this.croppedImage5.replace(/^data:image\/(png|jpg);base64,/, ''));
+            var base64 = (this.croppedImage5.replace(/^data:image\/(png|jpg);base64,/, ''));
+            console.log("croppedImage5",this.croppedImage5);
+            const imageName = 'prodpic5.png';
+            const imageBlob = this.dataURItoBlob(base64);
+            this.imageFile5 = new File([imageBlob], imageName, { type: 'image/png' });
+            console.log(this.imageFile5);
         } else {
-            raw_files.push(null);
+            this.imageFile5 = this.imageFile5;
         }
         console.log(raw_files);
 
@@ -1023,7 +1078,7 @@ export class EditProductComponent implements OnInit, OnDestroy {
             sub_category_id: a._value.category_2,
             sub_sub_category_id: a._value.category_3,
             brand_id: a._value.brand,
-            weight: a._value.weight * 1000,
+            weight: a._value.weight,
             weight_of_gold: parseInt(a._value.weight_of_gold),
             sum_carat_of_gold: parseInt(a._value.sum_carat_of_gold),
             weight_of_gold_plus_diamond: parseInt(a._value.weight_of_gold_plus_diamond),
@@ -1034,11 +1089,13 @@ export class EditProductComponent implements OnInit, OnDestroy {
             diamond_clarity: a._value.diamond_clarity,
             stamp: a._value.stamp,
             certificate: a._value.certificate,
-            dimension1: parseInt(a._value.dimension_x),
-            dimension2: parseInt(a._value.dimension_y),
-            dimension3: parseInt(a._value.dimension_z),
+            // dimension1: parseInt(a._value.dimension_x),
+            // dimension2: parseInt(a._value.dimension_y),
+            // dimension3: parseInt(a._value.dimension_z),
             // currency: 'IDR',
-            price: this.removeCommas(a._value.price),
+            // price: this.removeCommas(a._value.price),
+            min_price: a._value.min_price,
+            max_price: a._value.max_price,
             discount: (a._value.discount == "" ? 0 : a._value.discount),
             discount_type: (a._value.discount_type == "" ? 0 : a._value.discount_type),
             from_date: (a._value.discount_type == 0 ? null : a._value.discount_valid_from),
@@ -1048,13 +1105,14 @@ export class EditProductComponent implements OnInit, OnDestroy {
             // stock: a._value.stock,
             warranty: a._value.warranty,
             warranty_period: parseInt(a._value.warranty_period),
-            attribute: this.attr_val,
+            // attribute: this.attr_val,
             short_description: [a._value.short_desc],
             long_description: a._value.long_desc,
             whats_in_the_box: a._value.inside_box,
             // size: size_ids,
             size_guide: a._value.size_guide,
-            images: raw_files
+            min_order: a._value.minimumQty,
+            // images: raw_files
         }
 
         // var imgCount = 0;
@@ -1075,12 +1133,40 @@ export class EditProductComponent implements OnInit, OnDestroy {
             if (raw_files.length < 2){
                 this.popToast('error','Add product', '2 image required');
                 $(window).scrollTop($('#form1').offset().top);    
-            }else if (Object.keys(param.attribute).length==0) {
-                this.popToast('error','Add product', 'Attribute is Required');
             }
+            // else if (Object.keys(param.attribute).length==0) {
+            //     this.popToast('error','Add product', 'Attribute is Required');
+            // }
              else {
-            // this.http.patchWithFile(apiDescriptor.url+'merchants/products/update',postData,files).then(result => {
-                this.http.patch(apiDescriptor.url+'merchants/products/update_json',param).subscribe(result => {
+                const formData = new FormData(); 
+                var parameterdata = JSON.stringify(param);
+                
+                console.log("selectedMsdsFile",this.selectedMsdsFile);
+                formData.append("data", parameterdata);
+                if(this.selectedMsdsFile){
+                formData.append('msds_doc', this.selectedMsdsFile, this.selectedMsdsFile.name);
+                }
+                if(this.selectedMsdsImg){
+                formData.append('msds_doc_image', this.selectedMsdsImg, this.selectedMsdsImg.name);
+                }
+
+
+                if(this.imageFile1){ 
+                    formData.append('img1', this.imageFile1, this.imageFile1.name);
+                }
+                if(this.imageFile2){ 
+                    formData.append('img2', this.imageFile2, this.imageFile2.name);
+                }
+                if(this.imageFile3){ 
+                    formData.append('img3', this.imageFile3, this.imageFile3.name);
+                }
+                if(this.imageFile4){ 
+                    formData.append('img4', this.imageFile4, this.imageFile4.name);
+                }
+                if(this.imageFile5){ 
+                    formData.append('img5', this.imageFile5, this.imageFile5.name);
+                }
+                this.http.patchBlob(apiDescriptor.url+'merchants/products/update',formData).subscribe(result => {
                     $('#edit-product').prop('disabled', true);
                     this.router.navigateByUrl('manage-product');
                     this.popToast('success','Success Edit product','Please wait for admin approval');
@@ -1101,12 +1187,46 @@ export class EditProductComponent implements OnInit, OnDestroy {
             //     this.popToast('error','Add product','Discount Date is required.');
             // } else 
             if (raw_files.length < 2){
-                this.popToast('error','Add product', '2 image required');
+                this.popToast('error','Edit product', '2 image required');
                 $(window).scrollTop($('#form1').offset().top);    
-            }else if (Object.keys(param.attribute).length==0) {
-                this.popToast('error','Add product', 'Attribute is Required');
-            } else {
-                this.http.patch(apiDescriptor.url+'merchants/products/update_json',param).subscribe(result => {
+            // }else if (Object.keys(param.attribute).length==0) {
+            //     this.popToast('error','Edit product', 'Attribute is Required');
+            } 
+                const formData = new FormData(); 
+                var parameterdata = JSON.stringify(param);
+                
+                console.log("selectedMsdsFile", this.selectedMsdsFile);
+                formData.append("data", parameterdata);
+                if(this.selectedMsdsFile){
+                    formData.append('msds_doc', this.selectedMsdsFile, this.selectedMsdsFile.name);
+                }
+                if(this.selectedMsdsImg){
+                    formData.append('msds_doc_image', this.selectedMsdsImg, this.selectedMsdsImg.name);
+                }
+                if(this.selectedMsdsFile){
+                    formData.append('msds_doc', this.selectedMsdsFile, this.selectedMsdsFile.name);
+                    }
+                    if(this.selectedMsdsImg){
+                    formData.append('msds_doc_image', this.selectedMsdsImg, this.selectedMsdsImg.name);
+                    }
+    
+    
+                    if(this.imageFile1){ 
+                        formData.append('img1', this.imageFile1, this.imageFile1.name);
+                    }
+                    if(this.imageFile2){ 
+                        formData.append('img2', this.imageFile2, this.imageFile2.name);
+                    }
+                    if(this.imageFile3){ 
+                        formData.append('img3', this.imageFile3, this.imageFile3.name);
+                    }
+                    if(this.imageFile4){ 
+                        formData.append('img4', this.imageFile4, this.imageFile4.name);
+                    }
+                    if(this.imageFile5){ 
+                        formData.append('img5', this.imageFile5, this.imageFile5.name);
+                    }
+                this.http.patchBlob(apiDescriptor.url+'merchants/products/update',formData).subscribe(result => {
                     $('#edit-product').prop('disabled', true);
                     this.router.navigateByUrl('manage-product');
                     this.popToast('success','Success Edit product','Please wait for admin approval');
@@ -1118,7 +1238,7 @@ export class EditProductComponent implements OnInit, OnDestroy {
                     this.popToast('error','Edit product','An error occured. ' + d.message);
 
                 });
-            }
+            
         }  
 
         

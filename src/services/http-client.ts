@@ -85,6 +85,14 @@ export class HttpClient {
     });
   }
 
+  patchBlob(url, data) {
+    let headers = new Headers();
+    this.createAuthorizationHeaderBlob(headers);
+    return this.http.patch(url, data, {
+      headers: headers
+    });
+  }
+
   del(url) {
     let headers = new Headers();
     //this.createAuthorizationHeader(headers);
