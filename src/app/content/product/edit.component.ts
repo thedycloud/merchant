@@ -187,6 +187,8 @@ export class EditProductComponent implements OnInit, OnDestroy {
                     // }
                     this.product.weight_type = 'gram';
                     this.product.weight = dt.product_details[0].weight;
+                    this.product.min_order = dt.min_order;
+                    console.log(this.product.min_order);
                     // this.product.dimension_x = dt.product_details[0].dimension_x;
                     // this.product.dimension_y = dt.product_details[0].dimension_y;
                     // this.product.dimension_z = dt.product_details[0].dimension_z;
@@ -294,7 +296,8 @@ export class EditProductComponent implements OnInit, OnDestroy {
             warranty_period: new FormControl('', [Validators.required]),
             inside_box: new FormControl('', [Validators.required]),
             prod_attributes: new FormControl('', [Validators.required]),
-            prod_attributes_val: new FormControl('', [Validators.required])
+            prod_attributes_val: new FormControl('', [Validators.required]),
+            minimumQty: new FormControl('', [Validators.required]),
         });
 
         this.list_sizes = [];
@@ -851,6 +854,12 @@ export class EditProductComponent implements OnInit, OnDestroy {
                     }
                     this.value = this.value.replace(/[^0-9\.]/g,'');
                 });
+                $('#minimumQty').keyup(function(e){ 
+                    if (this.value.length == 0 && e.which == 48 || e.which == 45 || e.which == 46){
+                        return false;
+                    }
+                    this.value = this.value.replace(/[^0-9\.]/g,'');
+                });
         
                 // //Validate weight_of_gold
                 // $('#weight_of_gold').keyup(function(e){ 
@@ -1023,7 +1032,7 @@ export class EditProductComponent implements OnInit, OnDestroy {
             sub_category_id: a._value.category_2,
             sub_sub_category_id: a._value.category_3,
             brand_id: a._value.brand,
-            weight: a._value.weight * 1000,
+            weight: a._value.weight,
             weight_of_gold: parseInt(a._value.weight_of_gold),
             sum_carat_of_gold: parseInt(a._value.sum_carat_of_gold),
             weight_of_gold_plus_diamond: parseInt(a._value.weight_of_gold_plus_diamond),
@@ -1039,6 +1048,8 @@ export class EditProductComponent implements OnInit, OnDestroy {
             dimension3: parseInt(a._value.dimension_z),
             // currency: 'IDR',
             price: this.removeCommas(a._value.price),
+            min_price: this.removeCommas(a._value.min_price),
+            max_price: this.removeCommas(a._value.max_price),
             discount: (a._value.discount == "" ? 0 : a._value.discount),
             discount_type: (a._value.discount_type == "" ? 0 : a._value.discount_type),
             from_date: (a._value.discount_type == 0 ? null : a._value.discount_valid_from),
@@ -1054,6 +1065,7 @@ export class EditProductComponent implements OnInit, OnDestroy {
             whats_in_the_box: a._value.inside_box,
             // size: size_ids,
             size_guide: a._value.size_guide,
+            min_order: a._value.minimumQty,
             images: raw_files
         }
 
