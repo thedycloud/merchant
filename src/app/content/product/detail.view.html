@@ -71,6 +71,32 @@
             </div>
 
             <div class="right-box-shadow">
+                <h2>Product Spesification : </h2>
+                <hr>
+
+                <div class="row box-inputs">
+                  <div class="col-md-9">
+                    <div *ngIf="product.msds_doc_url">
+                      <div class="col-md-2"><label>Product Document</label></div>
+                      <div class="col-md-7"><label><a href="'http://'{{product.msds_doc_url}}" target="_blank">View Document</a></label></div>
+                    </div>
+                    </div>
+                    </div>
+
+                    <div class="row box-inputs">
+                        <div class="col-md-9">
+                      <div *ngIf="product.msds_doc_image_url">
+                          <div class="col-md-2"><label>Product Brochure</label></div>
+                          <img id="proimg-1" [src]="product.msds_doc_image_url" alt="" style="max-height:400px;
+                          max-width:400px;
+                          height:auto;
+                          width:auto;" />
+                      </div>
+                  </div>
+                </div>
+            </div>
+
+            <div class="right-box-shadow">
                 <h2>Product Detail</h2>
                 <hr>
                 <div class="row box-inputs">
@@ -236,6 +262,11 @@
             <div class="row box-inputs">
                 <div class="col-md-2"><label>What's in the box</label></div>
                 <div class="col-md-7"><label>{{product.inside_box}}</label></div>
+            </div>
+
+            <div class="row box-inputs">
+                <div class="col-md-2"><label>What's in the box</label></div>
+                <div class="col-md-7"><label>{{product.size_guide}}</label></div>
             </div>
         </div>
     </div>
