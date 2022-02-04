@@ -10,6 +10,7 @@ export class AuthService implements OnInit{
     private subject = new Subject<any>();
     private token: string = '';
     private date;
+    private emailVerif: any
     constructor(public af: AngularFire,private http: HttpClient,private _cookieService:CookieService) {
         // console.log('newAConstructs')
         this.subject.next();
@@ -217,6 +218,21 @@ export class AuthService implements OnInit{
         return this.token;
 
     }
+
+    setEmailVerif(data){
+        this.emailVerif = data;
+      }
+    
+      getEmailVerif(){
+        let temp = this.emailVerif;
+        this.clearData();
+        return temp;
+      }
+    
+      clearData(){
+        this.emailVerif = undefined;
+      }
+    
     removeCookie(){
         this._cookieService['remove']('merchant_access_token');
         this._cookieService['remove']('merchant_expired_date');

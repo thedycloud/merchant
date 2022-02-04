@@ -8,6 +8,7 @@ import { RegisterComponent } from './register';
 import { ActivateComponent } from './activate';
 import { ForgotPasswordComponent } from './forgotPassword';
 import { ResetPasswordComponent } from './resetPassword';
+import { VerificationOtpComponent } from './register/verificationotp';
 
 import { DataResolver } from './app.resolver';
 
@@ -17,7 +18,8 @@ export const ROUTES: Routes = [
     { path: 'register', component: RegisterComponent, pathMatch: 'full' },
     { path: 'forgot_password', component: ForgotPasswordComponent, pathMatch: 'full' },
     { path: 'activate/:id', component: ActivateComponent, pathMatch: 'full' },
-    { path: 'reset-password/:key', component: ResetPasswordComponent,  pathMatch: 'full' }
+    { path: 'reset-password/:key', component: ResetPasswordComponent,  pathMatch: 'full' },
+    { path: 'verification-otp', component: VerificationOtpComponent,  pathMatch: 'full' }
     // { path: 'faq', component: FaqComponent,  pathMatch: 'full' }
 /*    { path: 'track-order',component:TrackOrderComponent},
     { path: 'home',component: HomeComponent,outlet:'homes'}
