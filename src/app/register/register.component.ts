@@ -99,6 +99,8 @@ export class RegisterComponent implements OnInit,OnDestroy {
     private isCurrentLang(lang: string) {
         return lang === this._translate.currentLang;
     }
+
+     
     
     checkConfirmPassword() {
         return registerForm => {
@@ -190,7 +192,8 @@ export class RegisterComponent implements OnInit,OnDestroy {
                 var d = JSON.parse(result['_body']);
                 console.log('authapi',d.data);
                 this.popToast('success','Register',d.data.deskripsi);
-                this.router.navigateByUrl('/login');
+                this.au.setEmailVerif(a._value.email);
+                this.router.navigateByUrl('/verification-otp');
             }
         }, error =>{
             console.log("error",error);
