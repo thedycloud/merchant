@@ -38,7 +38,7 @@
                             <div class="col-md-7">
                               <input type="text" formControlName="email" placeholder="Your Email" class="form-control" disabled="" required></div>
                           </div>
-                          <div class="row box-inputs">
+                          <!-- <div class="row box-inputs">
                             <div class="col-md-2"><label>Password</label></div>
                             <div class="col-md-7">
                               <input type="password" formControlName="password" placeholder="Leave blank to keep the current password" class="form-control">
@@ -49,9 +49,9 @@
                                 <p *ngIf="profileForm.controls['password'].hasError('minlength')">Password too short atleast contains 6 or more character</p>
                               </span>
                             </div>
-                          </div>
+                          </div> -->
                           
-                          <div class="row box-inputs">
+                          <!-- <div class="row box-inputs">
                             <div class="col-md-2"><label>Bank Account Number *</label></div>
                             <div class="col-md-7">
                               <input type="text" formControlName="account_number" placeholder="Bank Account Number" class="form-control" required>
@@ -59,7 +59,6 @@
                                 <p *ngIf="profileForm.controls['account_number'].errors.required">Account Number cannot be
                                   empty</p>
                                 <p *ngIf="profileForm.controls['account_number'].errors.pattern && profileForm.controls['account_number'].hasError('minlength') && profileForm.controls['account_number'].hasError('maxlength')">Account Number not valid & must be 10 character long</p>
-                                <!-- <p *ngIf="profileForm.controls['account_number'].hasError('minlength') && profileForm.controls['account_number'].hasError('maxlength')">Account Number must be 10 character long</p> -->
                               </span>
                             </div>
                           </div>
@@ -74,7 +73,7 @@
                                 <p *ngIf="profileForm.controls['account_alias'].errors.pattern">Account Alias not valid</p>
                               </span>
                             </div>
-                          </div>
+                          </div> -->
 
                         <table class="table">
                           <thead>
@@ -87,7 +86,26 @@
                             <div class="col-md-2"><label>Name *</label></div>
                             <div class="col-md-7"><input type="text" formControlName="name" placeholder="Name" class="form-control" required></div>
                           </div>
+
                           <div class="row box-inputs">
+                            <div class="col-md-2"><label>Country *</label></div>
+                            <div class="col-md-7">
+                              <input type="text" formControlName="countryy" placeholder="countryy" class="form-control" readonly required>
+                          </div>
+                          </div>
+
+                          
+
+                          <!-- <div class="col-md-12">
+                            <label class="mb-2">Country</label>
+                            <div class="styled-select w-100 input-effect" style="margin-bottom: 10px;">
+                                <select style="margin-bottom: 10px;" required formControlName="country" name="country" class="input-focus form-control">
+                                    <option value="">Choose Country</option>
+                                    <option *ngFor="let m of country" [ngValue]="m.id">{{m.name}}</option>
+                                </select>
+                            </div>
+                        </div> -->
+                          <!-- <div class="row box-inputs">
                             <div class="col-md-2"><label>Full Name *</label></div>
                             <div class="col-md-7">
                               <input type="text" formControlName="full_name" placeholder="Full Name" class="form-control">
@@ -100,12 +118,12 @@
                           <div class="row box-inputs">
                             <div class="col-md-2"><label>Merchant URL *</label></div>
                             <div class="col-md-7"><input type="text" formControlName="url" placeholder="Merchant URL" class="form-control" required></div>
-                          </div>
+                          </div> -->
                           <div class="row box-inputs">
                             <div class="col-md-2"><label>Phone *</label></div>
                             <div class="col-md-7">
                               <input type="text" onkeypress='return event.charCode >= 48 && event.charCode <= 57 || event.charCode == 43' maxlength="16" minlength="10" formControlName="phone_number" placeholder="Phone Number" class="form-control" required>
-                              <span class="text-red" *ngIf="profileForm.controls['phone_number'].invalid && profileForm.controls['phone_number'].touched">
+                              <!-- <span class="text-red" *ngIf="profileForm.controls['phone_number'].invalid && profileForm.controls['phone_number'].touched">
                                 <p *ngIf="profileForm.controls['phone_number'].errors.required">Phone Number cannot be
                                   empty</p>profileForm
                                 <p *ngIf="profileForm.controls['phone_number'].errors.pattern">Phone number not valid (E.g:
@@ -114,10 +132,10 @@
                                   short atleast contains 12 character</p>
                                 <p *ngIf="profileForm.controls['phone_number'].hasError('maxlength')">Phone number too
                                   long must shorter than 15 character</p>
-                              </span>
+                              </span> -->
                             </div>
                           </div>
-                          <div class="row box-inputs">
+                          <!-- <div class="row box-inputs">
                             <div class="col-md-2"><label>Gender</label></div>
                             <div class="col-md-3">
                                 <select class="form-control" formControlName="gender" >
@@ -125,19 +143,18 @@
                                   <option value="f" >Female</option>
                                 </select>
                             </div>
-                          </div>
-                          <div class="row box-inputs">
+                          </div> -->
+                          <!-- <div class="row box-inputs">
                             <div class="col-md-2"><label>Date Of Birth</label></div>
                             <div class="col-md-3">
                               <div class="input-group date white-bg full-width">
-                                <!-- <input type="text" formControlName="date_of_birth" class="form-control" id="date_of_birth"> -->
                                 <input type="text" formControlName="date_of_birth" id="date_of_birth" class="form-control box-date" placeholder="Birth Date" />
                                 <div class="input-group-addon">
                                   <img src="assets/img/icon-calendars.png">
                                 </div>
                               </div>
                             </div>
-                          </div>
+                          </div> -->
                           <!-- <div class="row box-inputs">
                             <div class="col-md-2"><label>Profile Picture</label></div>
                             <div class="col-md-7">
@@ -158,14 +175,14 @@
                             </div>
                           </div> -->
 
-                        <table class="table">
+                        <!-- <table class="table">
                           <thead>
                             <tr>
                               <th>Store Information</th>
                             </tr>
                           </thead>
-                        </table>
-                          <div class="row box-inputs">
+                        </table> -->
+                          <!-- <div class="row box-inputs">
                             <div class="col-md-2"><label>Courier</label></div>
                             <div class="col-md-7">
                               <div *ngFor="let m of list_courier" class="checkbox no-margin">
@@ -173,7 +190,7 @@
                                  <label for="courier-{{m.id}}" style="padding-left:0px;"><span><span></span></span>{{ m.name }}</label>
                               </div>
                             </div>
-                          </div>
+                          </div> -->
                           <div class="row box-inputs">
                             <div class="col-md-2"><label>Address *</label></div>
                             <div class="col-md-7">
@@ -181,7 +198,7 @@
                               </textarea>
                             </div>
                           </div>
-                          <div class="row box-inputs">
+                          <!-- <div class="row box-inputs">
                             <div class="col-md-2"><label>Province *</label></div>
                             <div class="col-md-7">
                               <select class="form-control" formControlName="region" required (change)="getListCity($event.target.value)" >
@@ -209,7 +226,7 @@
                               </select>
 
                             </div>
-                          </div>
+                          </div> -->
                           <div class="row box-inputs">
                             <div class="col-md-2"><label>Postal Code *</label></div>
                             <div class="col-md-7">
