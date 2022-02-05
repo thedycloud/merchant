@@ -6,6 +6,8 @@ import { AuthService } from '../../../services/auth';
 import { Subscription } from 'rxjs/Subscription';
 import { FormControl, FormGroup, FormArray, FormBuilder, Validators, ReactiveFormsModule } from '@angular/forms';
 import { ToasterContainerComponent, ToasterService} from 'angular2-toaster';
+
+import {CookieService} from 'angular2-cookie/core';
 // import { TextMaskModule } from 'angular2-text-mask';
 // import createNumberMask from 'text-mask-addons/dist/createNumberMask';
 
@@ -122,11 +124,14 @@ export class AddProductComponent implements OnInit, OnDestroy {
     croppedImage4: any = '';
     croppedImage5: any = '';
 
+    countryStatus: any;
+
     constructor(
         private http: HttpClient,
         private route: ActivatedRoute,
         private router: Router,
         private au: AuthService,
+        private cookieServices: CookieService,
         toasterService: ToasterService) {
             this.subscription = this.au.auth().subscribe(message => {
                 if (message){
@@ -156,6 +161,7 @@ export class AddProductComponent implements OnInit, OnDestroy {
 
         this.au.checkCredential();
         this.warranty_type = 0;
+        
 
         $('#from_time').timepicki({
             show_meridian:false,
@@ -219,20 +225,20 @@ export class AddProductComponent implements OnInit, OnDestroy {
           metaKeyword: new FormControl('', [Validators.required]),
           metaDescription: new FormControl('', [Validators.required]),
           category_1: new FormControl('', [Validators.required]),
-          category_2: new FormControl('', [Validators.required]),
-          category_3: new FormControl('', [Validators.required]),
-          brand: new FormControl('', [Validators.required]),
-          currency: new FormControl('', [Validators.required]),
-          price: new FormControl('', [Validators.required]),
+          category_2: new FormControl(''),
+          category_3: new FormControl(''),
+          brand: new FormControl(''),
+          currency: new FormControl(''),
+          price: new FormControl(''),
           min_price: new FormControl('', [Validators.required]),
           max_price: new FormControl('', [Validators.required]),
           discount: new FormControl(''),
-          discount_type: new FormControl('', [Validators.required]),
+          discount_type: new FormControl(''),
           discount_date: new FormControl(''),
           discount_valid_from: new FormControl(null),
           discount_valid_to: new FormControl(null),
-          from_time: new FormControl(null, [Validators.required]),
-          to_time: new FormControl(null, [Validators.required]),
+          from_time: new FormControl(null),
+          to_time: new FormControl(null),
           diameter: new FormControl(''),
           number_of_diamond: new FormControl(''),
           diamond_color: new FormControl(''),
@@ -243,26 +249,36 @@ export class AddProductComponent implements OnInit, OnDestroy {
           weight_of_gold: new FormControl(''),
           sum_carat_of_gold: new FormControl(''),
           weight_of_gold_plus_diamond: new FormControl(''),
-          weight_type: new FormControl('', [Validators.required]),
+          weight_type: new FormControl(''),
           weight: new FormControl('', [Validators.required]),
           minimumQty: new FormControl('', [Validators.required]),
-          dimension_x: new FormControl('', [Validators.required]),
-          dimension_y: new FormControl('', [Validators.required]),
-          dimension_z: new FormControl('', [Validators.required]),
+          dimension_x: new FormControl(''),
+          dimension_y: new FormControl(''),
+          dimension_z: new FormControl(''),
         //   stock: new FormControl('', [Validators.required]),
           short_desc: new FormControl('', [Validators.required]),
           long_desc: new FormControl('', [Validators.required]),
           size_guide: new FormControl('', [Validators.required]),
-          warranty: new FormControl('', [Validators.required]),
-          warranty_period: new FormControl('', [Validators.required]),
+          warranty: new FormControl(''),
+          warranty_period: new FormControl(''),
           inside_box: new FormControl('', [Validators.required]),
-          prod_attributes: new FormControl('', [Validators.required]),
-          prod_attributes_val: new FormControl('', [Validators.required]),
-          msdsdocfile: new FormControl(''),
-          msdsdocimage: new FormControl('')
+          prod_attributes: new FormControl(''),
+          prod_attributes_val: new FormControl(''),
+          msdsdocfile: new FormControl('', [Validators.required]),
+          msdsdocimage: new FormControl('', [Validators.required]),
+          hs_code: new FormControl('', [Validators.required]),
         },this.requireMsdsControl());
 
         this.clearImgCroppedContainer();
+        
+        var country = this.cookieServices.get('merchant_country_id');
+        if(country == '100'){
+            this.countryStatus = "local";
+        }
+        else{
+            this.countryStatus = "international";
+        }
+        console.log("countryStatus", this.countryStatus);
 
         this.categories1 = [];
         this.category = [];
@@ -453,6 +469,12 @@ export class AddProductComponent implements OnInit, OnDestroy {
 
     public popToast(type:string,title:string,content:string) {
         this.toasterService.pop(type, title, content);
+    }
+
+    changeValidators(){
+        this.addProductForm.get('hs_code').setValidators(null);
+        this.addProductForm.get('hs_code').setErrors(null)
+        this.addProductForm.get('hs_code').updateValueAndValidity();
     }
 
     checkDiscount(){
@@ -835,8 +857,17 @@ export class AddProductComponent implements OnInit, OnDestroy {
             }
         });
     }
+    
 
     private add_product(a,submit_type){
+        if(this.countryStatus == 'local'){
+            this.changeValidators();
+        }
+        
+        console.log("form",this.addProductForm)
+        console.log("validitas",this.addProductForm.valid)
+        if(this.addProductForm.valid){
+        
         console.log("test",a._value.minimumQty);
         // a._value.discount_date = $('#discount-date').val();
         a._value.discount_valid_from = $('#discount_valid_from').val();
@@ -856,6 +887,8 @@ export class AddProductComponent implements OnInit, OnDestroy {
 
         var raw_files = [];
         if(this.croppedImage1 != ""){
+            
+            raw_files.push(this.croppedImage2.replace(/^data:image\/(png|jpg);base64,/, ''));
             var base64 = (this.croppedImage1.replace(/^data:image\/(png|jpg);base64,/, ''));
             console.log("croppedImage1",this.croppedImage1);
             const imageName = 'prodpic1.png';
@@ -865,7 +898,7 @@ export class AddProductComponent implements OnInit, OnDestroy {
             
         }
         if(this.croppedImage2 != ""){
-            // raw_files.push(this.croppedImage2.replace(/^data:image\/(png|jpg);base64,/, ''));
+            raw_files.push(this.croppedImage2.replace(/^data:image\/(png|jpg);base64,/, ''));
             var base64 = (this.croppedImage2.replace(/^data:image\/(png|jpg);base64,/, ''));
             console.log("croppedImage2",this.croppedImage1);
             const imageName = 'prodpic2.png';
@@ -874,7 +907,7 @@ export class AddProductComponent implements OnInit, OnDestroy {
             console.log(this.imageFile2);
         }
         if(this.croppedImage3 != ""){
-            // raw_files.push(this.croppedImage3.replace(/^data:image\/(png|jpg);base64,/, ''));
+            raw_files.push(this.croppedImage3.replace(/^data:image\/(png|jpg);base64,/, ''));
             var base64 = (this.croppedImage3.replace(/^data:image\/(png|jpg);base64,/, ''));
             console.log("croppedImage3",this.croppedImage1);
             const imageName = 'prodpic3.png';
@@ -883,7 +916,7 @@ export class AddProductComponent implements OnInit, OnDestroy {
             console.log(this.imageFile3);
         }
         if(this.croppedImage4!= ""){
-            // raw_files.push(this.croppedImage4.replace(/^data:image\/(png|jpg);base64,/, ''));
+            raw_files.push(this.croppedImage4.replace(/^data:image\/(png|jpg);base64,/, ''));
             var base64 = (this.croppedImage4.replace(/^data:image\/(png|jpg);base64,/, ''));
             console.log("croppedImage4",this.croppedImage4);
             const imageName = 'prodpic4.png';
@@ -892,7 +925,7 @@ export class AddProductComponent implements OnInit, OnDestroy {
             console.log(this.imageFile4);
         }
         if(this.croppedImage5!= ""){
-            // raw_files.push(this.croppedImage5.replace(/^data:image\/(png|jpg);base64,/, ''));
+            raw_files.push(this.croppedImage5.replace(/^data:image\/(png|jpg);base64,/, ''));
             var base64 = (this.croppedImage5.replace(/^data:image\/(png|jpg);base64,/, ''));
             console.log("croppedImage5",this.croppedImage5);
             const imageName = 'prodpic5.png';
@@ -904,7 +937,8 @@ export class AddProductComponent implements OnInit, OnDestroy {
 
         if (a._value.warranty == "") a._value.warranty = 0;
 
-
+        if(this.countryStatus == 'local'){
+            
         var param = {
             name: a._value.name,
             meta_title: a._value.metaTitle,
@@ -948,10 +982,63 @@ export class AddProductComponent implements OnInit, OnDestroy {
             // size: size_ids,
             size_guide: a._value.size_guide,
             min_order: a._value.minimumQty,
-            // min_price_usd: 1,
-            // max_price_usd: 2,
-            hs_code: "hscode",
+            min_price_usd: "",
+            max_price_usd: "",
+            hs_code: a._value.hs_code,
             // images: ["iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAHElEQVQI12P4//8/w38GIAXDIBKE0DHxgljNBAAO9TXL0Y4OHwAAAABJRU5ErkJggg==","iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAHElEQVQI12P4//8/w38GIAXDIBKE0DHxgljNBAAO9TXL0Y4OHwAAAABJRU5ErkJggg=="]
+        }
+        }
+        else{
+            
+        var param = {
+            name: a._value.name,
+            meta_title: a._value.metaTitle,
+            meta_keyword: a._value.metaKeyword,
+            meta_description: a._value.metaDescription,
+            category_id: a._value.category_1,
+            sub_category_id: a._value.category_2,
+            sub_sub_category_id: a._value.category_3,
+            brand_id: a._value.brand,
+            weight: a._value.weight,
+            weight_of_gold: parseInt(a._value.weight_of_gold),
+            sum_carat_of_gold: parseInt(a._value.sum_carat_of_gold),
+            weight_of_gold_plus_diamond: parseInt(a._value.weight_of_gold_plus_diamond),
+            kadar: a._value.kadar,
+            diameter: a._value.diameter,
+            number_of_diamond: parseInt(a._value.number_of_diamond),
+            diamond_color: a._value.diamond_color,
+            diamond_clarity: a._value.diamond_clarity,
+            stamp: a._value.stamp,
+            certificate: a._value.certificate,
+            dimension1: parseInt(a._value.dimension_x),
+            dimension2: parseInt(a._value.dimension_y),
+            dimension3: parseInt(a._value.dimension_z),
+            // currency: 'IDR',
+            // price: this.removeCommas(a._value.price),
+            min_price: "",
+            max_price: "",
+            discount: (a._value.discount == "" ? 0 : a._value.discount),
+            discount_type: (a._value.discount_type == "" ? 0 : a._value.discount_type),
+            from_date: (a._value.discount_type == 0 ? null : a._value.discount_valid_from),
+            to_date: (a._value.discount_type == 0 ? null : a._value.discount_valid_to),
+            from_time: (a._value.discount_type == 0 ? null : a._value.from_time),
+            to_time: (a._value.discount_type == 0 ? null : a._value.to_time),
+            // stock: a._value.stock,
+            warranty: a._value.warranty,
+            warranty_period: parseInt(a._value.warranty_period),
+            // attribute: this.attr_val,
+            short_description: [a._value.short_desc],
+            long_description: a._value.long_desc,
+            whats_in_the_box: a._value.inside_box,
+            // size: size_ids,
+            size_guide: a._value.size_guide,
+            min_order: a._value.minimumQty,
+            min_price_usd: this.removeCommas(a._value.min_price),
+            max_price_usd: this.removeCommas(a._value.max_price), 
+            hs_code: a._value.hs_code,
+            // images: ["iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAHElEQVQI12P4//8/w38GIAXDIBKE0DHxgljNBAAO9TXL0Y4OHwAAAABJRU5ErkJggg==","iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAHElEQVQI12P4//8/w38GIAXDIBKE0DHxgljNBAAO9TXL0Y4OHwAAAABJRU5ErkJggg=="]
+        }
+
         }
         console.log('param',param);
 
@@ -965,10 +1052,10 @@ export class AddProductComponent implements OnInit, OnDestroy {
             // if(Object.keys(param.attribute).length==0){
             //     this.popToast('error','Add product', 'Attribute is Required');
             // } 
-            //  if (raw_files.length < 2){
-            //     this.popToast('error','Add product', '2 image required');
-            //     $(window).scrollTop($('#form1').offset().top);    
-            // }
+             if (raw_files.length < 2){
+                this.popToast('error','Add product', '2 image required');
+                $(window).scrollTop($('#form1').offset().top);    
+            }
 
             if(this.addProductForm.errors){
                 this.popToast('error','Add product','Insert MSDS document first');
@@ -1044,10 +1131,10 @@ export class AddProductComponent implements OnInit, OnDestroy {
             // if (Object.keys(param.attribute).length==0) {
             //     this.popToast('error','Add product', 'Attribute is Required');
             // } else 
-            // if (raw_files.length < 2){
-            //     this.popToast('error','Add product', '2 image required');
-            //     $(window).scrollTop($('#form1').offset().top);    
-            // }
+            if (raw_files.length < 2){
+                this.popToast('error','Add product', '2 image required');
+                $(window).scrollTop($('#form1').offset().top);    
+            }
             if(this.addProductForm.errors){
                 this.popToast('error','Add product','Insert MSDS document first');
             }
@@ -1109,7 +1196,13 @@ export class AddProductComponent implements OnInit, OnDestroy {
         }    
 
         
+    
     }
+    else{           
+        this.popToast('error','Add product', 'Please Input all remaining fields');
+    }
+}
+
     ru(event,type) {
 
         if (event.target.files && event.target.files[0]) {

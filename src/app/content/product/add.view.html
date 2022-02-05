@@ -343,6 +343,13 @@
                                 </div>
                               </div>
                             </div>
+
+                            <div *ngIf="countryStatus == 'international'" class="row box-inputs">
+                              <div class="col-md-2"><label>HS Code *</label></div>
+                              <div class="col-md-7"><input type="text" formControlName="hs_code" max="40" required
+                                  placeholder="Enter HS Code" class="form-control">
+                                </div>
+                            </div>
                             <!-- <div class="row box-inputs">
                               <div class="col-md-2"><label>Available Size</label></div>
                               <div class="col-md-7">
