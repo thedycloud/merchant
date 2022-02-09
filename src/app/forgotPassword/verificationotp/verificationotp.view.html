@@ -1,0 +1,79 @@
+<header>
+    <div class="header-main">
+      <div class="container">
+        <div class="row">
+          <div class="col-xs-6 col-sm-2 col-md-2 col-lg-2">
+          </div>
+          <div class="col-xs-6 col-sm-10 col-md-10 col-lg-10">
+            <ul class="navigation-ctr">
+              <li class="">
+                <div class="process-item" [routerLink]="['/']">Login</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <section class="" id="main">
+
+      <div class="container">
+        <div class="seller-page">
+          <div class="row clearfix">
+            <div class="col-md-12">
+              
+              <!-- <div class="box-sellerTop clearfix">
+                <div class="pull-left">
+                  <h2>OPEN SHOP ONLINE FREE!</h2>
+                  <p>Learn the advantages of online sales in Hokeba</p>
+                </div>
+                <div class="pull-right">
+                  <img src="assets/img/icon-on-register.png">
+                </div>
+              </div> -->
+              <div class="box-sellerRegister no-margin-top no-padding">
+                <div class="grey-reg-bg">
+                  <div class="row">
+                    <div class="col-md-12">
+                      <div class="login-section">
+                        <div class="clearfix">
+                        
+                          <div class="lost-password text-center single-login">
+                            <h2 class="clearfix">Forgot Password</h2>
+                            <h2 class="clearfix">Insert Verification Code (OTP)</h2>
+                            <p style="text-align: center; font-size: 16px; margin-bottom: -7px; margin-top: 5px;" >Verification code already sent to your email:</p>
+                            <p style="text-align: center; font-size: 16px; margin-top: 2px;"><b>{{emailVerif}}</b></p>
+
+                            <div class="row">
+                              <div class="col-md-12 text-center without-float">
+                                <form class="form login-form" id="form1" [formGroup]="otpForm" >
+                                  <div class="form-group">
+                                    <input type="text" formControlName="otpCode" name="otpCode" id="otpCode" style="text-align: center;
+                                    display: block;" class="form-control" placeholder="Enter OTP">
+                                  </div>
+                                  <div class="form-group">
+                                      
+                            
+                                      
+                                      <button type="submit" class="btn yellow-btn log-btn full-width" (click)="sendOtp(otpForm)">Verify</button>
+                                    
+                                    <!-- <a data-dismiss="modal" data-toggle="modal" href="javascript:void(0)" [routerLink]="['/login']" class="link">Go Back</a> -->
+                                  </div>
+                                </form>
+                              </div>
+                            </div>
+                          </div>
+                          
+
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
