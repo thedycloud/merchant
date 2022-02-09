@@ -417,8 +417,9 @@ export class ShippingDetailComponent implements OnInit, OnDestroy {
         error => 
         {
             console.log(error);
-            var d = JSON.parse(error['_body']);
-            this.popToast('error','Update Shipping','An error occured. ' + d.message);
+            // var d = JSON.parse(error['_body']);
+            // this.popToast('error','Update Shipping','An error occured. ' + d.message);
+            this.popToast('error','Update Shipping','Something went wrong');
         });
            
     }
