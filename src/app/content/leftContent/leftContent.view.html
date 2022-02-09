@@ -39,7 +39,7 @@
                       <a href="javascript:void(0)" class="dropdown-toggle" data-toggle="dropdown">Products
                       <i class="fa fa-angle-right" aria-hidden="true"></i></a>
                       <ul class="dropdown-menu">
-                        <li><a href="javascript:void(0)" [routerLink]="['/add-product']" [routerLinkActive]="['active-menu']">Add Products</a></li>
+                        <li><a href="javascript:void(0)" (click)="checkDocuments()" [routerLinkActive]="['active-menu']">Add Products</a></li>
                         <li><a href="javascript:void(0)" [routerLink]="['/manage-product']" [routerLinkActive]="['active-menu']">Manage Products</a></li>
                       </ul>
                     </div>
