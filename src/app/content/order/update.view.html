@@ -31,6 +31,14 @@
                   <div class="col-md-2"><label>Product QTY</label></div>
                   <div class="col-md-7"><label>{{quantity}}</label></div>
                 </div>
+                <div class="row box-inputs">
+                  <div class="col-md-2"><label>Min Price</label></div>
+                  <div class="col-md-7"><label>Rp.{{inquiry.min_price | number:'3.2-5'}}</label></div>
+                </div>
+                <div class="row box-inputs">
+                  <div class="col-md-2"><label>Max Price</label></div>
+                  <div class="col-md-7"><label>Rp.{{inquiry.max_price | number:'3.2-5'}}</label></div>
+                </div>
 
                 <form id="form_update_inquiry" [formGroup]="inquiryDataForm" >
                     
