@@ -102,8 +102,16 @@
 
           <div class="clearfix">
             <ul class="add-product-btn pull-right">
-              <li><button type="submit" class="blue-btn"
-                  (click)="add_documents(addDocumentsForm,'default')" id="save">Save</button></li>
+              
+                  <li><button type="submit" class="blue-btn" style="
+                    width: 90px;
+                    display: inline-block;"
+                    (click)="add_documents(addDocumentsForm,'default')" id="save">
+                    <div *ngIf="buttonLoader" class="loader"></div>
+                    <div *ngIf="!buttonLoader">Save</div></button>
+                    
+                  </li>
+
               <li><a href="javascipt:void(0)" [routerLink]="['/manage-product']"
                   class="default-btn">Cancel</a></li>
             </ul>
