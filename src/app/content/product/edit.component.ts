@@ -8,6 +8,8 @@ import { FormControl, FormGroup, Validators, ReactiveFormsModule } from '@angula
 import { ToasterContainerComponent, ToasterService } from 'angular2-toaster';
 import { start } from 'repl';
 
+import {CookieService} from 'angular2-cookie/core';
+
 declare var require:(any);
 declare var $:any;
 
@@ -43,6 +45,7 @@ export class EditProductComponent implements OnInit, OnDestroy {
     prodAttrSelected: string = '';
     prodAttrVal: any[] = [];
     prodAttrValSelected: string = '';
+    countryStatus: any ;
 
     
     imageFile1: File = null;
@@ -110,6 +113,7 @@ export class EditProductComponent implements OnInit, OnDestroy {
         private route: ActivatedRoute,
         private router: Router,
         private au: AuthService,
+        private cookieServices: CookieService,
         toasterService: ToasterService) {
             this.subscription = this.au.auth().subscribe(message => {
                 if (message){
@@ -196,7 +200,8 @@ export class EditProductComponent implements OnInit, OnDestroy {
                     // this.product.weight_type = 'gram';
                     this.product.weight = dt.product_details[0].weight;
                     this.product.min_order = dt.min_order;
-                    console.log("min order",this.product.min_order);
+                    this.product.msds_doc_url = dt.msds_doc_url;
+                    this.product.msds_doc_image_url = dt.msds_doc_image_url;
                     // this.product.dimension_x = dt.product_details[0].dimension_x;
                     // this.product.dimension_y = dt.product_details[0].dimension_y;
                     // this.product.dimension_z = dt.product_details[0].dimension_z;
@@ -211,25 +216,30 @@ export class EditProductComponent implements OnInit, OnDestroy {
                     // this.product.weight_of_gold_plus_diamond = dt.product_details[0].weight_of_gold_plus_diamond;
                     // this.product.certificate = dt.product_details[0].certificate;
 
-                    // this.product.short_desc = dt.product_details[0].short_description[0];
+                    this.product.short_desc = dt.short_descriptions;
 
                     this.product.long_desc = dt.product_details[0].description;
                     this.product.size_guide = dt.product_details[0].size_guide;
                     this.product.inside_box = dt.product_details[0].what_in_the_box;
                     // this.product.warranty = dt.product_details[0].warranty_type;
                     // this.product.warranty_period = dt.product_details[0].warranty_period;
-                    this.product.category_1 = dt.categories1[0].name;
-                    console.log("cat1", this.product.category_1)
+                    this.product.category_1 = '';
                     this.product.category_2 = '';
                     this.product.category_3 = '';
-                    console.log("err1");
+                    this.product.max_price = dt.max_price;
+                    this.product.min_price = dt.min_price;
+                    this.product.min_price_usd = dt.min_price_usd;
+                    this.product.max_price_usd = dt.max_price_usd;
+                    this.product.hs_code = dt.hs_code;
+                    this.productImages = dt.product_details[0].product_images;
                     this.categories1Selected = dt.categories1[0].id;
-                    // this.categories2Selected = dt.categories2[0].id;
-                    // this.categories3Selected = dt.categories[0].id;
-                this.productImages = dt.product_details[0].product_images;
+                    if(dt.categories2[0]){
+                    this.categories2Selected = dt.categories2[0].id;
+                    }
+                    if(dt.categories[0]){
+                    this.categories3Selected = dt.categories[0].id;
+                    }
                 // this.productAttr = dt.product_details[0].attributes_s;
-                this.product.max_price = dt.max_price;
-                this.product.min_price = dt.min_price;
             }
         });
 
@@ -267,11 +277,11 @@ export class EditProductComponent implements OnInit, OnDestroy {
             metaKeyword: new FormControl('', [Validators.required]),
             metaDescription: new FormControl('', [Validators.required]),
             category_1: new FormControl('', [Validators.required]),
-            category_2: new FormControl('', [Validators.required]),
-            category_3: new FormControl('', [Validators.required]),
-            brand: new FormControl('', [Validators.required]),
-            currency: new FormControl('', [Validators.required]),
-            price: new FormControl('', [Validators.required]),
+            category_2: new FormControl(''),
+            category_3: new FormControl(''),
+            brand: new FormControl(''),
+            currency: new FormControl(''),
+            price: new FormControl(''),
             min_price: new FormControl('', [Validators.required]),
             max_price: new FormControl('', [Validators.required]),
             discount: new FormControl(''),
@@ -293,22 +303,33 @@ export class EditProductComponent implements OnInit, OnDestroy {
             weight_of_gold_plus_diamond: new FormControl(''),
             // weight_type: new FormControl('', [Validators.required]),
             weight: new FormControl('', [Validators.required]),
-            dimension_x: new FormControl('', [Validators.required]),
-            dimension_y: new FormControl('', [Validators.required]),
-            dimension_z: new FormControl('', [Validators.required]),
+            dimension_x: new FormControl(''),
+            dimension_y: new FormControl(''),
+            dimension_z: new FormControl(''),
           //   stock: new FormControl('', [Validators.required]),
             short_desc: new FormControl('', [Validators.required]),
             long_desc: new FormControl('', [Validators.required]),
             size_guide: new FormControl('', [Validators.required]),
-            warranty: new FormControl('', [Validators.required]),
-            warranty_period: new FormControl('', [Validators.required]),
+            warranty: new FormControl(''),
+            warranty_period: new FormControl(''),
             inside_box: new FormControl('', [Validators.required]),
             // prod_attributes: new FormControl('', [Validators.required]),
             // prod_attributes_val: new FormControl('', [Validators.required]),
             minimumQty: new FormControl('', [Validators.required]),
             msdsdocfile: new FormControl(''),
-            msdsdocimage: new FormControl('')
+            msdsdocimage: new FormControl(''),
+            hs_code: new FormControl('', [Validators.required]),
         });
+
+        
+        var country = this.cookieServices.get('merchant_country_id');
+        if(country == '100'){
+            this.countryStatus = "local";
+        }
+        else{
+            this.countryStatus = "international";
+        }
+        console.log("countryStatus", this.countryStatus);
 
         this.list_sizes = [];
         this.http.get(apiDescriptor.url+'users/cms/size').subscribe(result => {
@@ -395,6 +416,12 @@ export class EditProductComponent implements OnInit, OnDestroy {
     popToast(type:string,title:string,content:string) {
         this.toasterService.pop(type, title, content);
     }
+    changeValidators(){
+        this.editProductForm.get('hs_code').setValidators(null);
+        this.editProductForm.get('hs_code').setErrors(null)
+        this.editProductForm.get('hs_code').updateValueAndValidity();
+    }
+
 
     public assignSizes(){
         // console.log(this.productSizes);
@@ -561,7 +588,6 @@ export class EditProductComponent implements OnInit, OnDestroy {
         this.croppedImage2 = image;
     }
     imageCropped3(image: string) {
-        console.log("Cropped", image);
         this.croppedImage3 = image;
     }
     imageCropped4(image: string) {
@@ -720,8 +746,8 @@ export class EditProductComponent implements OnInit, OnDestroy {
                 var d = JSON.parse(result['_body'])
                 this.category = d.data;
                 this.setCategory1();
-                // this.setCategory2(this.categories1Selected);
-                // this.setCategory3(this.categories2Selected);
+                this.setCategory2(this.categories1Selected);
+                this.setCategory3(this.categories2Selected);
                 this.patchForm();
             }
         });
@@ -746,38 +772,38 @@ export class EditProductComponent implements OnInit, OnDestroy {
         }
     }
 
-    // private setCategory2(a){
-    //     this.categories2 = [];
-    //     this.categories3 = [];
-    //     for (var i=0;i<this.category.length;i++){
-    //         if (this.category[i].id == a){
-    //             this.categories1Selected = a;
-    //             for (var j=0;j<this.category[i].sub_category.length;j++){
-    //                 this.categories2.push({id:this.category[i].sub_category[j].id,name:this.category[i].sub_category[j].name})
-    //             }
-    //         }
+    private setCategory2(a){
+        this.categories2 = [];
+        this.categories3 = [];
+        for (var i=0;i<this.category.length;i++){
+            if (this.category[i].id == a){
+                this.categories1Selected = a;
+                for (var j=0;j<this.category[i].sub_category.length;j++){
+                    this.categories2.push({id:this.category[i].sub_category[j].id,name:this.category[i].sub_category[j].name})
+                }
+            }
 
-    //     }
+        }
 
-    // }
-    // private setCategory3(a){
-    //     this.categories3 = [];
-    //     for (var i=0;i<this.category.length;i++){
-    //         if (this.category[i].id == this.categories1Selected){
-    //             for (var j=0;j<this.category[i].sub_category.length;j++){
-    //                 if(this.category[i].sub_category[j].id == a){
-    //                     this.categories2Selected = a;
-    //                     for (var k=0;k<this.category[i].sub_category[j].sub_category.length;k++){
-    //                         this.categories3.push({id:this.category[i].sub_category[j].sub_category[k].id,name:this.category[i].sub_category[j].sub_category[k].name})
-    //                     }
-    //                 }
+    }
+    private setCategory3(a){
+        this.categories3 = [];
+        for (var i=0;i<this.category.length;i++){
+            if (this.category[i].id == this.categories1Selected){
+                for (var j=0;j<this.category[i].sub_category.length;j++){
+                    if(this.category[i].sub_category[j].id == a){
+                        this.categories2Selected = a;
+                        for (var k=0;k<this.category[i].sub_category[j].sub_category.length;k++){
+                            this.categories3.push({id:this.category[i].sub_category[j].sub_category[k].id,name:this.category[i].sub_category[j].sub_category[k].name})
+                        }
+                    }
 
-    //             }
-    //         }
+                }
+            }
 
-    //     }
+        }
 
-    // }
+    }
 
     // private setAttrVal(a){
     //   // var user = this.user;
@@ -966,6 +992,11 @@ export class EditProductComponent implements OnInit, OnDestroy {
         return blob;
      }
     edit_product(a){
+        if(this.countryStatus == 'local'){
+            this.changeValidators();
+        }
+        console.log("validitas",this.editProductForm.valid);
+        if(this.editProductForm.valid){
         this.http.setToken(this.token);
         a._value.discount_valid_from = $('#discount_valid_from').val();
         a._value.discount_valid_to = $('#discount_valid_to').val();
@@ -1001,11 +1032,9 @@ export class EditProductComponent implements OnInit, OnDestroy {
         } else if(this.croppedImage1 != ""){
             raw_files.push(this.croppedImage1.replace(/^data:image\/(png|jpg);base64,/, ''));
             var base64 = (this.croppedImage1.replace(/^data:image\/(png|jpg);base64,/, ''));
-            console.log("croppedImage1",this.croppedImage1);
             const imageName = 'prodpic1.png';
             const imageBlob = this.dataURItoBlob(base64);
             this.imageFile1 = new File([imageBlob], imageName, { type: 'image/png' });
-            console.log(this.imageFile1);
         } else {
             this.imageFile1 = this.imageFile1;
         }
@@ -1015,11 +1044,9 @@ export class EditProductComponent implements OnInit, OnDestroy {
         } else if(this.croppedImage2 != ""){
             raw_files.push(this.croppedImage2.replace(/^data:image\/(png|jpg);base64,/, ''));
             var base64 = (this.croppedImage2.replace(/^data:image\/(png|jpg);base64,/, ''));
-            console.log("croppedImage2",this.croppedImage1);
             const imageName = 'prodpic2.png';
             const imageBlob = this.dataURItoBlob(base64);
             this.imageFile2 = new File([imageBlob], imageName, { type: 'image/png' });
-            console.log(this.imageFile2);
         } else {
             this.imageFile2 = this.imageFile2;
         }
@@ -1029,11 +1056,9 @@ export class EditProductComponent implements OnInit, OnDestroy {
         } else if(this.croppedImage3 != ""){
             raw_files.push(this.croppedImage3.replace(/^data:image\/(png|jpg);base64,/, ''));
             var base64 = (this.croppedImage3.replace(/^data:image\/(png|jpg);base64,/, ''));
-            console.log("croppedImage3",this.croppedImage1);
             const imageName = 'prodpic3.png';
             const imageBlob = this.dataURItoBlob(base64);
             this.imageFile3 = new File([imageBlob], imageName, { type: 'image/png' });
-            console.log(this.imageFile3);
         } else {
             this.imageFile3 = this.imageFile3;
         }
@@ -1042,11 +1067,9 @@ export class EditProductComponent implements OnInit, OnDestroy {
             this.imageFile4 = null;
         } else if(this.croppedImage4 != ""){
             raw_files.push(this.croppedImage4.replace(/^data:image\/(png|jpg);base64,/, ''));var base64 = (this.croppedImage4.replace(/^data:image\/(png|jpg);base64,/, ''));
-            console.log("croppedImage4",this.croppedImage4);
             const imageName = 'prodpic4.png';
             const imageBlob = this.dataURItoBlob(base64);
             this.imageFile4 = new File([imageBlob], imageName, { type: 'image/png' });
-            console.log(this.imageFile4);
         } else {
             this.imageFile4 = this.imageFile4;
         }
@@ -1056,18 +1079,16 @@ export class EditProductComponent implements OnInit, OnDestroy {
         } else if(this.croppedImage5 != ""){
             raw_files.push(this.croppedImage5.replace(/^data:image\/(png|jpg);base64,/, ''));
             var base64 = (this.croppedImage5.replace(/^data:image\/(png|jpg);base64,/, ''));
-            console.log("croppedImage5",this.croppedImage5);
             const imageName = 'prodpic5.png';
             const imageBlob = this.dataURItoBlob(base64);
             this.imageFile5 = new File([imageBlob], imageName, { type: 'image/png' });
-            console.log(this.imageFile5);
         } else {
             this.imageFile5 = this.imageFile5;
         }
-        console.log(raw_files);
 
         if (a._value.warranty == "") a._value.warranty = 0;
         // console.log(objAttr);
+        if(this.countryStatus == 'local'){
         var param = {
             id: this.id,
             name: a._value.name,
@@ -1106,14 +1127,71 @@ export class EditProductComponent implements OnInit, OnDestroy {
             warranty: a._value.warranty,
             warranty_period: parseInt(a._value.warranty_period),
             // attribute: this.attr_val,
-            short_description: [a._value.short_desc],
+            short_descriptions: a._value.short_desc,
             long_description: a._value.long_desc,
             whats_in_the_box: a._value.inside_box,
             // size: size_ids,
             size_guide: a._value.size_guide,
             min_order: a._value.minimumQty,
+            min_price_usd: null,
+            max_price_usd: null,
+            hs_code: a._value.hs_code
             // images: raw_files
         }
+        }
+
+        else{
+                var param = {
+                    id: this.id,
+                    name: a._value.name,
+                    meta_title: a._value.metaTitle,
+                    meta_keyword: a._value.metaKeyword,
+                    meta_description: a._value.metaDescription,
+                    category_id: a._value.category_1,
+                    sub_category_id: a._value.category_2,
+                    sub_sub_category_id: a._value.category_3,
+                    brand_id: a._value.brand,
+                    weight: a._value.weight,
+                    weight_of_gold: parseInt(a._value.weight_of_gold),
+                    sum_carat_of_gold: parseInt(a._value.sum_carat_of_gold),
+                    weight_of_gold_plus_diamond: parseInt(a._value.weight_of_gold_plus_diamond),
+                    kadar: a._value.kadar,
+                    diameter: a._value.diameter,
+                    number_of_diamond: parseInt(a._value.number_of_diamond),
+                    diamond_color: a._value.diamond_color,
+                    diamond_clarity: a._value.diamond_clarity,
+                    stamp: a._value.stamp,
+                    certificate: a._value.certificate,
+                    // dimension1: parseInt(a._value.dimension_x),
+                    // dimension2: parseInt(a._value.dimension_y),
+                    // dimension3: parseInt(a._value.dimension_z),
+                    // currency: 'IDR',
+                    // price: this.removeCommas(a._value.price),
+                    min_price: null,
+                    max_price: null,
+                    discount: (a._value.discount == "" ? 0 : a._value.discount),
+                    discount_type: (a._value.discount_type == "" ? 0 : a._value.discount_type),
+                    from_date: (a._value.discount_type == 0 ? null : a._value.discount_valid_from),
+                    to_date: (a._value.discount_type == 0 ? null : a._value.discount_valid_to),
+                    from_time: (a._value.discount_type == 0 ? null : a._value.from_time),
+                    to_time: (a._value.discount_type == 0 ? null : a._value.to_time),
+                    // stock: a._value.stock,
+                    warranty: a._value.warranty,
+                    warranty_period: parseInt(a._value.warranty_period),
+                    // attribute: this.attr_val,
+                    short_descriptions: a._value.short_desc,
+                    long_description: a._value.long_desc,
+                    whats_in_the_box: a._value.inside_box,
+                    // size: size_ids,
+                    size_guide: a._value.size_guide,
+                    min_order: a._value.minimumQty,
+                    min_price_usd: a._value.min_price,
+                    max_price_usd: a._value.max_price,
+                    hs_code: a._value.hs_code
+                    // images: raw_files
+                }
+        }
+
 
         // var imgCount = 0;
         // var files = [];
@@ -1140,8 +1218,6 @@ export class EditProductComponent implements OnInit, OnDestroy {
              else {
                 const formData = new FormData(); 
                 var parameterdata = JSON.stringify(param);
-                
-                console.log("selectedMsdsFile",this.selectedMsdsFile);
                 formData.append("data", parameterdata);
                 if(this.selectedMsdsFile){
                 formData.append('msds_doc', this.selectedMsdsFile, this.selectedMsdsFile.name);
@@ -1186,16 +1262,14 @@ export class EditProductComponent implements OnInit, OnDestroy {
             //     $('#to_time').attr('required', true);
             //     this.popToast('error','Add product','Discount Date is required.');
             // } else 
-            if (raw_files.length < 2){
-                this.popToast('error','Edit product', '2 image required');
-                $(window).scrollTop($('#form1').offset().top);    
-            // }else if (Object.keys(param.attribute).length==0) {
-            //     this.popToast('error','Edit product', 'Attribute is Required');
-            } 
+            // if (raw_files.length < 2){
+            //     this.popToast('error','Edit product', '2 image required');
+            //     $(window).scrollTop($('#form1').offset().top);    
+            // // }else if (Object.keys(param.attribute).length==0) {
+            // //     this.popToast('error','Edit product', 'Attribute is Required');
+            // } 
                 const formData = new FormData(); 
                 var parameterdata = JSON.stringify(param);
-                
-                console.log("selectedMsdsFile", this.selectedMsdsFile);
                 formData.append("data", parameterdata);
                 if(this.selectedMsdsFile){
                     formData.append('msds_doc', this.selectedMsdsFile, this.selectedMsdsFile.name);
@@ -1232,7 +1306,6 @@ export class EditProductComponent implements OnInit, OnDestroy {
                     this.popToast('success','Success Edit product','Please wait for admin approval');
                 },
                 error => {
-                    // console.log(error);
                     var d = JSON.parse(error['_body']);
                     $('#edit-product').prop('disabled', false);
                     this.popToast('error','Edit product','An error occured. ' + d.message);
@@ -1240,6 +1313,10 @@ export class EditProductComponent implements OnInit, OnDestroy {
                 });
             
         }  
+    }
+    else{
+        this.popToast('error','Add product', 'Please Input all remaining fields');
+    }
 
         
     }

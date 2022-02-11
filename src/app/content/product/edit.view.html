@@ -57,6 +57,17 @@
                                   <option *ngFor="let cat1 of categories1" [value]="cat1.id" [selected]="categories1Selected == cat1.id">{{cat1.name}}</option>
                                 </select>
                               </div>
+                              <div class="col-md-3">
+                                <select class="form-control" formControlName="category_2" [(ngModel)]="product.category_2" (change)="setCategory3($event.target.value)">
+                                  <option *ngFor="let cat2 of categories2" value="{{cat2.id}}" [selected]="categories2Selected == cat2.id">{{cat2.name}}</option>
+                                </select>
+                              </div>
+                              <div class="col-md-3">
+                                <select class="form-control" formControlName="category_3" [(ngModel)]="product.category_3" (change)="categories3Selected=$event.target.value">
+                                  <option *ngFor="let cat3 of categories3" value="{{cat3.id}}" [selected]="categories3Selected == cat3.id">{{cat3.name}}</option>
+                                </select>
+                              </div>
+
                             </div>
                           </div>
 
@@ -195,7 +206,9 @@
                                 <div class="row">
                                   <div class="col-md-6">
                                     <input type="hidden" formControlName="currency" maxlength="13" class="form-control" id="currency">
-                                    <input type="text" formControlName="min_price" id="min_price" required class="form-control" placeholder="0" [(ngModel)]="product.min_price" (blur)="onAmountChange('min_price', $event.target.value)" (focus)="onAmountFocus($event.target.value)">
+                                    <input *ngIf="countryStatus == 'local'" type="text" formControlName="min_price" id="min_price" required class="form-control" placeholder="0" [(ngModel)]="product.min_price" (blur)="onAmountChange('min_price', $event.target.value)" (focus)="onAmountFocus($event.target.value)">
+                                    <input *ngIf="countryStatus == 'international'" type="text" formControlName="min_price" id="min_price" required class="form-control" placeholder="0" [(ngModel)]="product.min_price_usd" (blur)="onAmountChange('min_price', $event.target.value)" (focus)="onAmountFocus($event.target.value)">
+                                    
                                   </div>
                                 </div>
                               </div>
@@ -207,7 +220,8 @@
                                 <div class="row">
                                   <div class="col-md-6">
                                     <input type="hidden" formControlName="currency" maxlength="13" class="form-control" id="currency">
-                                    <input type="text" formControlName="max_price" id="max_price" required class="form-control" placeholder="0" [(ngModel)]="product.max_price" (blur)="onAmountChange('max_price',$event.target.value)" (focus)="onAmountFocus($event.target.value)">
+                                    <input *ngIf="countryStatus == 'local'" type="text" formControlName="max_price" id="max_price" required class="form-control" placeholder="0" [(ngModel)]="product.max_price" (blur)="onAmountChange('max_price',$event.target.value)" (focus)="onAmountFocus($event.target.value)">
+                                    <input *ngIf="countryStatus == 'international'" type="text" formControlName="max_price" id="max_price" required class="form-control" placeholder="0" [(ngModel)]="product.max_price_usd" (blur)="onAmountChange('max_price_usd',$event.target.value)" (focus)="onAmountFocus($event.target.value)">
                                   </div>
                                 </div>
                               </div>
@@ -304,6 +318,13 @@
                                   </div>
                                 </div>
                               </div>
+                            </div>
+
+                            <div *ngIf="countryStatus == 'international'" class="row box-inputs">
+                              <div class="col-md-2"><label>HS Code *</label></div>
+                              <div class="col-md-7"><input type="text" [(ngModel)]="product.hs_code" formControlName="hs_code" max="40" required
+                                  placeholder="Enter HS Code" class="form-control">
+                                </div>
                             </div>
                             <!-- <div class="row box-inputs">
                               <div class="col-md-2"><label>Dimensions</label></div>
@@ -500,8 +521,9 @@
                             <p>Input Product Spesification</p>
                             <hr>
                             <div class="row box-inputs">
-                              <div class="col-md-2"><label>Product File (PDF)</label></div>
-                              <div class="col-md-7">
+                              <div class="col-md-2"><label>Product File (PDF) *</label></div>
+                              <div class="col-md-4"><label><a href="{{product.msds_doc_url}}" target="_blank">View Existed Document</a></label></div>
+                              <div class="col-md-6">
                                 <div class="row">
                                   <div class="col-md-6">
                                     <input style="margin-top: 5px;" type="file" formControlName="msdsdocfile" name="msdsdocfile" 
@@ -513,8 +535,9 @@
 
                             
                             <div class="row box-inputs">
-                              <div class="col-md-2"><label>Product Brochure (Image)</label></div>
-                              <div class="col-md-7">
+                              <div class="col-md-2"><label>Product Brochure (Image) *</label></div>
+                              <div class="col-md-4"><label><a href="{{product.msds_doc_image_url}}" target="_blank">View Existed Brochure</a></label></div>
+                              <div class="col-md-6">
                                 <div class="row">
                                   <div class="col-md-6">
                                     <input style="margin-top: 5px;" type="file" formControlName="msdsdocimage" name="msdsdocimage" 

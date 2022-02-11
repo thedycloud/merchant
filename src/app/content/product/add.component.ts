@@ -79,6 +79,7 @@ export class AddProductComponent implements OnInit, OnDestroy {
 
     subscription: Subscription;
     category: any[] = [];
+    buttonLoader: boolean = false;
     user:Object = {
          merchant_access_token: '',
          merchant_email: undefined,
@@ -860,14 +861,15 @@ export class AddProductComponent implements OnInit, OnDestroy {
     
 
     private add_product(a,submit_type){
+        
+        this.buttonLoader = true;
         if(this.countryStatus == 'local'){
             this.changeValidators();
         }
         
-        console.log("form",this.addProductForm)
-        console.log("validitas",this.addProductForm.valid)
+        console.log("form",this.addProductForm);
+        console.log("validitas",this.addProductForm.valid);
         if(this.addProductForm.valid){
-        
         console.log("test",a._value.minimumQty);
         // a._value.discount_date = $('#discount-date').val();
         a._value.discount_valid_from = $('#discount_valid_from').val();
@@ -976,7 +978,7 @@ export class AddProductComponent implements OnInit, OnDestroy {
             warranty: a._value.warranty,
             warranty_period: parseInt(a._value.warranty_period),
             // attribute: this.attr_val,
-            short_description: [a._value.short_desc],
+            short_descriptions: a._value.short_desc,
             long_description: a._value.long_desc,
             whats_in_the_box: a._value.inside_box,
             // size: size_ids,
@@ -1027,7 +1029,7 @@ export class AddProductComponent implements OnInit, OnDestroy {
             warranty: a._value.warranty,
             warranty_period: parseInt(a._value.warranty_period),
             // attribute: this.attr_val,
-            short_description: [a._value.short_desc],
+            short_descriptions: a._value.short_desc,
             long_description: a._value.long_desc,
             whats_in_the_box: a._value.inside_box,
             // size: size_ids,
@@ -1047,7 +1049,7 @@ export class AddProductComponent implements OnInit, OnDestroy {
         this.http.setToken(this.token);
             // console.log('param',param);
             // console.log('files',files);
-
+        
         if($('#discount_type').val() == 0) {
             // if(Object.keys(param.attribute).length==0){
             //     this.popToast('error','Add product', 'Attribute is Required');
@@ -1056,13 +1058,6 @@ export class AddProductComponent implements OnInit, OnDestroy {
                 this.popToast('error','Add product', '2 image required');
                 $(window).scrollTop($('#form1').offset().top);    
             }
-
-            if(this.addProductForm.errors){
-                this.popToast('error','Add product','Insert MSDS document first');
-            }
-    
-
-            
              else {
                  
                 const formData = new FormData(); 
@@ -1133,10 +1128,8 @@ export class AddProductComponent implements OnInit, OnDestroy {
             // } else 
             if (raw_files.length < 2){
                 this.popToast('error','Add product', '2 image required');
-                $(window).scrollTop($('#form1').offset().top);    
-            }
-            if(this.addProductForm.errors){
-                this.popToast('error','Add product','Insert MSDS document first');
+                $(window).scrollTop($('#prodimg').offset().top);
+                this.buttonLoader = false;
             }
             else {
                 const formData = new FormData(); 
@@ -1178,6 +1171,7 @@ export class AddProductComponent implements OnInit, OnDestroy {
                           }else if (submit_type == 'duplicate'){
                               // nothing to do
                           }
+                          this.buttonLoader = false;
                           this.popToast('success','Add product','New prduct has been added');
                       // }else{
                       //     var d = JSON.parse(result['_body']);
@@ -1198,9 +1192,9 @@ export class AddProductComponent implements OnInit, OnDestroy {
         
     
     }
-    else{           
-        this.popToast('error','Add product', 'Please Input all remaining fields');
-    }
+    else{
+            this.popToast('error','Add product', 'Please Input all remaining fields');
+        }
 }
 
     ru(event,type) {

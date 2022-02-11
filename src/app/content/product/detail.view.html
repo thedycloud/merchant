@@ -35,7 +35,7 @@
                 </div>
                 <div class="row box-inputs">
                   <div class="col-md-2"><label>Category</label></div>
-                  <div class="col-md-9"><label>{{product.category_1}}</label></div>
+                  <div class="col-md-9"><label>{{product.category_1}} {{product.category_2? " >> " + product.category_2.name : ' '}} >> {{product.category_3? " >> "+ product.category_3.name : ' '}}</label></div>
                 </div>
                 <!-- <div class="row box-inputs">
                   <div class="col-md-2"><label>Brand</label></div>
@@ -129,6 +129,15 @@
                 <div class="col-md-7">
                     <div class="row">
                         <div class="col-md-12"><label>{{product.min_order}}</label></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row box-inputs" *ngIf="product.hs_code">
+                <div class="col-md-2"><label>HS Code</label></div>
+                <div class="col-md-7">
+                    <div class="row">
+                        <div class="col-md-12"><label>{{product.hs_code}}</label></div>
                     </div>
                 </div>
             </div>
@@ -253,11 +262,7 @@
             </div>
             <div class="row box-inputs">
                 <div class="col-md-2"><label>Short Description</label></div>
-                <div class="col-md-7">
-                    <ul>
-                        <li *ngFor="let sdesc of product.short_desc"><label>{{sdesc}}</label></li>
-                    </ul>
-                </div>
+                <div class="col-md-7"><label>{{product.short_descriptions}}</label></div>
             </div>
             <div class="row box-inputs">
                 <div class="col-md-2"><label>What's in the box</label></div>

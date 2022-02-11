@@ -76,19 +76,19 @@
                                 </select>
                               </div>
                               <!-- //subcategory1 -->
-                              <!-- <div class="col-md-3">
+                              <div class="col-md-3">
                                 <select class="form-control" formControlName="category_2" 
                                   (change)="setCategory3($event.target.value)">
                                   <option *ngFor="let cat2 of categories2" value="{{cat2.id}}">{{cat2.name}}</option>
                                 </select>
-                              </div> -->
+                              </div>
                               <!-- //subcategory2 -->
-                              <!-- <div class="col-md-3">
+                              <div class="col-md-3">
                                 <select class="form-control" formControlName="category_3" 
                                   (change)="categories3Selected=$event.target.value">
                                   <option *ngFor="let cat3 of categories3" value="{{cat3.id}}">{{cat3.name}}</option>
                                 </select>
-                              </div> -->
+                              </div>
                             </div>
                             
                             <!-- <div class="row box-inputs">
@@ -101,7 +101,7 @@
                             </div> -->
                           </div>
 
-                          <div class="right-box-shadow">
+                          <div id="prodimg" class="right-box-shadow">
                             <h2>Product Image *</h2>
                             <p>Insert photo product images. File size must not bigger than 2MB (Recomended resolution: 600x600 px)</p>
                             <hr>
@@ -219,7 +219,8 @@
                             </div> -->
 
                             <div class="row box-inputs">
-                              <div class="col-md-2"><label>Min Price *</label></div>
+                              <div *ngIf="countryStatus == 'local'" class="col-md-2"><label>Min Price (IDR)*</label></div>
+                              <div *ngIf="countryStatus == 'international'" class="col-md-2"><label>Min Price (USD)*</label></div>
                               <div class="col-md-7">
                                 <div class="row">
                                   <div class="col-md-6">
@@ -233,7 +234,8 @@
                             </div>
 
                             <div class="row box-inputs">
-                              <div class="col-md-2"><label>Max Price *</label></div>
+                              <div *ngIf="countryStatus == 'local'" class="col-md-2"><label>Max Price (IDR)*</label></div>
+                              <div *ngIf="countryStatus == 'international'" class="col-md-2"><label>Max Price (USD)*</label></div>
                               <div class="col-md-7">
                                 <div class="row">
                                   <div class="col-md-6">
@@ -552,12 +554,12 @@
 
                           </div>
 
-                          <div class="right-box-shadow">
+                          <div class="right-box-shadow" id="ProdFile">
                             <h2>Product Spesification</h2>
                             <p>Input Product Spesification</p>
                             <hr>
                             <div class="row box-inputs">
-                              <div class="col-md-2"><label>Product File (PDF)</label></div>
+                              <div class="col-md-2"><label>Product File (PDF) *</label></div>
                               <div class="col-md-7">
                                 <div class="row">
                                   <div class="col-md-6">
@@ -570,7 +572,7 @@
 
                             
                             <div class="row box-inputs">
-                              <div class="col-md-2"><label>Product Brochure (Image)</label></div>
+                              <div class="col-md-2"><label>Product Brochure (Image) *</label></div>
                               <div class="col-md-7">
                                 <div class="row">
                                   <div class="col-md-6">
@@ -693,7 +695,7 @@
                           <div class="clearfix">
                             <ul class="add-product-btn pull-right">
                               <li><button type="submit" class="blue-btn"
-                                  (click)="add_product(addProductForm,'default')" id="save">Save</button></li>
+                                  (click)="add_product(addProductForm,'default')" id="save" disabled>Save</button></li>
                               <li><button type="submit" class="blue-btn"
                                   (click)="add_product(addProductForm,'new')" id="save-new">Save &amp; Add New</button></li>
                               <li><button type="submit" class="blue-btn"

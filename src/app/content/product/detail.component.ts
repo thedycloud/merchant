@@ -118,15 +118,18 @@ export class DetailProductComponent implements OnInit, OnDestroy {
                 console.log("broc",this.product.msds_doc_image_url);
                 console.log("pdf",this.product.msds_doc_url);
                 this.product.category_1 = dt.categories1[0].name;
-                // this.product.category_2 = dt.categories2[0].name;
-                // this.product.category_3 = dt.categories[0].name;
+                this.product.hs_code = dt.hs_code;
+                this.productImages = dt.product_details[0].product_images;
+                this.product.category_2 = dt.categories2[0];
+                this.product.category_3 = dt.categories[0];
                 this.product.prod_attributes = dt.product_details[0].attributes_s;
+                this.product.short_descriptions = dt.short_descriptions;
                 this.product.warranty = dt.product_details[0].warranty;
+                console.log("hscode",this.product.hs_code);
 
                 // this.categories1Selected = dt.categories1[0].id;
                 // this.categories2Selected = dt.categories2[0].id;
                 // this.categories3Selected = dt.categories[0].id;
-                this.productImages = dt.product_details[0].product_images;
                 console.log(this.product);
             }
         });
