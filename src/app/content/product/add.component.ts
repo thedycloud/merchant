@@ -80,6 +80,8 @@ export class AddProductComponent implements OnInit, OnDestroy {
     subscription: Subscription;
     category: any[] = [];
     buttonLoader: boolean = false;
+    buttonLoaderNew: boolean = false;
+    buttonLoaderDupli: boolean = false;
     user:Object = {
          merchant_access_token: '',
          merchant_email: undefined,
@@ -250,12 +252,14 @@ export class AddProductComponent implements OnInit, OnDestroy {
           weight_of_gold: new FormControl(''),
           sum_carat_of_gold: new FormControl(''),
           weight_of_gold_plus_diamond: new FormControl(''),
+          packaging_size: new FormControl(''),
           weight_type: new FormControl(''),
           weight: new FormControl('', [Validators.required]),
           minimumQty: new FormControl('', [Validators.required]),
-          dimension_x: new FormControl(''),
-          dimension_y: new FormControl(''),
-          dimension_z: new FormControl(''),
+          dimension_x: new FormControl('',[Validators.required]),
+          dimension_y: new FormControl('',[Validators.required]),
+          dimension_z: new FormControl('',[Validators.required]),
+          classification_good: new FormControl('', [Validators.required]),
         //   stock: new FormControl('', [Validators.required]),
           short_desc: new FormControl('', [Validators.required]),
           long_desc: new FormControl('', [Validators.required]),
@@ -402,6 +406,14 @@ export class AddProductComponent implements OnInit, OnDestroy {
         //     }
         //     this.value = this.value.replace(/[^0-9\.]/g,'');
         // });
+        
+        //Validate packaging_size
+        $('#packaging_size').keyup(function(e){ 
+            if (this.value.length == 0 && e.which == 48 || e.which == 45 || e.which == 46){
+                return false;
+            }
+            this.value = this.value.replace(/[^0-9\.]/g,'');
+        });
 
         //Validate Number or Diamond
         $('#number_of_diamond').keyup(function(e){ 
@@ -650,7 +662,6 @@ export class AddProductComponent implements OnInit, OnDestroy {
 
     
     imageCropped1(image: File) {
-        console.log("pic", image)
         this.croppedImage1 = image;
     }
     imageCropped2(image: string) {
@@ -861,8 +872,13 @@ export class AddProductComponent implements OnInit, OnDestroy {
     
 
     private add_product(a,submit_type){
-        
-        this.buttonLoader = true;
+        if (submit_type == 'default'){
+            this.buttonLoader = true;
+          }else if (submit_type == 'new'){
+            this.buttonLoaderNew = true;
+          }else if (submit_type == 'duplicate'){
+            this.buttonLoaderDupli = true;
+          }
         if(this.countryStatus == 'local'){
             this.changeValidators();
         }
@@ -870,7 +886,6 @@ export class AddProductComponent implements OnInit, OnDestroy {
         console.log("form",this.addProductForm);
         console.log("validitas",this.addProductForm.valid);
         if(this.addProductForm.valid){
-        console.log("test",a._value.minimumQty);
         // a._value.discount_date = $('#discount-date').val();
         a._value.discount_valid_from = $('#discount_valid_from').val();
         a._value.discount_valid_to = $('#discount_valid_to').val();
@@ -892,48 +907,38 @@ export class AddProductComponent implements OnInit, OnDestroy {
             
             raw_files.push(this.croppedImage2.replace(/^data:image\/(png|jpg);base64,/, ''));
             var base64 = (this.croppedImage1.replace(/^data:image\/(png|jpg);base64,/, ''));
-            console.log("croppedImage1",this.croppedImage1);
             const imageName = 'prodpic1.png';
             const imageBlob = this.dataURItoBlob(base64);
             this.imageFile1 = new File([imageBlob], imageName, { type: 'image/png' });
-            console.log(this.imageFile1);
             
         }
         if(this.croppedImage2 != ""){
             raw_files.push(this.croppedImage2.replace(/^data:image\/(png|jpg);base64,/, ''));
             var base64 = (this.croppedImage2.replace(/^data:image\/(png|jpg);base64,/, ''));
-            console.log("croppedImage2",this.croppedImage1);
             const imageName = 'prodpic2.png';
             const imageBlob = this.dataURItoBlob(base64);
             this.imageFile2 = new File([imageBlob], imageName, { type: 'image/png' });
-            console.log(this.imageFile2);
         }
         if(this.croppedImage3 != ""){
             raw_files.push(this.croppedImage3.replace(/^data:image\/(png|jpg);base64,/, ''));
             var base64 = (this.croppedImage3.replace(/^data:image\/(png|jpg);base64,/, ''));
-            console.log("croppedImage3",this.croppedImage1);
             const imageName = 'prodpic3.png';
             const imageBlob = this.dataURItoBlob(base64);
             this.imageFile3 = new File([imageBlob], imageName, { type: 'image/png' });
-            console.log(this.imageFile3);
         }
         if(this.croppedImage4!= ""){
             raw_files.push(this.croppedImage4.replace(/^data:image\/(png|jpg);base64,/, ''));
             var base64 = (this.croppedImage4.replace(/^data:image\/(png|jpg);base64,/, ''));
-            console.log("croppedImage4",this.croppedImage4);
             const imageName = 'prodpic4.png';
             const imageBlob = this.dataURItoBlob(base64);
             this.imageFile4 = new File([imageBlob], imageName, { type: 'image/png' });
-            console.log(this.imageFile4);
         }
         if(this.croppedImage5!= ""){
             raw_files.push(this.croppedImage5.replace(/^data:image\/(png|jpg);base64,/, ''));
             var base64 = (this.croppedImage5.replace(/^data:image\/(png|jpg);base64,/, ''));
-            console.log("croppedImage5",this.croppedImage5);
             const imageName = 'prodpic5.png';
             const imageBlob = this.dataURItoBlob(base64);
             this.imageFile5 = new File([imageBlob], imageName, { type: 'image/png' });
-            console.log(this.imageFile5);
         }
         // console.log(imgCount)
 
@@ -954,6 +959,7 @@ export class AddProductComponent implements OnInit, OnDestroy {
             weight_of_gold: parseInt(a._value.weight_of_gold),
             sum_carat_of_gold: parseInt(a._value.sum_carat_of_gold),
             weight_of_gold_plus_diamond: parseInt(a._value.weight_of_gold_plus_diamond),
+            packaging_size: parseInt(a._value.packaging_size),
             kadar: a._value.kadar,
             diameter: a._value.diameter,
             number_of_diamond: parseInt(a._value.number_of_diamond),
@@ -964,6 +970,7 @@ export class AddProductComponent implements OnInit, OnDestroy {
             dimension1: parseInt(a._value.dimension_x),
             dimension2: parseInt(a._value.dimension_y),
             dimension3: parseInt(a._value.dimension_z),
+            classification_good: a._value.classification_good,
             // currency: 'IDR',
             // price: this.removeCommas(a._value.price),
             min_price: this.removeCommas(a._value.min_price),
@@ -1005,6 +1012,7 @@ export class AddProductComponent implements OnInit, OnDestroy {
             weight_of_gold: parseInt(a._value.weight_of_gold),
             sum_carat_of_gold: parseInt(a._value.sum_carat_of_gold),
             weight_of_gold_plus_diamond: parseInt(a._value.weight_of_gold_plus_diamond),
+            packaging_size: parseInt(a._value.packaging_size),
             kadar: a._value.kadar,
             diameter: a._value.diameter,
             number_of_diamond: parseInt(a._value.number_of_diamond),
@@ -1015,6 +1023,7 @@ export class AddProductComponent implements OnInit, OnDestroy {
             dimension1: parseInt(a._value.dimension_x),
             dimension2: parseInt(a._value.dimension_y),
             dimension3: parseInt(a._value.dimension_z),
+            classification_good: a._value.classification_good,
             // currency: 'IDR',
             // price: this.removeCommas(a._value.price),
             min_price: "",
@@ -1062,8 +1071,6 @@ export class AddProductComponent implements OnInit, OnDestroy {
                  
                 const formData = new FormData(); 
                 var parameterdata = JSON.stringify(param);
-                
-                console.log(this.selectedMsdsFile);
                 formData.append("data", parameterdata);
                 formData.append('msds_doc', this.selectedMsdsFile, this.selectedMsdsFile.name);
                 formData.append('msds_doc_image', this.selectedMsdsImg, this.selectedMsdsImg.name);
@@ -1130,6 +1137,8 @@ export class AddProductComponent implements OnInit, OnDestroy {
                 this.popToast('error','Add product', '2 image required');
                 $(window).scrollTop($('#prodimg').offset().top);
                 this.buttonLoader = false;
+                this.buttonLoaderNew = false;
+                this.buttonLoaderNew = false;
             }
             else {
                 const formData = new FormData(); 
@@ -1139,9 +1148,7 @@ export class AddProductComponent implements OnInit, OnDestroy {
                 console.log("paramdata",parameterdata); 
                 formData.append("data", parameterdata);
                 formData.append('msds_doc', this.selectedMsdsFile, this.selectedMsdsFile.name);
-                console.log("msds_doc_file",this.selectedMsdsFile);
                 formData.append('msds_doc_image', this.selectedMsdsImg, this.selectedMsdsImg.name);
-                console.log("msds_doc_image",this.selectedMsdsImg);
                 if(this.imageFile1){ 
                     formData.append('img1', this.imageFile1, this.imageFile1.name);
                 }
@@ -1164,14 +1171,15 @@ export class AddProductComponent implements OnInit, OnDestroy {
                           if (submit_type == 'default'){
                             $('#save').prop('disabled', true);
                               this.router.navigateByUrl('manage-product');
+                              this.buttonLoader = false;
                           }else if (submit_type == 'new'){
                             $('#save-new').prop('disabled', true);
                               this.addProductForm.reset();
                               window.location.reload();
+                              this.buttonLoaderNew = false;
                           }else if (submit_type == 'duplicate'){
-                              // nothing to do
+                            this.buttonLoaderDupli = false;
                           }
-                          this.buttonLoader = false;
                           this.popToast('success','Add product','New prduct has been added');
                       // }else{
                       //     var d = JSON.parse(result['_body']);
@@ -1182,6 +1190,9 @@ export class AddProductComponent implements OnInit, OnDestroy {
                       console.log(error);
                       var d = JSON.parse(error['_body']);
                       this.popToast('error','Add product','An error occured. ' + d.message);
+                      this.buttonLoader = false;
+                      this.buttonLoaderNew = false;
+                      this.buttonLoaderDupli = false;
                       $('#save').prop('disabled', false);
                       $('#save-new').prop('disabled', false);
                       $('#save-duplicate').prop('disabled', false);
@@ -1194,6 +1205,7 @@ export class AddProductComponent implements OnInit, OnDestroy {
     }
     else{
             this.popToast('error','Add product', 'Please Input all remaining fields');
+            this.buttonLoader = false;
         }
 }
 

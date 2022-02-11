@@ -219,8 +219,7 @@
                             </div> -->
 
                             <div class="row box-inputs">
-                              <div *ngIf="countryStatus == 'local'" class="col-md-2"><label>Min Price (IDR)*</label></div>
-                              <div *ngIf="countryStatus == 'international'" class="col-md-2"><label>Min Price (USD)*</label></div>
+                              <div class="col-md-2"><label>Min Price {{countryStatus == 'local'? '(IDR)' : '(USD)'}} *</label></div>
                               <div class="col-md-7">
                                 <div class="row">
                                   <div class="col-md-6">
@@ -234,8 +233,7 @@
                             </div>
 
                             <div class="row box-inputs">
-                              <div *ngIf="countryStatus == 'local'" class="col-md-2"><label>Max Price (IDR)*</label></div>
-                              <div *ngIf="countryStatus == 'international'" class="col-md-2"><label>Max Price (USD)*</label></div>
+                              <div class="col-md-2"><label>Max Price {{countryStatus == 'local'? '(IDR)' : '(USD)'}} *</label></div>
                               <div class="col-md-7">
                                 <div class="row">
                                   <div class="col-md-6">
@@ -310,9 +308,8 @@
                               </div>
 
                             </div>
-                            <hr>
                             <div class="row box-inputs">
-                              <div class="col-md-2"><label>Weight (kilograms) *</label></div>
+                              <div class="col-md-2"><label>Weight (kg) *</label></div>
                               <div class="col-md-7">
                                 <div class="row">
                                   <div class="col-md-3">
@@ -334,7 +331,7 @@
                             </div>
                             
                             <div class="row box-inputs">
-                              <div class="col-md-2"><label>Minimum buy Quantity (kilograms) *</label></div>
+                              <div class="col-md-2"><label>Minimum buy Quantity (kg) *</label></div>
                               <div class="col-md-7">
                                 <div class="row">
                                   <div class="col-md-3">
@@ -352,6 +349,19 @@
                                   placeholder="Enter HS Code" class="form-control">
                                 </div>
                             </div>
+
+                            
+                            <div class="row box-inputs">
+                              <div class="col-md-2"><label>Packaging Size (kg) *</label></div>
+                              <div class="col-md-7">
+                                <div class="row">
+                                  <div class="col-md-3">
+                                    <input type="number" step="0.01" formControlName="packaging_size"
+                                      class="form-control" id="packaging_size" placeholder="0">
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
                             <!-- <div class="row box-inputs">
                               <div class="col-md-2"><label>Available Size</label></div>
                               <div class="col-md-7">
@@ -366,8 +376,8 @@
                               </div>
                             </div> -->
 
-                            <!-- <div class="row box-inputs">
-                              <div class="col-md-2"><label>Dimensions</label></div>
+                            <div class="row box-inputs">
+                              <div class="col-md-2"><label>Dimensions (cm)<br> (Length x Width x Height)  *</label></div>
                               <div class="col-md-7">
                                 <div class="row">
                                   <div class="col-md-2">
@@ -396,7 +406,19 @@
                               <div class="col-md-3">
                                 <p class="add-form-info">Set dimension package for the product.</p>
                               </div>
-                            </div> -->
+                            </div>
+
+                            
+                            <div class="row box-inputs">
+                              <div class="col-md-2"><label>Classification Of Goods *</label></div>
+                              <div class="col-md-3">
+                                <select required formControlName="classification_good" name="classification_good" class="input-focus form-control" style="margin-bottom: 10px;">
+                                  <option value="">Choose Classification</option>
+                                  <option value="Non DG / Non Dangerous Goods">Non DG / Non Dangerous Goods</option>
+                                  <option value="DG / Dangerous Goods">DG / Dangerous Goods</option>
+                              </select>
+                              </div>
+                            </div>
 
                             <!-- <div class="row">
                               <div class="col-md-6">
@@ -653,13 +675,13 @@
                             <h2>Product Description</h2>
                             <hr>
                             <div class="row box-inputs">
-                              <div class="col-md-2"><label>Size Guide</label></div>
+                              <div class="col-md-2"><label>Size Guide  *</label></div>
                               <div class="col-md-7">
                                 <ckeditor formControlName="size_guide" id="size_guide" [ngModel]="size_guide"></ckeditor>
                               </div>
                             </div>
                             <div class="row box-inputs">
-                              <div class="col-md-2"><label>Long Description</label></div>
+                              <div class="col-md-2"><label>Long Description *</label></div>
                               <div class="col-md-7">
                                 <ckeditor formControlName="long_desc" id="long_desc" [ngModel]="long_desc"
                                   ></ckeditor>
@@ -667,7 +689,7 @@
                               </div>
                             </div>
                             <div class="row box-inputs">
-                              <div class="col-md-2"><label>Short Description</label></div>
+                              <div class="col-md-2"><label>Short Description *</label></div>
                               <div class="col-md-7">
 
                                 <!--                                   <input *ngFor="let sd of arr_shortdesc;let i of index;" type="text" formControlName="short_desc" class="form-control" [(ngModel)]="short_description[i]">
@@ -686,7 +708,7 @@
                               </div>
                             </div>
                             <div class="row box-inputs">
-                              <div class="col-md-2"><label>What's in the box</label></div>
+                              <div class="col-md-2"><label>What's in the box *</label></div>
                               <div class="col-md-7"><textarea formControlName="inside_box" required class="form-control"
                                   placeholder="Enter What's in the box"></textarea></div>
                             </div>
@@ -695,11 +717,20 @@
                           <div class="clearfix">
                             <ul class="add-product-btn pull-right">
                               <li><button type="submit" class="blue-btn"
-                                  (click)="add_product(addProductForm,'default')" id="save" disabled>Save</button></li>
-                              <li><button type="submit" class="blue-btn"
-                                  (click)="add_product(addProductForm,'new')" id="save-new">Save &amp; Add New</button></li>
-                              <li><button type="submit" class="blue-btn"
-                                  (click)="add_product(addProductForm,'duplicate')" id="save-duplicate">Save &amp; Duplicate</button></li>
+                                  (click)="add_product(addProductForm,'default')" id="save" style="width: 90px;">
+                                  <div *ngIf="buttonLoader" class="loader"></div>
+                                  <div *ngIf="!buttonLoader">Save</div>
+                                </button></li>
+                              <li><button type="submit" style="width: 155px;" class="blue-btn"
+                                  (click)="add_product(addProductForm,'new')" id="save-new">
+                                  <div *ngIf="buttonLoaderNew" class="loader"></div>
+                                  <div *ngIf="!buttonLoaderNew">Save &amp; Add New</div>
+                                </button></li>
+                              <li><button type="submit" style="width: 155px;" class="blue-btn"
+                                  (click)="add_product(addProductForm,'duplicate')" id="save-duplicate">
+                                  <div *ngIf="buttonLoaderDupli" class="loader"></div>
+                                  <div *ngIf="!buttonLoaderDupli">Save &amp; Duplicate</div>
+                                </button></li>
                               <!--                               <li><a href="" class="blue-btn">Save &amp; Add New</a></li>
                               <li><a href="" class="blue-btn">Save &amp; Duplicate</a></li>
  -->

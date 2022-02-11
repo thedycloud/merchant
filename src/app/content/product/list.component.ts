@@ -11,6 +11,7 @@ import { Overlay } from 'angular2-modal';
 import { Modal } from 'angular2-modal/plugins/bootstrap';
 import * as fileSaver from 'file-saver';
 
+import {CookieService} from 'angular2-cookie/core';
 declare var require:(any);
 declare var $:any;
 
@@ -105,11 +106,13 @@ export class ManageProductComponent implements OnInit, OnDestroy {
     searchText:string = '';
      importFile;
      importFile2:string;
+     countryStatus: any;
     constructor(
         private http: HttpClient,
         private route: ActivatedRoute,
         private router: Router,
         private au: AuthService,
+        private cookieServices: CookieService,
         toasterService: ToasterService,
         overlay: Overlay,
         vcRef: ViewContainerRef,
@@ -164,6 +167,16 @@ export class ManageProductComponent implements OnInit, OnDestroy {
         this.get_list_data('rejected',this.limit_rejected, this.offset_rejected, search);
 
         this.paginationHandler_all();
+
+        
+        var country = this.cookieServices.get('merchant_country_id');
+        if(country == '100'){
+            this.countryStatus = "local";
+        }
+        else{
+            this.countryStatus = "international";
+        }
+        console.log("countryStatus", this.countryStatus);
 
     }
 

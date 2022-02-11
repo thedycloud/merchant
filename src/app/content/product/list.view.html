@@ -142,8 +142,10 @@
                         <td>{{m.sku}}</td>
                         <td>{{m.created_date}}</td>
                         <!-- <td>{{m.price | number:'3.2-5'}}</td> -->
-                        <td>{{m.min_price | number:'3.2-5'}}</td>
-                        <td class="text-blue">{{m.max_price | number:'3.2-5'}}</td>
+                        <td *ngIf="countryStatus == 'local'">Rp.{{m.min_price | number:'3.2-5'}}</td>
+                        <td *ngIf="countryStatus == 'international'">${{m.min_price_usd | number:'3.2-5'}}</td>
+                        <td *ngIf="countryStatus == 'local'">Rp.{{m.max_price | number:'3.2-5'}}</td>
+                        <td *ngIf="countryStatus == 'international'">${{m.max_price_usd | number:'3.2-5'}}</td>
                         <!-- <td class="text-blue">{{m.promo_price | number:'3.2-5'}}</td> -->
                         <!-- <td>{{m.fee_price | number:'3.2-5'}}</td> -->
                         <!-- <td>{{m.retur_qty}}</td>
@@ -233,12 +235,14 @@
                         <th>Name</th>
                         <th>SKU</th>
                         <th width="100">Created</th>
-                        <th>Retail Price</th>
-                        <th>Promo Price</th>
+                        <!-- <th>Price</th> -->
+                        <th>Min Price</th>
+                        <th>Max Price</th>
+                        <!-- <th>Promo Price</th> -->
                         <!-- <th>Comission</th> -->
-                        <th>Retur Replace</th>
-                        <!-- <th>Available</th> -->
-                        <th>Variance</th>
+                        <!-- <th>Retur Replace</th>
+                        <th>Available</th> -->
+                        <!-- <th>Variance</th> -->
                         <th>Active</th>
                         <!-- <th>Notes</th> -->
                         <th></th>
@@ -344,12 +348,14 @@
                         <th>Name</th>
                         <th>SKU</th>
                         <th width="100">Created</th>
-                        <th>Retail Price</th>
-                        <th>Promo Price</th>
-                        <th>Comission</th>
-                        <th>Retur Replace</th>
-                        <!-- <th>Available</th> -->
-                        <th>Variance</th>
+                        <!-- <th>Price</th> -->
+                        <th>Min Price</th>
+                        <th>Max Price</th>
+                        <!-- <th>Promo Price</th> -->
+                        <!-- <th>Comission</th> -->
+                        <!-- <th>Retur Replace</th>
+                        <th>Available</th> -->
+                        <!-- <th>Variance</th> -->
                         <th>Active</th>
                         <!-- <th>Notes</th> -->
                         <th></th>
@@ -366,27 +372,32 @@
                         <td>{{m.name}}</td>
                         <td>{{m.sku}}</td>
                         <td>{{m.created_date}}</td>
-                        <td>{{m.price | number:'3.2-5'}}</td>
-                        <td class="text-blue">{{m.promo_price | number:'3.2-5'}}</td>
-                        <td>{{m.fee_price | number:'3.2-5'}}</td>
-                        <td>{{m.retur_qty}}</td>
-                        <!-- <td class="text-blue">{{m.stock}}</td> -->
-                        <td><a [routerLink]="['/manage-product-variance/'+m.id]" style="color: white;" class="btn btn-sm btn-info">See Variance</a></td>
+                        <!-- <td>{{m.price | number:'3.2-5'}}</td> -->
+                        <td *ngIf="countryStatus == 'local'">Rp.{{m.min_price | number:'3.2-5'}}</td>
+                        <td *ngIf="countryStatus == 'international'">${{m.min_price_usd | number:'3.2-5'}}</td>
+                        <td *ngIf="countryStatus == 'local'">Rp.{{m.max_price | number:'3.2-5'}}</td>
+                        <td *ngIf="countryStatus == 'international'">${{m.max_price_usd | number:'3.2-5'}}</td>
+                        <!-- <td class="text-blue">{{m.promo_price | number:'3.2-5'}}</td> -->
+                        <!-- <td>{{m.fee_price | number:'3.2-5'}}</td> -->
+                        <!-- <td>{{m.retur_qty}}</td>
+                        <td class="text-blue">{{m.stock}}</td> -->
+                        <!-- <td><a [routerLink]="['/manage-product-variance/'+m.id]" style="color: white;" class="btn btn-sm btn-info">See Variance</a></td> -->
                         <td>
                           <label class="switch">
                             <input type="checkbox" [checked]="m.is_active" (change)="updateStatus($event,m.id)">
                             <div class="slider round"></div>
                           </label>
                         </td>
-                        <!-- <td>
+<!--                                           <td>
                           <div class="dropdown notes-dropdown">
                             <button class="btn dropdown-toggle text-red" type="button" data-toggle="dropdown">X</button>
                             <ul class="dropdown-menu">
                               <li *ngFor="let n of m.note"><span><i class="fa {{n.status == false ? 'fa-check' : 'fa-times'}}" aria-hidden="true"></i>{{n.name}}</span></li>
                             </ul>
                           </div>
-                        </td> -->
-                        <td>
+                        </td>
+-->
+                        <td style="padding: 2% 2% 0px 0px;">
                           <div class="dropdown dots-ellipsis">
                             <!-- <button class="btn dropdown-toggle" type="button" data-toggle="dropdown"><i class="fa fa-ellipsis-v" aria-hidden="true"></i></button> -->
                             <button class="btn dropdown-toggle" type="button" data-toggle="dropdown">
@@ -661,18 +672,22 @@
                   <table class="table">
                     <thead>
                       <tr>
+                        
                         <th>Name</th>
                         <th>SKU</th>
                         <th width="100">Created</th>
-                        <th>Retail Price</th>
-                        <th>Promo Price</th>
-                        <th>Comission</th>
-                        <th>Retur Replace</th>
-                        <!-- <th>Available</th> -->
-                        <th>Variance</th>
+                        <!-- <th>Price</th> -->
+                        <th>Min Price</th>
+                        <th>Max Price</th>
+                        <!-- <th>Promo Price</th> -->
+                        <!-- <th>Comission</th> -->
+                        <!-- <th>Retur Replace</th>
+                        <th>Available</th> -->
+                        <!-- <th>Variance</th> -->
                         <th>Active</th>
                         <!-- <th>Notes</th> -->
                         <th></th>
+                      
                       </tr>
                     </thead>
                     <tbody>
@@ -684,15 +699,16 @@
                         <td colspan="100%" style="text-align: center;">No Data Found</td>
                       </tr>
                       <tr *ngFor="let m of list_outstock | paginate: config_outstock">
+                        
                         <td>{{m.name}}</td>
                         <td>{{m.sku}}</td>
                         <td>{{m.created_date}}</td>
                         <td>{{m.price | number:'3.2-5'}}</td>
                         <td class="text-blue">{{m.promo_price | number:'3.2-5'}}</td>
-                        <td>{{m.fee_price | number:'3.2-5'}}</td>
+                        <!-- <td>{{m.fee_price | number:'3.2-5'}}</td> -->
                         <td>{{m.retur_qty}}</td>
                         <!-- <td class="text-blue">{{m.stock}}</td> -->
-                        <td><a [routerLink]="['/manage-product-variance/'+m.id]" class="btn btn-sm btn-info">See Variance</a></td>
+                        <td><a [routerLink]="['/manage-product-variance/'+m.id]" style="color: white;" class="btn btn-sm btn-info">See Variance</a></td>
                         <td>
                           <label class="switch">
                             <input type="checkbox" [checked]="m.is_active" (change)="updateStatus($event,m.id)">
@@ -720,6 +736,7 @@
                             </ul>
                           </div>
                         </td>
+                      
                       </tr>
                     </tbody>
                   </table>
