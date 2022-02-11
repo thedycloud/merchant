@@ -57,10 +57,11 @@ export class ForgotPasswordComponent implements OnInit,OnDestroy {
             "email": a._value.emailLogin
         };
 
-        this.http.post(apiDescriptor.url+'merchants/session/forgot_password',param).subscribe(result2 => {
+        this.http.post(apiDescriptor.url+'merchants/session/send_otp_forgotpassword',param).subscribe(result2 => {
             if (result2.status == 200){
                 this.popToast('success','Forgot password','Email has been sent');
-                this.router.navigateByUrl('login');
+                this.au.setEmailVerif(a._value.emailLogin);
+                this.router.navigateByUrl('/forgotpassword-otp');
 
             }
             else {

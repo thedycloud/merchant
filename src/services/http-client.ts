@@ -44,7 +44,6 @@ export class HttpClient {
 
 }
 
-
   get(url) {
     let headers = new Headers();
     this.createAuthorizationHeader(headers);

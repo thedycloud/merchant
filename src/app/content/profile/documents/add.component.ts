@@ -39,6 +39,7 @@ export class AddDocumentsComponent implements OnInit, OnDestroy {
     halalMui: any;
     companyProfile: any;
     countryStatus: any;
+    buttonLoader: boolean = false;
 
     subscription: Subscription;
     category: any[] = [];
@@ -224,8 +225,10 @@ export class AddDocumentsComponent implements OnInit, OnDestroy {
     }
 
     private add_documents(a,submit_type){
+        this.buttonLoader = true;
         if(this.addDocumentsForm.errors){
             this.popToast('error','Update Documents','Insert at least 1 document before submit');
+        this.buttonLoader = false;
         }
         else{
         const fd = new FormData();
@@ -259,19 +262,20 @@ export class AddDocumentsComponent implements OnInit, OnDestroy {
                       
                 var d = JSON.parse(result['_body']);
                 console.log("data", d.data);
+                this.buttonLoader = false;
                     }
                       else{
                           var d = JSON.parse(result['_body']);
                           this.popToast('error','Add product',d.message);
+                          this.buttonLoader = false;
                       }
                   },
                   error => {
                       console.log(error);
                       var d = JSON.parse(error['_body']);
-                      this.popToast('error','Add product','An error occured. ' + d.message);
+                      this.popToast('error','Add Documents','An error occured. ' + d.message);
                       $('#save').prop('disabled', false);
-                      $('#save-new').prop('disabled', false);
-                      $('#save-duplicate').prop('disabled', false);
+                      this.buttonLoader = false;
                   });
     }
         

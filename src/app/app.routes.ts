@@ -9,6 +9,8 @@ import { ActivateComponent } from './activate';
 import { ForgotPasswordComponent } from './forgotPassword';
 import { ResetPasswordComponent } from './resetPassword';
 import { VerificationOtpComponent } from './register/verificationotp';
+import { OtpForgotPasswordComponent } from './forgotPassword/verificationotp';
+import { ChangeForgotPasswordComponent } from './forgotPassword/changeForgotPassword';
 
 import { DataResolver } from './app.resolver';
 
@@ -19,7 +21,9 @@ export const ROUTES: Routes = [
     { path: 'forgot_password', component: ForgotPasswordComponent, pathMatch: 'full' },
     { path: 'activate/:id', component: ActivateComponent, pathMatch: 'full' },
     { path: 'reset-password/:key', component: ResetPasswordComponent,  pathMatch: 'full' },
-    { path: 'verification-otp', component: VerificationOtpComponent,  pathMatch: 'full' }
+    { path: 'verification-otp', component: VerificationOtpComponent,  pathMatch: 'full' },
+    { path: 'forgotpassword-otp', component: OtpForgotPasswordComponent,  pathMatch: 'full' },
+    { path: 'resetPassword', component: ChangeForgotPasswordComponent,  pathMatch: 'full' }
     // { path: 'faq', component: FaqComponent,  pathMatch: 'full' }
 /*    { path: 'track-order',component:TrackOrderComponent},
     { path: 'home',component: HomeComponent,outlet:'homes'}

@@ -40,6 +40,8 @@ import { RegisterComponent } from './register';
 import { ForgotPasswordComponent } from './forgotPassword';
 import { ResetPasswordComponent } from './resetPassword';
 import { VerificationOtpComponent } from './register/verificationotp';
+import { OtpForgotPasswordComponent } from './forgotPassword/verificationotp';
+import { ChangeForgotPasswordComponent } from './forgotPassword/changeForgotPassword';
 import { FaqModule } from './faq';
 import { ActivateComponent } from './activate';
 import { ModalModule } from 'angular2-modal';
@@ -83,7 +85,9 @@ export const firebaseAuthConfig = {
     ForgotPasswordComponent,
     ResetPasswordComponent,
     ActivateComponent,
-    VerificationOtpComponent
+    VerificationOtpComponent,
+    OtpForgotPasswordComponent,
+    ChangeForgotPasswordComponent
   ],
   imports: [ // import Angular's modules
     BrowserModule,
