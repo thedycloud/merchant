@@ -29,6 +29,7 @@ export class LeftContentComponent implements OnInit, OnDestroy {
     countryStatus: any;
     documentStatus: any;
     subscription: Subscription;
+    countryId: any;
      user:Object = {
          merchant_id: '',
          merchant_access_token: '',
@@ -53,6 +54,7 @@ export class LeftContentComponent implements OnInit, OnDestroy {
                 if (message){
                     if (!message.error){
                         this.user=message;
+                        console.log("user",this.user);
                         //this.drp=true;
                         // console.log('user',message);
                     }
@@ -155,6 +157,8 @@ export class LeftContentComponent implements OnInit, OnDestroy {
         this.http.get(apiDescriptor.url + 'merchants/session/profile').subscribe(result => {
             if (result.status === 200) {
                 var d = JSON.parse(result['_body'])
+                this.countryId = d.data.country_id;
+                console.log("countryID", this.countryId);
                 // console.log('profile',d.data);
                 this.logo = "assets/img/shop_icon.png";
             }

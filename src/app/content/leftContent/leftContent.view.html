@@ -7,6 +7,9 @@
                     </div>
                     <div class="info-profile">
                       <h4>{{user.merchant_name}}</h4>
+                      <br>
+                      <h4>{{countryId == 100? 'Local Supplier' : 'International Supplier'}}</h4>
+                      
                       <p>ID #{{user.merchant_id}}</p>
                       <a href="javascript:void(0)" [routerLink]="['/my-profile']" ><div class="sprite icon-edit"></div> Update Profile</a>
                     </div>
