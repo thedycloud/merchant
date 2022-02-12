@@ -35,7 +35,7 @@
                 </div>
                 <div class="row box-inputs">
                   <div class="col-md-2"><label>Category</label></div>
-                  <div class="col-md-9"><label>{{product.category_1}}</label></div>
+                  <div class="col-md-9"><label>{{product.category_1}} {{product.category_2? " >> " + product.category_2.name : ' '}} {{product.category_3? " >> "+ product.category_3.name : ' '}}</label></div>
                 </div>
                 <!-- <div class="row box-inputs">
                   <div class="col-md-2"><label>Brand</label></div>
@@ -100,7 +100,7 @@
                 <h2>Product Detail</h2>
                 <hr>
                 <div class="row box-inputs">
-                    <div class="col-md-2"><label>Min Price</label></div>
+                    <div class="col-md-2"><label>Min Price {{countryStatus == 'local'?'(IDR)' : '(USD)'}}</label></div>
                     <div class="col-md-7">
                         <div class="row">
                             <div class="col-md-12"><label>{{product.min_price | number:'3.2-5'}}</label></div>
@@ -108,7 +108,7 @@
                     </div>
                 </div>
                 <div class="row box-inputs">
-                    <div class="col-md-2"><label>Max Price</label></div>
+                    <div class="col-md-2"><label>Max Price {{countryStatus == 'local'?'(IDR)' : '(USD)'}}</label></div>
                     <div class="col-md-7">
                         <div class="row">
                             <div class="col-md-12"><label>{{product.max_price | number:'3.2-5'}}</label></div>
@@ -116,7 +116,7 @@
                     </div>
                 </div>
             <div class="row box-inputs">
-                <div class="col-md-2"><label>Weight (kilograms)</label></div>
+                <div class="col-md-2"><label>Weight (kg)</label></div>
                 <div class="col-md-7">
                     <div class="row">
                         <div class="col-md-12"><label>{{product.weight}}</label></div>
@@ -125,10 +125,46 @@
             </div>
 
             <div class="row box-inputs">
-                <div class="col-md-2"><label>Minimum Order Quantity(kilograms)</label></div>
+                <div class="col-md-2"><label>Minimum Order Quantity (kg)</label></div>
                 <div class="col-md-7">
                     <div class="row">
                         <div class="col-md-12"><label>{{product.min_order}}</label></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row box-inputs" *ngIf="product.hs_code">
+                <div class="col-md-2"><label>HS Code</label></div>
+                <div class="col-md-7">
+                    <div class="row">
+                        <div class="col-md-12"><label>{{product.hs_code}}</label></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row box-inputs">
+                <div class="col-md-2"><label>Packaging Size (kg)</label></div>
+                <div class="col-md-7">
+                    <div class="row">
+                        <div class="col-md-12"><label>{{product.packaging_size}}</label></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row box-inputs">
+                <div class="col-md-2"><label>Dimensions (cm)<br> (Length x Width x Height)</label></div>
+                <div class="col-md-7">
+                    <div class="row">
+                        <div class="col-md-12"><label>{{product.dimension}}</label></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row box-inputs">
+                <div class="col-md-2"><label>Classification of Goods</label></div>
+                <div class="col-md-7">
+                    <div class="row">
+                        <div class="col-md-12"><label>{{product.classification_good}}</label></div>
                     </div>
                 </div>
             </div>
@@ -253,11 +289,7 @@
             </div>
             <div class="row box-inputs">
                 <div class="col-md-2"><label>Short Description</label></div>
-                <div class="col-md-7">
-                    <ul>
-                        <li *ngFor="let sdesc of product.short_desc"><label>{{sdesc}}</label></li>
-                    </ul>
-                </div>
+                <div class="col-md-7"><label>{{product.short_descriptions}}</label></div>
             </div>
             <div class="row box-inputs">
                 <div class="col-md-2"><label>What's in the box</label></div>
@@ -265,8 +297,8 @@
             </div>
 
             <div class="row box-inputs">
-                <div class="col-md-2"><label>What's in the box</label></div>
-                <div class="col-md-7"><label>{{product.size_guide}}</label></div>
+                <div class="col-md-2"><label>Size Guide</label></div>
+                <label><div class="col-md-7" [innerHTML]="product.size_guide"></div></label>
             </div>
         </div>
     </div>

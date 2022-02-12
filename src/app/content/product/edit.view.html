@@ -57,6 +57,17 @@
                                   <option *ngFor="let cat1 of categories1" [value]="cat1.id" [selected]="categories1Selected == cat1.id">{{cat1.name}}</option>
                                 </select>
                               </div>
+                              <div class="col-md-3">
+                                <select class="form-control" formControlName="category_2" [(ngModel)]="product.category_2" (change)="setCategory3($event.target.value)">
+                                  <option *ngFor="let cat2 of categories2" value="{{cat2.id}}" [selected]="categories2Selected == cat2.id">{{cat2.name}}</option>
+                                </select>
+                              </div>
+                              <div class="col-md-3">
+                                <select class="form-control" formControlName="category_3" [(ngModel)]="product.category_3" (change)="categories3Selected=$event.target.value">
+                                  <option *ngFor="let cat3 of categories3" value="{{cat3.id}}" [selected]="categories3Selected == cat3.id">{{cat3.name}}</option>
+                                </select>
+                              </div>
+
                             </div>
                           </div>
 
@@ -190,24 +201,27 @@
                             </div> -->
 
                             <div class="row box-inputs">
-                              <div class="col-md-2"><label>Min Price *</label></div>
+                              <div class="col-md-2"><label>Min Price {{countryStatus == 'local'? '(IDR)' : '(USD)'}} *</label></div>
                               <div class="col-md-7">
                                 <div class="row">
                                   <div class="col-md-6">
                                     <input type="hidden" formControlName="currency" maxlength="13" class="form-control" id="currency">
-                                    <input type="text" formControlName="min_price" id="min_price" required class="form-control" placeholder="0" [(ngModel)]="product.min_price" (blur)="onAmountChange('min_price', $event.target.value)" (focus)="onAmountFocus($event.target.value)">
+                                    <input *ngIf="countryStatus == 'local'" type="text" formControlName="min_price" id="min_price" required class="form-control" placeholder="0" [(ngModel)]="product.min_price" (blur)="onAmountChange('min_price', $event.target.value)" (focus)="onAmountFocus($event.target.value)">
+                                    <input *ngIf="countryStatus == 'international'" type="text" formControlName="min_price" id="min_price" required class="form-control" placeholder="0" [(ngModel)]="product.min_price_usd" (blur)="onAmountChange('min_price', $event.target.value)" (focus)="onAmountFocus($event.target.value)">
+                                    
                                   </div>
                                 </div>
                               </div>
                             </div>
 
                             <div class="row box-inputs">
-                              <div class="col-md-2"><label>Max Price *</label></div>
+                              <div class="col-md-2"><label>Max Price {{countryStatus == 'local'? '(IDR)' : '(USD)'}} *</label></div>
                               <div class="col-md-7">
                                 <div class="row">
                                   <div class="col-md-6">
                                     <input type="hidden" formControlName="currency" maxlength="13" class="form-control" id="currency">
-                                    <input type="text" formControlName="max_price" id="max_price" required class="form-control" placeholder="0" [(ngModel)]="product.max_price" (blur)="onAmountChange('max_price',$event.target.value)" (focus)="onAmountFocus($event.target.value)">
+                                    <input *ngIf="countryStatus == 'local'" type="text" formControlName="max_price" id="max_price" required class="form-control" placeholder="0" [(ngModel)]="product.max_price" (blur)="onAmountChange('max_price',$event.target.value)" (focus)="onAmountFocus($event.target.value)">
+                                    <input *ngIf="countryStatus == 'international'" type="text" formControlName="max_price" id="max_price" required class="form-control" placeholder="0" [(ngModel)]="product.max_price_usd" (blur)="onAmountChange('max_price_usd',$event.target.value)" (focus)="onAmountFocus($event.target.value)">
                                   </div>
                                 </div>
                               </div>
@@ -275,7 +289,7 @@
 
                             </div> -->
                             <div class="row box-inputs">
-                              <div class="col-md-2"><label>Weight (kilograms) *</label></div>
+                              <div class="col-md-2"><label>Weight (kg) *</label></div>
                               <div class="col-md-7">
                                 <div class="row">
 <!--                                   <div class="col-md-3">
@@ -291,7 +305,7 @@
                             </div>
 
                             <div class="row box-inputs">
-                              <div class="col-md-2"><label>Minimum buy Quantity *</label></div>
+                              <div class="col-md-2"><label>Minimum buy Quantity (kg)*</label></div>
                               <div class="col-md-7">
                                 <div class="row">
 <!--                                   <div class="col-md-3">
@@ -305,8 +319,27 @@
                                 </div>
                               </div>
                             </div>
-                            <!-- <div class="row box-inputs">
-                              <div class="col-md-2"><label>Dimensions</label></div>
+
+                            <div *ngIf="countryStatus == 'international'" class="row box-inputs">
+                              <div class="col-md-2"><label>HS Code *</label></div>
+                              <div class="col-md-7"><input type="text" [(ngModel)]="product.hs_code" formControlName="hs_code" max="40" required
+                                  placeholder="Enter HS Code" class="form-control">
+                                </div>
+                            </div>
+
+                            <div class="row box-inputs">
+                              <div class="col-md-2"><label>Packaging Size (kg) *</label></div>
+                              <div class="col-md-7">
+                                <div class="row">
+                                  <div class="col-md-3">
+                                    <input type="number" step="0.01" id="packaging_size" formControlName="packaging_size" [(ngModel)]="product.packaging_size"
+                                      class="form-control" placeholder="0">
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="row box-inputs">
+                              <div class="col-md-2"><label>Dimensions (cm)<br> (Length x Width x Height)</label></div>
                               <div class="col-md-7">
                                 <div class="row">
                                   <div class="col-md-2">
@@ -332,7 +365,17 @@
                               <div class="col-md-3">
                                 <p class="add-form-info">Set dimension package for the product.</p>
                               </div>
-                            </div> -->
+                            </div>
+                            
+                            <div class="row box-inputs">
+                              <div class="col-md-2"><label>Classification of Goods</label></div>
+                              <div class="col-md-3">
+                                <select class="form-control" required formControlName="classification_good">
+                                  <option [value]="cog" *ngFor="let cog of classificationGoods">{{cog}}</option>
+                                </select>
+                              </div>
+                            </div>
+                            
                             <!-- <div class="row">
                               <div class="col-md-6">
                                 <div class="row box-inputs">
@@ -500,8 +543,9 @@
                             <p>Input Product Spesification</p>
                             <hr>
                             <div class="row box-inputs">
-                              <div class="col-md-2"><label>Product File (PDF)</label></div>
-                              <div class="col-md-7">
+                              <div class="col-md-2"><label>Product File (PDF) *</label></div>
+                              <div class="col-md-4"><label><a href="{{product.msds_doc_url}}" target="_blank">View Existed Document</a></label></div>
+                              <div class="col-md-6">
                                 <div class="row">
                                   <div class="col-md-6">
                                     <input style="margin-top: 5px;" type="file" formControlName="msdsdocfile" name="msdsdocfile" 
@@ -513,8 +557,9 @@
 
                             
                             <div class="row box-inputs">
-                              <div class="col-md-2"><label>Product Brochure (Image)</label></div>
-                              <div class="col-md-7">
+                              <div class="col-md-2"><label>Product Brochure (Image) *</label></div>
+                              <div class="col-md-4"><label><a href="{{product.msds_doc_image_url}}" target="_blank">View Existed Brochure</a></label></div>
+                              <div class="col-md-6">
                                 <div class="row">
                                   <div class="col-md-6">
                                     <input style="margin-top: 5px;" type="file" formControlName="msdsdocimage" name="msdsdocimage" 
@@ -530,13 +575,13 @@
                             <h2>Product Description</h2>
                             <hr>
                             <div class="row box-inputs">
-                              <div class="col-md-2"><label>Size Guide</label></div>
+                              <div class="col-md-2"><label>Size Guide  *</label></div>
                               <div class="col-md-7">
                                 <ckeditor formControlName="size_guide" [(ngModel)]="product.size_guide" ></ckeditor>
                               </div>
                             </div>
                             <div class="row box-inputs">
-                              <div class="col-md-2"><label>Long Description</label></div>
+                              <div class="col-md-2"><label>Long Description *</label></div>
                               <div class="col-md-7">
                               <ckeditor formControlName="long_desc" [(ngModel)]="product.long_desc"></ckeditor>
 
@@ -544,18 +589,21 @@
                               </div>
                             </div>
                             <div class="row box-inputs">
-                              <div class="col-md-2"><label>Short Description</label></div>
+                              <div class="col-md-2"><label>Short Description *</label></div>
                               <div class="col-md-7"><textarea formControlName="short_desc" [(ngModel)]="product.short_desc" class="form-control" placeholder="Enter Short Description"></textarea></div>
                             </div>
                             <div class="row box-inputs">
-                              <div class="col-md-2"><label>What's in the box</label></div>
+                              <div class="col-md-2"><label>What's in the box *</label></div>
                               <div class="col-md-7"><textarea required formControlName="inside_box" [(ngModel)]="product.inside_box" class="form-control" placeholder="Enter What's in the box"></textarea></div>
                             </div>
                           </div>
 
                           <div class="clearfix">
                             <ul class="add-product-btn pull-right">
-                              <li><button type="submit" class="blue-btn" (click)="edit_product(editProductForm)" id="edit-product">Update</button></li>
+                              <li><button type="submit" class="blue-btn" (click)="edit_product(editProductForm)" id="edit-product" style="width: 100px;">
+                                <div *ngIf="buttonLoader" class="loader"></div>
+                                <div *ngIf="!buttonLoader">Update</div>
+                              </button></li>
                               <li><a href="javascipt:void(0)" [routerLink]="['/manage-product']" class="default-btn">Cancel</a></li>
                             </ul>
                           </div>
