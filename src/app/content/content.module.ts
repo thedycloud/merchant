@@ -33,6 +33,7 @@ import { TncComponent } from './tnc/tnc.component';
 import { NgxPaginationModule } from 'ngx-pagination';
 import { TestComponent } from './test/test.component';
 import { ImageCropperModule } from 'ngx-image-cropper';
+import { LoadingPortListComponent } from './order/loadingPort/list.component';
 import { ManageProductVarianceComponent, AddProductVarianceComponent, EditProductVarianceComponent } from './product-variance';
 
 @NgModule({
@@ -58,6 +59,7 @@ import { ManageProductVarianceComponent, AddProductVarianceComponent, EditProduc
     OrderReturnListComponent,
     PaymentListComponent,
     BankListComponent,
+    LoadingPortListComponent,
     AddBankComponent,
     RptOrderComponent,
     RptTopSalesComponent,

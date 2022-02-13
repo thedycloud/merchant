@@ -22,6 +22,7 @@ import { ProfileComponent } from './profile/list.component';
 import { AddDocumentsComponent } from './profile/documents/add.component';
 import { TncComponent } from './tnc/tnc.component';
 import { TestComponent } from './test/test.component';
+import { LoadingPortListComponent } from './order/loadingPort/list.component';
 import { ManageProductVarianceComponent, AddProductVarianceComponent, EditProductVarianceComponent } from './product-variance';
 
 export const routes = [
@@ -47,6 +48,7 @@ export const routes = [
     { path: 'payment-list', component: PaymentListComponent},
     { path: 'bank-list', component: BankListComponent},
     { path: 'add-bank', component: AddBankComponent},
+    { path: 'loadingport-list', component: LoadingPortListComponent},
     { path: 'order-report', component: RptOrderComponent},
     { path: 'top-sales-report', component: RptTopSalesComponent},
     { path: 'my-profile', component: ProfileComponent},
