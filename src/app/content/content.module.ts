@@ -33,6 +33,7 @@ import { TncComponent } from './tnc/tnc.component';
 import { NgxPaginationModule } from 'ngx-pagination';
 import { TestComponent } from './test/test.component';
 import { ImageCropperModule } from 'ngx-image-cropper';
+import { EditBankComponent } from './payment/banks/edit.component';
 import { ManageProductVarianceComponent, AddProductVarianceComponent, EditProductVarianceComponent } from './product-variance';
 
 @NgModule({
@@ -64,7 +65,8 @@ import { ManageProductVarianceComponent, AddProductVarianceComponent, EditProduc
     ProfileComponent,
     AddDocumentsComponent,
     TncComponent,
-    TestComponent
+    TestComponent,
+    EditBankComponent
   ],
   imports: [
     CommonModule,
