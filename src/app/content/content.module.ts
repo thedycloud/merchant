@@ -34,6 +34,7 @@ import { NgxPaginationModule } from 'ngx-pagination';
 import { TestComponent } from './test/test.component';
 import { ImageCropperModule } from 'ngx-image-cropper';
 import { EditBankComponent } from './payment/banks/edit.component';
+import { LoadingPortListComponent } from './order/loadingPort/list.component';
 import { ManageProductVarianceComponent, AddProductVarianceComponent, EditProductVarianceComponent } from './product-variance';
 
 @NgModule({
@@ -59,6 +60,7 @@ import { ManageProductVarianceComponent, AddProductVarianceComponent, EditProduc
     OrderReturnListComponent,
     PaymentListComponent,
     BankListComponent,
+    LoadingPortListComponent,
     AddBankComponent,
     RptOrderComponent,
     RptTopSalesComponent,
