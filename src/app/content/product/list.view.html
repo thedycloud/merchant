@@ -26,12 +26,21 @@
                   </ul>
                 </div>
 
-                <div class="input-help pull-left">
+                <div class="pull-left">
 
                 <form [formGroup]="searchForm" (ngSubmit)="searchList(searchForm)">
-                  <input formControlName="query" type="text" placeholder="Search by Product Name...">
-                  <button type="submit" style="display:none">hidden submit</button>
+                  <input formControlName="query" type="text" placeholder="Search by Product Name..."
+                  style="    color: #999;
+                  height: 34px;
+                  box-shadow: none;
+                  border-radius: 3px!important;
+                  width: 250px;
+                  border: 1px solid #ccc;
+                  padding-left: 15px;
+                  font-size: 13px;">
                 </form>
+                  <div class="input-help" style="margin-top: -15px;" (click)="searchList(searchForm)">
+                  </div>
                 </div>
 
             </li>
