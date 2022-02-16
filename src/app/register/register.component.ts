@@ -39,6 +39,8 @@ export class RegisterComponent implements OnInit,OnDestroy {
     urlFE: String;
     country: any;
     errStt: any;
+    showPassword: boolean = false;
+    showConfirmPassword: boolean = false;
 
     constructor(
         toasterService: ToasterService,
@@ -115,6 +117,27 @@ export class RegisterComponent implements OnInit,OnDestroy {
 
     popToast(type: string, title: string, content: string) {
         this.toasterService.pop(type, title, content);
+    }
+
+    hitShowPassword(){
+        if(this.showPassword == false){
+            this.showPassword = true;
+        }
+        else{
+            this.showPassword = false;
+        }
+        console.log("stt show pw", this.showPassword);
+    }
+
+
+    hitShowConfirmPassword(){
+        if(this.showConfirmPassword == false){
+            this.showConfirmPassword = true;
+        }
+        else{
+            this.showConfirmPassword = false;
+        }
+        console.log("stt show pw", this.showConfirmPassword);
     }
 
     
