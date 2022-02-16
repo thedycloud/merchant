@@ -48,22 +48,22 @@
                 <hr>
 
                 <div class="row box-inputs">
-                  <div class="col-md-9">
+                  <div class="col-md-12">
                     <ul class="list-product-img">
                       <li *ngIf="url1">
-                          <img id="proimg-1" [src]="url1" alt="" />
+                        <div class="col-md-7"><label><a href="{{url1}}" target="_blank">View Image 1</a></label></div>
                       </li>
                       <li *ngIf="url2">
-                          <img id="proimg-2" [src]="url2" alt="" />
+                        <div class="col-md-7"><label><a href="{{url2}}" target="_blank">View Image 2</a></label></div>
                       </li>
                       <li *ngIf="url3">
-                          <img id="proimg-3" [src]="url3" alt="" />
+                        <div class="col-md-7"><label><a href="{{url3}}" target="_blank">View Image 3</a></label></div>
                       </li>
                       <li *ngIf="url4">
-                          <img id="proimg-4" [src]="url4" alt="" />
+                        <div class="col-md-7"><label><a href="{{url4}}" target="_blank">View Image 4</a></label></div>
                       </li>
                       <li *ngIf="url5">
-                          <img id="proimg-5" [src]="url5" alt="" />
+                        <div class="col-md-7"><label><a href="{{url5}}" target="_blank">View Image 5</a></label></div>
                       </li>
                     </ul>
                   </div>
@@ -78,7 +78,7 @@
                   <div class="col-md-9">
                     <div *ngIf="product.msds_doc_url">
                       <div class="col-md-2"><label>Product Document</label></div>
-                      <div class="col-md-7"><label><a href="'http://'{{product.msds_doc_url}}" target="_blank">View Document</a></label></div>
+                      <div class="col-md-7"><label><a href="{{product.msds_doc_url}}" target="_blank">View Document</a></label></div>
                     </div>
                     </div>
                     </div>

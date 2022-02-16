@@ -179,15 +179,15 @@ export class DetailProductComponent implements OnInit, OnDestroy {
         for (let i = 0; i < this.productImages.length; i++) {
             if (this.productImages[i].thumbnail_image_url !== '') {
                 if (i === 0) {
-                    this.url1 = this.productImages[i].thumbnail_image_url;
+                    this.url1 = this.productImages[i].medium_image_url;
                 } else if (i === 1) {
-                    this.url2 = this.productImages[i].thumbnail_image_url;
+                    this.url2 = this.productImages[i].medium_image_url;
                 } else if (i === 2) {
-                    this.url3 = this.productImages[i].thumbnail_image_url;
+                    this.url3 = this.productImages[i].medium_image_url;
                 } else if (i === 3) {
-                    this.url4 = this.productImages[i].thumbnail_image_url;
+                    this.url4 = this.productImages[i].medium_image_url;
                 } else if (i === 4) {
-                    this.url5 = this.productImages[i].thumbnail_image_url;
+                    this.url5 = this.productImages[i].medium_image_url;
                 }
             }
         }
