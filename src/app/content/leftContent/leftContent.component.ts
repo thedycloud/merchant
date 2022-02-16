@@ -105,11 +105,11 @@ export class LeftContentComponent implements OnInit, OnDestroy {
     }
 
     public get_trx_num() {
-        this.http.get(apiDescriptor.url + 'merchants/order/lists?type=all&limit=1&offset=0').subscribe(result => {
+        this.http.get(apiDescriptor.url + 'merchants/session/profile').subscribe(result => {
             if (result.status === 200) {
                 var d = JSON.parse(result['_body']);
                 // console.log('trx_num',d.data);
-                this.trx_num = d.meta.total;
+                this.trx_num = d.data.total_transactions;
             }
         });
     }
