@@ -1292,7 +1292,7 @@ export class EditProductComponent implements OnInit, OnDestroy {
                 this.http.patchBlob(apiDescriptor.url+'merchants/products/update',formData).subscribe(result => {
                     $('#edit-product').prop('disabled', true);
                     this.router.navigateByUrl('manage-product');
-                    this.popToast('success','Success Edit product','Please wait for admin approval');
+                    this.popToast('success','Success Edit product','Product sucesfully updated');
                     this.buttonLoader = false;
                 },
                 error => {
@@ -1371,7 +1371,7 @@ export class EditProductComponent implements OnInit, OnDestroy {
                     $('#edit-product').prop('disabled', true);
                     this.router.navigateByUrl('manage-product');
                     this.buttonLoader = false;
-                    this.popToast('success','Success Edit product','Please wait for admin approval');
+                    this.popToast('success','Success Edit product','Product sucesfully updated');
                 },
                 error => {
                     var d = JSON.parse(error['_body']);
