@@ -158,7 +158,19 @@
                                 </div>
                             </div>
 
-                            <div class="row box-inputs col-md-8">
+                            <div *ngIf="countryStatus == 'international' " class="row box-inputs col-md-4">
+                              <div class="col-md-10">
+                                  <div>
+                                      <strong>Loading Port *</strong>
+                                  </div>
+                                  <select [attr.disabled]="this.disableFieldOrder ? '' : null" style="margin-bottom: 10px;" formControlName="loadingPort" name="loadingPort" class="input-focus form-control">
+                                    <option value="">Choose Loading Port</option>
+                                    <option *ngFor="let m of loadingPort" [ngValue]="m.id">{{m.name}}</option>
+                                  </select>
+                              </div>
+                            </div>
+
+                            <div class="row box-inputs col-md-4">
                                 <div class="col-md-10">
                                     <div>
                                         <strong>Ship To</strong>
