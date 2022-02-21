@@ -9,6 +9,7 @@ import { ToasterContainerComponent, ToasterService } from 'angular2-toaster';
 import { Angular2Csv } from 'angular2-csv/Angular2-csv';
 import { Overlay } from 'angular2-modal';
 import { Modal } from 'angular2-modal/plugins/bootstrap';
+import {CookieService} from 'angular2-cookie/core';
 
 
 // New Component Import jsPDF
@@ -100,12 +101,15 @@ export class OrderDetailComponent implements OnInit, OnDestroy {
     statusAddQuotation: boolean = false;
     sub: any;
     id: any;
+    loadingPort:any;
     inquiryNumber: any;
     member_name: any;
     statusOrder: any;
+    orderType: any;
     disableFieldOrder: boolean = false;
     shippingFee: any;
     quotationSubtotal: any;
+    countryStatus: any;
     total: any;
     shippingMethod: any;
     shippingAddress:any;
@@ -130,6 +134,7 @@ export class OrderDetailComponent implements OnInit, OnDestroy {
         private au: AuthService,
         private activatedRoute: ActivatedRoute,
         toasterService: ToasterService,
+        private cookieServices: CookieService,
         overlay: Overlay, 
         vcRef: ViewContainerRef, 
         public modal: Modal
@@ -177,9 +182,20 @@ export class OrderDetailComponent implements OnInit, OnDestroy {
             shippingFee: new FormControl('',[Validators.required]),
             quotationSubtotal: new FormControl(''),
             shippingMethod: new FormControl('',[Validators.required]),
+            loadingPort: new FormControl(''),
             shippingAddress: new FormControl(''),
             totalQuotation: new FormControl('',[Validators.required]),
         });
+
+        
+        var country = this.cookieServices.get('merchant_country_id');
+        if(country == '100'){
+            this.countryStatus = "local";
+        }
+        else{
+            this.countryStatus = "international";
+        }
+        console.log("countryStatus", this.countryStatus);
         
         
         // this.onChanges();
@@ -194,6 +210,8 @@ export class OrderDetailComponent implements OnInit, OnDestroy {
             this.tab_packed = this.tab === 'packed' ? 'active in' : '';
             this.tab_delivered = this.tab === 'delivered' ? 'active in' : '';
         });
+
+        this.getLoadingPort();
 
         this.searchListData();
     }
@@ -240,11 +258,18 @@ export class OrderDetailComponent implements OnInit, OnDestroy {
                 this.inquiryNumber = d.data[0].inquiryNumber;
                 this.member_name = d.data[0].member.full_name;
                 this.statusOrder = d.data[0].status;
-                if(this.statusOrder == 'Succeed' || this.statusOrder == 'Shipping Process') { 
-                    this.disableFieldOrder = true;
+                this.orderType = d.data[0].type;
+                console.log("ordertype", this.orderType);
+                if(this.orderType == 'inquiry' || this.orderType == 'quotation') { 
+                    this.disableFieldOrder = false;
                 }
                 else{
-                    this.disableFieldOrder = false;
+                    this.disableFieldOrder = true;
+                }
+                this.quotation.loadingportId = d.data[0].loadingportId;
+                if(this.quotation.loadingportId){
+                    console.log("ldprid",this.quotation.loadingportId);
+                    this.patchFormLoadingPort(this.quotation.loadingportId);
                 }
                 this.quotation.shippingFee = d.data[0].shippingFee;
                 this.quotation.quotationSubtotal = d.data[0].quotationSubtotal;
@@ -273,6 +298,12 @@ export class OrderDetailComponent implements OnInit, OnDestroy {
     setListType(type) {
         this.listType = type;
     }
+    private patchFormLoadingPort(a) {
+        console.log("a.id",a)
+        this.quotationDataForm.patchValue({
+            loadingPort: a,
+      });
+      }
 
 
     updateStatus(sts, id) {
@@ -757,6 +788,16 @@ export class OrderDetailComponent implements OnInit, OnDestroy {
             }
         });
     }
+    getLoadingPort(){
+        this.http.setToken(this.token);
+        this.http.get(apiDescriptor.url +'supplier/loading_port').subscribe(result => {
+            if (result.status === 200) {
+                var d = JSON.parse(result['_body']);
+                this.loadingPort = d.data;
+                console.log("loadingPort", this.loadingPort);
+            }
+        });
+    }
 
     ngOnDestroy() {
           // unsubscribe to ensure no memory leaks
@@ -799,14 +840,17 @@ export class OrderDetailComponent implements OnInit, OnDestroy {
   if (this.quotationDataForm.valid) {
     console.log("VALID");
     
-    // this.popToast('error','Add product','An error occured. ');
-  
+    if(!a._value.loadingPort && this.countryStatus == 'international'){
+          this.popToast("warning","Quotation Product","Loading port can't be empty, if you dont have loading port yet, please insert on Loading Port menu");
+    }
+    else {
         var param = {
             inquiry_number: this.inquiryNumber,
             shipping_fee: a._value.shippingFee,
             quotation_subtotal: a._value.quotationSubtotal,
             quotation_total: a._value.totalQuotation,
-            shipping_method: a._value.shippingMethod
+            shipping_method: a._value.shippingMethod,
+            loadingportId: a._value.loadingPort,
         }
         console.log('param',param);
 
@@ -840,7 +884,7 @@ export class OrderDetailComponent implements OnInit, OnDestroy {
             this.popToast('error','Quotation Product','An error occured. ' + d.message);
         });
         }
-           
+    }
     }
     else {
         console.log("notvalid");
