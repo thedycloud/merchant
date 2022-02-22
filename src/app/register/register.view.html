@@ -105,12 +105,23 @@
                                     <div class="col-md-12 mb-3">
                                       <label class="mb-3">Company Type</label>
                                       <div class="styled-select w-100 input-effect">
-                                          <select required formControlName="supplierType" name="supplierType" class="input-focus form-control" style="margin-bottom: 10px;">
+                                          <select required formControlName="supplierType" name="supplierType" class="input-focus form-control" style="margin-bottom: 10px;" (change)="onChangeInputCompanyType($event.target.value)">
                                               <option value="">Choose Company Type</option>
                                               <option value="PT">PT</option>
                                               <option value="CV">CV</option>
+                                              <option value="Co.">Co.</option>
+                                              <option value="Ltd.">Ltd.</option>
+                                              <option value="Corp.">Corp.</option>
+                                              <option value="Others">Others</option>
                                           </select>
                                       </div>
+                                  </div>
+
+                                  <div *ngIf="showTextfieldCompanyType" class="col-md-12">
+                                    <div class="form-group mb-3">
+                                        <label class="mb-2">Insert Company Type</label>
+                                        <input type="text" required formControlName="supplierTypeText" name="supplierTypeText" placeholder="Enter Company Type" class="form-control " />
+                                    </div>
                                   </div>
 
                                     <div class="col-md-12">
@@ -146,7 +157,7 @@
                                   <div class="col-md-8">
                                     <div class="form-group mb-3">
                                         <label class="mb-2">Phone Number</label>
-                                        <input type="tel" required formControlName="phone" name="phone" id="phone" placeholder="Enter Phone" class="form-control" />
+                                        <input type="tel" required formControlName="phone" name="phone" id="phone" placeholder="Enter Phone" minlength="5" maxlength="15" class="form-control" />
                                     </div>
                                 </div>
                                     <div class="col-md-12">
