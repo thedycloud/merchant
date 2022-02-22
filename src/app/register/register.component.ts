@@ -3,7 +3,7 @@ import { Component, OnDestroy,OnInit, ViewContainerRef } from '@angular/core';
 import { TranslateService } from '../../translate';
 import { defaultLang,apiDescriptor } from '../globals';
 import { HttpClient } from '../../services/http-client';
-import { FormControl, FormGroup, Validators,ValidatorFn } from '@angular/forms';
+import { FormControl, FormGroup, Validators,ValidatorFn, RequiredValidator } from '@angular/forms';
 import { Router } from '@angular/router';
 declare var require:(any);
 import { AuthService } from '../../services/auth';
@@ -40,6 +40,7 @@ export class RegisterComponent implements OnInit,OnDestroy {
     country: any;
     errStt: any;
     showPassword: boolean = false;
+    showTextfieldCompanyType: boolean = false;
     showConfirmPassword: boolean = false;
 
     constructor(
@@ -78,6 +79,8 @@ export class RegisterComponent implements OnInit,OnDestroy {
             password: new FormControl('', [Validators.required, Validators.pattern('^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}$')]),
             confirm_password: new FormControl('', [Validators.required, Validators.minLength(9)]),
             supplierType: new FormControl('', [Validators.required, Validators.minLength(2)]),
+            supplierTypeText: new FormControl(''),
+            suppliertTypeAdisabled: new FormControl(''),
         }, this.checkConfirmPassword());
 
         this.getcountry();
@@ -113,6 +116,7 @@ export class RegisterComponent implements OnInit,OnDestroy {
           return null;
         } 
       }
+
       
 
     popToast(type: string, title: string, content: string) {
@@ -138,6 +142,27 @@ export class RegisterComponent implements OnInit,OnDestroy {
             this.showConfirmPassword = false;
         }
         console.log("stt show pw", this.showConfirmPassword);
+    }
+
+    onChangeInputCompanyType(a){
+        console.log("field", a);
+        if(a == "Others"){
+            this.showTextfieldCompanyType = true;
+            this.registerForm.get('supplierTypeText').setValidators(Validators.required);
+            this.registerForm.get('supplierTypeText').setErrors(null)
+            this.registerForm.get('supplierTypeText').updateValueAndValidity();
+        }
+        else{
+            this.showTextfieldCompanyType = false;
+            this.registerForm.get('supplierTypeText').setValidators(null);
+            this.registerForm.get('supplierTypeText').setErrors(null)
+            this.registerForm.get('supplierTypeText').updateValueAndValidity();
+        }
+    }
+    changeValidators(){
+        this.registerForm.get('supplierTypeText').setValidators(null);
+        this.registerForm.get('supplierTypeText').setErrors(null)
+        this.registerForm.get('supplierTypeText').updateValueAndValidity();
     }
 
     
@@ -170,17 +195,18 @@ export class RegisterComponent implements OnInit,OnDestroy {
     
     
     register(a){
+        console.log(a);
         
         if (this.registerForm.get('password').errors) {
-            this.popToast('warning','Register','Password is invalid');
+            this.popToast('error','Register','Password is invalid');
         }
         if(this.registerForm.get('email').errors){
             console.log(this.registerForm.get('email').errors);
-            this.popToast('warning','Register','Email is invalid');
+            this.popToast('error','Register','Email is invalid');
         }
         if(this.registerForm.get('phone').errors){
             console.log(this.registerForm.get('phone').errors);
-            this.popToast('warning','Register','Phone Number is invalid');
+            this.popToast('error','Register','Phone Number is invalid');
         }
         // if(a._value.password != a._value.confirm_password){
             
@@ -192,9 +218,16 @@ export class RegisterComponent implements OnInit,OnDestroy {
             console.log(this.registerForm.errors);
             this.popToast('error','Register','Password and confirmation password not match');
         }
-
+        
         if(this.registerForm.valid){
         console.log(a)
+        var supType = a._value.supplierType;
+        if (supType == "Others"){
+            supType = a._value.supplierTypeText
+        }
+        else{
+            var supType = a._value.supplierType;
+        }
         var param = {
               firstName: a._value.firstName,
               lastName: a._value.lastName,
@@ -205,7 +238,7 @@ export class RegisterComponent implements OnInit,OnDestroy {
               email: a._value.email,
               password: a._value.password,
               confirm_password: a._value.confirm_password,
-              supplierType: a._value.supplierType,
+              supplierType: supType,
               zipcode: a._value.zipCode,
         }
         console.log("registerParam", param);
@@ -225,7 +258,7 @@ export class RegisterComponent implements OnInit,OnDestroy {
             }
             else{
             var d = JSON.parse(error['_body']);
-            this.popToast('error','Register',d.message);
+            this.popToast('error','Register',d.message +'. ' +d.data.deskripsi);
         }
         });
         }
