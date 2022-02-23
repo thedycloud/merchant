@@ -195,7 +195,6 @@ export class OrderDetailComponent implements OnInit, OnDestroy {
         else{
             this.countryStatus = "international";
         }
-        console.log("countryStatus", this.countryStatus);
         
         
         // this.onChanges();
@@ -251,16 +250,13 @@ export class OrderDetailComponent implements OnInit, OnDestroy {
         this.http.get(apiDescriptor.url + 'supplier/transactions/detail/' +this.id).subscribe(result => {
             if (result.status === 200) {
                 var d = JSON.parse(result['_body']);
-                console.log("data detail", d.data);
                 this.list_detail = d.data[0].detailorder;
-                console.log("listdetailall", this.list_detail);
 
                 this.inquiryNumber = d.data[0].inquiryNumber;
                 this.member_name = d.data[0].member.full_name;
                 this.statusOrder = d.data[0].status;
                 this.orderType = d.data[0].type;
-                console.log("ordertype", this.orderType);
-                if(this.orderType == 'inquiry' || this.orderType == 'quotation') { 
+                if(this.orderType == 'inquiry') { 
                     this.disableFieldOrder = false;
                 }
                 else{
@@ -268,7 +264,6 @@ export class OrderDetailComponent implements OnInit, OnDestroy {
                 }
                 this.quotation.loadingportId = d.data[0].loadingportId;
                 if(this.quotation.loadingportId){
-                    console.log("ldprid",this.quotation.loadingportId);
                     this.patchFormLoadingPort(this.quotation.loadingportId);
                 }
                 this.quotation.shippingFee = d.data[0].shippingFee;
@@ -276,9 +271,6 @@ export class OrderDetailComponent implements OnInit, OnDestroy {
                 this.quotation.shippingMethod = d.data[0].shippingMethod;
                 this.quotation.shippingAddress = d.data[0].shippingAddress;
                 this.quotation.totalQuotation = d.data[0].total;
-                
-
-                console.log("data shipping", this.quotation.shippingMethod)
                 this.num_all = d.meta.total;
                 this.totalAll = d.meta.total;
                 this.loader = false;
@@ -299,7 +291,6 @@ export class OrderDetailComponent implements OnInit, OnDestroy {
         this.listType = type;
     }
     private patchFormLoadingPort(a) {
-        console.log("a.id",a)
         this.quotationDataForm.patchValue({
             loadingPort: a,
       });
@@ -794,7 +785,6 @@ export class OrderDetailComponent implements OnInit, OnDestroy {
             if (result.status === 200) {
                 var d = JSON.parse(result['_body']);
                 this.loadingPort = d.data;
-                console.log("loadingPort", this.loadingPort);
             }
         });
     }
@@ -859,7 +849,6 @@ export class OrderDetailComponent implements OnInit, OnDestroy {
         var arraycoba = this.list_detail;
         var arrayLength = this.list_detail.length;
         for (var i = 0; i < arrayLength; i++) {
-            console.log(arraycoba[i]);
             if(!arraycoba[i].quotationPrice){
                 this.statusAddQuotation = false;
                 statusArray.push("false");
@@ -881,7 +870,7 @@ export class OrderDetailComponent implements OnInit, OnDestroy {
         {
             console.log(error);
             var d = JSON.parse(error['_body']);
-            this.popToast('error','Quotation Product','An error occured. ' + d.message);
+            this.popToast('error','Quotation Product','An error occured. ' + d.data.deskripsi);
         });
         }
     }
