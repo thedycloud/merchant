@@ -91,7 +91,9 @@
                                       <input type="text" formControlName="emailLogin" name="emailLogin" class="form-control" id="exampleInputEmail1" placeholder="Enter your email address">
                                     </div>
                                     <div class="form-group">
-                                      <input type="password" formControlName="emailPassword" name="emailPassword" class="form-control" id="exampleInputEmail1" placeholder="Enter your password">
+                                      <i *ngIf="showPassword == true" (click)="hitShowPassword()" class="glyphicon glyphicon-eye-open" style="margin-top: 165px; margin-left: 15px; position: absolute;"></i>
+                                      <i *ngIf="showPassword == false" (click)="hitShowPassword()" class="glyphicon glyphicon-eye-close" style="margin-top: 165px; margin-left: 15px; position: absolute;"></i>
+                                      <input type="{{showPassword == true? 'text' : 'password' }}" formControlName="emailPassword" name="emailPassword" class="form-control" id="exampleInputEmail1" placeholder="Enter your password">
                                     </div>
                                     <div class="form-group text-center">
                                       <button type="submit" class="btn yellow-btn log-btn" style="min-width: -webkit-fill-available; margin-bottom: 10px;">Login</button>
