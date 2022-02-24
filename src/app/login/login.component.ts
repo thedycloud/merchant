@@ -26,6 +26,7 @@ export class LoginComponent implements OnInit,OnDestroy {
     public supportedLangs: any[];
     loginForm: FormGroup;
     errMsg:string = '';
+    showPassword: boolean =  false;
     subscription: Subscription;
     urlFE: String;
 
@@ -57,6 +58,14 @@ export class LoginComponent implements OnInit,OnDestroy {
     private selectLang(lang: string) {
         // set default;
         this._translate.use(lang);
+    }
+    hitShowPassword(){
+        if(this.showPassword == false){
+            this.showPassword = true;
+        }
+        else{
+            this.showPassword = false;
+        }
     }
 
     private refreshText() {
