@@ -134,9 +134,9 @@
                                     <div class="col-md-12">
                                         <label class="mb-2">Country</label>
                                         <div class="styled-select w-100 input-effect" style="margin-bottom: 10px;">
-                                            <select style="margin-bottom: 10px;" required formControlName="country" name="country" class="input-focus form-control">
+                                            <select style="margin-bottom: 10px;" required formControlName="country" name="country" class="input-focus form-control" (change)="onChangeInputCountry($event.target.value)">
                                                 <option value="">Choose Country</option>
-                                                <option *ngFor="let m of country" [ngValue]="m.id">{{m.name}}</option>
+                                                <option *ngFor="let m of country" [value]="m.id">{{m.name}}</option>
                                             </select>
                                         </div>
                                     </div>
@@ -147,12 +147,19 @@
                                         </div>
                                     </div>
 
-                                    <div class="col-md-4">
+                                    <div class="col-md-12">
                                       <div class="form-group mb-3">
                                           <label class="mb-2">Zip Code</label>
                                           <input type="text" required formControlName="zipCode" name="zipCode" id="zipcode" placeholder="Zip Code" class="form-control" />
                                       </div>
                                   </div>
+
+                                  <div class="col-md-4">
+                                    <div class="form-group mb-3">
+                                        <label class="mb-2">Phone Code</label>
+                                        <input type="text" disabled [(ngModel)]="phoneCode" formControlName="phoneCode" name="phoneCode" id="phoneCode" placeholder="" class="form-control" />
+                                    </div>
+                                </div>
                                                                       
                                   <div class="col-md-8">
                                     <div class="form-group mb-3">
