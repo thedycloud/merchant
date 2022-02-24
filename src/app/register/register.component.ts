@@ -132,7 +132,6 @@ export class RegisterComponent implements OnInit,OnDestroy {
         else{
             this.showPassword = false;
         }
-        console.log("stt show pw", this.showPassword);
     }
 
 
@@ -143,7 +142,6 @@ export class RegisterComponent implements OnInit,OnDestroy {
         else{
             this.showConfirmPassword = false;
         }
-        console.log("stt show pw", this.showConfirmPassword);
     }
 
     onChangeInputCompanyType(a){
@@ -164,10 +162,8 @@ export class RegisterComponent implements OnInit,OnDestroy {
 
     onChangeInputCountry(a){
         var selectedCountry = this.getDimensions(a);
-        console.log("selectedCountry", selectedCountry);
         this.phoneCodeNoPlus = selectedCountry[0].phonecode
         this.phoneCode = '+'+this.phoneCodeNoPlus;
-        console.log("phoneCode", this.phoneCode);
     }
 
     getDimensions(id) {
@@ -190,7 +186,6 @@ export class RegisterComponent implements OnInit,OnDestroy {
             if (result.status === 200) {
                 var d = JSON.parse(result['_body']);
                 this.country = d.data;
-                console.log("country", this.country);
             }
         });
     }
