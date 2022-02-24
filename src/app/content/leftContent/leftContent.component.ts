@@ -120,9 +120,8 @@ export class LeftContentComponent implements OnInit, OnDestroy {
                 var d = JSON.parse(result['_body'])
                 // console.log('profile',d.data);
                 this.countryStatus = d.data.country_id;
-                console.log(this.countryStatus)
                 if(this.countryStatus == 100){
-                    if(d.data.ktp_doc_url && d.data.npwp_doc_url && d.data.nib_doc_url && d.data.siup_doc_url){
+                    if(d.data.ktp_doc_url && d.data.npwp_doc_url && d.data.nib_doc_url){
                         this.documentStatus = "Doc complete";
                     }
                     else{
@@ -130,7 +129,7 @@ export class LeftContentComponent implements OnInit, OnDestroy {
                     }
                 }
                 else{
-                    if(d.data.ktp_doc_url && d.data.company_profile_doc_url && d.data.siup_doc_url  && d.data.halal_mui_doc_url && d.data.halal_statement_doc_url ){
+                    if(d.data.ktp_doc_url && d.data.company_profile_doc_url && d.data.siup_doc_url){
                         this.documentStatus = "Doc complete";
                     }
                     else{
@@ -139,12 +138,10 @@ export class LeftContentComponent implements OnInit, OnDestroy {
                 }
 
                 if(this.documentStatus == "Doc complete"){
-                    console.log("Docs completed");
                     this.router.isActive('add-product', true);
                     this.router.navigateByUrl('add-product');
                 }
                 else{
-                    console.log("complete docs first before add!");
                     this.popModalDocNotCompleted();
                 }
                 console.log("Doc status:", this.documentStatus);
@@ -158,7 +155,6 @@ export class LeftContentComponent implements OnInit, OnDestroy {
             if (result.status === 200) {
                 var d = JSON.parse(result['_body'])
                 this.countryId = d.data.country_id;
-                console.log("countryID", this.countryId);
                 // console.log('profile',d.data);
                 this.logo = "assets/img/shop_icon.png";
             }

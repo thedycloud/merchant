@@ -30,7 +30,7 @@
               </tr>
               <tbody *ngIf="countryStatus == 'local' ">
                 <tr>
-                  <td>KTP</td>
+                  <td>KTP *</td>
                   <td>{{ktp}}</td>
                   <td>Image</td>
                   <td>
@@ -38,7 +38,7 @@
                     </td>
                 </tr>
                 <tr>
-                  <td>NPWP Company</td>
+                  <td>NPWP Company *</td>
                   <td>{{npwp}}</td>
                   <td>Image</td>
                   <td><input style="margin-top: 5px;" type="file" formControlName="npwp" name="npwp" accept="image/*" (change)="handleFile($event, 'npwp')" /></td>
@@ -51,7 +51,7 @@
                 </tr>
 
                 <tr>
-                  <td>NIB</td>
+                  <td>NIB *</td>
                   <td>{{nib}}</td>
                   <td>PDF</td>
                   <td><input style="margin-top: 5px;" type="file" formControlName="nib" name="nib" accept="application/pdf" (change)="handleFile($event, 'nib')" /></td>
@@ -60,7 +60,7 @@
 
               <tbody *ngIf="countryStatus == 'international' ">
                 <tr>
-                  <td>ID Card</td>
+                  <td>ID Card *</td>
                   <td>{{ktp}}</td>
                   <td>Image</td>
                   <td>
@@ -70,14 +70,14 @@
 
                 
                 <tr>
-                  <td>Company Profile / Catalogue Product</td>
+                  <td>Company Profile / Catalogue Product *</td>
                   <td>{{companyProfile}}</td>
                   <td>PDF</td>
                   <td><input style="margin-top: 5px;" type="file" formControlName="companyProfile" name="companyProfile" accept="application/pdf" (change)="handleFile($event, 'companyProfile')" /></td>
                 </tr>
 
                 <tr>
-                  <td>Business License</td>
+                  <td>Business License *</td>
                   <td>{{siup}}</td>
                   <td>PDF</td>
                   <td><input style="margin-top: 5px;" type="file" formControlName="siup" name="siup" accept="application/pdf" (change)="handleFile($event, 'siup')" /></td>
