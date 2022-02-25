@@ -39,6 +39,8 @@ export class RegisterComponent implements OnInit,OnDestroy {
     urlFE: String;
     country: any;
     errStt: any;
+    phoneCodeNoPlus: string;
+    phoneCode: string;
     showPassword: boolean = false;
     showTextfieldCompanyType: boolean = false;
     showConfirmPassword: boolean = false;
@@ -70,17 +72,17 @@ export class RegisterComponent implements OnInit,OnDestroy {
         this.registerForm = new FormGroup({
             firstName: new FormControl('', [Validators.required, Validators.minLength(2)]),
             lastName: new FormControl('', [Validators.required, Validators.minLength(2)]),
-            phone: new FormControl('', [Validators.required, Validators.minLength(2)]),
+            phone: new FormControl('', [Validators.required, Validators.minLength(5)]),
             zipCode: new FormControl('', [Validators.required, Validators.minLength(2)]),
             supplierName: new FormControl('', [Validators.required, Validators.minLength(2)]),
             address: new FormControl('', [Validators.required, Validators.minLength(2)]),
-            country: new FormControl('', [Validators.required, Validators.minLength(2)]),
+            country: new FormControl('', [Validators.required]),
             email: new FormControl('', [Validators.required, Validators.pattern('[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$')]),
             password: new FormControl('', [Validators.required, Validators.pattern('^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}$')]),
             confirm_password: new FormControl('', [Validators.required, Validators.minLength(9)]),
-            supplierType: new FormControl('', [Validators.required, Validators.minLength(2)]),
+            supplierType: new FormControl('', [Validators.required]),
             supplierTypeText: new FormControl(''),
-            suppliertTypeAdisabled: new FormControl(''),
+            phoneCode: new FormControl(''),
         }, this.checkConfirmPassword());
 
         this.getcountry();
@@ -130,7 +132,6 @@ export class RegisterComponent implements OnInit,OnDestroy {
         else{
             this.showPassword = false;
         }
-        console.log("stt show pw", this.showPassword);
     }
 
 
@@ -141,7 +142,6 @@ export class RegisterComponent implements OnInit,OnDestroy {
         else{
             this.showConfirmPassword = false;
         }
-        console.log("stt show pw", this.showConfirmPassword);
     }
 
     onChangeInputCompanyType(a){
@@ -159,6 +159,21 @@ export class RegisterComponent implements OnInit,OnDestroy {
             this.registerForm.get('supplierTypeText').updateValueAndValidity();
         }
     }
+
+    onChangeInputCountry(a){
+        var selectedCountry = this.getDimensions(a);
+        this.phoneCodeNoPlus = selectedCountry[0].phonecode
+        this.phoneCode = '+'+this.phoneCodeNoPlus;
+    }
+
+    getDimensions(id) {
+        var obj = this.country.filter(function(node) {
+            return node.id==id;
+        });
+    
+        return obj;   
+    }
+
     changeValidators(){
         this.registerForm.get('supplierTypeText').setValidators(null);
         this.registerForm.get('supplierTypeText').setErrors(null)
@@ -171,7 +186,6 @@ export class RegisterComponent implements OnInit,OnDestroy {
             if (result.status === 200) {
                 var d = JSON.parse(result['_body']);
                 this.country = d.data;
-                console.log("country", this.country);
             }
         });
     }
@@ -231,7 +245,7 @@ export class RegisterComponent implements OnInit,OnDestroy {
         var param = {
               firstName: a._value.firstName,
               lastName: a._value.lastName,
-              phone: a._value.phone,
+              phone: this.phoneCodeNoPlus+ a._value.phone,
               supplierName: a._value.supplierName,
               address: a._value.address,
               country: a._value.country,
