@@ -176,6 +176,14 @@ export class OrderDetailComponent implements OnInit, OnDestroy {
         this.searchForm = new FormGroup({
           query: new FormControl('')
         });
+        
+        var country = this.cookieServices.get('merchant_country_id');
+        if(country == '100'){
+            this.countryStatus = "local";
+        }
+        else{
+            this.countryStatus = "international";
+        }
 
         this.quotationDataForm = new FormGroup({
             
@@ -188,13 +196,6 @@ export class OrderDetailComponent implements OnInit, OnDestroy {
         });
 
         
-        var country = this.cookieServices.get('merchant_country_id');
-        if(country == '100'){
-            this.countryStatus = "local";
-        }
-        else{
-            this.countryStatus = "international";
-        }
         
         
         // this.onChanges();
@@ -267,10 +268,10 @@ export class OrderDetailComponent implements OnInit, OnDestroy {
                     this.patchFormLoadingPort(this.quotation.loadingportId);
                 }
                 this.quotation.shippingFee = d.data[0].shippingFee;
-                this.quotation.quotationSubtotal = d.data[0].quotationSubtotal;
+                this.quotation.quotationSubtotal = parseInt(this.removeCommas(d.data[0].quotation_subtotals));
                 this.quotation.shippingMethod = d.data[0].shippingMethod;
                 this.quotation.shippingAddress = d.data[0].shippingAddress;
-                this.quotation.totalQuotation = d.data[0].total;
+                this.quotation.totalQuotation = parseInt(this.removeCommas(d.data[0].total));
                 this.num_all = d.meta.total;
                 this.totalAll = d.meta.total;
                 this.loader = false;
@@ -289,6 +290,12 @@ export class OrderDetailComponent implements OnInit, OnDestroy {
 
     setListType(type) {
         this.listType = type;
+    }
+    
+    public removeCommas(nStr: string)
+    {
+        nStr = nStr.replace(/\,/g,"");
+        return nStr ;
     }
     private patchFormLoadingPort(a) {
         this.quotationDataForm.patchValue({
@@ -849,7 +856,7 @@ export class OrderDetailComponent implements OnInit, OnDestroy {
         var arraycoba = this.list_detail;
         var arrayLength = this.list_detail.length;
         for (var i = 0; i < arrayLength; i++) {
-            if(!arraycoba[i].quotationPrice){
+            if(!arraycoba[i].quotation_prices){
                 this.statusAddQuotation = false;
                 statusArray.push("false");
             }else{

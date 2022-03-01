@@ -33,11 +33,11 @@
                 </div>
                 <div class="row box-inputs">
                   <div class="col-md-2"><label>Min Price</label></div>
-                  <div class="col-md-7"><label>Rp.{{inquiry.min_price | number:'3.2-5'}}</label></div>
+                  <div class="col-md-7"><label>{{countryStatus == "local"? 'Rp. ' + (inquiry.min_price | number:'3.2-5') : '$ ' + (inquiry.min_price_usd | number:'1.2-5')}}</label></div>
                 </div>
                 <div class="row box-inputs">
                   <div class="col-md-2"><label>Max Price</label></div>
-                  <div class="col-md-7"><label>Rp.{{inquiry.max_price | number:'3.2-5'}}</label></div>
+                  <div class="col-md-7"><label>{{countryStatus == "local"? 'Rp. ' + (inquiry.max_price | number:'3.2-5') : '$ ' + (inquiry.max_price_usd | number:'1.2-5')}}</label></div>
                 </div>
 
                 <form id="form_update_inquiry" [formGroup]="inquiryDataForm" >

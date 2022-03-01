@@ -39,7 +39,7 @@
                       <th width="20%">Goods</th>
                       <th width="15%">Inquiry Price</th>
                       <th width="10%">Inquiry Qty</th>
-                      <th width="15%">Inquiry Sub Total</th>
+                      <th width="15%">Inquiry Subtotal</th>
                       <th width="15%">Quotation Price</th>
                       <th width="10%">Quotation Qty</th>
                       <th width="15%">Quotation Subtotal</th>
@@ -56,12 +56,12 @@
                     <tr *ngFor="let item of list_detail | paginate: configPage ; let i= index ">
                       <td>{{i+1}}</td>
                       <td>{{item.product.name}}</td>
-                      <td>Rp.{{item.inquiryPrice | number:'3.2-5'}}</td>
+                      <td>{{countryStatus == 'international' ? '$' + item.inquiryPriceUsd : 'Rp.' + item.inquiry_prices}}</td>
                       <td>{{item.inquiryQty}}</td>
-                      <td>Rp.{{item.inquirySubtotal| number:'3.2-5'}}</td>
-                      <td>{{item.quotationPrice? "Rp."+(item.quotationPrice | number:'3.2-5') : "-"}}</td>
+                      <td>{{countryStatus == 'international' ? '$' + item.inquirySubtotalUsd : 'Rp.' + item.inquiry_subtotals}}</td>
+                      <td>{{countryStatus == 'international' ? item.quotationPriceUsd? "$"+(item.quotationPriceUsd ) : "-" : item.quotation_prices? "Rp."+(item.quotation_prices ) : "-"}}</td>
                       <td>{{item.quotationQty? item.quotationQty : "-"}}</td>
-                      <td>{{item.quotationSubtotal ? "Rp."+(item.quotationSubtotal | number:'3.2-5') : "-" }}</td>
+                      <td>{{countryStatus == 'international' ? item.quotationSubtotalUsd ? "$"+(item.quotationSubtotalUsd ) : "-" : item.quotation_subtotals ? "Rp."+(item.quotation_subtotals ) : "-"  }}</td>
                       <td>
                         <div class="dropdown dots-ellipsis">
                           <button class="btn dropdown-toggle" type="button" data-toggle="dropdown"><i class="fa fa-ellipsis-v" aria-hidden="true"></i></button>
@@ -117,7 +117,7 @@
                             <div class="row box-inputs col-md-4">
                                 <div class="col-md-10">
                                     <div>
-                                        <strong>Shipping Fee *</strong>
+                                        <strong>Shipping Fee {{countryStatus == 'international'? '(USD)' : '(IDR)'}} *</strong>
                                     </div>
                                     <div>
                                         <input [readonly]="this.disableFieldOrder" type="number" formControlName="shippingFee" (input)="onChanges()" maxlength="50" required class="form-control" [(ngModel)]="quotation.shippingFee">
@@ -128,7 +128,7 @@
                             <div class="row box-inputs col-md-4">
                                 <div class="col-md-10">
                                     <div>
-                                        <strong>Quotation Subtotal *</strong>
+                                        <strong>Quotation Subtotal {{countryStatus == 'international'? '(USD)' : '(IDR)'}}*</strong>
                                     </div>
                                     <div>
                                         <input type="number" tabIndex="-1" formControlName="quotationSubtotal" maxlength="50" readonly class="form-control" [(ngModel)]="quotation.quotationSubtotal">
@@ -139,7 +139,7 @@
                             <div class="row box-inputs col-md-4">
                                 <div class="col-md-10">
                                     <div>
-                                        <strong>Quotation Total *</strong>
+                                        <strong>Quotation Total {{countryStatus == 'international'? '(USD)' : '(IDR)'}}*</strong>
                                     </div>
                                     <div>
                                         <input type="number" tabIndex="-1" formControlName="totalQuotation" maxlength="50" readonly class="form-control" [(ngModel)]="quotation.totalQuotation">

@@ -81,8 +81,8 @@
                     <th width="20%">Transaction No</th>
                     <th width="15%">Inquiry Date</th>
                     <th width="20%">Member</th>
-                    <th width="20%">Inquiry Total(IDR)</th>
-                    <th width="20%">Quotation Total(IDR)</th>
+                    <th width="20%">Inquiry Total {{countryStatus == 'international'? '(USD)' : '(IDR)'}} </th>
+                    <th width="20%">Quotation Total {{countryStatus == 'international'? '(USD)' : '(IDR)'}}</th>
                     <th></th>
                   </tr>
                 </thead>
@@ -102,8 +102,8 @@
                     </td>
                     <td>{{item.inquiry_date}}</td>
                     <td>{{item.member.full_name}}</td>
-                    <td>Rp.{{item.inquirySubtotal | number:'3.2-5'}}</td>
-                    <td>{{item.total? "Rp."+(item.total | number:'3.2-5') : "-"}}</td>
+                    <td>{{countryStatus == 'international' ? '$' + item.inquiry_subtotals : 'Rp.' +  item.inquiry_subtotals}}</td>
+                    <td>{{countryStatus == 'international' ? item.total? "$"+(item.total ) : "-" : item.total? "Rp."+(item.total ) : "-"}}</td>
                     <td>
                       <div class="dropdown dots-ellipsis">
                         <button class="btn dropdown-toggle" type="button" data-toggle="dropdown"><i class="fa fa-ellipsis-v" aria-hidden="true"></i></button>
@@ -177,8 +177,8 @@
                     <th width="20%">Transaction No</th>
                     <th width="15%">Inquiry Date</th>
                     <th width="20%">Member</th>
-                    <th width="20%">Inquiry Total(IDR)</th>
-                    <th width="20%">Quotation Total(IDR)</th>
+                    <th width="20%">Inquiry Total{{countryStatus == 'international'? '(USD)' : '(IDR)'}}</th>
+                    <th width="20%">Quotation Total {{countryStatus == 'international'? '(USD)' : '(IDR)'}}</th>
                     <th></th>
                   </tr>
                 </thead>
@@ -203,7 +203,7 @@
                       <button class="green-btn approve-btn" (click)="updateStatus(1,item.id)">Set To Be Packed</button>
                     </td>
                     <td>
-                      Amount (Rp): {{item.total | number:'3.2-5'}}<br>
+                      Amount (Rp): {{item.total }}<br>
                     </td>
                     <td>
                       <div [innerHTML]="item.buyer_name"></div>
@@ -225,8 +225,8 @@
                     </td>
                     <td>{{item.inquiry_date}}</td>
                     <td>{{item.member.full_name}}</td>
-                    <td>Rp.{{item.inquirySubtotal | number:'3.2-5'}}</td>
-                    <td>{{item.total? "Rp."+(item.total | number:'3.2-5') : "-"}}</td>
+                    <td>{{countryStatus == 'international' ? '$' + item.inquiry_subtotals : 'Rp.' +  item.inquiry_subtotals}}</td>
+                    <td>{{countryStatus == 'international' ? item.total? "$"+(item.total ) : "-" : item.total? "Rp."+(item.total ) : "-"}}</td>
                     <td>
                       <div class="dropdown dots-ellipsis">
                         <button class="btn dropdown-toggle" type="button" data-toggle="dropdown"><i class="fa fa-ellipsis-v" aria-hidden="true"></i></button>
@@ -298,8 +298,8 @@
                     <th width="20%">Transaction No</th>
                     <th width="15%">Inquiry Date</th>
                     <th width="20%">Member</th>
-                    <th width="20%">Inquiry Total(IDR)</th>
-                    <th width="20%">Quotation Total(IDR)</th>
+                    <th width="20%">Inquiry Total {{countryStatus == 'international'? '(USD)' : '(IDR)'}}</th>
+                    <th width="20%">Quotation Total {{countryStatus == 'international'? '(USD)' : '(IDR)'}}</th>
                     <th></th>
                   </tr>
                 </thead>
@@ -317,8 +317,8 @@
                     </td>
                     <td>{{item.inquiry_date}}</td>
                     <td>{{item.member.full_name}}</td>
-                    <td>Rp.{{item.inquirySubtotal | number:'3.2-5'}}</td>
-                    <td>{{item.total? "Rp."+(item.total | number:'3.2-5') : "-"}}</td>
+                    <td>{{countryStatus == 'international' ? '$' + item.inquiry_subtotals : 'Rp.' +  item.inquiry_subtotals}}</td>
+                    <td>{{countryStatus == 'international' ? item.total? "$"+(item.total ) : "-" : item.total? "Rp."+(item.total ) : "-"}}</td>
                     <td>
                       <div class="dropdown dots-ellipsis">
                         <button class="btn dropdown-toggle" type="button" data-toggle="dropdown"><i class="fa fa-ellipsis-v" aria-hidden="true"></i></button>
@@ -390,8 +390,8 @@
                     <th width="20%">Transaction No</th>
                     <th width="15%">Inquiry Date</th>
                     <th width="20%">Member</th>
-                    <th width="20%">Inquiry Total(IDR)</th>
-                    <th width="20%">Quotation Total(IDR)</th>
+                    <th width="20%">Inquiry Total {{countryStatus == 'international'? '(USD)' : '(IDR)'}}</th>
+                    <th width="20%">Quotation Total {{countryStatus == 'international'? '(USD)' : '(IDR)'}}</th>
                     <th></th>
                   </tr>
                 </thead>
@@ -408,8 +408,8 @@
                     </td>
                     <td>{{item.inquiry_date}}</td>
                     <td>{{item.member.full_name}}</td>
-                    <td>Rp.{{item.inquirySubtotal | number:'3.2-5'}}</td>
-                    <td>{{item.total? "Rp."+(item.total | number:'3.2-5') : "-"}}</td>
+                    <td>{{countryStatus == 'international' ? '$' + item.inquiry_subtotals : 'Rp.' +  item.inquiry_subtotals}}</td>
+                    <td>{{countryStatus == 'international' ? item.total? "$"+(item.total ) : "-" : item.total? "Rp."+(item.total ) : "-"}}</td>
                     <td>
                       <div class="dropdown dots-ellipsis">
                         <button class="btn dropdown-toggle" type="button" data-toggle="dropdown"><i class="fa fa-ellipsis-v" aria-hidden="true"></i></button>
@@ -482,8 +482,8 @@
                     <th width="20%">Transaction No</th>
                     <th width="15%">Inquiry Date</th>
                     <th width="20%">Member</th>
-                    <th width="20%">Inquiry Total(IDR)</th>
-                    <th width="20%">Quotation Total(IDR)</th>
+                    <th width="20%">Inquiry Total {{countryStatus == 'international'? '(USD)' : '(IDR)'}}</th>
+                    <th width="20%">Quotation Total {{countryStatus == 'international'? '(USD)' : '(IDR)'}}</th>
                     <th></th>
                   </tr>
                 </thead>
@@ -500,8 +500,8 @@
                     </td>
                     <td>{{item.inquiry_date}}</td>
                     <td>{{item.member.full_name}}</td>
-                    <td>Rp.{{item.inquirySubtotal | number:'3.2-5'}}</td>
-                    <td>{{item.total? "Rp."+(item.total | number:'3.2-5') : "-"}}</td>
+                    <td>{{countryStatus == 'international' ? '$' + item.inquiry_subtotals : 'Rp.' +  item.inquiry_subtotals}}</td>
+                    <td>{{countryStatus == 'international' ? item.total? "$"+(item.total ) : "-" : item.total? "Rp."+(item.total ) : "-"}}</td>
                     <td>
                       <div class="dropdown dots-ellipsis">
                         <button class="btn dropdown-toggle" type="button" data-toggle="dropdown"><i class="fa fa-ellipsis-v" aria-hidden="true"></i></button>

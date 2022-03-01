@@ -9,6 +9,7 @@ import { ToasterContainerComponent, ToasterService } from 'angular2-toaster';
 import { Angular2Csv } from 'angular2-csv/Angular2-csv';
 import { Overlay } from 'angular2-modal';
 import { Modal } from 'angular2-modal/plugins/bootstrap';
+import {CookieService} from 'angular2-cookie/core';
 
 
 // New Component Import jsPDF
@@ -43,6 +44,7 @@ export class UpdateInquiryComponent implements OnInit, OnDestroy {
     quantity: any;
     short_description: any;
     total: any;
+    countryStatus: any;
     subscription: Subscription;
     token: string = '';
     user: Object = {
@@ -62,6 +64,7 @@ export class UpdateInquiryComponent implements OnInit, OnDestroy {
         private activatedRoute: ActivatedRoute,
         toasterService: ToasterService,
         overlay: Overlay, 
+        private cookieServices: CookieService,
         vcRef: ViewContainerRef, 
         public modal: Modal
         ) {
@@ -104,6 +107,14 @@ export class UpdateInquiryComponent implements OnInit, OnDestroy {
         });
 
         this.get_list_data();
+        
+        var country = this.cookieServices.get('merchant_country_id');
+        if(country == '100'){
+            this.countryStatus = "local";
+        }
+        else{
+            this.countryStatus = "international";
+        }
     }
 
 
@@ -118,16 +129,23 @@ export class UpdateInquiryComponent implements OnInit, OnDestroy {
                 var d = JSON.parse(result['_body']);
                 this.transactions_id = d.data[0].transactions_id
                 this.idDetailOrder = d.data[0].id;
-                console.log(this.idDetailOrder);
                 this.product_name = d.data[0].product.name;
-                this.inquiry.price = d.data[0].price;
+                this.inquiry.price = parseInt(this.removeCommas(d.data[0].prices));
                 this.quantity = d.data[0].quantity;
                 this.inquiry.quantity = d.data[0].quantity;
                 this.inquiry.short_description = d.data[0].product.short_description;
                 this.inquiry.min_price = d.data[0].product.min_price;
                 this.inquiry.max_price = d.data[0].product.max_price;
+                this.inquiry.min_price_usd = d.data[0].product.min_price_usd;
+                this.inquiry.max_price_usd = d.data[0].product.max_price_usd;
             }
         });
+    }
+    
+    public removeCommas(nStr: string)
+    {
+        nStr = nStr.replace(/\,/g,"");
+        return nStr ;
     }
 
     private updateInquiry(a){
@@ -143,10 +161,16 @@ export class UpdateInquiryComponent implements OnInit, OnDestroy {
                 console.log('param',param);
         
                 this.http.setToken(this.token);
-                if(a._value.price < this.inquiry.min_price){
+                if(this.countryStatus == "local" && a._value.price < this.inquiry.min_price){
                     this.popToast("warning", "Inquiry", "Quotation Price can't be lower than min price");
                 }
-                else if(a._value.price > this.inquiry.max_price){
+                else if(this.countryStatus == "local" && a._value.price > this.inquiry.max_price){
+                    this.popToast("warning", "Inquiry", "Quotation Price can't be higher than max price");
+                }
+                else if(this.countryStatus == "international" && a._value.price < this.inquiry.min_price_usd){
+                    this.popToast("warning", "Inquiry", "Quotation Price can't be lower than min price");
+                }
+                else if(this.countryStatus == "international" && a._value.price > this.inquiry.max_price_usd){
                     this.popToast("warning", "Inquiry", "Quotation Price can't be higher than max price");
                 }
                 else if(a._value.quantity == 0){
