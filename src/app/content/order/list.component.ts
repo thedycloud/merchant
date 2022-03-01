@@ -9,6 +9,7 @@ import { ToasterContainerComponent, ToasterService } from 'angular2-toaster';
 import { Angular2Csv } from 'angular2-csv/Angular2-csv';
 import { Overlay } from 'angular2-modal';
 import { Modal } from 'angular2-modal/plugins/bootstrap';
+import {CookieService} from 'angular2-cookie/core';
 
 // New Component Import jsPDF
 import jsPDF from 'jspdf';
@@ -96,6 +97,7 @@ export class OrderListComponent implements OnInit, OnDestroy {
     loader_packed: boolean = false;
     loader_delivered: boolean = false;
     sub: any;
+    countryStatus: any;
     subscription: Subscription;
     token: string = '';
     user: Object = {
@@ -117,6 +119,7 @@ export class OrderListComponent implements OnInit, OnDestroy {
         private activatedRoute: ActivatedRoute,
         toasterService: ToasterService,
         overlay: Overlay, 
+        private cookieServices: CookieService,
         vcRef: ViewContainerRef, 
         public modal: Modal
         ) {
@@ -152,6 +155,13 @@ export class OrderListComponent implements OnInit, OnDestroy {
         this.searchForm = new FormGroup({
           query: new FormControl('')
         });
+        var country = this.cookieServices.get('merchant_country_id');
+        if(country == '100'){
+            this.countryStatus = "local";
+        }
+        else{
+            this.countryStatus = "international";
+        }
 
         this.route.queryParams.subscribe(params => {
             this.tab = params['t'];
