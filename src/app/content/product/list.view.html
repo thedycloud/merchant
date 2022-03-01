@@ -129,6 +129,7 @@
                         <!-- <th>Price</th> -->
                         <th>Min Price</th>
                         <th>Max Price</th>
+                        <th>Total Stock</th>
                         <!-- <th>Promo Price</th> -->
                         <!-- <th>Comission</th> -->
                         <!-- <th>Retur Replace</th>
@@ -155,6 +156,7 @@
                         <td *ngIf="countryStatus == 'international'">${{m.min_price_usd | number:'3.2-5'}}</td>
                         <td *ngIf="countryStatus == 'local'">Rp.{{m.max_price | number:'3.2-5'}}</td>
                         <td *ngIf="countryStatus == 'international'">${{m.max_price_usd | number:'3.2-5'}}</td>
+                        <td>{{m.total_stock}}</td>
                         <!-- <td class="text-blue">{{m.promo_price | number:'3.2-5'}}</td> -->
                         <!-- <td>{{m.fee_price | number:'3.2-5'}}</td> -->
                         <!-- <td>{{m.retur_qty}}</td>
@@ -182,7 +184,8 @@
                               <img src="assets/img/three_dots.png" alt="">
                             </button>
                             <ul class="dropdown-menu">
-                              <li><a href="javascript:void(0)" [routerLink]="['/edit-product',m.id]">Edit</a></li>
+                              <li><a href="javascript:void(0)" [routerLink]="['/edit-product',m.id]">Edit Product</a></li>
+                              <li><a href="javascript:void(0)" (click)="editStockProduct(m.id)">Edit Stock</a></li>
                               <li><a href="javascript:void(0)" (click)="deleteProduct(m.id)">Delete</a></li>
                               <li><a href="javascript:void(0)" [routerLink]="['/detail-product',m.id]">View</a></li>
                             </ul>

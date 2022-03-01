@@ -149,7 +149,6 @@ export class ManageProductComponent implements OnInit, OnDestroy {
         }
 
     public ngOnInit() {
-        console.log('test');
 
         this.au.checkCredential();
 
@@ -176,7 +175,6 @@ export class ManageProductComponent implements OnInit, OnDestroy {
         else{
             this.countryStatus = "international";
         }
-        console.log("countryStatus", this.countryStatus);
 
     }
 
@@ -184,7 +182,6 @@ export class ManageProductComponent implements OnInit, OnDestroy {
         this.http.get(apiDescriptor.url+'merchants/products/lists?type='+type+'&limit='+p.target.value+'&offset='+(this.config_all['currentPage']-1)+'&query='+this.searchText).subscribe(result => {
             if (result.status == 200){
                 var d = JSON.parse(result['_body']);
-                console.log("data",d);
                 // console.log('products_'+type,d.meta.total);
                 if(type == 'all') {
                     this.list_all = d.data; 
@@ -328,13 +325,13 @@ export class ManageProductComponent implements OnInit, OnDestroy {
                     this.total_all = d.meta.total;
                     this.config_all['totalItems'] = this.total_all; 
                     this.loader = false;
-                    console.log("total all",this.total_all)
+                    // console.log("total all",this.total_all)
                 }
                 else if (type == 'in_stock') {
                     
                     this.list_instock = d.data;
                     this.total_instock = d.meta.total;
-                    console.log("total_instock", this.total_instock);
+                    // console.log("total_instock", this.total_instock);
                     this.config_instock['totalItems'] = this.total_instock; 
                     this.loaderInstock = false;
                 }
@@ -363,7 +360,7 @@ export class ManageProductComponent implements OnInit, OnDestroy {
                     this.config_rejected['totalItems'] = this.total_rejected; 
                 }
 
-                console.log("data seller", d.data)
+                // console.log("data seller", d.data)
             }
         });
     }
@@ -502,6 +499,104 @@ export class ManageProductComponent implements OnInit, OnDestroy {
             }
         });
     }
+    editStockProduct(id){
+        
+        this.http.setToken(this.token);
+        
+        this.http.get(apiDescriptor.url+'merchants/products/detail/lists/'+ id).subscribe(result => {
+            if (result.status == 200){
+                var d = JSON.parse(result['_body']);
+                var metaTotal = d.meta.total;
+                console.log("metatotal", metaTotal);
+                if(metaTotal > 0){
+                    var dt = d.data[0];
+                    var totalStock = dt.total_stock;
+                    var stockId = dt.id;
+                    console.log("dataStock",dt);
+    
+                    this.modal.prompt()
+                                .title('Update Stock product')
+                                .size('lg')
+                                .defaultValue(totalStock)
+                                .showClose(true)
+                                // .showInput(true)
+                                // .message('This is a native prompt!')
+                                // .placeholder('test')
+                                .body('<div class="row">' +
+                                        '<div class="col-md-12">Srock : </div>'+
+                                    '</div>'
+                                )
+                            .open()
+                            .catch((err: any) => console.log('ERROR: ' + err))
+                            .then((dialog: any) => { return dialog.result; })
+                            .then((result: any) => { this.editTotalStock(stockId,id,result); })
+                            .catch((err: any) => { console.log('ERROR2: ' + err); });
+
+                }
+                else {
+                    this.modal.prompt()
+                                .title('Edit Stock product')
+                                .size('lg')
+                                .defaultValue("0")
+                                .showClose(true)
+                                // .showInput(true)
+                                // .message('This is a native prompt!')
+                                // .placeholder('test')
+                                .body('<div class="row">' +
+                                '<div class="col-md-12">Srock : </div>'+
+                                    '</div>'
+                                )
+                            .open()
+                            .catch((err: any) => console.log('ERROR: ' + err))
+                            .then((dialog: any) => { return dialog.result; })
+                            .then((result: any) => { this.addTotalStock(id,result); })
+                            .catch((err: any) => { console.log('ERROR2: ' + err); });
+                }
+            }
+        });
+
+    }
+    editTotalStock(id, productId, total_stock) {
+        var param = {
+            id: id,
+            product_id: productId,
+            total_stock: total_stock
+            };
+            
+        this.http.setToken(this.token);
+        this.http.patch(apiDescriptor.url + 'merchants/products/detail/update', param).subscribe(result => {
+            if (result.status === 200) {
+                this.refreshList();
+                this.popToast('success','Edit Stock Product', 'Edit stock success');
+                // var d = JSON.parse(result['_body']);
+            }
+        }, error =>{
+            console.log("error",error);
+            var d = JSON.parse(error['_body']);
+            this.popToast('error','Edit Stock',d.message);
+    });
+    }
+
+    addTotalStock(productId, total_stock) {
+        var param = {
+            product_id: productId,
+            total_stock: total_stock
+            };
+            
+        this.http.setToken(this.token);
+        this.http.post(apiDescriptor.url + 'merchants/products/detail/save', param).subscribe(
+            result => {
+            if (result.status === 200) {
+                this.refreshList();
+                this.popToast('success','Edit Stock Product', 'edit stock success');
+                // var d = JSON.parse(result['_body']);
+            }
+        }, error =>{
+            console.log("error",error);
+            var d = JSON.parse(error['_body']);
+            this.popToast('error','Edit Stock',d.message);
+    });
+    }
 
     deleteProduct(id){
 
@@ -572,7 +667,6 @@ export class ManageProductComponent implements OnInit, OnDestroy {
             })
         }
         if (this.oriPage_all.length>10) this.dotPage_all = true;
-        console.log("in",this.limit_all);
     }
     paginationHandler_instock(){
         this.oriPage_instock = []
