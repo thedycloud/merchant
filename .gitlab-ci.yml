@@ -15,7 +15,7 @@ prepare:
     - npm run-script build
     - cp src/.htaccess dist/
   only:
-    - staging-cicd 
+    - b2b-ecommerce
   artifacts:
     paths:
       - "dist"
@@ -34,7 +34,7 @@ build:
     - docker push "${CI_REGISTRY_IMAGE}:latest"
     - docker push "${CI_REGISTRY_IMAGE}:$CI_BUILD_REF"
   only:
-    - staging-cicd 
+    - b2b-ecommerce
 
 deploy_staging:
   image: registry.cn-hangzhou.aliyuncs.com/haoshuwei24/kubectl:1.16.6
@@ -66,5 +66,5 @@ deploy_staging:
     - kubectl rollout status -f deployment.yaml
     - kubectl get all,ing  -n "${KUBE_NAMESPACE}"
   only:
-    - staging-cicd
+    - b2b-ecommerce
 

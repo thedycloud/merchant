@@ -7,6 +7,6 @@ export let apiDescriptor = {
     // url: 'http://cms-hokeba-dev.stagingapps.net/'
     // url: 'http://localhost:9000/'
     // url: 'https://whizliz-api.stagingapps.net/'
-    url: 'https://solubis-api-merchant.algoritmapratama.co.id/',
-    urlFE: 'https://marketplace.solubis.com/'
+    url: 'https://b2b-ecommerce-api.stagingapps.net/',
+    urlFE: 'https://b2b-ecommerce.stagingapps.net/'
 };
