@@ -135,7 +135,7 @@ export class AuthService implements OnInit{
         param['device_model'] = 'linux';
         param['device_type'] = 'WEB';
         param['device_id'] = '123';
-        // console.log(param)
+        console.log(param)
         this.http.post(apiDescriptor.url+'merchants/session/login',param).subscribe(result => {
             if (result.status == 200){
                 var d = JSON.parse(result['_body']);

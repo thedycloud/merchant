@@ -4814,7 +4814,7 @@ span.icon-box-orange {
 .left-side-login {
     max-width: 1240px;
     position: relative;
-    background: url(../img/bg-illust-01.6e3e0dc3.png) 0 100% no-repeat;
+    /* background: url(../img/bg-illust-01.6e3e0dc3.png) 0 100% no-repeat; */
     background-position:center bottom;
     height: 700px;
 }
