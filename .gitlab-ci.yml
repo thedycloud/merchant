@@ -15,7 +15,7 @@ prepare:
     - npm run-script build
     - cp src/.htaccess dist/
   only:
-    - b2b-ecommerce
+    - b2b-staging
   artifacts:
     paths:
       - "dist"
@@ -34,13 +34,13 @@ build:
     - docker push "${CI_REGISTRY_IMAGE}:latest"
     - docker push "${CI_REGISTRY_IMAGE}:$CI_BUILD_REF"
   only:
-    - b2b-ecommerce
+    - b2b-staging
 
 deploy_staging:
   image: registry.cn-hangzhou.aliyuncs.com/haoshuwei24/kubectl:1.16.6
   stage: deploy
   environment:
-    name: stg-b2b-ecom-merchant
+    name: stg-b2b-waynette-merchant
     url: https://${URL_STAGING}
   script:
     - kubectl version
@@ -66,5 +66,5 @@ deploy_staging:
     - kubectl rollout status -f deployment.yaml
     - kubectl get all,ing  -n "${KUBE_NAMESPACE}"
   only:
-    - b2b-ecommerce
+    - b2b-staging
 
