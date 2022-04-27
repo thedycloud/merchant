@@ -1,3 +1,13 @@
+<toaster-container>
+  <div class="ng-animate toast-top-right" id="toast-container" ng-reflect-klass="ng-animate" ng-reflect-ng-class="toast-top-right,">
+    <!--template bindings={
+      "ng-reflect-ng-for-of": ""
+      }-->
+  </div>
+</toaster-container>
+
+<router-outlet></router-outlet>
+
 <!-- <div login="" _nghost-cxq-48=""> -->
   <section _ngcontent-cxq-48="" class="" id="main">
     <div _ngcontent-cxq-48="" id="main-content">
@@ -23,35 +33,40 @@
                         <div class="clearfix">
                           <div class="login-modal single-login">
                             <div class="row tab-content">
+
                               <div class="col-md-12">
                                 <h4 class="text-start login-head">Login</h4>
                                 <p>Please input your information below to proceed</p>
+
                                 <form class="form login-form" id="form1" [formGroup]="loginForm" (ngSubmit)="login(loginForm)">
+                                  
                                   <div class="form-group">
                                     <div class="input-effect">
                                       <input type="text" formControlName="emailLogin" name="emailLogin" id="exampleInputEmail1" class="form-control effect" placeholder="">
                                       <label class="floating-label">Enter Your Email Here</label>
                                     </div>
                                   </div>
+
                                   <div class="form-group">
                                     <div class="input-effect">
                                       <input type="{{showPassword == true? 'text' : 'password' }}" formControlName="emailPassword" name="emailPassword" class="form-control effect" id="exampleInputEmail1" placeholder="">
                                       <label class="floating-label">Enter Your New Password</label>
                                     </div>
-                                    <div style="display: flex; justify-content: center; align-items: center; position: absolute; z-index: 4; width: 45px; height: 45px; right: 0px; top: 0px;">
-                                      <button *ngIf="showPassword == true" (click)="hitShowPassword()" class="see-btn" style="width: 30px; height: 30px; padding: 10px; bottom: 2px;"><img src="assets/img/see.svg"></button>
-                                      <button *ngIf="showPassword == false" (click)="hitShowPassword()" class="see-btn" style="width: 30px; height: 30px; padding: 10px; top: -0.5px;"><img src="assets/img/see.svg"></button>
-                                    </div>
+                                    <button type="button" (click)="hitShowPassword()" class="see-btn"><img src="assets/img/see.svg"></button>
                                   </div>
+
                                   <div class="form-group text-center">
                                     <button class="btn yellow-btn log-btn" type="submit">Login</button>
                                     <a class="link" data-dismiss="modal" data-toggle="modal" href="javascript:void(0)" [routerLink]="['/forgot_password']">Lost your Password?</a>
                                   </div>
+
                                   <hr>
+
                                   <div class="form-group text-center">
                                     <a class="link" data-dismiss="modal" data-toggle="modal" href="javascript:void(0)" [routerLink]="['/register']">Dont Have an Account?</a> 
                                     <a class="link registerLink" href="javascript:void(0)" [routerLink]="['/register']">Register</a>
                                   </div>
+
                                 </form>
 
                                 <!-- <br _ngcontent-cxq-48=""> -->
@@ -74,7 +89,22 @@
   </section>
 <!-- </div> -->
 
-<iframe data-product="web_widget" title="No content" tabindex="-1" aria-hidden="true" src="./assets/saved_resource.html" style="width: 0px; height: 0px; border: 0px; position: absolute; top: -9999px;"></iframe>
+<iframe data-product="web_widget" title="No content" tabindex="-1" aria-hidden="true" src="../../assets/Solubis - Supplier_files/saved_resource.html" style="width: 0px; height: 0px; border: 0px; position: absolute; top: -9999px;"></iframe>
 <div>
-  <iframe title="Opens a widget where you can find more information" id="launcher" tabindex="-1" style="width: 109px; height: 50px; padding: 0px; margin: 10px 20px; position: fixed; bottom: 30px; overflow: visible; opacity: 0; border: 0px; z-index: 999998; transition-duration: 250ms; transition-timing-function: cubic-bezier(0.645, 0.045, 0.355, 1); transition-property: opacity, top, bottom; top: -9999px; visibility: hidden;" src="./assets/saved_resource(1).html"></iframe>
+  <iframe title="Opens a widget where you can find more information" id="launcher" tabindex="-1" style="width: 109px; height: 50px; padding: 0px; margin: 10px 20px; position: fixed; bottom: 30px; overflow: visible; opacity: 0; border: 0px; z-index: 999998; transition-duration: 250ms; transition-timing-function: cubic-bezier(0.645, 0.045, 0.355, 1); transition-property: opacity, top, bottom; top: -9999px; visibility: hidden;" src="../../assets/Solubis - Supplier_files/saved_resource(1).html"></iframe>
 </div>
+
+<!-- Update Wynettes Merchant -->
+<script src="https://code.jquery.com/jquery-3.1.0.js"></script>
+<script type="text/javascript">
+  $(".input-effect .effect").val("");
+
+  $(".input-effect .effect").focusout(function(){
+    if($(this).val() != ""){
+      $(this).addClass("has-content");
+    }else{
+      $(this).removeClass("has-content");
+    }
+  })
+</script>
+<!-- Update Wynettes Merchant -->

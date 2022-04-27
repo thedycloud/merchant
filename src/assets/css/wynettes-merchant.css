@@ -208,11 +208,12 @@ form.login-form .form-group input.form-control {
 }
 .see-btn {
 	border: none;
-  padding: 0;
-  right: 10px;
-  top: 10px;
-  background: transparent;
-  position: absolute;
+  	padding: 0;
+  	right: 10px;
+  	top: 10px;
+  	background: transparent;
+  	position: absolute;
+	z-index: 4;
 }
 .login-form .form-group:last-child {
 	margin-bottom: 0
@@ -315,8 +316,8 @@ form.login-form .form-group input.form-control {
   margin-top: 1rem;
 }
 .login-section .choose-business .radio input[type=radio]:not(old) + label {
-  display: block;
-  font-family: 'SatoshiBold';
+  	display: block;
+  	font-family: 'SatoshiBold';
 	font-style: normal;
 	font-weight: 700;
 	font-size: 14px;
@@ -353,10 +354,10 @@ form.login-form .form-group input.form-control {
 	height: 14px;
 	position: absolute;
 	border: none;
-  box-shadow: none;
-  right: 10px;
-  left: auto;
-  top: 10px;
+  	box-shadow: none;
+  	right: 10px;
+  	left: auto;
+  	top: 10px;
 }
 .choose-business .radio input:checked + label {
 	background: #FFFBF3;
@@ -405,7 +406,6 @@ form.login-form .effect ~ label {
 	color: #aaa; 
 	transition: 0.3s;
 	letter-spacing: 0.5px;
-
 	font-weight: normal;
 	font-size: 14px;
 	line-height: 143%;
@@ -418,20 +418,20 @@ form.login-form .effect ~ label {
 form.login-form .effect:focus ~ label,
 form.login-form .has-content.effect ~ label {
 	font-style: normal;
-  font-weight: 500;
-  font-family: 'SatoshiMedium';
-  font-size: 10px;
-  line-height: 16px;
-  letter-spacing: 1.5px;
-  color: #787885;
-  position: absolute;
-  background: #FFFFFF;
-  padding: 0 5px;
-  top: -8px;
-  transition: 0.3s;
-  z-index: 2;
-  width: auto;
-  left: 10px;
+	font-weight: 500;
+	font-family: 'SatoshiMedium';
+	font-size: 10px;
+	line-height: 16px;
+	letter-spacing: 1.5px;
+	color: #787885;
+	position: absolute;
+	background: #FFFFFF;
+	padding: 0 5px;
+	top: -8px;
+	transition: 0.3s;
+	z-index: 2;
+	width: auto;
+	left: 10px;
 }
 .box-sellerRegister .btn-outline,
 .verification-modal .btn-outline {

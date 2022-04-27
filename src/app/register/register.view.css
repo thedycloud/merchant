@@ -1,6 +1,6 @@
 
 .right-section {
-	background-image: url(../../assets/img/solubi.png);
+	/* background-image: url(../../assets/img/solubi.png); */
     /* background-size: ; */
     background-repeat: no-repeat;
     /* margin-right: 60px; */
@@ -27,7 +27,7 @@
 }
 
 .left-side-content {
-	background:url(../../assets/img/solubis-logo.png);
+	/* background:url(../../assets/img/solubis-logo.png); */
     margin-left: 63px;
     margin-top: 63px;
     background-repeat: no-repeat;
@@ -60,7 +60,7 @@ label {
     text-align: left!important;
 }
 .input-password {
-    background: url(../../assets/img/ic-lock.svg) no-repeat #fff;
+    /* background: url(../../assets/img/ic-lock.svg) no-repeat #fff; */
     background-position: 12px center;
     padding-left: 50px;
     padding-right: 40px;
