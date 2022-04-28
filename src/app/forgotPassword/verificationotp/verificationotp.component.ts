@@ -8,10 +8,11 @@ import { Router,ActivatedRoute } from '@angular/router';
 import { AuthService } from '../../../services/auth';
 import { Subscription } from 'rxjs/Subscription';
 import { ToasterContainerComponent, ToasterService} from 'angular2-toaster';
+// import * as $ from 'jquery';
 
 
 declare var require:(any);
-declare var $:any;
+// declare var $:any;
 
 @Component({
     // moduleId: module.id,
@@ -46,9 +47,18 @@ export class OtpForgotPasswordComponent implements OnInit,OnDestroy {
 
     public ngOnInit() {
         this.otpForm = new FormGroup({
-          otpCode: new FormControl('', [Validators.required, Validators.minLength(2)])
+            first: new FormControl('', [Validators.required]),
+            sec: new FormControl('', [Validators.required]),
+            third: new FormControl('', [Validators.required]),
+            fourth: new FormControl('', [Validators.required]),
+            fifth: new FormControl('', [Validators.required]),
+            sixth: new FormControl('', [Validators.required]),
         });
-        console.log("email verif",this.emailVerif);
+
+        // console.log('Ini OTP : ', this.otpForm)
+
+        // console.log("email verif",this.emailVerif);
+
         this.startTimer()
 
         // $('#otpCode').keyup(function(e){ 
@@ -57,36 +67,50 @@ export class OtpForgotPasswordComponent implements OnInit,OnDestroy {
         //     }
         //     this.value = this.value.replace(/[^0-9\.]/g,'');
         // });
+
+        // $('#verify-email').on('shown.bs.modal', function () {
+        //     $(".modal-backdrop.in").hide();
+        // })
     }
 
     popToast(type:string,title:string,content:string) {
         this.toasterService.pop(type, title, content);
     }
+    
 
     startTimer() {
-    this.interval = setInterval(() => {
-      if(this.timeLeft > 0) {
-        this.timeLeft--;
-      }
-      if(this.timeLeft == 0) {
-        this.pauseTimer()
-        console.log("stop");
-      } 
-    },1000)
-    
-  }
+        this.interval = setInterval(() => {
+        if(this.timeLeft > 0) {
+            this.timeLeft--;
+        }
+        if(this.timeLeft == 0) {
+            this.pauseTimer()
+            console.log("stop");
+        } 
+        },1000)
+    }
 
-  pauseTimer() {
-    clearInterval(this.interval);
-  }
+    pauseTimer() {
+        clearInterval(this.interval);
+    }
 
-  resendCode(){
-  }
+    resendCode(){
+        
+    }
 
     sendOtp(a){
+        const first = a._value.first;
+        const sec = a._value.sec;
+        const third = a._value.third;
+        const fourth = a._value.fourth;
+        const fifth = a._value.fifth;
+        const sixth = a._value.sixth;
+
+        console.log(`Code OTP : ${first}${sec}${third}${fourth}${fifth}${sixth}`);
+
         var param = {
             "email": this.emailVerif,
-            "otp" : a._value.otpCode
+            "otp" : `${first}${sec}${third}${fourth}${fifth}${sixth}`
         };
         
 

@@ -8,10 +8,11 @@ import { Router,ActivatedRoute } from '@angular/router';
 import { AuthService } from '../../../services/auth';
 import { Subscription } from 'rxjs/Subscription';
 import { ToasterContainerComponent, ToasterService} from 'angular2-toaster';
+import * as $ from 'jquery';
 
 
 declare var require:(any);
-declare var $:any;
+// declare var $:any;
 
 @Component({
     // moduleId: module.id,
@@ -26,6 +27,8 @@ export class ChangeForgotPasswordComponent implements OnInit,OnDestroy {
     private toasterService: ToasterService;
     public supportedLangs: any[];
     changePasswordForm: FormGroup;
+    showPassword: boolean =  false;
+    showConfirmPassword: boolean =  false;
     errMsg:string = '';
     subscription: Subscription;
     sub: any;
@@ -47,8 +50,8 @@ export class ChangeForgotPasswordComponent implements OnInit,OnDestroy {
 
     public ngOnInit() {
         
-    console.log("otp cfp",this.otpCode);
-    console.log("emailverif cfp",this.emailVerif)
+        console.log("otp cfp",this.otpCode);
+        console.log("emailverif cfp",this.emailVerif)
         this.changePasswordForm = new FormGroup({
             password: new FormControl('', [Validators.required, Validators.pattern('^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}$')]),
             confirm_password: new FormControl('', [Validators.required, Validators.minLength(9)]),
@@ -62,6 +65,35 @@ export class ChangeForgotPasswordComponent implements OnInit,OnDestroy {
         //     }
         //     this.value = this.value.replace(/[^0-9\.]/g,'');
         // });
+
+        $(".input-effect .effect").val("");
+  
+        $(".input-effect .effect").focusout(function(){
+            if($(this).val() != ""){
+            $(this).addClass("has-content");
+            }else{
+            $(this).removeClass("has-content");
+            }
+        });
+
+    }
+
+    hitShowPassword(){
+        if(this.showPassword == false){
+            this.showPassword = true;
+        }
+        else{
+            this.showPassword = false;
+        }
+    }
+
+    hitShowConfirmPassword(){
+        if(this.showConfirmPassword == false){
+            this.showConfirmPassword = true;
+        }
+        else{
+            this.showConfirmPassword = false;
+        }
     }
 
     popToast(type:string,title:string,content:string) {
@@ -69,24 +101,24 @@ export class ChangeForgotPasswordComponent implements OnInit,OnDestroy {
     }
 
     startTimer() {
-    this.interval = setInterval(() => {
-      if(this.timeLeft > 0) {
-        this.timeLeft--;
-      }
-      if(this.timeLeft == 0) {
-        this.pauseTimer()
-        console.log("stop");
-      } 
-    },1000)
-    
-  }
+        this.interval = setInterval(() => {
+        if(this.timeLeft > 0) {
+            this.timeLeft--;
+        }
+        if(this.timeLeft == 0) {
+            this.pauseTimer()
+            console.log("stop");
+        } 
+        },1000)
+        
+    }
 
-  pauseTimer() {
-    clearInterval(this.interval);
-  }
+    pauseTimer() {
+        clearInterval(this.interval);
+    }
 
-  resendCode(){
-  }
+    resendCode(){
+    }
 
     sendPasswordChange(a){
         var param = {
