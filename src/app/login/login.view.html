@@ -1,128 +1,110 @@
-    <style>
-      .image1 {
-        filter: invert(100%);
-        -webkit-filter: invert(100%);
-      }
-    </style>
-    <section class="" id="main">
-      <div id="main-content">
-        <div class="container-fluid no-padding">
-          <div class="seller-page login">
-            <div class="row clearfix no-margin">
-              <div class="col-md-12 no-padding">
-                
-                <!-- <div class="box-sellerTop clearfix">
-                  <div class="pull-left">
-                    <h2>OPEN SHOP ONLINE FREE!</h2>
-                    <p>Learn the advantages of online sales in Hokeba</p>
-                  </div>
-                  <div class="pull-right">
-                    <img src="img/icon-on-register.png">
-                  </div>
-                </div> -->
-                <div class="box-sellerRegister no-margin-top no-padding">
-                  <div class="grey-reg-bg no-padding">
-                    <div class="row no-margin">
-                      <div class="col-md-7 col-sm-12 no-padding">
-                        <div class="left-side-login">
-                          <!-- <div class="left-side-content" style="background: url(assets/img/solubi.png) no-repeat;"> -->
-                          <div class="left-side-content">
-                            <img src="assets/img/logo_solubis.svg" alt="" class="img-fluid mb-2 mt-3">
-                            <a href="{{urlFE}}" class="back-home"><i class="fa fa-angle-left" aria-hidden="true"></i>Back to Home</a>
-                            
-                            <div class="benefit-list">
-                              <h2>Why choose Solubis for your B2B Solutions</h2>
-                              <ul class="col-md-10 col-sm-9">
-                                <li>
-                                  <span class="icon-box-orange"><img src="assets/img/ic-benefit-01.png" alt=""></span>
-                                  <span>Request a Quotation</span>
-                                </li>
-                                <li>
-                                  <span class="icon-box-orange"><img src="assets/img/ic-benefit-02.png" alt=""></span>
-                                  <span>Easy Access to Financing &amp; Competitive Interest</span>
-                                </li>
-                                <li>
-                                  <span class="icon-box-orange"><img src="assets/img/ic-benefit-03.png" alt=""></span>
-                                  <span>Payment Facility</span>
-                                </li>
-                                <li>
-                                  <span class="icon-box-orange"><img src="assets/img/ic-benefit-04.png" alt=""></span>
-                                  <span>Latest Process Information</span>
-                                </li>
-                              </ul>  
-                            </div>
-                            
-                            <!-- <div class="lorem-content">
-                              <h2>Why choose Solubis for your B2B Solutions</h2>
-                              <ul>
-                                <li>
-                                  <span class="icon-box-orange"><img src="assets/img/icon/ic-benefit-01.png" alt=""></span>
-                                  <span>Request a Quotation</span>
-                                </li>
-                                <li>
-                                  <span class="icon-box-orange"><img src="assets/img/icon/ic-benefit-02.png" alt=""></span>
-                                  <span>Easy Access to Finacing &amp; Competitive Interest</span>
-                                </li>
-                                <li>
-                                  <span class="icon-box-orange"><img src="assets/img/icon/ic-benefit-03.png" alt=""></span>
-                                  <span>Payment Facility</span>
-                                </li>
-                                <li>
-                                  <span class="icon-box-orange"><img src="assets/img/icon/ic-benefit-04.png" alt=""></span><span>Latest Process Information</span>
-                                </li>
-                              </ul>
-                            </div> -->
-                          </div>
+<toaster-container>
+  <div class="ng-animate toast-top-right" id="toast-container" ng-reflect-klass="ng-animate" ng-reflect-ng-class="toast-top-right,">
+    <!--template bindings={
+      "ng-reflect-ng-for-of": ""
+      }-->
+  </div>
+</toaster-container>
+
+<router-outlet></router-outlet>
+
+<!-- <div login="" _nghost-cxq-48=""> -->
+  <section _ngcontent-cxq-48="" class="" id="main">
+    <div _ngcontent-cxq-48="" id="main-content">
+      <div _ngcontent-cxq-48="" class="container-fluid no-padding">
+        <div _ngcontent-cxq-48="" class="seller-page login">
+          <div _ngcontent-cxq-48="" class="row clearfix no-margin">
+            <div _ngcontent-cxq-48="" class="col-md-12 no-padding">
+              <div _ngcontent-cxq-48="" class="box-sellerRegister no-margin-top no-padding">
+                <div _ngcontent-cxq-48="" class="grey-reg-bg no-padding">
+                  <div _ngcontent-cxq-48="" class="row no-margin">
+
+                    <!-- Update Wynettes Merchant -->
+                    <div class="col-md-6 col-sm-12 no-padding">
+                      <div class="left-side-login">
+                        <div class="left-side-content">
+                          <img alt="" class="img-fluid mb-2 mt-3" src="assets/img/logo.png">
                         </div>
                       </div>
-                      <div class="col-md-5 col-sm-12 right-section" style="background: url(assets/img/bg.png) center center no-repeat; background-size: cover;">
-                        <div class="login-section">
-                          <div class="clearfix">
-                          
-                            <div class="login-modal single-login">
+                    </div>
 
-                              <div class="row tab-content">
-                                <div class="col-md-12">
-                                  <h4 class="text-center login-head" style="margin-bottom: 5px;">Login</h4>
-                                  <p style="text-align: center;margin-bottom: 25px;margin-top: 0; font-weight: 300;">Please input your information below to proceed</p>
+                    <div class="col-md-6 col-sm-12 right-section">
+                      <div class="login-section">
+                        <div class="clearfix">
+                          <div class="login-modal single-login">
+                            <div class="row tab-content">
 
-                                    <form class="form login-form" id="form1" [formGroup]="loginForm" (ngSubmit)="login(loginForm)">
-                                        <div class="form-group">
-                                      <input type="text" formControlName="emailLogin" name="emailLogin" class="form-control" id="exampleInputEmail1" placeholder="Enter your email address">
-                                    </div>
-                                    <div class="form-group">
-                                      <i *ngIf="showPassword == true" (click)="hitShowPassword()" class="glyphicon glyphicon-eye-open" style="margin-top: 165px; margin-left: 15px; position: absolute;"></i>
-                                      <i *ngIf="showPassword == false" (click)="hitShowPassword()" class="glyphicon glyphicon-eye-close" style="margin-top: 165px; margin-left: 15px; position: absolute;"></i>
-                                      <input type="{{showPassword == true? 'text' : 'password' }}" formControlName="emailPassword" name="emailPassword" class="form-control" id="exampleInputEmail1" placeholder="Enter your password">
-                                    </div>
-                                    <div class="form-group text-center">
-                                      <button type="submit" class="btn yellow-btn log-btn" style="min-width: -webkit-fill-available; margin-bottom: 10px;">Login</button>
-                                      <a data-dismiss="modal" data-toggle="modal" href="javascript:void(0)" [routerLink]="['/forgot_password']" class="link" >Lost your Password?</a>
-                                    </div>
-                                    <hr>
-                                    <div class="form-group text-center">
-                                      <a data-dismiss="modal" data-toggle="modal" href="javascript:void(0)" [routerLink]="['/register']" class="link" >Dont Have an Account?</a> 
-                                      <a href="javascript:void(0)" [routerLink]="['/register']" class="link registerLink" >Register</a>
-                                    </div>
-                                  </form>
+                              <div class="col-md-12">
+                                <h4 class="text-start login-head">Login</h4>
+                                <p>Please input your information below to proceed</p>
 
+                                <form class="form login-form" id="form1" [formGroup]="loginForm" (ngSubmit)="login(loginForm)">
                                   
-                                  <br></div>
+                                  <div class="form-group">
+                                    <div class="input-effect">
+                                      <input type="text" formControlName="emailLogin" name="emailLogin" id="exampleInputEmail1" class="form-control effect" placeholder="">
+                                      <label class="floating-label">Enter Your Email Here</label>
+                                    </div>
+                                  </div>
+
+                                  <div class="form-group">
+                                    <div class="input-effect">
+                                      <input type="{{showPassword == true? 'text' : 'password' }}" formControlName="emailPassword" name="emailPassword" class="form-control effect" id="exampleInputEmail1" placeholder="">
+                                      <label class="floating-label">Enter Your New Password</label>
+                                    </div>
+                                    <button type="button" (click)="hitShowPassword()" class="see-btn"><img src="assets/img/see.svg"></button>
+                                  </div>
+
+                                  <div class="form-group text-center">
+                                    <button class="btn yellow-btn log-btn" type="submit">Login</button>
+                                    <a class="link" data-dismiss="modal" data-toggle="modal" href="javascript:void(0)" [routerLink]="['/forgot_password']">Lost your Password?</a>
+                                  </div>
+
+                                  <hr>
+
+                                  <div class="form-group text-center">
+                                    <a class="link" data-dismiss="modal" data-toggle="modal" href="javascript:void(0)" [routerLink]="['/register']">Dont Have an Account?</a> 
+                                    <a class="link registerLink" href="javascript:void(0)" [routerLink]="['/register']">Register</a>
+                                  </div>
+
+                                </form>
+
+                                <!-- <br _ngcontent-cxq-48=""> -->
                               </div>
-
                             </div>
-                            
-
                           </div>
                         </div>
                       </div>
                     </div>
+                    <!-- Update Wynettes Merchant -->
+
                   </div>
                 </div>
-
               </div>
             </div>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
+<!-- </div> -->
+
+<iframe data-product="web_widget" title="No content" tabindex="-1" aria-hidden="true" src="../../assets/Solubis - Supplier_files/saved_resource.html" style="width: 0px; height: 0px; border: 0px; position: absolute; top: -9999px;"></iframe>
+<div>
+  <iframe title="Opens a widget where you can find more information" id="launcher" tabindex="-1" style="width: 109px; height: 50px; padding: 0px; margin: 10px 20px; position: fixed; bottom: 30px; overflow: visible; opacity: 0; border: 0px; z-index: 999998; transition-duration: 250ms; transition-timing-function: cubic-bezier(0.645, 0.045, 0.355, 1); transition-property: opacity, top, bottom; top: -9999px; visibility: hidden;" src="../../assets/Solubis - Supplier_files/saved_resource(1).html"></iframe>
+</div>
+
+<!-- Update Wynettes Merchant -->
+<script src="https://code.jquery.com/jquery-3.1.0.js"></script>
+<script type="text/javascript">
+  $(".input-effect .effect").val("");
+
+  $(".input-effect .effect").focusout(function(){
+    if($(this).val() != ""){
+      $(this).addClass("has-content");
+    }else{
+      $(this).removeClass("has-content");
+    }
+  })
+</script>
+<!-- Update Wynettes Merchant -->

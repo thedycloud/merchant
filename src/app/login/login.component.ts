@@ -51,6 +51,7 @@ export class LoginComponent implements OnInit,OnDestroy {
           emailPassword: new FormControl('', [Validators.required])
         });
     }
+    
     private isCurrentLang(lang: string) {
         return lang === this._translate.currentLang;
     }
@@ -59,6 +60,7 @@ export class LoginComponent implements OnInit,OnDestroy {
         // set default;
         this._translate.use(lang);
     }
+
     hitShowPassword(){
         if(this.showPassword == false){
             this.showPassword = true;
@@ -79,13 +81,13 @@ export class LoginComponent implements OnInit,OnDestroy {
         return this._translate.onLangChanged.subscribe(x => this.refreshText());
     }
     login(a){
-        console.log(a)
+        console.log("console a : ", a)
         var param = {
             "userid": a._value.emailLogin,
-              "password": a._value.emailPassword,
-              "device_model": "WEB",
-              "device_type": "WEB",
-              "device_id": ""
+            "password": a._value.emailPassword,
+            "device_model": "WEB",
+            "device_type": "WEB",
+            "device_id": ""
         }
         this.au.loginWithEmail(param);
         /*this.http.post(apiDescriptor.url+'merchants/session/login',param).subscribe(result => {
