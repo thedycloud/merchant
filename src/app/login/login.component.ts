@@ -8,6 +8,7 @@ import { Router } from '@angular/router';
 declare var require:(any);
 import { AuthService } from '../../services/auth';
 import { Subscription } from 'rxjs/Subscription';
+import * as $ from 'jquery';
 
 @Component({
     // moduleId: module.id,
@@ -50,6 +51,17 @@ export class LoginComponent implements OnInit,OnDestroy {
           emailLogin: new FormControl('', [Validators.required, Validators.minLength(2)]),
           emailPassword: new FormControl('', [Validators.required])
         });
+
+        $(".input-effect .effect").val("");
+
+        $(".input-effect .effect").focusout(function(){
+            if($(this).val() != ""){
+            $(this).addClass("has-content");
+            }else{
+            $(this).removeClass("has-content");
+            }
+        });
+
     }
     
     private isCurrentLang(lang: string) {
