@@ -1,79 +1,123 @@
-<header>
-    <div class="header-main">
-      <div class="container">
-        <div class="row">
-          <div class="col-xs-6 col-sm-2 col-md-2 col-lg-2">
-          </div>
-          <div class="col-xs-6 col-sm-10 col-md-10 col-lg-10">
-            <ul class="navigation-ctr">
-              <li class="">
-                <div class="process-item" [routerLink]="['/']">Login</div>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </header>
-  <section class="" id="main">
 
-      <div class="container">
-        <div class="seller-page">
-          <div class="row clearfix">
-            <div class="col-md-12">
-              
-              <!-- <div class="box-sellerTop clearfix">
-                <div class="pull-left">
-                  <h2>OPEN SHOP ONLINE FREE!</h2>
-                  <p>Learn the advantages of online sales in Hokeba</p>
-                </div>
-                <div class="pull-right">
-                  <img src="assets/img/icon-on-register.png">
-                </div>
-              </div> -->
-              <div class="box-sellerRegister no-margin-top no-padding">
-                <div class="grey-reg-bg">
-                  <div class="row">
-                    <div class="col-md-12">
-                      <div class="login-section">
-                        <div class="clearfix">
-                        
-                          <div class="lost-password text-center single-login">
-                            <h2 class="clearfix">Forgot Password</h2>
-                            <h2 class="clearfix">Insert Verification Code (OTP)</h2>
-                            <p style="text-align: center; font-size: 16px; margin-bottom: -7px; margin-top: 5px;" >Verification code already sent to your email:</p>
-                            <p style="text-align: center; font-size: 16px; margin-top: 2px;"><b>{{emailVerif}}</b></p>
+<section _ngcontent-cxq-48="" class="" id="main">
+  <div _ngcontent-cxq-48="" id="main-content">
+    <div _ngcontent-cxq-48="" class="container-fluid no-padding">
+      <div _ngcontent-cxq-48="" class="seller-page login">
+        <div _ngcontent-cxq-48="" class="row clearfix no-margin">
+          <div _ngcontent-cxq-48="" class="col-md-12 no-padding">
+            <div _ngcontent-cxq-48="" class="box-sellerRegister no-margin-top no-padding">
+              <div _ngcontent-cxq-48="" class="grey-reg-bg no-padding">
+                <div _ngcontent-cxq-48="" class="row no-margin">
 
-                            <div class="row">
-                              <div class="col-md-12 text-center without-float">
-                                <form class="form login-form" id="form1" [formGroup]="otpForm" >
-                                  <div class="form-group">
-                                    <input type="text" formControlName="otpCode" name="otpCode" id="otpCode" style="text-align: center;
-                                    display: block;" class="form-control" placeholder="Enter OTP">
-                                  </div>
-                                  <div class="form-group">
-                                      
-                            
-                                      
-                                      <button type="submit" class="btn yellow-btn log-btn full-width" (click)="sendOtp(otpForm)">Verify</button>
-                                    
-                                    <!-- <a data-dismiss="modal" data-toggle="modal" href="javascript:void(0)" [routerLink]="['/login']" class="link">Go Back</a> -->
-                                  </div>
-                                </form>
+                  <!-- Update Wynettes Merchant -->
+                  <div class="col-md-5 col-sm-12 no-padding">
+                    <div class="left-side-login">
+                      <div class="left-side-content">
+
+                        <img alt="" class="img-fluid mb-2 mt-3" src="assets/img/logo.png">
+
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-7 col-sm-12 right-section registration">
+                    <div class="login-section">
+                      <div class="clearfix h-100 d-flex align-items-center">
+                        <div class="login-modal single-login">
+                          <div class="row tab-content">
+
+                            <form class="col-md-12" id="form1" [formGroup]="otpForm">
+
+                              <h4 class="text-center login-head">Enter Verification Code (OTP)</h4>
+
+                              <h3 class="text-center">verification code has been sent by email to team@team.com</h3>
+                              
+                              <div class="userInput">
+                                <input type="text" class="form-control" formControlName="first" name="first" id="first" maxlength="1" onkeyup="clickEvent(this,'sec')">
+                                <input type="text" class="form-control" formControlName="sec" name="sec" id="sec" maxlength="1" onkeyup="clickEvent(this,'third')">
+                                <input type="text" class="form-control" formControlName="third" name="third" id="third" maxlength="1" onkeyup="clickEvent(this,'fourth')">
+                                <input type="text" class="form-control" formControlName="fourth" name="fourth" id="fourth" maxlength="1" onkeyup="clickEvent(this,'fifth')">
+                                <input type="text" class="form-control" formControlName="fifth" name="fifth" id="fifth" maxlength="1" onkeyup="clickEvent(this,'sixth')">
+                                <input type="text" class="form-control" formControlName="sixth" name="sixth" id="sixth" maxlength="1">
                               </div>
-                            </div>
-                          </div>
-                          
 
+                              <h3 class="text-center countdown-timer">Send again in <span id="timer">01:01</span></h3>
+                              
+                              <div>
+                                <button type="button" class="btn yellow-btn log-btn" data-toggle="modal" data-target="#verify-email">Verify Now</button>
+                              </div>
+
+                            </form>
+
+                          </div>
                         </div>
                       </div>
                     </div>
                   </div>
+                  <!-- Update Wynettes Merchant -->
+
                 </div>
               </div>
-
             </div>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </div>
+</section>
+
+<!-- Update Wynettes Merchant -->
+    <!-- Modal -->
+    <div class="modal verification-modal" id="verify-email" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="btn-close" data-dismiss="modal" aria-label="Close"><img src="assets/img/close.png"></button>
+          </div>
+          <div class="modal-body">
+            <h2>Email sudah benar?</h2>
+            <p>Kode verifikasi akan dikirimkan ke <strong>team@team.com</strong>, pastikan email yang anda inputkan sudah benar.</p>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-outline" type="button">Ubah</button>
+            <button class="btn yellow-btn log-btn" type="submit" (click)="sendOtp(otpForm)">Ya, Benar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Update Wynettes Merchant -->
+
+    <!-- Update Wynettes Merchant -->
+    <script type="text/javascript">
+      function clickEvent(first,last){
+        if(first.value.length){
+          document.getElementById(last).focus();
+        }
+      }
+
+      startTimer();
+
+      function startTimer() {
+        var presentTime = document.getElementById('timer').innerHTML;
+        var timeArray = presentTime.split(/[:]+/);
+        var m = timeArray[0];
+        var s = checkSecond((timeArray[1] - 1));
+        if(s==59){m=m-1}
+        if((m + '').length == 1){
+          m = '0' + m;
+        }
+        if(m < 0){
+          m = '59';
+        }
+        document.getElementById('timer').innerHTML = m + ":" + s;
+        setTimeout(startTimer, 1000);
+      }
+
+      function checkSecond(sec) {
+        if (sec < 10 && sec >= 0) {sec = "0" + sec}; // add zero in front of numbers < 10
+        if (sec < 0) {sec = "59"};
+        return sec;
+      }
+
+    </script>
+    <!-- Update Wynettes Merchant -->

@@ -1,13 +1,13 @@
 import { Component, OnDestroy,OnInit } from '@angular/core';
 //import { Router }            from '@angular/router';
 import { TranslateService } from '../../translate';
-import { defaultLang,apiDescriptor } from '../globals';
+import { apiDescriptor } from '../globals';
 import { HttpClient } from '../../services/http-client';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Router,ActivatedRoute } from '@angular/router';
 import { AuthService } from '../../services/auth';
 import { Subscription } from 'rxjs/Subscription';
-import { ToasterContainerComponent, ToasterService} from 'angular2-toaster';
+import { ToasterService} from 'angular2-toaster';
 
 declare var require:(any);
 
@@ -30,7 +30,7 @@ export class ForgotPasswordComponent implements OnInit,OnDestroy {
         this.subscription = this.au.auth().subscribe(message => {
             if (message){
                 if (!message.error){
-                    console.log('Valid');
+                    // console.log('Valid');
                     this.router.navigateByUrl('/');
                     this.subscription.unsubscribe();
                 }
@@ -51,7 +51,7 @@ export class ForgotPasswordComponent implements OnInit,OnDestroy {
 
     forgotPassword(a){
 
-                // this.popToast('success','Forgot password','Email has been sent');
+        // this.popToast('success','Forgot password','Email has been sent');
 
         var param = {
             "email": a._value.emailLogin
