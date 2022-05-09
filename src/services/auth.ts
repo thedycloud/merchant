@@ -210,10 +210,12 @@ export class AuthService implements OnInit{
             this._cookieService['put'](key,par[key]);
         }
     }
+
     getCookie() {
         // check cookie, set this.subject
 
     }
+
     getToken() {
         // check cookie, set this.subject
         return this.token;
@@ -222,34 +224,31 @@ export class AuthService implements OnInit{
 
     setEmailVerif(data){
         this.emailVerif = data;
-      }
-    
-      getEmailVerif(){
+    }
+
+    getEmailVerif(){
         let temp = this.emailVerif;
         this.clearData();
         return temp;
-      }
+    }
     
-      clearData(){
-        this.emailVerif = undefined;
-      }
+    clearData(){
+        this.emailVerif = undefined; 
+    }
 
-      setOtpResetPassword(data){
+    setOtpResetPassword(data){
         this.otpCode = data;
-        console.log("service", this.otpCode);
-      }
+    }
     
-      getOtpResetPassword(){
+    getOtpResetPassword(){
         let temp1 = this.otpCode;
         this.clearDataa();
         return temp1;
-      }
+    }
     
-      clearDataa(){
+    clearDataa(){
         this.otpCode = undefined;
-      }
-
-
+    }
     
     removeCookie(){
         this._cookieService['remove']('merchant_access_token');
