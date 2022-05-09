@@ -1,14 +1,15 @@
 import { Component, OnDestroy,OnInit } from '@angular/core';
 //import { Router }            from '@angular/router';
 import { TranslateService } from '../../translate';
-import { defaultLang,apiDescriptor } from '../globals';
+import { apiDescriptor } from '../globals';
 import { HttpClient } from '../../services/http-client';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-declare var require:(any);
 import { AuthService } from '../../services/auth';
 import { Subscription } from 'rxjs/Subscription';
 import * as $ from 'jquery';
+
+declare var require:(any);
 
 @Component({
     // moduleId: module.id,
@@ -16,7 +17,7 @@ import * as $ from 'jquery';
     //templateUrl: './app/footer/footer.component.html'
     template: require('./login.view.html'),
     // styleUrls: [ './home.component.css' ],
-    styleUrls: ['./login.view.css']
+    // styleUrls: ['./login.view.css']
 })
 export class LoginComponent implements OnInit,OnDestroy {
     public orderStatusText: string;
@@ -37,7 +38,7 @@ export class LoginComponent implements OnInit,OnDestroy {
             console.log('newAuth LoginComponent',message);
             if (message){
                 if (!message.error){
-                    console.log('Valid');
+                    // console.log('Valid');
                     this.router.navigateByUrl('/');
                     this.subscription.unsubscribe();
                 }
@@ -93,7 +94,7 @@ export class LoginComponent implements OnInit,OnDestroy {
         return this._translate.onLangChanged.subscribe(x => this.refreshText());
     }
     login(a){
-        console.log("console a : ", a)
+        // console.log("console a : ", a)
         var param = {
             "userid": a._value.emailLogin,
             "password": a._value.emailPassword,
@@ -101,7 +102,9 @@ export class LoginComponent implements OnInit,OnDestroy {
             "device_type": "WEB",
             "device_id": ""
         }
+
         this.au.loginWithEmail(param);
+        
         /*this.http.post(apiDescriptor.url+'merchants/session/login',param).subscribe(result => {
 
             if (result.status == 200){
