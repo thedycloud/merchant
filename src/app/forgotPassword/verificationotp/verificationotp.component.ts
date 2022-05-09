@@ -8,7 +8,7 @@ import { Router,ActivatedRoute } from '@angular/router';
 import { AuthService } from '../../../services/auth';
 import { Subscription } from 'rxjs/Subscription';
 import { ToasterService} from 'angular2-toaster';
-// import * as $ from 'jquery';
+import * as $ from 'jquery';
 
 
 declare var require:(any);
@@ -67,10 +67,6 @@ export class OtpForgotPasswordComponent implements OnInit,OnDestroy {
         //     }
         //     this.value = this.value.replace(/[^0-9\.]/g,'');
         // });
-
-        // $('#verify-email').on('shown.bs.modal', function () {
-        //     $(".modal-backdrop.in").hide();
-        // })
     }
 
     popToast(type:string,title:string,content:string) {
@@ -121,7 +117,11 @@ export class OtpForgotPasswordComponent implements OnInit,OnDestroy {
                     this.popToast('success','OTP',d.data.deskripsi);
                     this.au.setEmailVerif(this.emailVerif);
                     this.au.setOtpResetPassword(a._value.otpCode);
-                    console.log("otpsent", a._value.otpCode);
+
+                    // console.log("otpsent", a._value.otpCode);
+
+                    $("div").removeClass("modal-backdrop in");
+
                     this.router.navigateByUrl('/resetPassword');
                 }
                 else{
