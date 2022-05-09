@@ -1,13 +1,13 @@
 import { Component, OnDestroy,OnInit } from '@angular/core';
 //import { Router }            from '@angular/router';
 import { TranslateService } from '../../../translate';
-import { defaultLang,apiDescriptor } from '../../globals';
+import { apiDescriptor } from '../../globals';
 import { HttpClient } from '../../../services/http-client';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Router,ActivatedRoute } from '@angular/router';
 import { AuthService } from '../../../services/auth';
 import { Subscription } from 'rxjs/Subscription';
-import { ToasterContainerComponent, ToasterService} from 'angular2-toaster';
+import { ToasterService} from 'angular2-toaster';
 // import * as $ from 'jquery';
 
 
@@ -36,7 +36,7 @@ export class OtpForgotPasswordComponent implements OnInit,OnDestroy {
         this.subscription = this.au.auth().subscribe(message => {
             if (message){
                 if (!message.error){
-                    console.log('Valid');
+                    // console.log('Valid');
                     this.router.navigateByUrl('/');
                     this.subscription.unsubscribe();
                 }
@@ -85,7 +85,7 @@ export class OtpForgotPasswordComponent implements OnInit,OnDestroy {
         }
         if(this.timeLeft == 0) {
             this.pauseTimer()
-            console.log("stop");
+            // console.log("stop");
         } 
         },1000)
     }
@@ -106,7 +106,7 @@ export class OtpForgotPasswordComponent implements OnInit,OnDestroy {
         const fifth = a._value.fifth;
         const sixth = a._value.sixth;
 
-        console.log(`Code OTP : ${first}${sec}${third}${fourth}${fifth}${sixth}`);
+        // console.log(`Code OTP : ${first}${sec}${third}${fourth}${fifth}${sixth}`);
 
         var param = {
             "email": this.emailVerif,
