@@ -16,7 +16,7 @@
                         <div class="left-side-content">
 
                           <img alt="" class="img-fluid mb-2 mt-3" src="assets/img/logo.png">
-                          
+
                         </div>
                       </div>
                     </div>
@@ -34,7 +34,7 @@
                                 <p>Please input your information below to proceed</p>
 
                                 <form class="form login-form" id="form1" [formGroup]="loginForm" (ngSubmit)="login(loginForm)">
-                                  
+
                                   <div class="form-group">
                                     <div class="input-effect">
                                       <input type="text" formControlName="emailLogin" name="emailLogin" id="exampleInputEmail1" class="form-control effect" placeholder="">
@@ -53,13 +53,6 @@
                                   <div class="form-group text-center">
                                     <button class="btn yellow-btn log-btn" type="submit">Login</button>
                                     <a class="link" data-dismiss="modal" data-toggle="modal" href="javascript:void(0)" [routerLink]="['/forgot_password']">Lost your Password?</a>
-                                  </div>
-
-                                  <hr>
-
-                                  <div class="form-group text-center">
-                                    <a class="link" data-dismiss="modal" data-toggle="modal" href="javascript:void(0)" [routerLink]="['/register']">Dont Have an Account?</a> 
-                                    <a class="link registerLink" href="javascript:void(0)" [routerLink]="['/register']">Register</a>
                                   </div>
 
                                 </form>
@@ -84,4 +77,3 @@
     </div>
   </section>
 <!-- </div> -->
-
