@@ -50,18 +50,14 @@ export class OtpForgotPasswordComponent implements OnInit,OnDestroy {
             first: new FormControl('', [Validators.required]),
             sec: new FormControl('', [Validators.required]),
             third: new FormControl('', [Validators.required]),
-            fourth: new FormControl('', [Validators.required]),
-            fifth: new FormControl('', [Validators.required]),
-            sixth: new FormControl('', [Validators.required]),
+            fourth: new FormControl('', [Validators.required])
         });
 
         // console.log('Ini OTP : ', this.otpForm)
 
-        // console.log("email verif",this.emailVerif);
-
         this.startTimer()
 
-        // $('#otpCode').keyup(function(e){ 
+        // $('#otpCode').keyup(function(e){
         //     if (this.value.length == 0 && e.which == 48 || e.which == 45 || e.which == 46){
         //         return false;
         //     }
@@ -69,10 +65,16 @@ export class OtpForgotPasswordComponent implements OnInit,OnDestroy {
         // });
     }
 
+    private clickEvent(x, last) {
+        if(x.target.value.length){
+            document.getElementById(last).focus();
+          }
+      }
+
     popToast(type:string,title:string,content:string) {
         this.toasterService.pop(type, title, content);
     }
-    
+
 
     startTimer() {
         this.interval = setInterval(() => {
@@ -82,7 +84,7 @@ export class OtpForgotPasswordComponent implements OnInit,OnDestroy {
         if(this.timeLeft == 0) {
             this.pauseTimer()
             // console.log("stop");
-        } 
+        }
         },1000)
     }
 
@@ -91,7 +93,7 @@ export class OtpForgotPasswordComponent implements OnInit,OnDestroy {
     }
 
     resendCode(){
-        
+
     }
 
     sendOtp(a){
@@ -99,16 +101,14 @@ export class OtpForgotPasswordComponent implements OnInit,OnDestroy {
         const sec = a._value.sec;
         const third = a._value.third;
         const fourth = a._value.fourth;
-        const fifth = a._value.fifth;
-        const sixth = a._value.sixth;
 
         // console.log(`Code OTP : ${first}${sec}${third}${fourth}${fifth}${sixth}`);
-
+        const otp = `${first}${sec}${third}${fourth}`;
         var param = {
             "email": this.emailVerif,
-            "otp" : `${first}${sec}${third}${fourth}${fifth}${sixth}`
+            "otp" : `${first}${sec}${third}${fourth}`
         };
-        
+
 
         this.http.post(apiDescriptor.url+'supplier/verifyotpforgotpassword',param).subscribe(result2 => {
             if (result2.status == 200 ){
@@ -116,7 +116,7 @@ export class OtpForgotPasswordComponent implements OnInit,OnDestroy {
                 if(d.data.message = "Success"){
                     this.popToast('success','OTP',d.data.deskripsi);
                     this.au.setEmailVerif(this.emailVerif);
-                    this.au.setOtpResetPassword(a._value.otpCode);
+                    this.au.setOtpResetPassword(param.otp);
 
                     // console.log("otpsent", a._value.otpCode);
 
@@ -139,7 +139,7 @@ export class OtpForgotPasswordComponent implements OnInit,OnDestroy {
     }
 
     reSendOtp(){
-        
+
       this.timeLeft = 30;
       this.startTimer();
         var param = {

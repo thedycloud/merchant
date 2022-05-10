@@ -8,6 +8,7 @@ import { Router,ActivatedRoute } from '@angular/router';
 import { AuthService } from '../../services/auth';
 import { Subscription } from 'rxjs/Subscription';
 import { ToasterService} from 'angular2-toaster';
+import * as $ from 'jquery';
 
 declare var require:(any);
 
@@ -42,6 +43,13 @@ export class ForgotPasswordComponent implements OnInit,OnDestroy {
     public ngOnInit() {
         this.loginForm = new FormGroup({
           emailLogin: new FormControl('', [Validators.required, Validators.minLength(2)])
+        });
+        $(".input-effect .effect").focusout(function(){
+            if($(this).val() != ""){
+            $(this).addClass("has-content");
+            }else{
+            $(this).removeClass("has-content");
+            }
         });
     }
 

@@ -30,19 +30,19 @@
 
                               <h4 class="text-center login-head">Enter Verification Code (OTP)</h4>
 
-                              <h3 class="text-center">verification code has been sent by email to team@team.com</h3>
-                              
+                              <h3 class="text-center">verification code has been sent by email to {{emailVerif}}</h3>
+
                               <div class="userInput">
-                                <input type="text" class="form-control" formControlName="first" name="first" id="first" maxlength="1" onkeyup="clickEvent(this,'sec')">
-                                <input type="text" class="form-control" formControlName="sec" name="sec" id="sec" maxlength="1" onkeyup="clickEvent(this,'third')">
-                                <input type="text" class="form-control" formControlName="third" name="third" id="third" maxlength="1" onkeyup="clickEvent(this,'fourth')">
-                                <input type="text" class="form-control" formControlName="fourth" name="fourth" id="fourth" maxlength="1" onkeyup="clickEvent(this,'fifth')">
-                                <input type="text" class="form-control" formControlName="fifth" name="fifth" id="fifth" maxlength="1" onkeyup="clickEvent(this,'sixth')">
-                                <input type="text" class="form-control" formControlName="sixth" name="sixth" id="sixth" maxlength="1">
+                                <input type="number" class="form-control" formControlName="first" name="first" id="first" maxlength="1" (keyup)="clickEvent($event,'sec')">
+                                <input type="number" class="form-control" formControlName="sec" name="sec" id="sec" maxlength="1" (keyup)="clickEvent($event,'third')">
+                                <input type="number" class="form-control" formControlName="third" name="third" id="third" maxlength="1" (keyup)="clickEvent($event,'fourth')">
+                                <input type="number" class="form-control" formControlName="fourth" name="fourth" id="fourth" maxlength="1">
                               </div>
 
-                              <h3 class="text-center countdown-timer">Send again in <span id="timer">01:01</span></h3>
-                              
+                              <h3 *ngIf="timeLeft > 0" class="text-center countdown-timer">Send again in <span id="timer">00:{{timeLeft}}</span></h3>
+
+                              <button *ngIf="timeLeft == 0" type="button" class="btn yellow-btn log-btn full-width" style="margin-top: 15px; background: #a6cc46;" (click)="reSendOtp()">Resend Code</button>
+
                               <div>
                                 <button type="button" class="btn yellow-btn log-btn" data-toggle="modal" data-target="#verify-email">Verify Now</button>
                               </div>
@@ -76,48 +76,13 @@
           </div>
           <div class="modal-body">
             <h2>Email sudah benar?</h2>
-            <p>Kode verifikasi akan dikirimkan ke <strong>team@team.com</strong>, pastikan email yang anda inputkan sudah benar.</p>
+            <p>Kode verifikasi akan dikirimkan ke <strong>{{emailVerif}}</strong>, pastikan email yang anda inputkan sudah benar.</p>
           </div>
           <div class="modal-footer">
-            <button class="btn btn-outline" type="button">Ubah</button>
+            <button class="btn btn-outline" data-dismiss="modal" type="button">Ubah</button>
             <button class="btn yellow-btn log-btn" type="submit" (click)="sendOtp(otpForm)">Ya, Benar</button>
           </div>
         </div>
       </div>
     </div>
-    <!-- Update Wynettes Merchant -->
-
-    <!-- Update Wynettes Merchant -->
-    <script type="text/javascript">
-      function clickEvent(first,last){
-        if(first.value.length){
-          document.getElementById(last).focus();
-        }
-      }
-
-      startTimer();
-
-      function startTimer() {
-        var presentTime = document.getElementById('timer').innerHTML;
-        var timeArray = presentTime.split(/[:]+/);
-        var m = timeArray[0];
-        var s = checkSecond((timeArray[1] - 1));
-        if(s==59){m=m-1}
-        if((m + '').length == 1){
-          m = '0' + m;
-        }
-        if(m < 0){
-          m = '59';
-        }
-        document.getElementById('timer').innerHTML = m + ":" + s;
-        setTimeout(startTimer, 1000);
-      }
-
-      function checkSecond(sec) {
-        if (sec < 10 && sec >= 0) {sec = "0" + sec}; // add zero in front of numbers < 10
-        if (sec < 0) {sec = "59"};
-        return sec;
-      }
-
-    </script>
     <!-- Update Wynettes Merchant -->
