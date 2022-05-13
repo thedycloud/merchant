@@ -152,7 +152,11 @@ export class ChangeForgotPasswordComponent implements OnInit,OnDestroy {
             }
         }, error2 => {
             var d = JSON.parse(error2['_body']);
-            this.popToast('error','OTP',d.message);
+            if (d.message == "Password must be at least 6 character, has no whitespace, and have at least 3 variations from uppercase, lowercase, number, or symbol") {
+                this.popToast('error','OTP', 'Invalid Password');
+            } else {
+                this.popToast('error','OTP',d.message);
+            }
         });
     }
 
