@@ -9,7 +9,7 @@
                       <h4>{{user.merchant_name}}</h4>
                       <br>
                       <h4>{{countryId == 100? 'Local Supplier' : 'International Supplier'}}</h4>
-                      
+
                       <p>ID #{{user.merchant_id}}</p>
                       <a href="javascript:void(0)" [routerLink]="['/my-profile']" ><div class="sprite icon-edit"></div> Update Profile</a>
                     </div>
@@ -60,8 +60,8 @@
                       </ul>
                     </div>
                   </li>
-                  
-                  <li><a *ngIf="countryId !== 100" href="javascript:void(0)" [routerLink]="['/loadingport-list']" [routerLinkActive]="['active-menu']">Loading Port</a></li>
+
+                  <!-- <li><a *ngIf="countryId !== 100" href="javascript:void(0)" [routerLink]="['/loadingport-list']" [routerLinkActive]="['active-menu']">Loading Port</a></li> -->
                   <!-- <li><a href="javascript:void(0)" [routerLink]="['/my-wallet']">Wallet</a></li> -->
                   <li><a href="javascript:void(0)" [routerLink]="['/promotion']" [routerLinkActive]="['active-menu']">Promotions</a></li>
                   <!-- <li><a href="">Statistics</a></li> -->
@@ -77,7 +77,7 @@
                         <li><a href="#">Transactions</a></li>
                         <li><a href="#">Invoices</a></li> -->
                       </ul>
-                      
+
                     </div>
                   </li>
                   <!-- <li>
