@@ -79,7 +79,7 @@
             <p>Kode verifikasi akan dikirimkan ke <strong>{{emailVerif}}</strong>, pastikan email yang anda inputkan sudah benar.</p>
           </div>
           <div class="modal-footer">
-            <button class="btn btn-outline" data-dismiss="modal" type="button">Ubah</button>
+            <button class="btn btn-outline" data-dismiss="modal" type="button" href="javascript:void(0)" [routerLink]="['/forgot_password']">Ubah</button>
             <button class="btn yellow-btn log-btn" type="submit" (click)="sendOtp(otpForm)">Ya, Benar</button>
           </div>
         </div>

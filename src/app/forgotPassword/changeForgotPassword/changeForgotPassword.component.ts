@@ -8,6 +8,7 @@ import { Router,ActivatedRoute } from '@angular/router';
 import { AuthService } from '../../../services/auth';
 import { Subscription } from 'rxjs/Subscription';
 import { ToasterService} from 'angular2-toaster';
+import { passwordPattern } from '../../helpers/regex';
 import * as $ from 'jquery';
 
 
@@ -129,6 +130,17 @@ export class ChangeForgotPasswordComponent implements OnInit,OnDestroy {
             "confirm_password" : a._value.confirm_password,
             "otp" : this.otpCode
         };
+
+        if(param.new_password != param.confirm_password) {
+            this.popToast('error', 'Reset Password', 'Password does not match');
+            return;
+        }
+
+        const regex = new RegExp(passwordPattern);
+        if(!regex.test(param.new_password)) {
+            this.popToast('error', 'Reset Password', 'Invalid Password');
+            return;
+        }
 
         // console.log("Email : ", this.emailVerif);
         // console.log("Code OTP Accepted : ", this.otpCode);
