@@ -41,7 +41,7 @@ export class ResetPasswordVerifComponent implements OnInit,OnDestroy {
     public ngOnInit() {
       this.route.queryParams.subscribe(params => {
         // this.token = params.token;
-        this.validateToken(params.token);
+        this.validateToken(params['token']);
       });
     }
 
