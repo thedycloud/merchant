@@ -110,7 +110,7 @@
         <div class="row box-inputs">
           <div class="col-md-2"><label>Full Name *</label></div>
           <div class="col-md-7">
-            <input type="text" formControlName="full_name" placeholder="Full Name" class="form-control">
+            <input type="text" formControlName="full_name" name="full_name" id="full_name" placeholder="Full Name" class="form-control">
             <span class="text-red" *ngIf="profileForm.controls['full_name'].invalid && profileForm.controls['full_name'].touched">
               <p *ngIf="profileForm.controls['full_name'].errors.required">Name cannot be empty</p>
               <p *ngIf="profileForm.controls['full_name'].errors.pattern">Are you sure that is your name?</p>
@@ -120,7 +120,7 @@
 
         <div class="row box-inputs">
           <div class="col-md-2"><label>Merchant URL *</label></div>
-          <div class="col-md-7"><input type="text" formControlName="url" placeholder="Merchant URL" class="form-control" required></div>
+          <div class="col-md-7"><input type="text" formControlName="url" name="url" id="url" placeholder="Merchant URL" class="form-control" required></div>
         </div>
 
         <div class="row box-inputs">
@@ -154,7 +154,7 @@
           <div class="col-md-2"><label>Date Of Birth</label></div>
           <div class="col-md-3">
             <div class="input-group date white-bg full-width">
-              <input type="text" formControlName="date_of_birth" id="date_of_birth" class="form-control box-date" placeholder="Birth Date" />
+              <input type="text" formControlName="date_of_birth" name="date_of_birth" id="date_of_birth" class="form-control box-date" placeholder="Birth Date" />
               <div class="input-group-addon">
                 <img style="width: 25px;" src="../../../assets/img/calendar.png">
               </div>
@@ -241,7 +241,7 @@
         <div class="row box-inputs">
           <div class="col-md-2"><label>Postal Code *</label></div>
           <div class="col-md-7">
-            <input type="text" class="form-control" formControlName="postal_code" placeholder="Postal Code *" required onkeypress='return event.charCode >= 48 && event.charCode <= 57' maxlength="5" minlength="5">
+            <input type="text" class="form-control" formControlName="postal_code" name="postal_code" id="postal_code" placeholder="Postal Code *" required onkeypress='return event.charCode >= 48 && event.charCode <= 57' maxlength="5" minlength="5">
           </div>
         </div>
 

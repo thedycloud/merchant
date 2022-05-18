@@ -318,26 +318,27 @@ export class ProfileComponent implements OnInit, OnDestroy {
             // a._value.date_of_birth = $('#date_of_birth').val();
             var param = {
                 domain: this.domain,
-                url: a._value.url,
-                address: a._value.address,
-                zipcode: a._value.postal_code,
-                email: a._value.email,
-                supplierName: a._value.name,
-                full_name: a._value.name,
-                phone: a._value.phone_number,
-                country: this.countryNow,
-                
-                gender: a._value.gender,
-                birth_date: a._value.date_of_birth,
                 password: a._value.password,
+                name: a._value.name,
+                phone: a._value.phone_number,
+                gender: a._value.gender,
+                postal_code: a._value.postal_code,
+                address: a._value.address,
+                url: a._value.url,
+                birth_date: a._value.date_of_birth,
+                account_number: a._value.account_number,
+                account_alias: a._value.account_alias,
                 region_id: a._value.region,
                 district_id: a._value.city,
                 township_id: a._value.pickup_point,
-                confirm_password: a._value.password,
                 shippings : par_ids,
+                
+                // email: a._value.email,
+                full_name: a._value.name,
+                // country: this.countryNow,
+                
+                // confirm_password: a._value.password,
                 // photo : raw_files,
-                account_number: a._value.account_number,
-                account_alias: a._value.account_alias
               };
             // console.log('submit', a);
             // console.log('param', param);
