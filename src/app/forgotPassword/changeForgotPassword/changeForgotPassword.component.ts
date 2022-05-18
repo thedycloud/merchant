@@ -8,6 +8,7 @@ import { Router,ActivatedRoute } from '@angular/router';
 import { AuthService } from '../../../services/auth';
 import { Subscription } from 'rxjs/Subscription';
 import { ToasterService} from 'angular2-toaster';
+import { passwordPattern } from '../../helpers/regex';
 import * as $ from 'jquery';
 
 
@@ -130,6 +131,17 @@ export class ChangeForgotPasswordComponent implements OnInit,OnDestroy {
             "otp" : this.otpCode
         };
 
+        if(param.new_password != param.confirm_password) {
+            this.popToast('error', 'Reset Password', 'Password does not match');
+            return;
+        }
+
+        const regex = new RegExp(passwordPattern);
+        if(!regex.test(param.new_password)) {
+            this.popToast('error', 'Reset Password', 'Invalid Password');
+            return;
+        }
+
         // console.log("Email : ", this.emailVerif);
         // console.log("Code OTP Accepted : ", this.otpCode);
 
@@ -152,7 +164,11 @@ export class ChangeForgotPasswordComponent implements OnInit,OnDestroy {
             }
         }, error2 => {
             var d = JSON.parse(error2['_body']);
-            this.popToast('error','OTP',d.message);
+            if (d.message == "Password must be at least 6 character, has no whitespace, and have at least 3 variations from uppercase, lowercase, number, or symbol") {
+                this.popToast('error','OTP', 'Invalid Password');
+            } else {
+                this.popToast('error','OTP',d.message);
+            }
         });
     }
 
