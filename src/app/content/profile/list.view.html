@@ -120,7 +120,7 @@
 
         <div class="row box-inputs">
           <div class="col-md-2"><label>Merchant URL *</label></div>
-          <div class="col-md-7"><input type="text" formControlName="url" placeholder="Merchant URL" class="form-control" required></div>
+          <div class="col-md-7"><input type="text" formControlName="url" name="url" id="url" placeholder="Merchant URL" class="form-control" required></div>
         </div>
 
         <div class="row box-inputs">
@@ -129,7 +129,7 @@
             <input type="text" onkeypress='return event.charCode >= 48 && event.charCode <= 57 || event.charCode == 43' maxlength="16" minlength="10" formControlName="phone_number" placeholder="Phone Number" class="form-control" required>
             <span class="text-red" *ngIf="profileForm.controls['phone_number'].invalid && profileForm.controls['phone_number'].touched">
               <p *ngIf="profileForm.controls['phone_number'].errors.required">Phone Number cannot be
-                empty</p>profileForm
+                empty</p>
               <p *ngIf="profileForm.controls['phone_number'].errors.pattern">Phone number not valid (E.g:
                 +628xxxxxxxxxx)</p>
               <p *ngIf="profileForm.controls['phone_number'].hasError('minlength')">Phone number too
@@ -156,7 +156,7 @@
             <div class="input-group date white-bg full-width">
               <input type="text" formControlName="date_of_birth" name="date_of_birth" id="date_of_birth" class="form-control box-date" placeholder="Birth Date" />
               <div class="input-group-addon">
-                <img src="assets/img/icon-calendars.png">
+                <img style="width: 25px;" src="../../../assets/img/calendar.png">
               </div>
             </div>
           </div>
