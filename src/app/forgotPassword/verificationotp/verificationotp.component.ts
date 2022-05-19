@@ -30,7 +30,6 @@ export class OtpForgotPasswordComponent implements OnInit,OnDestroy {
     subscription: Subscription;
     sub: any;
     timeLeft: number = 30;
-    zero: number = null;
     interval;
 
     constructor(private _translate: TranslateService, private route: ActivatedRoute, private http: HttpClient,private router: Router,private au: AuthService, toasterService: ToasterService) {
@@ -81,12 +80,6 @@ export class OtpForgotPasswordComponent implements OnInit,OnDestroy {
         this.interval = setInterval(() => {
         if(this.timeLeft > 0) {
             this.timeLeft--;
-
-            if (this.timeLeft == 9) {
-                this.zero = 0;
-                // console.log('Zero : ', this.zero);
-            }
-            // console.log('Time Left : ', this.timeLeft);
         }
         if(this.timeLeft == 0) {
             this.pauseTimer()
