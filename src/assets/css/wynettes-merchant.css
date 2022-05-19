@@ -814,6 +814,7 @@ body .seller-title-page ul a:hover {
 }
 .top-action-promotions .nav.nav-tabs li.active a {
 	background: transparent;
+	color: #000;
 }
 .btn-default,
 .btn-warning {
