@@ -6,7 +6,7 @@ import { AuthService } from '../../../services/auth';
 import { Subscription } from 'rxjs/Subscription';
 import { FormControl, FormGroup,FormBuilder, Validators } from '@angular/forms';
 import { ToasterService } from 'angular2-toaster';
-import { passwordPattern, namePattern, accountNumberPattern, phonePattern } from '../../helpers/regex';
+import { passwordPattern, namePattern, accountNumberPattern, /** phonePattern */ } from '../../helpers/regex';
 
 declare var require: (any);
 declare var $: any;
@@ -315,7 +315,9 @@ export class ProfileComponent implements OnInit, OnDestroy {
             // }
 
             this.http.setToken(this.token);
-            // a._value.date_of_birth = $('#date_of_birth').val();
+
+            a._value.date_of_birth = $('#date_of_birth').val();
+
             var param = {
                 domain: this.domain,
                 password: a._value.password,
@@ -341,7 +343,7 @@ export class ProfileComponent implements OnInit, OnDestroy {
                 // photo : raw_files,
               };
             // console.log('submit', a);
-            // console.log('param', param);
+            // console.log('Req Param Date Of Birth : ', param.birth_date);
     
             this.http.post(apiDescriptor.url + 'merchants/session/update', param).subscribe(result => {
                 // console.log(result);
@@ -353,7 +355,7 @@ export class ProfileComponent implements OnInit, OnDestroy {
                     window.location.reload();
                     // this.get_profile();
                     this.subscription = this.au.auth().subscribe(message => {
-                   //      // console.log('newAuth HeaderMain2', message);
+                    // console.log('newAuth HeaderMain2', message);
                    // console.log('kurir',this.list_courier);
                         if (message) {
                             if (!message.error) {
