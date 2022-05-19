@@ -125,8 +125,9 @@ export class ApplyPromotionComponent implements OnInit, OnDestroy {
         // console.log(par_ids);
         let param = {
             promo_id: this.promo_id,
+            type: "",
             products: par_ids
-          };
+        };
 
         // console.log(param);
 
