@@ -1,11 +1,11 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
-import { defaultLang, apiDescriptor } from '../../globals';
+import { /** defaultLang, */ apiDescriptor } from '../../globals';
 import { HttpClient } from '../../../services/http-client';
 import { Router, ActivatedRoute } from '@angular/router';
 import { AuthService } from '../../../services/auth';
 import { Subscription } from 'rxjs/Subscription';
-import { FormControl, FormGroup, FormArray, FormBuilder, Validators, ReactiveFormsModule } from '@angular/forms';
-import { ToasterContainerComponent, ToasterService } from 'angular2-toaster';
+import { FormControl, FormGroup, /** FormArray, FormBuilder, */ Validators, /** ReactiveFormsModule */ } from '@angular/forms';
+import { /** ToasterContainerComponent, */ ToasterService } from 'angular2-toaster';
 
 declare var require: (any);
 declare var $: any;
