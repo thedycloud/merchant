@@ -1,11 +1,11 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
-import { defaultLang,apiDescriptor } from '../../globals';
+import { /** defaultLang, */ apiDescriptor } from '../../globals';
 import { HttpClient } from '../../../services/http-client';
 import { Router,ActivatedRoute } from '@angular/router';
 import { AuthService } from '../../../services/auth';
 import { Subscription } from 'rxjs/Subscription';
-import { FormControl, FormGroup,FormArray,FormBuilder, Validators, ReactiveFormsModule } from '@angular/forms';
-import { ToasterContainerComponent, ToasterService} from 'angular2-toaster';
+// import { FormControl, FormGroup,FormArray,FormBuilder, Validators, ReactiveFormsModule } from '@angular/forms';
+import { /** ToasterContainerComponent, */ ToasterService } from 'angular2-toaster';
 
 declare var require:(any);
 declare var $:any;
@@ -63,7 +63,7 @@ export class JoinedPromotionComponent implements OnInit, OnDestroy {
 
             });
             this.toasterService = toasterService;
-        }
+    }
 
     public ngOnInit() {
 
@@ -87,9 +87,9 @@ export class JoinedPromotionComponent implements OnInit, OnDestroy {
         // this.http.get(apiDescriptor.url+'merchants/my_promo?type='+type+'&limit='+limit+'&offset='+offset+'&query='+search).subscribe(result => {
         this.http.get(apiDescriptor.url+'merchants/cms/promo/' + this.promo_id + '/products?limit=1000&offset=0&query=').subscribe(result => {
             if (result.status == 200){
-                var d = JSON.parse(result['_body'])
+                var d = JSON.parse(result['_body']);
                 this.list_product = d.data;
-                // console.log('prods',d.data);
+                // console.log('Products : ', this.list_product);
             }
         });
     }
