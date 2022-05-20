@@ -319,7 +319,7 @@ export class ProfileComponent implements OnInit, OnDestroy {
             a._value.date_of_birth = $('#date_of_birth').val();
 
             var param = {
-                domain: this.domain,
+                // domain: this.domain,
                 password: a._value.password,
                 name: a._value.name,
                 phone: a._value.phone_number,
@@ -328,6 +328,7 @@ export class ProfileComponent implements OnInit, OnDestroy {
                 address: a._value.address,
                 url: a._value.url,
                 birth_date: a._value.date_of_birth,
+                company_name: a._value.name,
                 account_number: a._value.account_number,
                 account_alias: a._value.account_alias,
                 region_id: a._value.region,
@@ -336,7 +337,7 @@ export class ProfileComponent implements OnInit, OnDestroy {
                 shippings : par_ids,
                 
                 // email: a._value.email,
-                full_name: a._value.name,
+                // full_name: a._value.name,
                 // country: this.countryNow,
                 
                 // confirm_password: a._value.password,
