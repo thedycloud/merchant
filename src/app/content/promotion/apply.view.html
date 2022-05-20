@@ -36,7 +36,7 @@
                                         <tr *ngFor="let m of list_product">
                                           <td>
                                             <div *ngIf="m.status == ''" class="checkbox no-margin">
-                                                <input *ngIf="m.status == ''" id="checkbox-{{m.id}}" type="checkbox" name="checkbox-{{m.id}}" formControlName="prod_id" [(ngModel)]="product_ids[m.id]" >
+                                                <input *ngIf="m.status == ''" id="checkbox-{{m.id}}" type="checkbox" name="checkbox-{{m.id}}" formControlName="prod_id" [(ngModel)]="product_ids[m.id]" (click)="check()" >
                                                 <label for="checkbox-{{m.id}}" ><span><span></span></span></label>
                                             </div>
                                             <a *ngIf="m.status == 'Review' || m.status == 'Approved'" (click)="removeProduct(m.id)">Remove</a>
@@ -54,8 +54,9 @@
                                 <div class="clearfix">
                                   <ul class="add-product-btn pull-right" style="margin-top:0;margin-bottom:20px;">
                                     <li>
-                                      <button *ngIf="!list_product" type="submit" class="blue-btn" (click)="apply_product(applyProductForm)">Apply</button>
-                                      <button *ngIf="list_product" disabled style="background: gray;" type="submit" class="blue-btn" (click)="apply_product(applyProductForm)">Apply</button>
+                                      <!-- <button type="submit" class="blue-btn" (click)="apply_product(applyProductForm)">Apply</button> -->
+                                      <button type="submit" class="blue-btn" disabled="select_product" (click)="apply_product(applyProductForm)">Apply Coba</button>
+                                      <!-- <button *ngIf="list_product" disabled style="background: gray;" type="submit" class="blue-btn" (click)="apply_product(applyProductForm)">Apply</button> -->
                                     </li>
                                     <li>
                                       <a href="javascipt:void(0)" [routerLink]="['/promotion']" class="default-btn">Cancel</a>
