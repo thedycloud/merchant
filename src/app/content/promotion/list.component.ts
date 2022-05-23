@@ -1,12 +1,12 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
-import { defaultLang, apiDescriptor } from '../../globals';
+import { /** defaultLang, */ apiDescriptor } from '../../globals';
 import { HttpClient } from '../../../services/http-client';
 import { Router, ActivatedRoute } from '@angular/router';
 import { AuthService } from '../../../services/auth';
 import { Subscription } from 'rxjs/Subscription';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { ToasterContainerComponent, ToasterService } from 'angular2-toaster';
-import { Angular2Csv } from 'angular2-csv/Angular2-csv';
+import { FormControl, FormGroup, /** Validators */ } from '@angular/forms';
+import { /** ToasterContainerComponent, */ ToasterService } from 'angular2-toaster';
+// import { Angular2Csv } from 'angular2-csv/Angular2-csv';
 
 declare var require: (any);
 declare var $: any;
@@ -189,11 +189,12 @@ export class PromotionComponent implements OnInit, OnDestroy {
 
     public get_list_data(type, limit, offset, search) {
         // console.log('search', search);
-
+        
         this.http.get(apiDescriptor.url + 'merchants/cms/all_promo?type=' + type + '&limit=' + limit + '&offset=' + offset + '&query=' + search).subscribe(result => {
-        // this.http.get('https://private-6838bc-hokeba.apiary-mock.com/merchants/all_promo/?type=' + type + '&query=&sort=&offset=0&limit=5').subscribe(result => {
+            // this.http.get('https://private-6838bc-hokeba.apiary-mock.com/merchants/all_promo/?type=' + type + '&query=&sort=&offset=0&limit=5').subscribe(result => {
             if (result.status === 200) {
                 var d = JSON.parse(result['_body'])
+                // console.log('Data : ', d.data);
                 // console.log('all_promo ' + type, d);
                 if (type === 'all') {
                     this.list_all = d.data;

@@ -1,11 +1,11 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
-import { defaultLang, apiDescriptor } from '../../globals';
+import { /** defaultLang, */ apiDescriptor } from '../../globals';
 import { HttpClient } from '../../../services/http-client';
 import { Router, ActivatedRoute } from '@angular/router';
 import { AuthService } from '../../../services/auth';
 import { Subscription } from 'rxjs/Subscription';
-import { FormControl, FormGroup, FormArray, FormBuilder, Validators, ReactiveFormsModule } from '@angular/forms';
-import { ToasterContainerComponent, ToasterService } from 'angular2-toaster';
+import { FormControl, FormGroup, /** FormArray, FormBuilder, */ Validators, /** ReactiveFormsModule */ } from '@angular/forms';
+import { /** ToasterContainerComponent, */ ToasterService } from 'angular2-toaster';
 
 declare var require: (any);
 declare var $: any;
@@ -109,24 +109,46 @@ export class ApplyPromotionComponent implements OnInit, OnDestroy {
         });
     }
 
+    isApplyClickable() {
+        let objAttr = this.product_ids;
+        let par_ids = [];
+
+        for (let key in objAttr) {
+          if (objAttr.hasOwnProperty(key)) {
+            if (objAttr[key] !== undefined && objAttr[key] !== '' && objAttr[key]) {
+              // delete objAttr[key];
+              par_ids.push({"product_id": key});
+            //   console.log('Selected Product ID : ', key);
+            }
+          }
+        };
+
+        return par_ids.length > 0;
+    }
+
     public apply_product(a) {
         let objAttr = this.product_ids;
         let par_ids = [];
 
         for (let key in objAttr) {
           if (objAttr.hasOwnProperty(key)) {
-            if (objAttr[key] !== undefined && objAttr[key] !== '') {
+            if (objAttr[key] !== undefined && objAttr[key] !== '' && objAttr[key]) {
               // delete objAttr[key];
               par_ids.push({"product_id": key});
+            //   console.log('Selected Product ID : ', key);
             }
           }
-        }
-        ;
+        };
+
+        // console.log('Selected Product : ', objAttr);
+        // console.log('List : ', par_ids);
+
         // console.log(par_ids);
         let param = {
             promo_id: this.promo_id,
+            type: "",
             products: par_ids
-          };
+        };
 
         // console.log(param);
 
