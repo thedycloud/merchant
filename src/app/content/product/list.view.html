@@ -113,6 +113,7 @@
             <li><a data-toggle="tab" href="#poor-quality-stock" (click)="setListType('rejected')">Rejected</a></li>
             <li><a data-toggle="tab" href="#out-of-stock" (click)="setListType('out_stock')">Out of Stock</a></li>
             <!-- <li><a data-toggle="tab" href="#best-selling-stock" (click)="setListType('best_selling')">Best Selling</a></li> -->
+            <li><a data-toggle="tab" href="#distribute-product" (click)="setListType('distribute_product')">Distribute Product</a></li>
           </ul>
 
           <div class="tab-content">
@@ -164,7 +165,7 @@
                         <!-- <td><a [routerLink]="['/manage-product-variance/'+m.id]" style="color: white;" class="btn btn-sm btn-info">See Variance</a></td> -->
                         <td>
                           <label class="switch">
-                            <input type="checkbox" [checked]="m.is_active" (change)="updateStatus($event,m.id)">
+                            <input type="checkbox" disabled [checked]="m.is_active" (change)="updateStatus($event,m.id)">
                             <div class="slider round"></div>
                           </label>
                         </td>
@@ -790,6 +791,51 @@
                           </pagination-template>
                       </div>
                   </div>
+
+                </div>
+              </div>
+
+            </div>
+
+            <div id="distribute-product" class="tab-pane fade">
+
+              <!-- <div class="promo-empty text-center">
+                <h2>Out of Stock is Empty</h2>
+              </div> -->
+
+              <div class="right-box-shadow no-padding">
+                <div class="table-responsive summary-order seller-products-table td-without-border">
+                  
+                  <table class="table">
+                    <thead>
+
+                      <tr>
+                        <!-- <th *ngFor="let h of list_header">{{h}}</th> -->
+                        <th width="20"></th>
+                        <th>Name</th>
+                        <th>SKU</th>
+                        <th>Price(Rp)</th>
+                        <th>Stock</th>
+                        <!-- <th></th> -->
+                      </tr>
+
+                    </thead>
+                    <tbody>
+
+                      <tr *ngIf= "total_distribute_product == 0">
+                        <td colspan="100%" style="text-align: center;">No Data Found</td>
+                      </tr>
+
+                      <!-- <tr *ngFor="let d of list_distribute_product">
+                        <td>{{m.name}}</td>
+                        <td>{{d.name}}</td>
+                        <td>{{d.sku}}</td>
+                        <td>{{d.price | number:'3.2-5'}}</td>
+                        <td class="text-blue">{{d.stock}}</td>
+                      </tr> -->
+
+                    </tbody>
+                  </table>
 
                 </div>
               </div>

@@ -61,6 +61,7 @@ export class ManageProductComponent implements OnInit, OnDestroy {
     private total_inactive: number;
     private total_approval_pending: number;
     private total_rejected: number;
+    private total_distribute_product: number;
 
     private dotPage_all: boolean = false;
     private dotPage_instock: boolean = false;
