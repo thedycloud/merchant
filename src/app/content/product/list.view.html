@@ -811,11 +811,14 @@
 
                       <tr>
                         <!-- <th *ngFor="let h of list_header">{{h}}</th> -->
-                        <th width="20"></th>
-                        <th>Name</th>
-                        <th>SKU</th>
-                        <th>Price(Rp)</th>
-                        <th>Stock</th>
+                        <!-- <th width="20"></th> -->
+                        <th>Note</th>
+                        <th>Code</th>
+                        <th>Date Sent</th>
+                        <th>Date Received</th>
+                        <th>Receiver</th>
+                        <th>Address</th>
+                        <th>Status</th>
                         <!-- <th></th> -->
                       </tr>
 
@@ -827,12 +830,25 @@
                       </tr>
 
                       <!-- <tr *ngFor="let d of list_distribute_product">
-                        <td>{{m.name}}</td>
-                        <td>{{d.name}}</td>
-                        <td>{{d.sku}}</td>
+                        <td>{{d.note}}</td>
+                        <td>{{d.code}}</td>
+                        <td>{{d.date_sent}}</td>
+                        <td>{{d.date_received}}</td>
+                        <td>{{d.receiver}}</td>
+                        <td>{{d.address}}</td>
                         <td>{{d.price | number:'3.2-5'}}</td>
-                        <td class="text-blue">{{d.stock}}</td>
+                        <td class="text-blue">{{d.status}}</td>
                       </tr> -->
+                      
+                      <tr>
+                        <td>note</td>
+                        <td>code</td>
+                        <td>date sent</td>
+                        <td>date received</td>
+                        <td>receiver</td>
+                        <td>address</td>
+                        <td class="text-blue">status</td>
+                      </tr>
 
                     </tbody>
                   </table>

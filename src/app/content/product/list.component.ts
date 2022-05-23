@@ -33,6 +33,7 @@ export class ManageProductComponent implements OnInit, OnDestroy {
     private oriPage_inactive: any[];
     private oriPage_approval_pending: any[];
     private oriPage_rejected: any[];
+    private oriPage_distribute_product: any[];
 
     private currentPage_all: number = 0;
     private currentPage_instock: number = 0;
@@ -40,6 +41,7 @@ export class ManageProductComponent implements OnInit, OnDestroy {
     private currentPage_inactive: number = 0;
     private currentPage_approval_pending: number = 0;
     private currentPage_rejected: number = 0;
+    private currentPage_distribute_product: number = 0;
 
     private offset_all: number = 0;
     private offset_instock: number = 0;
@@ -47,6 +49,7 @@ export class ManageProductComponent implements OnInit, OnDestroy {
     private offset_inactive: number = 0;
     private offset_approval_pending: number = 0;
     private offset_rejected: number = 0;
+    private offset_distribute_product: number = 0;
 
     private limit_all: number = 5;
     private limit_instock: number = 5;
@@ -54,6 +57,7 @@ export class ManageProductComponent implements OnInit, OnDestroy {
     private limit_inactive: number = 5;
     private limit_approval_pending: number = 5;
     private limit_rejected: number = 5;
+    private limit_distribute_product: number = 5;
 
     private total_all: number;
     private total_instock: number;
@@ -69,6 +73,7 @@ export class ManageProductComponent implements OnInit, OnDestroy {
     private dotPage_inactive: boolean = false;
     private dotPage_approval_pending: boolean = false;
     private dotPage_rejected: boolean = false;
+    private dotPage_distribute_product: boolean = false;
 
     public config_all: Object = {id: 'all', itemsPerPage: 5, currentPage: 1};
     public config_instock: Object = {id: 'instock', itemsPerPage: 5, currentPage: 1};
@@ -76,6 +81,7 @@ export class ManageProductComponent implements OnInit, OnDestroy {
     public config_inactive: Object = {id: 'inactive', itemsPerPage: 5, currentPage: 1};
     public config_approval_pending: Object = {id: 'approval_pending', itemsPerPage: 5, currentPage: 1};
     public config_rejected: Object = {id: 'rejected', itemsPerPage: 5, currentPage: 1};
+    public config_distribute_product: Object = {id: 'rejected', itemsPerPage: 5, currentPage: 1};
 
     private toasterService: ToasterService;
     private content: any[];
@@ -89,6 +95,8 @@ export class ManageProductComponent implements OnInit, OnDestroy {
     list_inactive: any[];
     list_approval_pending: any[];
     list_rejected: any[];
+    list_distribute_product: any[];
+
     loader: boolean = false;
     loaderInstock: boolean = false;
     sub: any;
@@ -167,6 +175,8 @@ export class ManageProductComponent implements OnInit, OnDestroy {
         this.get_list_data('rejected',this.limit_rejected, this.offset_rejected, search);
 
         this.paginationHandler_all();
+
+        this.get_distribute_product(this.limit_distribute_product, this.offset_distribute_product, search);
 
         
         var country = this.cookieServices.get('merchant_country_id');
@@ -754,6 +764,17 @@ console.log(result);
             new Angular2Csv(data, 'my_product_');
         });
 
+
+    }
+
+    get_distribute_product(limit,offset,search) {
+
+        this.http.get(apiDescriptor.url+'merchants/distribute/lists?limit='+limit+'&offset='+offset+'&query='+search).subscribe(result => {
+            if (result.status == 200){
+                var d = JSON.parse(result['_body'])
+                console.log('All Distribute Product : ', d.data);
+            }
+        });
 
     }
 
