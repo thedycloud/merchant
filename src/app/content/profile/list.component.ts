@@ -93,7 +93,7 @@ export class ProfileComponent implements OnInit, OnDestroy {
           postal_code: new FormControl('', [Validators.required, Validators.maxLength(5), Validators.minLength(5)]),
           address: new FormControl('', [Validators.required]),
           url: new FormControl('', [Validators.required]),
-          name: new FormControl('', [Validators.required]),
+          name: new FormControl('', [Validators.required, Validators.pattern(namePattern)]),
           full_name: new FormControl('', [Validators.required, Validators.pattern(namePattern)]),
           gender: new FormControl('', [Validators.required]),
           phone_number: new FormControl('', [Validators.required]),
