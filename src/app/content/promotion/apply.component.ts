@@ -37,8 +37,6 @@ export class ApplyPromotionComponent implements OnInit, OnDestroy {
     private promo_id: any;
     private promo: any = {};
 
-    select_product: boolean;
-
     constructor(
         private http: HttpClient,
         private route: ActivatedRoute,
@@ -111,42 +109,21 @@ export class ApplyPromotionComponent implements OnInit, OnDestroy {
         });
     }
 
-    check = () => {
-        // console.log('Check ID : ', id);
-        // type ProductType = {id: any};
-        // let prod_ids: ProductType[];
-        
-        // if (id != null) {
-        //     for (let obj in prod_ids) {
-                
-        //     }
-        //     prod_ids.push({id: id})
-        // }
-        
-        // prod_ids.entries;
-        
+    isApplyClickable() {
         let objAttr = this.product_ids;
         let par_ids = [];
-        let value_key = false;
 
         for (let key in objAttr) {
           if (objAttr.hasOwnProperty(key)) {
-            if (objAttr[key] !== undefined && objAttr[key] !== '') {
-            //   delete objAttr[key];
+            if (objAttr[key] !== undefined && objAttr[key] !== '' && objAttr[key]) {
+              // delete objAttr[key];
               par_ids.push({"product_id": key});
-              console.log('Selected Product ID : ', key);
-              console.log('Product ID List : ', objAttr[key]);
-              value_key = !objAttr[key];
-              console.log('Value Key : ', value_key);
+            //   console.log('Selected Product ID : ', key);
             }
           }
         };
 
-        // console.log('Product ID List : ', this.product_ids);
-        // console.log('Product ID List : ', par_ids);
-
-
-        // this.select_product = this.applyProductForm. == null ? true : false;
+        return par_ids.length > 0;
     }
 
     public apply_product(a) {
@@ -155,13 +132,16 @@ export class ApplyPromotionComponent implements OnInit, OnDestroy {
 
         for (let key in objAttr) {
           if (objAttr.hasOwnProperty(key)) {
-            if (objAttr[key] !== undefined && objAttr[key] !== '') {
+            if (objAttr[key] !== undefined && objAttr[key] !== '' && objAttr[key]) {
               // delete objAttr[key];
               par_ids.push({"product_id": key});
-              console.log('Selected Product ID : ', key);
+            //   console.log('Selected Product ID : ', key);
             }
           }
         };
+
+        // console.log('Selected Product : ', objAttr);
+        // console.log('List : ', par_ids);
 
         // console.log(par_ids);
         let param = {
