@@ -1,11 +1,11 @@
 import { Component, OnInit, OnDestroy, ViewContainerRef} from '@angular/core';
-import { defaultLang,apiDescriptor } from '../../globals';
+import { /** defaultLang, */ apiDescriptor } from '../../globals';
 import { HttpClient } from '../../../services/http-client';
 import { Router,ActivatedRoute } from '@angular/router';
 import { AuthService } from '../../../services/auth';
 import { Subscription } from 'rxjs/Subscription';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { ToasterContainerComponent, ToasterService} from 'angular2-toaster';
+import { FormControl, FormGroup, /** Validators */ } from '@angular/forms';
+import { /** ToasterContainerComponent, */ ToasterService} from 'angular2-toaster';
 import { Angular2Csv } from 'angular2-csv/Angular2-csv';
 import { Overlay } from 'angular2-modal';
 import { Modal } from 'angular2-modal/plugins/bootstrap';
@@ -21,8 +21,8 @@ declare var $:any;
     styles: [`
         li {cursor:pointer}
         li.current a {
-          background: #188FFC;
-    color: #ddd;
+            background: #188FFC;
+            color: #ddd;
         }
       `]
 })
@@ -81,7 +81,7 @@ export class ManageProductComponent implements OnInit, OnDestroy {
     public config_inactive: Object = {id: 'inactive', itemsPerPage: 5, currentPage: 1};
     public config_approval_pending: Object = {id: 'approval_pending', itemsPerPage: 5, currentPage: 1};
     public config_rejected: Object = {id: 'rejected', itemsPerPage: 5, currentPage: 1};
-    public config_distribute_product: Object = {id: 'rejected', itemsPerPage: 5, currentPage: 1};
+    public config_distribute_product: Object = {id: 'distribute_product', itemsPerPage: 5, currentPage: 1};
 
     private toasterService: ToasterService;
     private content: any[];
@@ -176,7 +176,7 @@ export class ManageProductComponent implements OnInit, OnDestroy {
 
         this.paginationHandler_all();
 
-        this.get_distribute_product(this.limit_distribute_product, this.offset_distribute_product, search);
+        this.get_list_distribute_product(this.limit_distribute_product, this.offset_distribute_product, search);
 
         
         var country = this.cookieServices.get('merchant_country_id');
@@ -308,6 +308,8 @@ export class ManageProductComponent implements OnInit, OnDestroy {
         this.get_list_data('inactive', this.limit_inactive, this.offset_inactive, search);
         this.get_list_data('approval_pending', this.limit_approval_pending, this.offset_approval_pending, search);
         this.get_list_data('rejected',this.limit_rejected, this.offset_rejected, search);
+
+        this.get_list_distribute_product(this.limit_distribute_product, this.offset_distribute_product, search);
 
     }
 
@@ -767,12 +769,55 @@ console.log(result);
 
     }
 
-    get_distribute_product(limit,offset,search) {
+    get_list_distribute_product(limit,offset,search) {
+        this.loader = true;
 
         this.http.get(apiDescriptor.url+'merchants/distribute/lists?limit='+limit+'&offset='+offset+'&query='+search).subscribe(result => {
             if (result.status == 200){
-                var d = JSON.parse(result['_body'])
+                var d = JSON.parse(result['_body']);
+
+                this.list_distribute_product = d.data; 
+                this.total_distribute_product = d.meta.total;
+                this.config_distribute_product['totalItems'] = this.total_all; 
+                this.loader = false;
+
                 console.log('All Distribute Product : ', d.data);
+            }
+        });
+
+    }
+
+    private setPageDistributeProduct(p){
+        
+        this.http.get(apiDescriptor.url+'merchants/distribute/lists?limit='+p.target.value+'&offset='+(this.config_distribute_product['currentPage']-1)+'&query='+this.searchText).subscribe(result => {
+            if (result.status == 200){
+                var d = JSON.parse(result['_body']);
+
+                this.list_distribute_product = d.data; 
+                this.total_distribute_product = d.meta.total;
+                this.config_distribute_product['totalItems'] = this.total_distribute_product;
+                this.config_distribute_product['itemsPerPage'] = p.target.value;
+
+                console.log('All Distribute Product : ', d.data);
+                console.log('Event Value : ', p.target.value);
+            }
+        });
+
+    };
+
+    changePageDistributeProduct(e) {
+
+        this.http.get(apiDescriptor.url+'merchants/distribute/lists?limit='+this.config_distribute_product['itemsPerPage']+'&offset='+(e-1)+'&query='+this.searchText).subscribe(result => {
+            if (result.status == 200){
+                var d = JSON.parse(result['_body']);
+
+                this.list_distribute_product = d.data; 
+                this.total_distribute_product = d.meta.total;
+                this.config_distribute_product['totalItems'] = this.total_distribute_product;
+                this.config_distribute_product['currentPage'] = e;
+
+                console.log('All Distribute Product : ', d.data);
+                console.log('Event Value : ', e);
             }
         });
 

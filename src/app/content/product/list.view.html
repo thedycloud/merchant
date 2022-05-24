@@ -812,11 +812,11 @@
                       <tr>
                         <!-- <th *ngFor="let h of list_header">{{h}}</th> -->
                         <!-- <th width="20"></th> -->
-                        <th>Note</th>
                         <th>Code</th>
                         <th>Date Sent</th>
                         <th>Date Received</th>
                         <th>Receiver</th>
+                        <th>Note</th>
                         <th>Address</th>
                         <th>Status</th>
                         <!-- <th></th> -->
@@ -825,33 +825,67 @@
                     </thead>
                     <tbody>
 
+                      <tr *ngIf="loader">
+                        <td colspan="100%"><div class="loader"></div></td>
+                      </tr>
+                      
                       <tr *ngIf= "total_distribute_product == 0">
                         <td colspan="100%" style="text-align: center;">No Data Found</td>
                       </tr>
 
-                      <!-- <tr *ngFor="let d of list_distribute_product">
-                        <td>{{d.note}}</td>
+                      <tr *ngFor="let d of list_distribute_product | paginate: config_distribute_product">
                         <td>{{d.code}}</td>
                         <td>{{d.date_sent}}</td>
                         <td>{{d.date_received}}</td>
                         <td>{{d.receiver}}</td>
+                        <td>{{d.note}}</td>
                         <td>{{d.address}}</td>
-                        <td>{{d.price | number:'3.2-5'}}</td>
                         <td class="text-blue">{{d.status}}</td>
-                      </tr> -->
-                      
-                      <tr>
-                        <td>note</td>
-                        <td>code</td>
-                        <td>date sent</td>
-                        <td>date received</td>
-                        <td>receiver</td>
-                        <td>address</td>
-                        <td class="text-blue">status</td>
                       </tr>
 
                     </tbody>
                   </table>
+
+                  <div class="clearfix box-pagination">
+
+                    <div class="pull-right">
+
+                      <p class="pull-left">Items per pages</p>
+
+                      <select class="form-control" name="selectItem" (change)="setPageDistributeProduct($event)">
+                        <option value="5">5</option>
+                        <option value="10">10</option>
+                        <option value="20">20</option>
+                        <option value="30">30</option>
+                        <option value="40">40</option>
+                        <option value="50">50</option>
+                      </select>
+
+                      <pagination-template #p_distribute_product="paginationApi" [id]="config_distribute_product.id" (pageChange)="changePageDistributeProduct($event)">
+
+                        <ul class="pagination pagination-large">
+                          <li [class.disabled]="p_distribute_product.isFirstPage()" class="prev">
+                              <a *ngIf="!p_distribute_product.isFirstPage()" (click)="p_distribute_product.previous()" class="prev">
+                                  <i class="fa fa-caret-left" aria-hidden="true">
+                                  </i>
+                              </a>
+                          </li>
+                          <li *ngFor="let page of p_distribute_product.pages" [class.current]="p_distribute_product.getCurrent() === page.value">
+                              <a (click)="p_distribute_product.setCurrent(page.value)" *ngIf="p_distribute_product.getCurrent() !== page.value">
+                                  <span>{{ page.label }}</span>
+                              </a>
+                              <a *ngIf="p_distribute_product.getCurrent() == page.value">
+                                  <span>{{ page.label }}</span>
+                              </a>
+                          </li>
+                          <li [class.disabled]="p_distribute_product.isLastPage()"><a *ngIf="!p_distribute_product.isLastPage()" (click)="p_distribute_product.next()" class="next"><i class="fa fa-caret-right" aria-hidden="true"></i></a></li>
+                        </ul>
+
+                      </pagination-template>
+
+                    </div>
+                      
+                  </div>
 
                 </div>
               </div>
