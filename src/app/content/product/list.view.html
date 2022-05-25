@@ -817,8 +817,8 @@
                         <th>Date Received</th>
                         <th>Receiver</th>
                         <th>Note</th>
-                        <th>Address</th>
                         <th>Status</th>
+                        <th>Actions</th>
                         <!-- <th></th> -->
                       </tr>
 
@@ -839,8 +839,12 @@
                         <td>{{d.date_received}}</td>
                         <td>{{d.receiver}}</td>
                         <td>{{d.note}}</td>
-                        <td>{{d.address}}</td>
                         <td class="text-blue">{{d.status}}</td>
+                        <td>
+                          <div class="box-right no-padding pull-left">
+                            <a href="javascript:void(0)" [routerLink]="['/detail-distribute-product',d.id]">View</a>
+                          </div>
+                        </td>
                       </tr>
 
                     </tbody>
