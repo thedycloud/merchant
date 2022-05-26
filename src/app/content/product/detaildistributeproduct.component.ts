@@ -38,7 +38,7 @@ export class DetailDistributeProductComponent implements OnInit, OnDestroy {
 
     private dotPage_items_distribute_product: boolean = false;
 
-    public config_items_distribute_product: Object = {id: 'distribute_product', itemsPerPage: 5, currentPage: 1};
+    public config_items_distribute_product: Object = {id: 'items_distribute_product', itemsPerPage: 5, currentPage: 1};
 
     // private toasterService: ToasterService;
     private content: any[];
@@ -121,6 +121,34 @@ export class DetailDistributeProductComponent implements OnInit, OnDestroy {
                 this.distribute_product.status = d.data.status;
 
                 console.log('Detail : ', this.distribute_product);
+
+            }
+        });
+
+        this.get_list_items_distribute_product();
+
+        
+
+    }
+
+    get_list_items_distribute_product() {
+
+        this.http.get(apiDescriptor.url + 'merchants/distribute/' + this.id + '/items?query&offset=0&limit=10').subscribe(result => {
+            if (result.status === 200) {
+                let d = JSON.parse(result['_body']);
+
+                console.log('Data List Item : ', d.data);
+
+                this.list_item_distribute_product = d.data;
+                
+                // this.distribute_product.code = d.data.code;
+                // this.distribute_product.date_sent = d.data.date_sent;
+                // this.distribute_product.date_received = d.data.date_received;
+                // this.distribute_product.receiver = d.data.receiver;
+                // this.distribute_product.note = d.data.note;
+                // this.distribute_product.status = d.data.status;
+
+                // console.log('Detail : ', this.distribute_product);
 
             }
         });

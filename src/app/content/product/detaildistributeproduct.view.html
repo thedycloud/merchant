@@ -1,14 +1,6 @@
 <div class="tabs-on-profile order-tabs clearfix">
-    <!-- <ul class="nav nav-tabs">
-        <li><a href="javascript:void(0)" [routerLink]="['/manage-product']">Manage Product</a></li>
-        <li><a href="javascript:void(0)" [routerLink]="['/add-product']">Add Product</a></li>
-        <li><a href="javascript:void(0)" [routerLink]="['/edit-product/',id]">Edit Product</a></li>
-        <li class="active"><a href="javascript:void(0)" >Detail Product</a></li>
-    </ul> -->
 
     <div class="tab-content">
-
-        <!-- <div id="add-product" class="tab-pane fade in active"> -->
 
             <div class="seller-title-page clearfix">
               <div class="pull-left">
@@ -16,7 +8,9 @@
               </div>
             </div>
 
-            <div class="right-box-shadow">
+            <div class="clearfix">
+
+              <div class="right-box-shadow">
                 <h2>Detail Distribute Product</h2>
                 <hr>
                 <div class="row box-inputs">
@@ -47,26 +41,29 @@
                   <div class="col-md-2"><label>Coba</label></div>
                   <div class="col-md-7"><label>{{coba}}</label></div>
                 </div>
+              </div>
             </div>
+              
+              <!-- <div class="tab-pane fade"> -->
+                <div class="clearfix">
 
-            <div class="tab-pane fade">
-                <div class="right-box-shadow no-padding">
+                  <div class="right-box-shadow no-padding">
                     <div class="table-responsive summary-order seller-products-table td-without-border">
                     
                         <table class="table">
                             <thead>
         
                                 <tr>
-                                <!-- <th *ngFor="let h of list_header">{{h}}</th> -->
-                                <!-- <th width="20"></th> -->
-                                <th>Code</th>
-                                <th>Date Sent</th>
-                                <th>Date Received</th>
-                                <th>Receiver</th>
-                                <th>Note</th>
-                                <th>Status</th>
-                                <th>Actions</th>
-                                <!-- <th></th> -->
+                                  <!-- <th *ngFor="let h of list_header">{{h}}</th> -->
+                                  <!-- <th width="20"></th> -->
+                                  <th>Name</th>
+                                  <th>Quantity</th>
+                                  <th>Quantity Received</th>
+                                  <th>Note</th>
+                                  <th>Description</th>
+                                  <!-- <th>Status</th> -->
+                                  <!-- <th>Actions</th> -->
+                                  <!-- <th></th> -->
                                 </tr>
         
                             </thead>
@@ -76,29 +73,30 @@
                                 <td colspan="100%"><div class="loader"></div></td>
                                 </tr>
                                 
-                                <tr *ngIf= "total_distribute_product == 0">
+                                <tr *ngIf= "total_items_distribute_product == 0">
                                 <td colspan="100%" style="text-align: center;">No Data Found</td>
                                 </tr>
         
-                                <!-- <tr *ngFor="let d of list_distribute_product | paginate: config_distribute_product">
-                                <td>{{d.code}}</td>
-                                <td>{{d.date_sent}}</td>
-                                <td>{{d.date_received}}</td>
-                                <td>{{d.receiver}}</td>
-                                <td>{{d.note}}</td>
-                                <td class="text-blue">{{d.status}}</td>
-                                <td>
-                                    <div class="box-right no-padding pull-left">
+                                <tr *ngFor="let d of list_item_distribute_product | paginate: config_items_distribute_product">
+                                  <td>{{d.product.name}}</td>
+                                  <td>{{d.quantity}}</td>
+                                  <td>{{d.quantity_received}}</td>
+                                  <td>{{d.note}}</td>
+                                  <td>{{d.description}}</td>
+                                </tr>
+                                
+                                <!-- <td class="text-blue">{{d.status}}</td> -->
+                                <!-- <td>
+                                  <div class="box-right no-padding pull-left">
                                     <a href="javascript:void(0)" [routerLink]="['/detail-distribute-product',d.id]">View</a>
-                                    </div>
-                                </td>
-                                </tr> -->
-        
+                                  </div>
+                              </td> -->
+                              
                             </tbody>
                         </table>
     
                         <div class="clearfix box-pagination">
-    
+                          
                             <div class="pull-right">
         
                                 <p class="pull-left">Items per pages</p>
@@ -138,40 +136,11 @@
                             
                         </div>
   
+                      </div>
                     </div>
-                </div>
-            </div>
-
-            <!-- <div class="right-box-shadow">
-                <h2>Items : </h2>
-                <hr> -->
-
-                <!-- <div class="row box-inputs">
-                  <div class="col-md-12">
-                    <ul class="list-product-img">
-                      <li *ngIf="url1">
-                        <div class="col-md-7"><label><a href="{{url1}}" target="_blank">View Image 1</a></label></div>
-                      </li>
-                      <li *ngIf="url2">
-                        <div class="col-md-7"><label><a href="{{url2}}" target="_blank">View Image 2</a></label></div>
-                      </li>
-                      <li *ngIf="url3">
-                        <div class="col-md-7"><label><a href="{{url3}}" target="_blank">View Image 3</a></label></div>
-                      </li>
-                      <li *ngIf="url4">
-                        <div class="col-md-7"><label><a href="{{url4}}" target="_blank">View Image 4</a></label></div>
-                      </li>
-                      <li *ngIf="url5">
-                        <div class="col-md-7"><label><a href="{{url5}}" target="_blank">View Image 5</a></label></div>
-                      </li>
-                    </ul>
+                    <!-- </div> -->
                   </div>
-                </div> -->
-
+                    
+                  </div>
+                </div>
                 
-
-            <!-- </div> -->
-
-        <!-- </div> -->
-    </div>
-</div>
