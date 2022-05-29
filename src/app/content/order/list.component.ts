@@ -9,7 +9,6 @@ import { ToasterContainerComponent, ToasterService } from 'angular2-toaster';
 import { Angular2Csv } from 'angular2-csv/Angular2-csv';
 import { Overlay } from 'angular2-modal';
 import { Modal } from 'angular2-modal/plugins/bootstrap';
-import {CookieService} from 'angular2-cookie/core';
 
 // New Component Import jsPDF
 import jsPDF from 'jspdf';
@@ -29,7 +28,7 @@ declare var $: any;
       `]
 })
 export class OrderListComponent implements OnInit, OnDestroy {
-    private oriPageAll: any[]; 
+    private oriPageAll: any[];
     private oriPageNew: any[];
     private oriPagePacked: any[];
     private oriPagePaid: any[];
@@ -86,18 +85,12 @@ export class OrderListComponent implements OnInit, OnDestroy {
     list_paid: any[];
     list_packed: any[];
     list_delivered: any[];
-    num_all: any;
-    num_new: any;
-    num_paid: any;
-    num_packed: any;
-    num_delivered: any;
-    loader_all: boolean = false;
-    loader_new: boolean = false;
-    loader_paid: boolean = false;
-    loader_packed: boolean = false;
-    loader_delivered: boolean = false;
+    num_all: any = 0;
+    num_new: any = 0;
+    num_paid: any = 0;
+    num_packed: any = 0;
+    num_delivered: any = 0;
     sub: any;
-    countryStatus: any;
     subscription: Subscription;
     token: string = '';
     user: Object = {
@@ -118,9 +111,8 @@ export class OrderListComponent implements OnInit, OnDestroy {
         private au: AuthService,
         private activatedRoute: ActivatedRoute,
         toasterService: ToasterService,
-        overlay: Overlay, 
-        private cookieServices: CookieService,
-        vcRef: ViewContainerRef, 
+        overlay: Overlay,
+        vcRef: ViewContainerRef,
         public modal: Modal
         ) {
             this.subscription = this.au.auth().subscribe(message => {
@@ -155,13 +147,6 @@ export class OrderListComponent implements OnInit, OnDestroy {
         this.searchForm = new FormGroup({
           query: new FormControl('')
         });
-        var country = this.cookieServices.get('merchant_country_id');
-        if(country == '100'){
-            this.countryStatus = "local";
-        }
-        else{
-            this.countryStatus = "international";
-        }
 
         this.route.queryParams.subscribe(params => {
             this.tab = params['t'];
@@ -178,7 +163,7 @@ export class OrderListComponent implements OnInit, OnDestroy {
 
     searchListData() {
         let search: string = this.searchText;
-        
+
         this.get_list_data('all', this.limitAll, this.offsetAll, search);
         this.get_list_data('new', this.limitNew, this.offsetNew, search);
         this.get_list_data('paid', this.limitPaid, this.offsetPaid, search);
@@ -210,51 +195,38 @@ export class OrderListComponent implements OnInit, OnDestroy {
     }
 
     get_list_data(type, limit, offset, search) {
-        
-        this.loader_all = true;
-        this.loader_new = true;
-        this.loader_packed = true;
-        this.loader_paid = true;
-        this.loader_delivered = true; 
-        this.http.get(apiDescriptor.url + 'supplier/transactions/lists?type=' + type + '&limit=' + limit + '&offset=' + offset + '&query=' + search).subscribe(result => {
+        this.http.get(apiDescriptor.url + 'merchants/order/lists?type=' + type + '&limit=' + limit + '&offset=' + offset + '&query=' + search).subscribe(result => {
             if (result.status === 200) {
                 var d = JSON.parse(result['_body']);
-                // console.log(d.data);
                 if (type === 'all') {
                     this.list_all = d.data;
                     this.num_all = d.meta.total;
                     this.totalAll = d.meta.total;
                     this.configAll['totalItems'] = this.totalAll;
-                    this.loader_all = false; 
                 }
-                else if (type === 'new') { 
+                else if (type === 'new') {
                     this.list_new = d.data;
                     this.num_new = d.meta.total;
                     this.totalNew = d.meta.total;
                     this.configNew['totalItems'] = this.totalNew;
-                    this.loader_new = false;
                 }
-                else if (type === 'paid') { 
-                    this.list_paid = d.data; 
+                else if (type === 'paid') {
+                    this.list_paid = d.data;
                     this.num_paid = d.meta.total;
                     this.totalPaid = d.meta.total;
                     this.configPaid['totalItems'] = this.totalPaid;
-                    this.loader_paid = false;
                 }
-                else if (type === 'packed') { 
-                    this.list_packed = d.data; 
+                else if (type === 'packed') {
+                    this.list_packed = d.data;
                     this.num_packed = d.meta.total;
-                    console.log("numpacked",this.num_packed);
                     this.totalPacked = d.meta.total;
                     this.configPacked['totalItems'] = this.totalPacked;
-                    this.loader_packed = false;
                 }
-                else if (type === 'delivered') { 
-                    this.list_delivered = d.data; 
-                    this.num_delivered = d.meta.total;  
+                else if (type === 'delivered') {
+                    this.list_delivered = d.data;
+                    this.num_delivered = d.meta.total;
                     this.totalPacked = d.meta.total;
                     this.configDelivered['totalItems'] = this.totalDelivered;
-                    this.loader_delivered= false;
                 }
             }
         });
@@ -265,10 +237,9 @@ export class OrderListComponent implements OnInit, OnDestroy {
     }
 
     changePage(e, type){
-        this.http.get(apiDescriptor.url + 'supplier/transactions/lists?type=' + type + '&limit=' + this.configAll['itemsPerPage'] + '&offset=' + (e-1)).subscribe(result => {
+        this.http.get(apiDescriptor.url + 'merchants/order/lists?type=' + type + '&limit=' + this.configAll['itemsPerPage'] + '&offset=' + (e-1)).subscribe(result => {
             if (result.status === 200) {
                 var d = JSON.parse(result['_body']);
-                // console.log(d.data);
                 if (type === 'all') {
                     this.list_all = d.data;
                     this.num_all = d.meta.total;
@@ -276,30 +247,30 @@ export class OrderListComponent implements OnInit, OnDestroy {
                     this.configAll['totalItems'] = this.totalAll;
                     this.configAll['currentPage'] = e;
                 }
-                else if (type === 'new') { 
+                else if (type === 'new') {
                     this.list_new = d.data;
                     this.num_new = d.meta.total;
                     this.totalNew = d.meta.total;
                     this.configNew['totalItems'] = this.totalNew;
                     this.configNew['currentPage'] = e;
                 }
-                else if (type === 'paid') { 
-                    this.list_paid = d.data; 
+                else if (type === 'paid') {
+                    this.list_paid = d.data;
                     this.num_paid = d.meta.total;
                     this.totalPaid = d.meta.total;
                     this.configPaid['totalItems'] = this.totalPaid;
                     this.configPaid['currentPage'] = e;
                 }
-                else if (type === 'packed') { 
-                    this.list_packed = d.data; 
+                else if (type === 'packed') {
+                    this.list_packed = d.data;
                     this.num_packed = d.meta.total;
                     this.totalPacked = d.meta.total;
                     this.configPacked['totalItems'] = this.totalPacked;
                     this.configPacked['currentPage'] = e;
                 }
-                else if (type === 'delivered') { 
-                    this.list_delivered = d.data; 
-                    this.num_delivered = d.meta.total;  
+                else if (type === 'delivered') {
+                    this.list_delivered = d.data;
+                    this.num_delivered = d.meta.total;
                     this.totalPacked = d.meta.total;
                     this.configDelivered['totalItems'] = this.totalDelivered;
                     this.configDelivered['currentPage'] = e;
@@ -309,8 +280,6 @@ export class OrderListComponent implements OnInit, OnDestroy {
     }
 
     updateStatus(sts, id) {
-        // console.log(id);
-        // console.log(e.target.checked);
         if (sts === 2) {
                 this.modal.prompt()
                     .title('Enter Shipping Number')
@@ -332,14 +301,14 @@ export class OrderListComponent implements OnInit, OnDestroy {
 
 
                 // .catch(err => alert("ERROR")) // catch error not related to the result (modal open...)
-                // .then((dialog : any) => dialog.result) // dialog has more properties,lets just return the promise for a result. 
+                // .then((dialog : any) => dialog.result) // dialog has more properties,lets just return the promise for a result.
                 // .then(result => {this.addNoResi(result,id)} ) // if were here ok was clicked.
                 // .catch(err => alert("CANCELED"));
         }else{
             var param = {
                 status: sts
                 };
-            this.http.patch(apiDescriptor.url + 'supplier/transactions/update/' + id, param).subscribe(result => {
+            this.http.patch(apiDescriptor.url + 'merchants/order/update/' + id, param).subscribe(result => {
                 if (result.status === 200) {
                     this.refreshList();
                     // var d = JSON.parse(result['_body']);
@@ -354,7 +323,7 @@ export class OrderListComponent implements OnInit, OnDestroy {
                 status: 2,
                 tracking_number: no
                 };
-            this.http.patch(apiDescriptor.url + 'supplier/transactions/update/' + id, param).subscribe(result => {
+            this.http.patch(apiDescriptor.url + 'merchants/order/update/' + id, param).subscribe(result => {
                 if (result.status === 200) {
                     this.refreshList();
                     // var d = JSON.parse(result['_body']);
@@ -364,14 +333,13 @@ export class OrderListComponent implements OnInit, OnDestroy {
 
     // plugin jsPDF for convert HTML to PDF Invoices
     downloadPdf(a) {
-        this.http.get(apiDescriptor.url + 'supplier/transactions/detail/' + a).subscribe(result => {
+        this.http.get(apiDescriptor.url + 'merchants/order/detail/' + a).subscribe(result => {
             if (result.status === 200) {
                 var d = JSON.parse(result['_body']);
                 d = d.data;
-                // console.log(d);
-                
+
                 var doc = new jsPDF();
-                
+
                 // create title INVOICE
                 doc.setFontSize(25);
                 doc.setTextColor(250, 88, 89);
@@ -390,13 +358,13 @@ export class OrderListComponent implements OnInit, OnDestroy {
                 doc.text('Name: ', 22, 43);
                 doc.setFontType('bold');
                 doc.setFontSize(13);
-                doc.text(d.buyer_name, 22, 50);
+                doc.text(d.buyer_name?d.buyer_name:"", 22, 50);
 
                 // set phone number buyer
                 doc.setFontSize(11);
                 doc.setFontType('normal');
                 doc.text('Phone:', 22, 59);
-                doc.text('+62' + (d.shipping_address.phone), 22, 65);
+                doc.text((d.shipping_address ? '+62' + d.shipping_address.phone : ""), 22, 65);
 
                 // set ship to
                 doc.setFontSize(12);
@@ -404,18 +372,18 @@ export class OrderListComponent implements OnInit, OnDestroy {
                 doc.text('Ship To:', 166, 43);
                 doc.setFontSize(13);
                 doc.setFontType('bold');
-                doc.text((d.shipping_address.name), 181, 50, 'right');
-                
+                doc.text((d.shipping_address ? d.shipping_address.name : ""), 181, 50, 'right');
+
                 // address looping
                 doc.setFontSize(11);
                 doc.setFontType('normal');
                 for (var a = 0; a < d.items.length; a++) {
                     var item = d.items[a];
-                    var this_address = (d.shipping_address.address + '\n' + d.shipping_address.city + ', ' + d.shipping_address.districts + ', ' + d.shipping_address.postal_code);
+                    var this_address = ((d.shipping_address ? d.shipping_address.address : "") + '\n' + (d.shipping_address ? d.shipping_address.city : "") + ', ' + (d.shipping_address ? d.shipping_address.districts : "") + ', ' + (d.shipping_address ? d.shipping_address.postal_code : ""));
                     var lines = doc.splitTextToSize(this_address, 85, 10 + '\n');
                     doc.text(180, 56 + 10*a, lines, 'right');
-                } 
-                
+                }
+
                 // create line to seperate
                 doc.setDrawColor(0, 0, 0);
                 doc.setLineWidth(0.4);
@@ -565,13 +533,13 @@ export class OrderListComponent implements OnInit, OnDestroy {
                 doc.setFontSize(10);
                 var lines = doc.splitTextToSize((d.order_notes), 85, 10 + '\n');
                 doc.text(22, 195 + 5*a, lines, 'left');
-                
+
                 // FOOTER LAST
                 doc.setFontSize(13)
                 doc.setFontType('bold');
                 doc.setTextColor(250, 88, 89);
                 doc.text('THANK YOU', 22, 278, 'left');
-                doc.text('WWW.WHIZLIZ.COM', 100, 278, 'center');
+                doc.text('WWW.WYNETTES.COM', 100, 278, 'center');
                 doc.text('+62 818-211863', 181, 278, 'right');
 
                 // set lineFOOTER-bottom
@@ -580,17 +548,15 @@ export class OrderListComponent implements OnInit, OnDestroy {
                 doc.line(22, 282, 181, 282);
 
                 doc.save('invoice-merchant-#' + a);
-                console.log('Downloading Invoice...')
             }
         });
     }
 
     packingSlip(a) {
-        this.http.get(apiDescriptor.url + 'supplier/transactions/detail/' + a).subscribe(result => {
+        this.http.get(apiDescriptor.url + 'merchants/order/detail/' + a).subscribe(result => {
             if (result.status === 200) {
                 var d = JSON.parse(result['_body']);
                 d = d.data;
-                // console.log(d);
 
                 var doc = new jsPDF()
 
@@ -602,18 +568,18 @@ export class OrderListComponent implements OnInit, OnDestroy {
                 doc.setFontSize(12);
                 doc.setTextColor(0, 0, 0);
                 doc.setFontStyle('bold');
-                doc.text(d.shipping_address.name, 22, 35);
+                doc.text((d.shipping_address ? d.shipping_address.name : ""), 22, 35);
 
                 // address looping
                 doc.setFontSize(12);
                 doc.setFontType('normal');
                 for (var a = 0; a < d.items.length; a++) {
                     var item = d.items[a];
-                    var this_address = (d.shipping_address.address + '\n' 
-                    + d.shipping_address.city + ', ' 
-                    + d.shipping_address.districts + ', ' 
-                    + d.shipping_address.postal_code + '\n' 
-                    + '+62' + d.shipping_address.phone + '\n' 
+                    var this_address = ((d.shipping_address ? d.shipping_address.address : "") + '\n'
+                    + (d.shipping_address ? d.shipping_address.city : "") + ', '
+                    + (d.shipping_address ? d.shipping_address.districts : "") + ', '
+                    + (d.shipping_address ? d.shipping_address.postal_code : "") + '\n'
+                    + (d.shipping_address ? '+62' + d.shipping_address.phone : "") + '\n'
                     + d.courier_name);
                     var lines = doc.splitTextToSize(this_address, 70, 10 + '\n');
                     doc.text(22, 41, lines);
@@ -623,7 +589,7 @@ export class OrderListComponent implements OnInit, OnDestroy {
                 doc.setFontStyle('normal');
                 doc.text('Order Date :' , 154, 35, 'right');
                 doc.text(d.sdate, 181, 35, 'right');
-                
+
                 doc.text('Shipping :', 154, 41, 'right');
                 doc.text('Rp' + (d.shipping.toLocaleString('in')), 181, 41, 'right');
 
@@ -656,17 +622,15 @@ export class OrderListComponent implements OnInit, OnDestroy {
                 }
 
                 doc.save('packing-slip#-' + a);
-                console.log('Downloading Packing Slip');
             }
         });
     }
 
     showDetail(a) {
-        this.http.get(apiDescriptor.url + 'supplier/transactions/detail/' + a).subscribe(result => {
+        this.http.get(apiDescriptor.url + 'merchants/order/detail/' + a).subscribe(result => {
             if (result.status === 200) {
                 var d = JSON.parse(result['_body']);
                 d = d.data;
-                // console.log(d);
 
                 var item_details = '<table class="table">' +
                         '<thead>' +
@@ -675,8 +639,6 @@ export class OrderListComponent implements OnInit, OnDestroy {
                               '<th>Name</th>' +
                               '<th>Qty</th>' +
                               '<th>Price</th>' +
-                              '<th>Size</th>' +
-                              '<th>Color</th>' +
                               '<th>Discount</th>' +
                               '<th>Comission</th>' +
                             '</tr>' +
@@ -689,14 +651,49 @@ export class OrderListComponent implements OnInit, OnDestroy {
                                 '<td>' + item.name + '</td>' +
                                 '<td>' + item.quantity + '</td>' +
                                 '<td>' + 'Rp.' + ' ' + (item.price * item.quantity).toLocaleString('in') + '</td>' +
-                                '<td>' + item.size + '</td>' +
-                                '<td>' + item.color + '</td>' +
                                 '<td>' +'Rp. ' +item.discount_amount.toLocaleString('in') + '</td>' +
                                 '<td>' + 'Rp. ' +(item.fee_price * item.quantity).toLocaleString('in') + '</td>' +
                             '</tr>';
                         }
                         item_details = item_details + '</tbody>' +
                     '</table>';
+
+                var shipTo = d.shipping_address ?
+                        '<div class="row">' +
+                            '<div class="col-md-12"><b>Ship To:</b></div>' +
+                        '</div>' +
+                        '<div class="row">' +
+                            '<div class="col-md-4">Name</div>' +
+                            '<div class="col-md-8">' + (d.shipping_address ? d.shipping_address.name : "") + '</div>' +
+                        '</div>' +
+                        '<div class="row">' +
+                            '<div class="col-md-4">Address</div>' +
+                            '<div class="col-md-8">' + (d.shipping_address ? d.shipping_address.address : "") + '</div>' +
+                        '</div>' +
+                        '<div class="row">' +
+                            '<div class="col-md-4">City</div>' +
+                            '<div class="col-md-8">' + (d.shipping_address ? d.shipping_address.districts : "") + '</div>' +
+                        '</div>' +
+                        '<div class="row">' +
+                            '<div class="col-md-4">Sub District</div>' +
+                            '<div class="col-md-8">' + (d.shipping_address ? d.shipping_address.city : "") + '</div>' +
+                        '</div>' +
+                        '<div class="row">' +
+                            '<div class="col-md-4">Post Code</div>' +
+                            '<div class="col-md-8">' + (d.shipping_address ? d.shipping_address.postal_code : "") + '</div>' +
+                        '</div>' +
+                        '<div class="row">' +
+                            '<div class="col-md-4">Phone</div>' +
+                            '<div class="col-md-8">' +  (d.shipping_address ? '+62' + d.shipping_address.phone : "") + '</div>' +
+                        '</div>' +
+                        '<div class="row">' +
+                            '<div class="col-md-4">Courier</div>' +
+                            '<div class="col-md-8">' + d.courier_name + ' - ' + d.courier_service_name + '</div>' +
+                        '</div>' +
+                        '<div class="row">' +
+                            '<div class="col-md-4">Order Notes</div>' +
+                            '<div class="col-md-8">' + d.order_notes + '</div>' +
+                        '</div>' : '';
 
                 this.modal.alert()
                     .title('Order detail - #' + a)
@@ -738,44 +735,10 @@ export class OrderListComponent implements OnInit, OnDestroy {
                         '</div>' +
                         '<div class="row">' +
                             '<div class="col-md-5">Buyer</div>' +
-                            '<div class="col-md-7">' + d.buyer_name + '<br>' + d.buyer_address + '</div>' +
+                            '<div class="col-md-7">' + (d.buyer_name ? d.buyer_name : "") + '<br>' + d.buyer_address + '</div>' +
                         '</div></div>' +
                         '<div class="col-lg-5">' +
-                            '<div class="row">' +
-                                '<div class="col-md-12"><b>Ship To:</b></div>' +
-                            '</div>' +
-                            '<div class="row">' +
-                                '<div class="col-md-4">Name</div>' +
-                                '<div class="col-md-8">' + d.shipping_address.name + '</div>' +
-                            '</div>' +
-                            '<div class="row">' +
-                                '<div class="col-md-4">Address</div>' +
-                                '<div class="col-md-8">' + d.shipping_address.address + '</div>' +
-                            '</div>' +
-                            '<div class="row">' +
-                                '<div class="col-md-4">City</div>' +
-                                '<div class="col-md-8">' + d.shipping_address.districts + '</div>' +
-                            '</div>' +
-                            '<div class="row">' +
-                                '<div class="col-md-4">Sub District</div>' +
-                                '<div class="col-md-8">' + d.shipping_address.city + '</div>' +
-                            '</div>' +
-                            '<div class="row">' +
-                                '<div class="col-md-4">Post Code</div>' +
-                                '<div class="col-md-8">' + d.shipping_address.postal_code + '</div>' +
-                            '</div>' +
-                            '<div class="row">' +
-                                '<div class="col-md-4">Phone</div>' +
-                                '<div class="col-md-8">' + '+62' + d.shipping_address.phone + '</div>' +
-                            '</div>' +
-                            '<div class="row">' +
-                                '<div class="col-md-4">Courier</div>' +
-                                '<div class="col-md-8">' + d.courier_name + ' - ' + d.courier_service_name + '</div>' +
-                            '</div>' +
-                            '<div class="row">' +
-                                '<div class="col-md-4">Order Notes</div>' +
-                                '<div class="col-md-8">' + d.order_notes + '</div>' +
-                            '</div>' +
+                        shipTo +
                         '</div>' + item_details
                     )
                 .open();
@@ -787,13 +750,12 @@ export class OrderListComponent implements OnInit, OnDestroy {
           // unsubscribe to ensure no memory leaks
           this.subscription.unsubscribe();
     }
-    
+
     private setPage(p,type){
 
-        this.http.get(apiDescriptor.url + 'supplier/transactions/lists?type=' + type + '&limit=' + p.target.value + '&offset=' + (this.configAll['currentPage']-1)).subscribe(result => {
+        this.http.get(apiDescriptor.url + 'merchants/order/lists?type=' + type + '&limit=' + p.target.value + '&offset=' + (this.configAll['currentPage']-1)).subscribe(result => {
             if (result.status === 200) {
                 var d = JSON.parse(result['_body']);
-                // console.log(d.data);
                 if (type === 'all') {
                     this.list_all = d.data;
                     this.num_all = d.meta.total;
@@ -801,30 +763,30 @@ export class OrderListComponent implements OnInit, OnDestroy {
                     this.configAll['totalItems'] = this.totalAll;
                     this.configAll['itemsPerPage'] = p.target.value;
                 }
-                else if (type === 'new') { 
+                else if (type === 'new') {
                     this.list_new = d.data;
                     this.num_new = d.meta.total;
                     this.totalNew = d.meta.total;
                     this.configNew['totalItems'] = this.totalNew;
                     this.configAll['itemsPerPage'] = p.target.value;
                 }
-                else if (type === 'paid') { 
-                    this.list_paid = d.data; 
+                else if (type === 'paid') {
+                    this.list_paid = d.data;
                     this.num_paid = d.meta.total;
                     this.totalPaid = d.meta.total;
                     this.configPaid['totalItems'] = this.totalPaid;
                     this.configAll['itemsPerPage'] = p.target.value;
                 }
-                else if (type === 'packed') { 
-                    this.list_packed = d.data; 
+                else if (type === 'packed') {
+                    this.list_packed = d.data;
                     this.num_packed = d.meta.total;
                     this.totalPacked = d.meta.total;
                     this.configPacked['totalItems'] = this.totalPacked;
                     this.configAll['itemsPerPage'] = p.target.value;
                 }
-                else if (type === 'delivered') { 
-                    this.list_delivered = d.data; 
-                    this.num_delivered = d.meta.total;  
+                else if (type === 'delivered') {
+                    this.list_delivered = d.data;
+                    this.num_delivered = d.meta.total;
                     this.totalPacked = d.meta.total;
                     this.configDelivered['totalItems'] = this.totalDelivered;
                     this.configAll['itemsPerPage'] = p.target.value;
