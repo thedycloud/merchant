@@ -76,7 +76,7 @@
                                     <td>{{d.note}}</td>
                                     <td>{{d.description}}</td>
                                     <td>
-                                        <input *ngIf="d.quantity_received == null" type="number" formControlName="quentity" placeholder="0" class="form-control" required>
+                                        <input *ngIf="d.quantity_received == null" type="number" formControlName="product[{{d.id}}]" placeholder="0" class="form-control" required>
                                     </td>
                                 </tr>
         
