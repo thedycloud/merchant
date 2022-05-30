@@ -37,18 +37,14 @@ export class DashboardComponent implements OnInit, OnDestroy {
         private router: Router,
         private au: AuthService) {
             this.subscription = this.au.auth().subscribe(message => {
-                console.log("isi balikan", message);
-                // console.log('newAuth HeaderMain2',message);
                 if (message){
                     if (!message.error){
                         this.user=message;
                         //this.drp=true;
-                        // console.log('user',this.user)
                     }
 
                 }
                 else {
-                    // console.log('masuk else')
                     this.user = {
                         merchant_access_token: '',
                         merchant_email: undefined,
@@ -77,12 +73,11 @@ export class DashboardComponent implements OnInit, OnDestroy {
     }
 
     public get_dashboard(){
-        this.http.get(apiDescriptor.url + 'supplier/dashboard').subscribe(result => {
+        this.http.get(apiDescriptor.url + 'merchants/dashboard').subscribe(result => {
             if (result.status == 200){
                 var d = JSON.parse(result['_body'])
-                // console.log('dashboard',d.data);
                 this.products = d.data.products;
-                this.orders = d.data.order_summary2;
+                this.orders = d.data.order_summary;
                 this.best_selling = d.data.recommendations.best_selling;
                 this.recent_additions = d.data.recommendations.recent_additions;
                 this.top_trending = d.data.recommendations.top_trending;
@@ -93,10 +88,8 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
     public get_promotion(){
         this.http.get(apiDescriptor.url + 'merchants/cms/all_promo?type=open&limit=2&offset=0').subscribe(result => {
-        // this.http.get('https://private-6838bc-hokeba.apiary-mock.com/merchants/my_promo/?type=' + type + '&query=&sort=&offset=0&limit=10').subscribe(result => {
             if (result.status === 200) {
                 var d = JSON.parse(result['_body'])
-                // console.log('my_promo', d);
                 this.promotions = d.data;
             }
         });

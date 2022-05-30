@@ -50,18 +50,14 @@ export class LeftContentComponent implements OnInit, OnDestroy {
         public modal: Modal,
         private au: AuthService) {
             this.subscription = this.au.auth().subscribe(message => {
-                // console.log('newAuth HeaderMain2',message);
                 if (message){
                     if (!message.error){
                         this.user=message;
-                        console.log("user",this.user);
                         //this.drp=true;
-                        // console.log('user',message);
                     }
 
                 }
                 else {
-                    // console.log('masuk else')
                     this.user = {
                         merchant_id: '',
                         merchant_access_token: '',
@@ -77,7 +73,7 @@ export class LeftContentComponent implements OnInit, OnDestroy {
                 }
 
             });
-            
+
             overlay.defaultViewContainer = vcRef;
         }
 
@@ -90,7 +86,7 @@ export class LeftContentComponent implements OnInit, OnDestroy {
             window.scrollTo(0, 0)
         });
         this.get_profile();
-        this.get_user_balance();
+        // this.get_user_balance();
         this.get_trx_num();
     }
 
@@ -108,17 +104,15 @@ export class LeftContentComponent implements OnInit, OnDestroy {
         this.http.get(apiDescriptor.url + 'merchants/session/profile').subscribe(result => {
             if (result.status === 200) {
                 var d = JSON.parse(result['_body']);
-                // console.log('trx_num',d.data);
                 this.trx_num = d.data.total_transactions;
             }
         });
     }
     public checkDocuments(){
-        
+
         this.http.get(apiDescriptor.url + 'merchants/session/profile').subscribe(result => {
             if (result.status === 200) {
                 var d = JSON.parse(result['_body'])
-                // console.log('profile',d.data);
                 this.countryStatus = d.data.country_id;
                 if(this.countryStatus == 100){
                     if(d.data.ktp_doc_url && d.data.npwp_doc_url && d.data.nib_doc_url){
@@ -144,7 +138,6 @@ export class LeftContentComponent implements OnInit, OnDestroy {
                 else{
                     this.popModalDocNotCompleted();
                 }
-                console.log("Doc status:", this.documentStatus);
                 this.logo = "assets/img/shop_icon.png";
             }
         });
@@ -155,7 +148,6 @@ export class LeftContentComponent implements OnInit, OnDestroy {
             if (result.status === 200) {
                 var d = JSON.parse(result['_body'])
                 this.countryId = d.data.country_id;
-                // console.log('profile',d.data);
                 this.logo = "assets/img/shop_icon.png";
             }
         });
@@ -171,11 +163,9 @@ export class LeftContentComponent implements OnInit, OnDestroy {
                     .open()
                     .then( (resultPromise) => {
                         resultPromise.result.then( (result) => {
-                            // console.log('ok');
                     this.router.navigateByUrl('add-documents')
                         },
                         () => {
-                            // console.log('cancel');
                           // - SAVE TEMP
                         });
                     });
@@ -184,6 +174,6 @@ export class LeftContentComponent implements OnInit, OnDestroy {
     ngOnDestroy() {
           // unsubscribe to ensure no memory leaks
           this.subscription.unsubscribe();
-    }    
+    }
 
 }
