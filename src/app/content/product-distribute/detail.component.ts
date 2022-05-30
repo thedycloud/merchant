@@ -6,63 +6,42 @@ import { AuthService } from '../../../services/auth';
 import { Subscription } from 'rxjs/Subscription';
 
 import {CookieService} from 'angular2-cookie/core';
-import { FormGroup } from '@angular/forms';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { ToasterService } from 'angular2-toaster';
 
 
 declare var require: (any);
 
-interface DistributeType {
-    code: string;
-    date_sent: string;
-    date_received: string;
-    receiver: string;
-    note: string;
-    status: string;
-}
-
 @Component({
     selector: 'detail-distribute-product',
-    template: require('./detaildistributeproduct.view.html')
+    template: require('./detail.view.html')
 })
 export class DetailDistributeProductComponent implements OnInit, OnDestroy {
 
-    private oriPage_items_distribute_product: any[];
-
-    private currentPage_items_distribute_product: number = 0;
-
-    private offset_items_distribute_product: number = 0;
-
-    private limit_items_distribute_product: number = 5;
-
-    private total_items_distribute_product: number;
-
-    private dotPage_items_distribute_product: boolean = false;
-
-    public config_items_distribute_product: Object = {id: 'items_distribute_product', itemsPerPage: 5, currentPage: 1};
-
-    // private toasterService: ToasterService;
+    private toasterService: ToasterService;
     private content: any[];
-    searchForm: FormGroup;
+    public saveItemDistributeForm: FormGroup;
 
-    public distribute_product: DistributeType;
-
-    public coba: string = "asdasa"
+    public distribute_product: any = {};
 
     list_item_distribute_product: any[];
+
+    total_items_distribute_product: number;
 
     loader: boolean = false;
     loaderInstock: boolean = false;
 
-    searchText:string = '';
+    public item_distribute: any = {};
 
-    public user: Object = {
-         merchant_access_token: '',
-         merchant_email: undefined,
-         merchant_expired_date: '',
-         merchant_first_name: '',
-         merchant_full_name: '',
-         merchant_last_name: '',
-         merchant_provider: ''
+    public user: any = {
+        merchant_access_token: '',
+        merchant_email: undefined,
+        merchant_expired_date: '',
+        merchant_first_name: '',
+        merchant_full_name: '',
+        merchant_last_name: '',
+        merchant_name: '',
+        merchant_provider: ''
     };
 
     public subscription: Subscription;
@@ -98,7 +77,7 @@ export class DetailDistributeProductComponent implements OnInit, OnDestroy {
 
             });
 
-        }
+    }
 
     public ngOnInit() {
 
@@ -107,11 +86,23 @@ export class DetailDistributeProductComponent implements OnInit, OnDestroy {
             this.id = params['id'];
         });
 
+        this.get_detail_distribute_product();
+
+        this.get_list_items_distribute_product();
+
+        this.saveItemDistributeForm = new FormGroup({
+          quentity: new FormControl('', [Validators.required]),
+        });
+
+    }
+
+    get_detail_distribute_product() {
+
         this.http.get(apiDescriptor.url + 'merchants/distribute/' + this.id + '/detail').subscribe(result => {
             if (result.status === 200) {
                 let d = JSON.parse(result['_body']);
 
-                console.log('Data Detail : ', d.data);
+                // console.log('Data Detail : ', d.data);
                 
                 this.distribute_product.code = d.data.code;
                 this.distribute_product.date_sent = d.data.date_sent;
@@ -120,14 +111,10 @@ export class DetailDistributeProductComponent implements OnInit, OnDestroy {
                 this.distribute_product.note = d.data.note;
                 this.distribute_product.status = d.data.status;
 
-                console.log('Detail : ', this.distribute_product);
+                // console.log('Detail : ', this.distribute_product);
 
             }
         });
-
-        this.get_list_items_distribute_product();
-
-        
 
     }
 
@@ -140,24 +127,67 @@ export class DetailDistributeProductComponent implements OnInit, OnDestroy {
                 console.log('Data List Item : ', d.data);
 
                 this.list_item_distribute_product = d.data;
-                
-                // this.distribute_product.code = d.data.code;
-                // this.distribute_product.date_sent = d.data.date_sent;
-                // this.distribute_product.date_received = d.data.date_received;
-                // this.distribute_product.receiver = d.data.receiver;
-                // this.distribute_product.note = d.data.note;
-                // this.distribute_product.status = d.data.status;
-
-                // console.log('Detail : ', this.distribute_product);
+                this.total_items_distribute_product = d.meta.total;
 
             }
         });
 
     }
 
-    // popToast(type: string, title: string, content: string) {
-    //     this.toasterService.pop(type, title, content);
-    // }
+    public save_item_distribute(a) {
+        let item = this.item_distribute;
+        let items_distribute = [];
+
+        console.log('Field Received : ', a._value.quentity);
+        console.log('Total Item : ', this.total_items_distribute_product);
+
+        for (let obj of this.list_item_distribute_product) {
+            if (a._value.quentity != "" && a._value.quentity != null) {
+                item = {
+                    id: obj.id,
+                    // quantity: obj.quantity_received,
+                    quantity: a._value.quentity,
+                    note: obj.note,
+                }
+                items_distribute.push(item);
+            } else {
+                console.log('false');
+            }
+            
+        }
+
+        let param = {
+            id: this.id,
+            receiver: this.user.merchant_name,
+            items: items_distribute,
+        };
+
+        console.log(param);
+
+        if (this.total_items_distribute_product == items_distribute.length) {
+            this.http.post(apiDescriptor.url + 'merchants/distribute/save', param).subscribe(result => {
+                // console.log(result);
+                if (result.status === 200) {
+                    let d = JSON.parse(result['_body']);
+                    // console.log('Data : ', d);
+                    this.popToast('success', 'Received Distribute Product', 'Your request has been sent. ');
+                    this.router.navigateByUrl('/manage-product');
+                }
+            },
+            error => {
+                // console.log(error);
+                let d = JSON.parse(error['_body']);
+                this.popToast('error', 'Received Distribute Product', 'An error occured. ' + d.message);
+            });
+        } else {
+            console.log('tidak dapat nge post data!');
+        }
+
+    }
+
+    popToast(type: string, title: string, content: string) {
+        this.toasterService.pop(type, title, content);
+    }
 
     ngOnDestroy() {
           // unsubscribe to ensure no memory leaks

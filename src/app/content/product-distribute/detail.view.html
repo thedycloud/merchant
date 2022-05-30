@@ -1,0 +1,100 @@
+<div class="tabs-on-profile order-tabs clearfix">
+    <div class="tab-content">
+
+        <div class="seller-title-page clearfix">
+            <div class="pull-left">
+                <h2>Distribute Product</h2>
+            </div>
+        </div>
+
+        <div class="clearfix">
+
+            <div class="right-box-shadow">
+                <h2>Detail Distribute Product</h2>
+                <hr>
+                <div class="row box-inputs">
+                    <div class="col-md-2"><label>Code</label></div>
+                    <div class="col-md-7"><label>{{distribute_product.code}}</label></div>
+                </div>
+                <div class="row box-inputs">
+                    <div class="col-md-2"><label>Date Sent</label></div>
+                    <div class="col-md-7"><label>{{distribute_product.date_sent}}</label></div>
+                </div>
+                <div class="row box-inputs">
+                    <div class="col-md-2"><label>Date Received</label></div>
+                    <div class="col-md-7"><label>{{distribute_product.date_received}}</label></div>
+                </div>
+                <div class="row box-inputs">
+                    <div class="col-md-2"><label>Receiver</label></div>
+                    <div class="col-md-7"><label>{{distribute_product.receiver}}</label></div>
+                </div>
+                <div class="row box-inputs">
+                    <div class="col-md-2"><label>Note</label></div>
+                    <div class="col-md-7"><label>{{distribute_product.note}}</label></div>
+                </div>
+                <div class="row box-inputs">
+                    <div class="col-md-2"><label>Status</label></div>
+                    <div class="col-md-7"><label>{{distribute_product.status}}</label></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="clearfix">
+            <form class="form apply-product" id="form_save_item_distribute" [formGroup]="saveItemDistributeForm">
+                <div class="right-box-shadow no-padding">
+                    <div class="table-responsive summary-order seller-products-table td-without-border">
+        
+                        <table class="table">
+                            <thead>
+        
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Quantity</th>
+                                    <th>Quantity Received</th>
+                                    <th>Note</th>
+                                    <th>Description</th>
+                                    <th>Received</th>
+                                </tr>
+        
+                            </thead>
+                            <tbody>
+        
+                                <tr *ngIf="loader">
+                                    <td colspan="100%">
+                                        <div class="loader"></div>
+                                    </td>
+                                </tr>
+        
+                                <tr *ngIf="total_items_distribute_product == 0">
+                                    <td colspan="100%" style="text-align: center;">No Data Found</td>
+                                </tr>
+        
+                                <tr *ngFor="let d of list_item_distribute_product">
+                                    <td>{{d.product.name}}</td>
+                                    <td>{{d.quantity}}</td>
+                                    <td>{{d.quantity_received}}</td>
+                                    <td>{{d.note}}</td>
+                                    <td>{{d.description}}</td>
+                                    <td>
+                                        <input *ngIf="d.quantity_received == null" type="number" formControlName="quentity" placeholder="0" class="form-control" required>
+                                    </td>
+                                </tr>
+        
+                            </tbody>
+                        </table>
+        
+                    </div>
+
+                    <div class="clearfix">
+                        <ul class="add-product-btn pull-right" style="margin-top:0;margin-bottom:20px;">
+                            <li><button *ngIf="distribute_product.status != 'RECEIVED' && total_items_distribute_product != 0" type="submit" class="blue-btn" (click)="save_item_distribute(saveItemDistributeForm)">Save</button></li>
+                            <li><a href="javascipt:void(0)" [routerLink]="['/manage-product']" class="default-btn">Back</a></li>
+                        </ul>
+                    </div>
+
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>
