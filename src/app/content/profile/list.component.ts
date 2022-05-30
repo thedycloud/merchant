@@ -6,7 +6,7 @@ import { AuthService } from '../../../services/auth';
 import { Subscription } from 'rxjs/Subscription';
 import { FormControl, FormGroup,FormBuilder, Validators } from '@angular/forms';
 import { ToasterService } from 'angular2-toaster';
-import { passwordPattern, namePattern, accountNumberPattern, phonePattern } from '../../helpers/regex';
+import { passwordPattern, namePattern, accountNumberPattern, /** phonePattern */ } from '../../helpers/regex';
 
 declare var require: (any);
 declare var $: any;
@@ -315,32 +315,35 @@ export class ProfileComponent implements OnInit, OnDestroy {
             // }
 
             this.http.setToken(this.token);
-            // a._value.date_of_birth = $('#date_of_birth').val();
+
+            a._value.date_of_birth = $('#date_of_birth').val();
+
             var param = {
                 domain: this.domain,
-                url: a._value.url,
-                address: a._value.address,
-                zipcode: a._value.postal_code,
-                email: a._value.email,
-                supplierName: a._value.name,
-                full_name: a._value.name,
-                phone: a._value.phone_number,
-                country: this.countryNow,
-                
-                gender: a._value.gender,
-                birth_date: a._value.date_of_birth,
                 password: a._value.password,
+                name: a._value.name,
+                phone: a._value.phone_number,
+                gender: a._value.gender,
+                postal_code: a._value.postal_code,
+                address: a._value.address,
+                url: a._value.url,
+                birth_date: a._value.date_of_birth,
+                account_number: a._value.account_number,
+                account_alias: a._value.account_alias,
                 region_id: a._value.region,
                 district_id: a._value.city,
                 township_id: a._value.pickup_point,
-                confirm_password: a._value.password,
                 shippings : par_ids,
+                
+                // email: a._value.email,
+                full_name: a._value.name,
+                // country: this.countryNow,
+                
+                // confirm_password: a._value.password,
                 // photo : raw_files,
-                account_number: a._value.account_number,
-                account_alias: a._value.account_alias
               };
             // console.log('submit', a);
-            // console.log('param', param);
+            // console.log('Req Param Date Of Birth : ', param.birth_date);
     
             this.http.post(apiDescriptor.url + 'merchants/session/update', param).subscribe(result => {
                 // console.log(result);
@@ -352,7 +355,7 @@ export class ProfileComponent implements OnInit, OnDestroy {
                     window.location.reload();
                     // this.get_profile();
                     this.subscription = this.au.auth().subscribe(message => {
-                   //      // console.log('newAuth HeaderMain2', message);
+                    // console.log('newAuth HeaderMain2', message);
                    // console.log('kurir',this.list_courier);
                         if (message) {
                             if (!message.error) {

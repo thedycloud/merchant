@@ -65,11 +65,11 @@ export class OtpForgotPasswordComponent implements OnInit,OnDestroy {
         // });
     }
 
-    private clickEvent(x, last) {
-        if(x.target.value.length){
-            document.getElementById(last).focus();
-          }
-      }
+    // private clickEvent(x, last) {
+    //     if(x.target.value.length){
+    //         document.getElementById(last).focus();
+    //       }
+    // }
 
     popToast(type:string,title:string,content:string) {
         this.toasterService.pop(type, title, content);
@@ -83,7 +83,7 @@ export class OtpForgotPasswordComponent implements OnInit,OnDestroy {
         }
         if(this.timeLeft == 0) {
             this.pauseTimer()
-            // console.log("stop");
+            // console.log('Time Left : ', this.timeLeft);
         }
         },1000)
     }

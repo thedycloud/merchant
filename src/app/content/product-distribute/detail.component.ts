@@ -6,8 +6,10 @@ import { AuthService } from '../../../services/auth';
 import { Subscription } from 'rxjs/Subscription';
 
 import {CookieService} from 'angular2-cookie/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ToasterService } from 'angular2-toaster';
+// import { forEach } from '@angular/router/src/utils/collection';
+// import { database } from 'firebase';
 
 
 declare var require: (any);
@@ -20,8 +22,7 @@ export class DetailDistributeProductComponent implements OnInit, OnDestroy {
 
     private toasterService: ToasterService;
     private content: any[];
-    public saveItemDistributeForm: FormGroup;
-
+    public saveItemDistributeForm: FormGroup = new FormGroup({});
     public distribute_product: any = {};
 
     list_item_distribute_product: any[];
@@ -90,9 +91,11 @@ export class DetailDistributeProductComponent implements OnInit, OnDestroy {
 
         this.get_list_items_distribute_product();
 
-        this.saveItemDistributeForm = new FormGroup({
-          quentity: new FormControl('', [Validators.required]),
-        });
+
+        console.log(this.saveItemDistributeForm);
+        // this.saveItemDistributeForm = new FormGroup({
+        //   quentity: new FormControl('', [Validators.required]),
+        // });
 
     }
 
@@ -129,6 +132,9 @@ export class DetailDistributeProductComponent implements OnInit, OnDestroy {
                 this.list_item_distribute_product = d.data;
                 this.total_items_distribute_product = d.meta.total;
 
+                d.data.forEach(item => {
+                    this.saveItemDistributeForm.addControl('product[' + item.id + ']', new FormControl('', [Validators.required]))
+                });
             }
         });
 
@@ -138,23 +144,36 @@ export class DetailDistributeProductComponent implements OnInit, OnDestroy {
         let item = this.item_distribute;
         let items_distribute = [];
 
-        console.log('Field Received : ', a._value.quentity);
         console.log('Total Item : ', this.total_items_distribute_product);
 
+        console.log(this.list_item_distribute_product);
+        console.log(a._value);
+        console.log(this.saveItemDistributeForm);
+
         for (let obj of this.list_item_distribute_product) {
-            if (a._value.quentity != "" && a._value.quentity != null) {
-                item = {
+            const field = this.saveItemDistributeForm.controls['product[' + obj.id + ']'];
+            if(field && field.value != '') {
+                items_distribute.push({
                     id: obj.id,
-                    // quantity: obj.quantity_received,
-                    quantity: a._value.quentity,
-                    note: obj.note,
-                }
-                items_distribute.push(item);
-            } else {
-                console.log('false');
+                    quantity: field.value,
+                    note: obj.note
+                });
             }
+        }   
+        // for (let obj of this.list_item_distribute_product) {
+        //     if (a._value.quentity != "" && a._value.quentity != null) {
+        //         item = {
+        //             id: obj.id,
+        //             // quantity: obj.quantity_received,
+        //             quantity: a._value.quentity,
+        //             note: obj.note,
+        //         }
+        //         items_distribute.push(item);
+        //     } else {
+        //         console.log('false');
+        //     }
             
-        }
+        // }
 
         let param = {
             id: this.id,
@@ -164,24 +183,24 @@ export class DetailDistributeProductComponent implements OnInit, OnDestroy {
 
         console.log(param);
 
-        if (this.total_items_distribute_product == items_distribute.length) {
-            this.http.post(apiDescriptor.url + 'merchants/distribute/save', param).subscribe(result => {
-                // console.log(result);
-                if (result.status === 200) {
-                    let d = JSON.parse(result['_body']);
-                    // console.log('Data : ', d);
-                    this.popToast('success', 'Received Distribute Product', 'Your request has been sent. ');
-                    this.router.navigateByUrl('/manage-product');
-                }
-            },
-            error => {
-                // console.log(error);
-                let d = JSON.parse(error['_body']);
-                this.popToast('error', 'Received Distribute Product', 'An error occured. ' + d.message);
-            });
-        } else {
-            console.log('tidak dapat nge post data!');
-        }
+        // if (this.total_items_distribute_product == items_distribute.length) {
+        //     this.http.post(apiDescriptor.url + 'merchants/distribute/save', param).subscribe(result => {
+        //         // console.log(result);
+        //         if (result.status === 200) {
+        //             let d = JSON.parse(result['_body']);
+        //             // console.log('Data : ', d);
+        //             this.popToast('success', 'Received Distribute Product', 'Your request has been sent. ');
+        //             this.router.navigateByUrl('/manage-product');
+        //         }
+        //     },
+        //     error => {
+        //         // console.log(error);
+        //         let d = JSON.parse(error['_body']);
+        //         this.popToast('error', 'Received Distribute Product', 'An error occured. ' + d.message);
+        //     });
+        // } else {
+        //     console.log('tidak dapat nge post data!');
+        // }
 
     }
 

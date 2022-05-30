@@ -53,8 +53,12 @@
 
                                 <div class="clearfix">
                                   <ul class="add-product-btn pull-right" style="margin-top:0;margin-bottom:20px;">
-                                    <li><button type="submit" class="blue-btn" (click)="apply_product(applyProductForm)">Apply</button></li>
-                                    <li><a href="javascipt:void(0)" [routerLink]="['/promotion']" class="default-btn">Cancel</a></li>
+                                    <li>
+                                      <button type="submit" class="blue-btn" [disabled]="!isApplyClickable()" (click)="apply_product(applyProductForm)">Apply</button>
+                                    </li>
+                                    <li>
+                                      <a href="javascipt:void(0)" [routerLink]="['/promotion']" class="default-btn">Cancel</a>
+                                    </li>
                                   </ul>
                                 </div>
                           </div>
