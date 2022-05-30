@@ -1,7 +1,7 @@
 <div class="tabs-on-profile order-tabs clearfix">
   <ul class="nav nav-tabs">
       <li class="active"><a href="javascript:void(0)" [routerLink]="['/manage-product']">Manage Products</a></li>
-      <li><a href="javascript:void(0)" [routerLink]="['/add-product']">Add Products</a></li>
+      <!-- <li><a href="javascript:void(0)" [routerLink]="['/add-product']">Add Products</a></li> -->
   </ul>
 
   <div class="tab-content">
@@ -113,6 +113,7 @@
             <li><a data-toggle="tab" href="#poor-quality-stock" (click)="setListType('rejected')">Rejected</a></li>
             <li><a data-toggle="tab" href="#out-of-stock" (click)="setListType('out_stock')">Out of Stock</a></li>
             <!-- <li><a data-toggle="tab" href="#best-selling-stock" (click)="setListType('best_selling')">Best Selling</a></li> -->
+            <li><a data-toggle="tab" href="#distribute-product" (click)="setListType('distribute_product')">Distribute Product</a></li>
           </ul>
 
           <div class="tab-content">
@@ -164,7 +165,7 @@
                         <!-- <td><a [routerLink]="['/manage-product-variance/'+m.id]" style="color: white;" class="btn btn-sm btn-info">See Variance</a></td> -->
                         <td>
                           <label class="switch">
-                            <input type="checkbox" [checked]="m.is_active" (change)="updateStatus($event,m.id)">
+                            <input type="checkbox" disabled [checked]="m.is_active" (change)="updateStatus($event,m.id)">
                             <div class="slider round"></div>
                           </label>
                         </td>
@@ -789,6 +790,100 @@
                               </ul>
                           </pagination-template>
                       </div>
+                  </div>
+
+                </div>
+              </div>
+
+            </div>
+
+            <div id="distribute-product" class="tab-pane fade">
+
+              <div class="right-box-shadow no-padding">
+                <div class="table-responsive summary-order seller-products-table td-without-border">
+                  
+                  <table class="table">
+                    <thead>
+
+                      <tr>
+                        <!-- <th width="20"></th> -->
+                        <th>Code</th>
+                        <th>Date Sent</th>
+                        <th>Date Received</th>
+                        <th>Receiver</th>
+                        <th>Note</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                        <!-- <th></th> -->
+                      </tr>
+
+                    </thead>
+                    <tbody>
+
+                      <tr *ngIf="loader">
+                        <td colspan="100%"><div class="loader"></div></td>
+                      </tr>
+                      
+                      <tr *ngIf= "total_distribute_product == 0">
+                        <td colspan="100%" style="text-align: center;">No Data Found</td>
+                      </tr>
+
+                      <tr *ngFor="let d of list_distribute_product | paginate: config_distribute_product">
+                        <td>{{d.code}}</td>
+                        <td>{{d.date_sent}}</td>
+                        <td>{{d.date_received}}</td>
+                        <td>{{d.receiver}}</td>
+                        <td>{{d.note}}</td>
+                        <td class="text-blue">{{d.status}}</td>
+                        <td>
+                          <div class="box-right no-padding pull-left">
+                            <a href="javascript:void(0)" [routerLink]="['/detail-distribute-product',d.id]">View</a>
+                          </div>
+                        </td>
+                      </tr>
+
+                    </tbody>
+                  </table>
+
+                  <div class="clearfix box-pagination">
+
+                    <div class="pull-right">
+
+                      <p class="pull-left">Items per pages</p>
+
+                      <select class="form-control" name="selectItem" (change)="setPageDistributeProduct($event)">
+                        <option value="5">5</option>
+                        <option value="10">10</option>
+                        <option value="20">20</option>
+                        <option value="30">30</option>
+                        <option value="40">40</option>
+                        <option value="50">50</option>
+                      </select>
+
+                      <pagination-template #p_distribute_product="paginationApi" [id]="config_distribute_product.id" (pageChange)="changePageDistributeProduct($event)">
+
+                        <ul class="pagination pagination-large">
+                          <li [class.disabled]="p_distribute_product.isFirstPage()" class="prev">
+                              <a *ngIf="!p_distribute_product.isFirstPage()" (click)="p_distribute_product.previous()" class="prev">
+                                  <i class="fa fa-caret-left" aria-hidden="true">
+                                  </i>
+                              </a>
+                          </li>
+                          <li *ngFor="let page of p_distribute_product.pages" [class.current]="p_distribute_product.getCurrent() === page.value">
+                              <a (click)="p_distribute_product.setCurrent(page.value)" *ngIf="p_distribute_product.getCurrent() !== page.value">
+                                  <span>{{ page.label }}</span>
+                              </a>
+                              <a *ngIf="p_distribute_product.getCurrent() == page.value">
+                                  <span>{{ page.label }}</span>
+                              </a>
+                          </li>
+                          <li [class.disabled]="p_distribute_product.isLastPage()"><a *ngIf="!p_distribute_product.isLastPage()" (click)="p_distribute_product.next()" class="next"><i class="fa fa-caret-right" aria-hidden="true"></i></a></li>
+                        </ul>
+
+                      </pagination-template>
+
+                    </div>
+                      
                   </div>
 
                 </div>
