@@ -87,9 +87,6 @@ export class DetailDistributeProductComponent implements OnInit, OnDestroy {
 
         this.get_list_items_distribute_product();
 
-
-        console.log(this.saveItemDistributeForm);
-
     }
 
     get_detail_distribute_product() {
@@ -97,8 +94,6 @@ export class DetailDistributeProductComponent implements OnInit, OnDestroy {
         this.http.get(apiDescriptor.url + 'merchants/distribute/' + this.id + '/detail').subscribe(result => {
             if (result.status === 200) {
                 let d = JSON.parse(result['_body']);
-
-                // console.log('Data Detail : ', d.data);
                 
                 this.distribute_product.code = d.data.code;
                 this.distribute_product.date_sent = d.data.date_sent;
@@ -106,8 +101,6 @@ export class DetailDistributeProductComponent implements OnInit, OnDestroy {
                 this.distribute_product.receiver = d.data.receiver;
                 this.distribute_product.note = d.data.note;
                 this.distribute_product.status = d.data.status;
-
-                // console.log('Detail : ', this.distribute_product);
 
             }
         });
@@ -119,8 +112,6 @@ export class DetailDistributeProductComponent implements OnInit, OnDestroy {
         this.http.get(apiDescriptor.url + 'merchants/distribute/' + this.id + '/items?query&offset=0&limit=10').subscribe(result => {
             if (result.status === 200) {
                 let d = JSON.parse(result['_body']);
-
-                // console.log('Data List Item : ', d.data);
 
                 this.list_item_distribute_product = d.data;
                 this.total_items_distribute_product = d.meta.total;
@@ -135,12 +126,6 @@ export class DetailDistributeProductComponent implements OnInit, OnDestroy {
 
     public save_item_distribute(a) {
         let items_distribute = [];
-
-        console.log('Total Item : ', this.total_items_distribute_product);
-
-        // console.log(this.list_item_distribute_product);
-        console.log(a._value);
-        // console.log(this.saveItemDistributeForm);
 
         for (let obj of this.list_item_distribute_product) {
             const field = this.saveItemDistributeForm.controls['product[' + obj.id + ']'];
@@ -159,29 +144,20 @@ export class DetailDistributeProductComponent implements OnInit, OnDestroy {
             items: items_distribute,
         };
 
-        console.log(param);
+        if (this.total_items_distribute_product == items_distribute.length) {
+            this.http.post(apiDescriptor.url + 'merchants/distribute/save', param).subscribe(result => {
+                if (result.status === 200) {
+                    let d = JSON.parse(result['_body']);
 
-        // if (this.total_items_distribute_product == items_distribute.length) {
-        //     this.http.post(apiDescriptor.url + 'merchants/distribute/save', param).subscribe(result => {
-        //         // console.log(result);
-        //         if (result.status === 200) {
-        //             let d = JSON.parse(result['_body']);
-        //             // console.log('Data : ', d);
-        //             this.popToast('success', 'Received Distribute Product', 'Your request has been sent. ');
-        //             this.router.navigateByUrl('/manage-product');
-        //         }
-        //     },
-        //     error => {
-        //         // console.log(error);
-        //         let d = JSON.parse(error['_body']);
-        //         this.popToast('error', 'Received Distribute Product', 'An error occured. ' + d.message);
-        //     });
-        // } else {
-        //     console.log('tidak dapat nge post data!');
-        // }
-
-        // this.popToast('error', 'Received Distribute Product', 'An error occured. ' + 'Mohon mengisi semua item yang diterima!');
-
+                    this.popToast('success', 'Received Distribute Product', 'Your request has been sent. ');
+                    this.router.navigateByUrl('/manage-product');
+                }
+            },
+            error => {
+                let d = JSON.parse(error['_body']);
+                this.popToast('error', 'Received Distribute Product', 'An error occured. ' + d.message);
+            });
+        }
     }
 
     popToast(type: string, title: string, content: string) {
