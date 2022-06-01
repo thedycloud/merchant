@@ -40,7 +40,7 @@ export class DetailProductComponent implements OnInit, OnDestroy {
 
     private id: any;
     private product: any = {};
-    
+
     countryStatus: any;
 
     constructor(
@@ -83,12 +83,11 @@ export class DetailProductComponent implements OnInit, OnDestroy {
             if (result.status === 200) {
                 let d = JSON.parse(result['_body']);
                 let dt = d.data;
-                console.log(dt);
                 this.product.name = dt.name;
                 this.product.metaTitle = dt.meta_title;
                 this.product.metaKeyword = dt.meta_keyword;
                 this.product.metaDescription = dt.meta_description;
-                // this.product.brand = dt.brand.name;
+                this.product.brand = dt.brand.name;
                 this.product.currency = dt.currency;
                 this.product.price = dt.price;
                 this.product.min_price = dt.min_price;
@@ -101,7 +100,6 @@ export class DetailProductComponent implements OnInit, OnDestroy {
                 this.product.weight_type = 'gram';
                 this.product.weight = dt.product_details[0].weight;
                 this.product.min_order = dt.min_order;
-                console.log("minorder",this.product.min_order);
                 this.product.dimension_x = dt.product_details[0].dimension_x;
                 this.product.dimension_y = dt.product_details[0].dimension_y;
                 this.product.dimension_z = dt.product_details[0].dimension_z;
@@ -121,8 +119,6 @@ export class DetailProductComponent implements OnInit, OnDestroy {
                 this.product.size_guide = dt.product_details[0].size_guide;
                 this.product.msds_doc_image_url = dt.msds_doc_image_url;
                 this.product.msds_doc_url = dt.msds_doc_url;
-                console.log("broc",this.product.msds_doc_image_url);
-                console.log("pdf",this.product.msds_doc_url);
                 this.product.category_1 = dt.categories1[0].name;
                 this.product.hs_code = dt.hs_code;
                 this.product.packaging_size = dt.packaging_size;
@@ -131,21 +127,19 @@ export class DetailProductComponent implements OnInit, OnDestroy {
                 this.productImages = dt.product_details[0].product_images;
                 this.product.category_2 = dt.categories2[0];
                 this.product.category_3 = dt.categories[0];
-                console.log("ct3",this.product.category_3);
                 this.product.prod_attributes = dt.product_details[0].attributes_s;
                 this.product.short_descriptions = dt.short_descriptions;
                 this.product.warranty = dt.product_details[0].warranty;
-                console.log("hscode",this.product.hs_code);
-
+                this.product.attributes = dt.attributes;
                 // this.categories1Selected = dt.categories1[0].id;
                 // this.categories2Selected = dt.categories2[0].id;
                 // this.categories3Selected = dt.categories[0].id;
-                console.log(this.product);
+                this.loadProductImages();
             }
         });
 
         this.http.setToken('');
-        this.getListCat1();
+        // this.getListCat1();
 
         var country = this.cookieServices.get('merchant_country_id');
         if(country == '100'){
@@ -175,7 +169,6 @@ export class DetailProductComponent implements OnInit, OnDestroy {
     // }
 
     private loadProductImages() {
-        // console.log('img2', this.productImages);
         for (let i = 0; i < this.productImages.length; i++) {
             if (this.productImages[i].thumbnail_image_url !== '') {
                 if (i === 0) {

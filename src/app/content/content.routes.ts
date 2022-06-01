@@ -25,6 +25,7 @@ import { TncComponent } from './tnc/tnc.component';
 import { TestComponent } from './test/test.component';
 import { LoadingPortListComponent } from './order/loadingPort/list.component';
 import { ManageProductVarianceComponent, AddProductVarianceComponent, EditProductVarianceComponent } from './product-variance';
+import { DetailDistributeProductComponent } from './product-distribute';
 import { PosComponent } from './pos/pos.component';
 
 export const routes = [
@@ -38,6 +39,7 @@ export const routes = [
     { path: 'manage-product-variance/:idm', component: ManageProductVarianceComponent},
     { path: 'add-product-variance/:idm', component: AddProductVarianceComponent},
     { path: 'edit-product-variance/:idm/:id', component: EditProductVarianceComponent},
+    { path: 'detail-distribute-product/:id', component: DetailDistributeProductComponent},
     { path: 'order-list', component: OrderListComponent},
     { path: 'detail-order/:id', component: OrderDetailComponent},
     { path: 'update-inquiry/:id', component: UpdateInquiryComponent},
