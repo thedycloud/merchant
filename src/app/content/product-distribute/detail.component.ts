@@ -21,6 +21,7 @@ export class DetailDistributeProductComponent implements OnInit, OnDestroy {
     private toasterService: ToasterService;
     private content: any[];
     public saveItemDistributeForm: FormGroup = new FormGroup({});
+    public receiverForm: FormGroup = new FormGroup({});
     public distribute_product: any = {};
 
     list_item_distribute_product: any[];
@@ -83,6 +84,8 @@ export class DetailDistributeProductComponent implements OnInit, OnDestroy {
             this.id = params['id'];
         });
 
+        this.receiverForm = new FormGroup({receiver: new FormControl('', [Validators.required])})
+
         this.get_detail_distribute_product();
 
         this.get_list_items_distribute_product();
@@ -98,7 +101,7 @@ export class DetailDistributeProductComponent implements OnInit, OnDestroy {
                 this.distribute_product.code = d.data.code;
                 this.distribute_product.date_sent = d.data.date_sent;
                 this.distribute_product.date_received = d.data.date_received;
-                this.distribute_product.receiver = d.data.receiver;
+                this.receiverForm.controls['receiver'].setValue(d.data.receiver == null ? this.user.merchant_name : d.data.receiver);
                 this.distribute_product.note = d.data.note;
                 this.distribute_product.status = d.data.status;
 
@@ -129,22 +132,20 @@ export class DetailDistributeProductComponent implements OnInit, OnDestroy {
 
         for (let obj of this.list_item_distribute_product) {
             const field = this.saveItemDistributeForm.controls['product[' + obj.id + ']'];
-            if(field && field.value != '' && field.value != 0) {
-                items_distribute.push({
-                    id: obj.id,
-                    quantity: field.value,
-                    note: obj.note
-                });
-            }
+            items_distribute.push({
+                id: obj.id,
+                quantity: field.value != '' ? field.value : 0,
+                note: obj.note
+            });
         }
 
         let param = {
             id: this.id,
-            receiver: this.user.merchant_name,
+            receiver: this.receiverForm.controls['receiver'].value,
             items: items_distribute,
         };
 
-        if (this.total_items_distribute_product == items_distribute.length) {
+        if (this.receiverForm.controls['receiver'].value != null && this.total_items_distribute_product == items_distribute.length) {
             this.http.post(apiDescriptor.url + 'merchants/distribute/save', param).subscribe(result => {
                 if (result.status === 200) {
                     let d = JSON.parse(result['_body']);
