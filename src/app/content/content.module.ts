@@ -37,6 +37,7 @@ import { EditBankComponent } from './payment/banks/edit.component';
 import { LoadingPortListComponent } from './order/loadingPort/list.component';
 import { ManageProductVarianceComponent, AddProductVarianceComponent, EditProductVarianceComponent } from './product-variance';
 import { DetailDistributeProductComponent } from './product-distribute';
+import { PosComponent } from './pos/pos.component';
 
 @NgModule({
   declarations: [
@@ -71,6 +72,7 @@ import { DetailDistributeProductComponent } from './product-distribute';
     TncComponent,
     TestComponent,
     EditBankComponent,
+    PosComponent
   ],
   imports: [
     CommonModule,
