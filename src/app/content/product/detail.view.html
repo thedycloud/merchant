@@ -1,8 +1,8 @@
 <div class="tabs-on-profile order-tabs clearfix">
     <ul class="nav nav-tabs">
         <li><a href="javascript:void(0)" [routerLink]="['/manage-product']">Manage Product</a></li>
-        <li><a href="javascript:void(0)" [routerLink]="['/add-product']">Add Product</a></li>
-        <li><a href="javascript:void(0)" [routerLink]="['/edit-product/',id]">Edit Product</a></li>
+        <!-- <li><a href="javascript:void(0)" [routerLink]="['/add-product']">Add Product</a></li>
+        <li><a href="javascript:void(0)" [routerLink]="['/edit-product/',id]">Edit Product</a></li> -->
         <li class="active"><a href="javascript:void(0)" >Detail Product</a></li>
     </ul>
 
@@ -31,16 +31,16 @@
                 <div class="row box-inputs">
                   <div class="col-md-2"><label>Meta Description</label></div>
                   <label><div class="col-md-7" [innerHTML]="product.metaDescription"></div></label>
-                  
+
                 </div>
                 <div class="row box-inputs">
                   <div class="col-md-2"><label>Category</label></div>
                   <div class="col-md-9"><label>{{product.category_1}} {{product.category_2? " >> " + product.category_2.name : ' '}} {{product.category_3? " >> "+ product.category_3.name : ' '}}</label></div>
                 </div>
-                <!-- <div class="row box-inputs">
+                <div class="row box-inputs">
                   <div class="col-md-2"><label>Brand</label></div>
                   <div class="col-md-3">{{product.brand}}</div>
-                </div> -->
+                </div>
             </div>
 
             <div class="right-box-shadow">
@@ -50,27 +50,27 @@
                 <div class="row box-inputs">
                   <div class="col-md-12">
                     <ul class="list-product-img">
-                      <li *ngIf="url1">
-                        <div class="col-md-7"><label><a href="{{url1}}" target="_blank">View Image 1</a></label></div>
-                      </li>
-                      <li *ngIf="url2">
-                        <div class="col-md-7"><label><a href="{{url2}}" target="_blank">View Image 2</a></label></div>
-                      </li>
-                      <li *ngIf="url3">
-                        <div class="col-md-7"><label><a href="{{url3}}" target="_blank">View Image 3</a></label></div>
-                      </li>
-                      <li *ngIf="url4">
-                        <div class="col-md-7"><label><a href="{{url4}}" target="_blank">View Image 4</a></label></div>
-                      </li>
-                      <li *ngIf="url5">
-                        <div class="col-md-7"><label><a href="{{url5}}" target="_blank">View Image 5</a></label></div>
-                      </li>
+                        <li *ngIf="url1">
+                            <img id="proimg-1" [src]="url1" alt="" />
+                        </li>
+                        <li *ngIf="url2">
+                            <img id="proimg-2" [src]="url2" alt="" />
+                        </li>
+                        <li *ngIf="url3">
+                            <img id="proimg-3" [src]="url3" alt="" />
+                        </li>
+                        <li *ngIf="url4">
+                            <img id="proimg-4" [src]="url4" alt="" />
+                        </li>
+                        <li *ngIf="url5">
+                            <img id="proimg-5" [src]="url5" alt="" />
+                        </li>
                     </ul>
                   </div>
                 </div>
             </div>
 
-            <div class="right-box-shadow">
+            <!-- <div class="right-box-shadow">
                 <h2>Product Spesification : </h2>
                 <hr>
 
@@ -94,81 +94,44 @@
                       </div>
                   </div>
                 </div>
-            </div>
+            </div> -->
 
             <div class="right-box-shadow">
                 <h2>Product Detail</h2>
                 <hr>
                 <div class="row box-inputs">
-                    <div class="col-md-2"><label>Min Price {{countryStatus == 'local'?'(IDR)' : '(USD)'}}</label></div>
+                    <div class="col-md-2"><label>Price IDR)</label></div>
                     <div class="col-md-7">
                         <div class="row">
-                            <div class="col-md-12"><label>{{product.min_price | number:'3.2-5'}}</label></div>
+                            <div class="col-md-12">{{product.price | number:'3.2-5'}}</div>
                         </div>
                     </div>
                 </div>
                 <div class="row box-inputs">
-                    <div class="col-md-2"><label>Max Price {{countryStatus == 'local'?'(IDR)' : '(USD)'}}</label></div>
+                    <div class="col-md-2"><label>Discount</label></div>
                     <div class="col-md-7">
                         <div class="row">
-                            <div class="col-md-12"><label>{{product.max_price | number:'3.2-5'}}</label></div>
+                            <div class="col-md-12">{{product.discount_type}}</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row box-inputs">
+                    <div class="col-md-2"><label>Discount Period</label></div>
+                    <div class="col-md-7">
+                        <div class="row">
+                            <div class="col-md-12">{{product.discount_period}} </div>
                         </div>
                     </div>
                 </div>
             <div class="row box-inputs">
-                <div class="col-md-2"><label>Packaging Size (kg)</label></div>
+                <div class="col-md-2"><label>Weight (Gr)</label></div>
                 <div class="col-md-7">
                     <div class="row">
-                        <div class="col-md-12"><label>{{product.weight}}</label></div>
+                        <div class="col-md-12">{{product.weight}}</div>
                     </div>
                 </div>
             </div>
-
             <div class="row box-inputs">
-                <div class="col-md-2"><label>Minimum Order Quantity (kg)</label></div>
-                <div class="col-md-7">
-                    <div class="row">
-                        <div class="col-md-12"><label>{{product.min_order}}</label></div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="row box-inputs" *ngIf="product.hs_code">
-                <div class="col-md-2"><label>HS Code</label></div>
-                <div class="col-md-7">
-                    <div class="row">
-                        <div class="col-md-12"><label>{{product.hs_code}}</label></div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="row box-inputs">
-                <div class="col-md-2"><label>Weight (kg)</label></div>
-                <div class="col-md-7">
-                    <div class="row">
-                        <div class="col-md-12"><label>{{product.packaging_size}}</label></div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="row box-inputs">
-                <div class="col-md-2"><label>Dimensions (cm)<br> (Length x Width x Height)</label></div>
-                <div class="col-md-7">
-                    <div class="row">
-                        <div class="col-md-12"><label>{{product.dimension}}</label></div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="row box-inputs">
-                <div class="col-md-2"><label>Classification of Goods</label></div>
-                <div class="col-md-7">
-                    <div class="row">
-                        <div class="col-md-12"><label>{{product.classification_good}}</label></div>
-                    </div>
-                </div>
-            </div>
-            <!-- <div class="row box-inputs">
                 <div class="col-md-2"><label>Dimensions</label></div>
                 <div class="col-md-7">
                     <div class="row">
@@ -176,108 +139,20 @@
                     </div>
                 </div>
             </div>
-            <div class="row box-inputs">
-                <div class="col-md-2"><label>Diameter</label></div>
-                <div class="col-md-7">
-                    <div class="row">
-                        <div class="col-md-12">{{product.diameter}}</div>
-                    </div>
-                </div>
-            </div>
-            <div class="row box-inputs">
-                <div class="col-md-2"><label>Number or Diamond</label></div>
-                <div class="col-md-7">
-                    <div class="row">
-                        <div class="col-md-12">{{product.number_of_diamond}}</div>
-                    </div>
-                </div>
-            </div>
-            <div class="row box-inputs">
-                <div class="col-md-2"><label>Diamond Color</label></div>
-                <div class="col-md-7">
-                    <div class="row">
-                        <div class="col-md-12">{{product.diamond_color}}</div>
-                    </div>
-                </div>
-            </div>
-            <div class="row box-inputs">
-                <div class="col-md-2"><label>Diamond Clarity</label></div>
-                <div class="col-md-7">
-                    <div class="row">
-                        <div class="col-md-12">{{product.diamond_clarity}}</div>
-                    </div>
-                </div>
-            </div>
-            <div class="row box-inputs">
-                <div class="col-md-2"><label>Stamp</label></div>
-                <div class="col-md-7">
-                    <div class="row">
-                        <div class="col-md-12">{{product.stamp}}</div>
-                    </div>
-                </div>
-            </div>
-            <div class="row box-inputs">
-                <div class="col-md-2"><label>Certificate</label></div>
-                <div class="col-md-7">
-                    <div class="row">
-                        <div class="col-md-12">{{product.certificate}}</div>
-                    </div>
-                </div>
-            </div>
-            <div class="row box-inputs">
-                <div class="col-md-2"><label>Kadar</label></div>
-                <div class="col-md-7">
-                    <div class="row">
-                        <div class="col-md-12">{{product.kadar}}</div>
-                    </div>
-                </div>
-            </div>
-            <div class="row box-inputs">
-                <div class="col-md-2"><label>Weight of Gold</label></div>
-                <div class="col-md-7">
-                    <div class="row">
-                        <div class="col-md-12">{{product.weight_of_gold}}</div>
-                    </div>
-                </div>
-            </div>
-            <div class="row box-inputs">
-                <div class="col-md-2"><label>Sum Carat of Gold</label></div>
-                <div class="col-md-7">
-                    <div class="row">
-                        <div class="col-md-12">{{product.sum_carat_of_gold}}</div>
-                    </div>
-                </div>
-            </div>
-            <div class="row box-inputs">
-                <div class="col-md-2"><label>Weight of Gold + Diamond</label></div>
-                <div class="col-md-7">
-                    <div class="row">
-                        <div class="col-md-12">{{product.weight_of_gold_plus_diamond}}</div>
-                    </div>
-                </div>
-            </div>
-            <div class="row box-inputs">
-                <div class="col-md-2"><label>Warranty</label></div>
-                <div class="col-md-7">
-                    <div class="row">
-                        <div class="col-md-12">{{product.warranty}}</div>
-                    </div>
-                </div>
-            </div> -->
         </div>
 
-        <!-- <div class="right-box-shadow">
+        <div class="right-box-shadow">
             <h2>Attributes</h2>
             <hr>
-            <div class="row box-inputs" *ngFor="let attr of product.prod_attributes">
-              <div class="col-md-2"><label class="text-capitalize">{{attr.group_attribute_name}}</label></div>
+            <div class="row box-inputs" *ngFor="let attr of product.attributes">
+              <div class="col-md-2"><label class="text-capitalize">{{attr.attribute_name}}</label></div>
               <div class="col-md-7">
                 <div class="row">
-                  <div class="col-md-7">{{attr.attribute_name}}</div>
+                  <div class="col-md-7">{{attr.attribute_value}}</div>
                 </div>
               </div>
             </div>
-        </div>  -->
+        </div>
 
         <div class="right-box-shadow">
             <h2>Product Description</h2>
@@ -290,15 +165,6 @@
             <div class="row box-inputs">
                 <div class="col-md-2"><label>Short Description</label></div>
                 <div class="col-md-7"><label>{{product.short_descriptions}}</label></div>
-            </div>
-            <div class="row box-inputs">
-                <div class="col-md-2"><label>What's in the box</label></div>
-                <div class="col-md-7"><label>{{product.inside_box}}</label></div>
-            </div>
-
-            <div class="row box-inputs">
-                <div class="col-md-2"><label>Size Guide</label></div>
-                <label><div class="col-md-7" [innerHTML]="product.size_guide"></div></label>
             </div>
         </div>
     </div>

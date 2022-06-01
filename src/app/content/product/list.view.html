@@ -15,14 +15,14 @@
             <li class="pull-right">
                 <div class="clearfix link-liveproduct pull-left">
                   <ul class="clearfix">
-                    <li><a href="javascript:void(0)" (click)="exportList('all')">Export</a></li>
-                    <li>
+                    <!-- <li><a href="javascript:void(0)" (click)="exportList('all')">Export</a></li> -->
+                    <!-- <li>
                         <input type="file" name="importFile" id="importFile"  (change)="readFile($event.target.files)"/>
                         <a href="javascript:void(0)" id="importLink">Import</a>
                     </li>
                     <li>
                       <a href="javascript:void(0)" (click)="templateList('all')">Download Import Template</a>
-                    </li>
+                    </li> -->
                   </ul>
                 </div>
 
@@ -127,17 +127,10 @@
                         <th>Name</th>
                         <th>SKU</th>
                         <th width="100">Created</th>
-                        <!-- <th>Price</th> -->
-                        <th>Min Price</th>
-                        <th>Max Price</th>
-                        <th>Total Stock</th>
-                        <!-- <th>Promo Price</th> -->
-                        <!-- <th>Comission</th> -->
-                        <!-- <th>Retur Replace</th>
-                        <th>Available</th> -->
-                        <!-- <th>Variance</th> -->
-                        <th>Active</th>
-                        <!-- <th>Notes</th> -->
+                        <th>Retail Price</th>
+                        <th>Promo Price</th>
+                        <th>Comission</th>
+                        <th>Variance</th>
                         <th></th>
                       </tr>
                     </thead>
@@ -152,23 +145,10 @@
                         <td>{{m.name}}</td>
                         <td>{{m.sku}}</td>
                         <td>{{m.created_date}}</td>
-                        <!-- <td>{{m.price | number:'3.2-5'}}</td> -->
-                        <td *ngIf="countryStatus == 'local'">Rp.{{m.min_price | number:'3.2-5'}}</td>
-                        <td *ngIf="countryStatus == 'international'">${{m.min_price_usd | number:'3.2-5'}}</td>
-                        <td *ngIf="countryStatus == 'local'">Rp.{{m.max_price | number:'3.2-5'}}</td>
-                        <td *ngIf="countryStatus == 'international'">${{m.max_price_usd | number:'3.2-5'}}</td>
-                        <td>{{m.total_stock}}</td>
-                        <!-- <td class="text-blue">{{m.promo_price | number:'3.2-5'}}</td> -->
-                        <!-- <td>{{m.fee_price | number:'3.2-5'}}</td> -->
-                        <!-- <td>{{m.retur_qty}}</td>
-                        <td class="text-blue">{{m.stock}}</td> -->
-                        <!-- <td><a [routerLink]="['/manage-product-variance/'+m.id]" style="color: white;" class="btn btn-sm btn-info">See Variance</a></td> -->
-                        <td>
-                          <label class="switch">
-                            <input type="checkbox" disabled [checked]="m.is_active" (change)="updateStatus($event,m.id)">
-                            <div class="slider round"></div>
-                          </label>
-                        </td>
+                        <td>{{m.price | number:'3.2-5'}}</td>
+                        <td class="text-blue">{{m.promo_price | number:'3.2-5'}}</td>
+                        <td>{{m.fee_price | number:'3.2-5'}}</td>
+                        <td><a [routerLink]="['/manage-product-variance/'+m.id]" style="color: white;" class="btn btn-sm btn-info">See Variance</a></td>
 <!--                                           <td>
                           <div class="dropdown notes-dropdown">
                             <button class="btn dropdown-toggle text-red" type="button" data-toggle="dropdown">X</button>
@@ -185,9 +165,9 @@
                               <img src="assets/img/three_dots.png" alt="">
                             </button>
                             <ul class="dropdown-menu">
-                              <li><a href="javascript:void(0)" [routerLink]="['/edit-product',m.id]">Edit Product</a></li>
+                              <!-- <li><a href="javascript:void(0)" [routerLink]="['/edit-product',m.id]">Edit Product</a></li>
                               <li><a href="javascript:void(0)" (click)="editStockProduct(m.id)">Edit Stock</a></li>
-                              <li><a href="javascript:void(0)" (click)="deleteProduct(m.id)">Delete</a></li>
+                              <li><a href="javascript:void(0)" (click)="deleteProduct(m.id)">Delete</a></li> -->
                               <li><a href="javascript:void(0)" [routerLink]="['/detail-product',m.id]">View</a></li>
                             </ul>
                           </div>
@@ -248,21 +228,16 @@
                         <th>Name</th>
                         <th>SKU</th>
                         <th width="100">Created</th>
-                        <!-- <th>Price</th> -->
-                        <th>Min Price</th>
-                        <th>Max Price</th>
-                        <!-- <th>Promo Price</th> -->
-                        <!-- <th>Comission</th> -->
-                        <!-- <th>Retur Replace</th>
-                        <th>Available</th> -->
-                        <!-- <th>Variance</th> -->
-                        <th>Active</th>
-                        <!-- <th>Notes</th> -->
+                        <th>Retail Price</th>
+                        <th>Promo Price</th>
+                        <th>Comission</th>
+                        <th>Retur Replace</th>
+                        <th>Variance</th>
                         <th></th>
                       </tr>
                     </thead>
                     <tbody>
-                      
+
                       <tr *ngIf="loaderInstock">
                         <td colspan="100%"><div class="loader"></div></td>
                       </tr>
@@ -275,24 +250,9 @@
                         <td>{{m.created_date}}</td>
                         <td>{{m.price | number:'3.2-5'}}</td>
                         <td class="text-blue">{{m.promo_price | number:'3.2-5'}}</td>
-                        <!-- <td>{{m.fee_price | number:'3.2-5'}}</td> -->
+                        <td>{{m.fee_price | number:'3.2-5'}}</td>
                         <td>{{m.retur_qty}}</td>
-                        <!-- <td class="text-blue">{{m.stock}}</td> -->
                         <td><a [routerLink]="['/manage-product-variance/'+m.id]" style="color: white;" class="btn btn-sm btn-info">See Variance</a></td>
-                        <td>
-                          <label class="switch">
-                            <input type="checkbox" [checked]="m.is_active" (change)="updateStatus($event,m.id)">
-                            <div class="slider round"></div>
-                          </label>
-                        </td>
-                        <!-- <td>
-                          <div class="dropdown notes-dropdown">
-                            <button class="btn dropdown-toggle text-red" type="button" data-toggle="dropdown">X</button>
-                            <ul class="dropdown-menu">
-                              <li *ngFor="let n of m.note"><span><i class="fa {{n.status == false ? 'fa-check' : 'fa-times'}}" aria-hidden="true"></i>{{n.name}}</span></li>
-                            </ul>
-                          </div>
-                        </td> -->
                         <td>
                           <div class="dropdown dots-ellipsis">
                             <!-- <button class="btn dropdown-toggle" type="button" data-toggle="dropdown"><i class="fa fa-ellipsis-v" aria-hidden="true"></i></button> -->
@@ -300,8 +260,8 @@
                               <img src="assets/img/three_dots.png" alt="">
                             </button>
                             <ul class="dropdown-menu">
-                              <li><a href="javascript:void(0)" [routerLink]="['/edit-product',m.id]">Edit</a></li>
-                              <li><a href="javascript:void(0)" (click)="deleteProduct(m.id)">Delete</a></li>
+                              <!-- <li><a href="javascript:void(0)" [routerLink]="['/edit-product',m.id]">Edit</a></li>
+                              <li><a href="javascript:void(0)" (click)="deleteProduct(m.id)">Delete</a></li> -->
                               <li><a href="javascript:void(0)" [routerLink]="['/detail-product',m.id]">View</a></li>
                             </ul>
                           </div>
@@ -361,16 +321,11 @@
                         <th>Name</th>
                         <th>SKU</th>
                         <th width="100">Created</th>
-                        <!-- <th>Price</th> -->
-                        <th>Min Price</th>
-                        <th>Max Price</th>
-                        <!-- <th>Promo Price</th> -->
-                        <!-- <th>Comission</th> -->
-                        <!-- <th>Retur Replace</th>
-                        <th>Available</th> -->
-                        <!-- <th>Variance</th> -->
-                        <th>Active</th>
-                        <!-- <th>Notes</th> -->
+                        <th>Retail Price</th>
+                        <th>Promo Price</th>
+                        <th>Comission</th>
+                        <th>Retur Replace</th>
+                        <th>Variance</th>
                         <th></th>
                       </tr>
                     </thead>
@@ -385,31 +340,12 @@
                         <td>{{m.name}}</td>
                         <td>{{m.sku}}</td>
                         <td>{{m.created_date}}</td>
-                        <!-- <td>{{m.price | number:'3.2-5'}}</td> -->
-                        <td *ngIf="countryStatus == 'local'">Rp.{{m.min_price | number:'3.2-5'}}</td>
-                        <td *ngIf="countryStatus == 'international'">${{m.min_price_usd | number:'3.2-5'}}</td>
-                        <td *ngIf="countryStatus == 'local'">Rp.{{m.max_price | number:'3.2-5'}}</td>
-                        <td *ngIf="countryStatus == 'international'">${{m.max_price_usd | number:'3.2-5'}}</td>
-                        <!-- <td class="text-blue">{{m.promo_price | number:'3.2-5'}}</td> -->
-                        <!-- <td>{{m.fee_price | number:'3.2-5'}}</td> -->
-                        <!-- <td>{{m.retur_qty}}</td>
-                        <td class="text-blue">{{m.stock}}</td> -->
-                        <!-- <td><a [routerLink]="['/manage-product-variance/'+m.id]" style="color: white;" class="btn btn-sm btn-info">See Variance</a></td> -->
-                        <td>
-                          <label class="switch">
-                            <input type="checkbox" [checked]="m.is_active" (change)="updateStatus($event,m.id)">
-                            <div class="slider round"></div>
-                          </label>
-                        </td>
-<!--                                           <td>
-                          <div class="dropdown notes-dropdown">
-                            <button class="btn dropdown-toggle text-red" type="button" data-toggle="dropdown">X</button>
-                            <ul class="dropdown-menu">
-                              <li *ngFor="let n of m.note"><span><i class="fa {{n.status == false ? 'fa-check' : 'fa-times'}}" aria-hidden="true"></i>{{n.name}}</span></li>
-                            </ul>
-                          </div>
-                        </td>
--->
+                        <td>{{m.price | number:'3.2-5'}}</td>
+                        <td class="text-blue">{{m.promo_price | number:'3.2-5'}}</td>
+                        <td>{{m.fee_price | number:'3.2-5'}}</td>
+                        <td>{{m.retur_qty}}</td>
+                        <!-- <td class="text-blue">{{m.stock}}</td> -->
+                        <td><a [routerLink]="['/manage-product-variance/'+m.id]" style="color: white;" class="btn btn-sm btn-info">See Variance</a></td>
                         <td style="padding: 2% 2% 0px 0px;">
                           <div class="dropdown dots-ellipsis">
                             <!-- <button class="btn dropdown-toggle" type="button" data-toggle="dropdown"><i class="fa fa-ellipsis-v" aria-hidden="true"></i></button> -->
@@ -417,8 +353,8 @@
                               <img src="assets/img/three_dots.png" alt="">
                             </button>
                             <ul class="dropdown-menu">
-                              <li><a href="javascript:void(0)" [routerLink]="['/edit-product',m.id]">Edit</a></li>
-                              <li><a href="javascript:void(0)" (click)="deleteProduct(m.id)">Delete</a></li>
+                              <!-- <li><a href="javascript:void(0)" [routerLink]="['/edit-product',m.id]">Edit</a></li>
+                              <li><a href="javascript:void(0)" (click)="deleteProduct(m.id)">Delete</a></li> -->
                               <li><a href="javascript:void(0)" [routerLink]="['/detail-product',m.id]">View</a></li>
                             </ul>
                           </div>
@@ -509,7 +445,7 @@
                         <td><a [routerLink]="['/manage-product-variance/'+m.id]" style="color: white;" class="btn btn-sm btn-info">See Variance</a></td>
                         <td>
                           <label class="switch">
-                            <input type="checkbox" [checked]="m.is_active" (change)="updateStatus($event,m.id)">
+                            <input type="checkbox" disabled [checked]="m.is_active" (change)="updateStatus($event,m.id)">
                             <div class="slider round"></div>
                           </label>
                         </td>
@@ -528,8 +464,8 @@
                               <img src="assets/img/three_dots.png" alt="">
                             </button>
                             <ul class="dropdown-menu">
-                              <li><a href="javascript:void(0)" [routerLink]="['/edit-product',m.id]">Edit</a></li>
-                              <li><a href="javascript:void(0)" (click)="deleteProduct(m.id)">Delete</a></li>
+                              <!-- <li><a href="javascript:void(0)" [routerLink]="['/edit-product',m.id]">Edit</a></li>
+                              <li><a href="javascript:void(0)" (click)="deleteProduct(m.id)">Delete</a></li> -->
                               <li><a href="javascript:void(0)" [routerLink]="['/detail-product',m.id]">View</a></li>
                             </ul>
                           </div>
@@ -622,8 +558,8 @@
                               <img src="assets/img/three_dots.png" alt="">
                             </button>
                             <ul class="dropdown-menu">
-                              <li><a href="javascript:void(0)" [routerLink]="['/edit-product',m.id]">Edit</a></li>
-                              <li><a href="javascript:void(0)" (click)="deleteProduct(m.id)">Delete</a></li>
+                              <!-- <li><a href="javascript:void(0)" [routerLink]="['/edit-product',m.id]">Edit</a></li>
+                              <li><a href="javascript:void(0)" (click)="deleteProduct(m.id)">Delete</a></li> -->
                               <li><a href="javascript:void(0)" [routerLink]="['/detail-product',m.id]">View</a></li>
                             </ul>
                           </div>
@@ -685,26 +621,21 @@
                   <table class="table">
                     <thead>
                       <tr>
-                        
+
                         <th>Name</th>
                         <th>SKU</th>
                         <th width="100">Created</th>
-                        <!-- <th>Price</th> -->
-                        <th>Min Price</th>
-                        <th>Max Price</th>
-                        <!-- <th>Promo Price</th> -->
-                        <!-- <th>Comission</th> -->
-                        <!-- <th>Retur Replace</th>
-                        <th>Available</th> -->
-                        <!-- <th>Variance</th> -->
-                        <th>Active</th>
-                        <!-- <th>Notes</th> -->
+                        <th>Retail Price</th>
+                        <th>Promo Price</th>
+                        <th>Comission</th>
+                        <th>Retur Replace</th>
+                        <th>Variance</th>
                         <th></th>
-                      
+
                       </tr>
                     </thead>
                     <tbody>
-                      
+
                       <tr *ngIf="loader">
                         <td colspan="100%"><div class="loader"></div></td>
                       </tr>
@@ -712,30 +643,16 @@
                         <td colspan="100%" style="text-align: center;">No Data Found</td>
                       </tr>
                       <tr *ngFor="let m of list_outstock | paginate: config_outstock">
-                        
+
                         <td>{{m.name}}</td>
                         <td>{{m.sku}}</td>
                         <td>{{m.created_date}}</td>
                         <td>{{m.price | number:'3.2-5'}}</td>
                         <td class="text-blue">{{m.promo_price | number:'3.2-5'}}</td>
-                        <!-- <td>{{m.fee_price | number:'3.2-5'}}</td> -->
+                        <td>{{m.fee_price | number:'3.2-5'}}</td>
                         <td>{{m.retur_qty}}</td>
                         <!-- <td class="text-blue">{{m.stock}}</td> -->
-                        <td><a [routerLink]="['/manage-product-variance/'+m.id]" style="color: white;" class="btn btn-sm btn-info">See Variance</a></td>
-                        <td>
-                          <label class="switch">
-                            <input type="checkbox" [checked]="m.is_active" (change)="updateStatus($event,m.id)">
-                            <div class="slider round"></div>
-                          </label>
-                        </td>
-                        <!-- <td>
-                          <div class="dropdown notes-dropdown">
-                            <button class="btn dropdown-toggle text-red" type="button" data-toggle="dropdown">X</button>
-                            <ul class="dropdown-menu">
-                              <li *ngFor="let n of m.note"><span><i class="fa {{n.status == false ? 'fa-check' : 'fa-times'}}" aria-hidden="true"></i>{{n.name}}</span></li>
-                            </ul>
-                          </div>
-                        </td> -->
+                        <td><a [routerLink]="['/manage-product-variance/'+m.id]" class="btn btn-sm btn-info">See Variance</a></td>
                         <td>
                           <div class="dropdown dots-ellipsis">
                             <!-- <button class="btn dropdown-toggle" type="button" data-toggle="dropdown"><i class="fa fa-ellipsis-v" aria-hidden="true"></i></button> -->
@@ -743,13 +660,13 @@
                               <img src="assets/img/three_dots.png" alt="">
                             </button>
                             <ul class="dropdown-menu">
-                              <li><a href="javascript:void(0)" [routerLink]="['/edit-product',m.id]">Edit</a></li>
-                              <li><a href="javascript:void(0)" (click)="deleteProduct(m.id)">Delete</a></li>
+                              <!-- <li><a href="javascript:void(0)" [routerLink]="['/edit-product',m.id]">Edit</a></li>
+                              <li><a href="javascript:void(0)" (click)="deleteProduct(m.id)">Delete</a></li> -->
                               <li><a href="javascript:void(0)" [routerLink]="['/detail-product',m.id]">View</a></li>
                             </ul>
                           </div>
                         </td>
-                      
+
                       </tr>
                     </tbody>
                   </table>
@@ -801,7 +718,7 @@
 
               <div class="right-box-shadow no-padding">
                 <div class="table-responsive summary-order seller-products-table td-without-border">
-                  
+
                   <table class="table">
                     <thead>
 
@@ -823,7 +740,7 @@
                       <tr *ngIf="loader">
                         <td colspan="100%"><div class="loader"></div></td>
                       </tr>
-                      
+
                       <tr *ngIf= "total_distribute_product == 0">
                         <td colspan="100%" style="text-align: center;">No Data Found</td>
                       </tr>
@@ -883,7 +800,7 @@
                       </pagination-template>
 
                     </div>
-                      
+
                   </div>
 
                 </div>
