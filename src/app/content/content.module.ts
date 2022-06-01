@@ -36,6 +36,7 @@ import { ImageCropperModule } from 'ngx-image-cropper';
 import { EditBankComponent } from './payment/banks/edit.component';
 import { LoadingPortListComponent } from './order/loadingPort/list.component';
 import { ManageProductVarianceComponent, AddProductVarianceComponent, EditProductVarianceComponent } from './product-variance';
+import { PosComponent } from './pos/pos.component';
 
 @NgModule({
   declarations: [
@@ -68,7 +69,8 @@ import { ManageProductVarianceComponent, AddProductVarianceComponent, EditProduc
     AddDocumentsComponent,
     TncComponent,
     TestComponent,
-    EditBankComponent
+    EditBankComponent,
+    PosComponent
   ],
   imports: [
     CommonModule,

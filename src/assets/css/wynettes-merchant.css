@@ -136,7 +136,7 @@ form.login-form .form-group input.form-control.input-password {
   min-height: 100vh;
   background-repeat: no-repeat;
   background-position: left bottom;
-  background-size: contain; 
+  background-size: contain;
 }
 .lorem-content, .login-modal.single-login {
 	position: relative;
@@ -160,7 +160,7 @@ form.login-form .form-group input.form-control {
 
 	color: #333333;
 }
-.login-modal.single-login, 
+.login-modal.single-login,
 .lost-password.text-center.single-login {
 	background: #FFFFFF;
 	box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.04), 0px 0px 2px rgba(0, 0, 0, 0.06), 0px 0px 1px rgba(0, 0, 0, 0.04);
@@ -177,7 +177,7 @@ form.login-form .form-group input.form-control {
 .left-side-login .left-side-content img {
   margin-top: 30px;
 }
-.lorem-content, 
+.lorem-content,
 .login-modal.single-login {
 	width: 70%
 }
@@ -399,11 +399,11 @@ form.login-form .form-group input.form-control {
 	box-shadow: none;
 }
 form.login-form .effect ~ label {
-	position: absolute; 
-	left: 14px; 
-	width: 100%; 
-	top: 13px; 
-	color: #aaa; 
+	position: absolute;
+	left: 14px;
+	width: 100%;
+	top: 13px;
+	color: #aaa;
 	transition: 0.3s;
 	letter-spacing: 0.5px;
 	font-weight: normal;
@@ -625,7 +625,7 @@ form.login-form .has-content.effect ~ label {
 .modal-backdrop {
   background: rgba(0,0,0,0.7);
 }
-.verification-modal .modal-footer {
+.verification-modal .modal-footer, .verification-modal .box-footer {
 	display: flex;
 	align-items: center;
 }
@@ -656,11 +656,13 @@ form.login-form .has-content.effect ~ label {
 .verification-modal p strong {
 	font-family: "SatoshiBold"
 }
-.verification-modal .modal-header {
+.verification-modal .modal-header, .verification-modal .box-header {
 	padding-bottom: 0
 }
 .verification-modal .modal-header,
-.verification-modal .modal-footer {
+.verification-modal .modal-footer,
+.verification-modal .box-header,
+.verification-modal .box-footer{
 	border: none;
 }
 .verification-modal .btn-close {
@@ -680,7 +682,7 @@ form.login-form .has-content.effect ~ label {
 	background: #b28e51;
 }
 .percent-transaction {
-	background: #222;	
+	background: #222;
 }
 .clearfix .clearfix.box-profile *,
 .percent-transaction a,
@@ -706,7 +708,7 @@ span.cart-qty {
 body .order-tabs.tabs-on-profile .nav li {
 	position: relative;
 }
-body .order-tabs.tabs-on-profile .nav li.active, 
+body .order-tabs.tabs-on-profile .nav li.active,
 body .order-tabs.tabs-on-profile .nav li:hover {
 	border-bottom: none !important
 }
@@ -718,7 +720,7 @@ body .order-tabs.tabs-on-profile .nav li.active:after {
 	display: block;
 	width: 100%;
 	bottom: -2px;
-	left: 0	
+	left: 0
 }
 .switch input:checked+.slider:before {
   background-color: #b28e51;
@@ -780,7 +782,7 @@ body .seller-title-page ul a:hover {
 	color: #FFFFFF !important
 }
 .pagination li.current a span {
-	color: #FFFFFF !important	
+	color: #FFFFFF !important
 }
 .add-product-btn button.blue-btn {
 	background: #b28e51 !important;
@@ -791,7 +793,7 @@ body .seller-title-page ul a:hover {
   color: #FFFFFF !important;
 }
 .add-product-btn button.blue-btn:hover,
-.add-product-btn button.blue-btn:hover, 
+.add-product-btn button.blue-btn:hover,
 .add-product-btn a:hover,
 .btn-primary,
 .btn-success {
@@ -823,7 +825,7 @@ body .seller-title-page ul a:hover {
   border-radius: 3px !important;
   background: #dedede;
 }
-.modal-footer button {
+.modal-footer button, .box-footer button {
 	min-width: 100px;
 }
 .tabs-on-profile.order-tabs .seller-title-page h2 {
@@ -1186,7 +1188,7 @@ height: 620px;overflow: scroll;}
   border-radius: 5px;
   -moz-transition: all .3s;
   -webkit-transition: all .3s;
-  transition: all .3s;	
+  transition: all .3s;
 }
 .gold-btn .cart {
 	position: relative;
@@ -1250,11 +1252,11 @@ height: 620px;overflow: scroll;}
 	height: calc(100vh - 280px);
 	overflow: auto;
 }
-.payment .modal-header {
+.payment .modal-header, .payment .box-header {
 	display: flex;
   align-items: center;
 }
-.payment .modal-header .btn-close {
+.payment .modal-header .btn-close, .payment .box-header .btn-close {
 	margin-left: auto;
 }
 .payment h4 {
@@ -1267,7 +1269,7 @@ height: 620px;overflow: scroll;}
 
 	text-transform: uppercase;
 
-	color: #333333;	
+	color: #333333;
 }
 .payment .total {
 	background: #E5E5E5;
@@ -1401,7 +1403,7 @@ height: 620px;overflow: scroll;}
 .pb-0 {
 	padding-bottom: 0 !important
 }
-.modal-content {
+.modal-content, .box-content {
 	border-radius: 10px;
 }
 .payment.verification-modal h2 {
@@ -1456,14 +1458,14 @@ strong {
 	margin: 0 !important
 }
 .bg-grey {
-	background: #F5F8F9	
+	background: #F5F8F9
 }
-.payment-success .modal-header {
+.payment-success .modal-header, .payment-success .box-header{
 	position: absolute;
 	right: 0;
   z-index: 10;
 }
-.payment-success .modal-body > .row > .col-md-6 {
+.payment-success .modal-body > .row > .col-md-6, .payment-success .box-body > .row > .col-md-6 {
 	padding: 40px 20px;
 }
 .payment-success .col-md-6.bg-grey {
@@ -1472,10 +1474,10 @@ strong {
   height: 650px;
   overflow: auto;
 }
-.payment-success .modal-body {
+.payment-success .modal-body, .payment-success .box-body {
 	padding: 0
 }
-.payment-success .modal-body > .row {
+.payment-success .modal-body > .row, .payment-success .box-body > .row {
 	display: flex;
   width: 100%;
   margin: 0;
@@ -1516,7 +1518,7 @@ strong {
 	text-align: left;
 	border: none !important;
 }
-.payment .modal-dialog {
+.payment .modal-dialog, .payment .box-dialog {
 	width: 100%;
   max-width: 800px;
 }
@@ -1585,4 +1587,9 @@ strong {
 .info-payment label.right.black {
 	color: #333333;
 	font-family: 'SatoshiBold';
+}
+
+.dialog-custom {
+  width: 100%;
+  max-width: 800px;
 }

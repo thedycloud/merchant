@@ -1,0 +1,378 @@
+<div class="tabs-on-profile order-tabs clearfix pos-dashboard">
+  <div class="right-content">
+    <h2>Point Of Sales</h2>
+    <div class="row mt-5">
+      <div class="col-md-6">
+        <form class="form-search">
+          <div class="search-product">
+            <img src="assets/img/search.svg">
+            <form [formGroup]="searchForm" (ngSubmit)="searchList(searchForm)">
+              <input formControlName="query" type="text" placeholder="Cari produk disini..." class="form-control">
+            </form>
+
+          </div>
+          <button class="btn"><img src="assets/img/btn-search.svg"></button>
+        </form>
+
+        <div class="mt-5">
+          <div *ngIf="loader">
+            <div style="width: 100%"><div class="loader"></div></div>
+          </div>
+          <div *ngIf="products.length == 0">
+            No Data Found
+          </div>
+          <ul *ngIf="products.length > 0" class="list-product row">
+            <li class="col-md-4" *ngFor="let item of products | paginate: configNew">
+              <a style="text-decoration:none;" href="javascript:void(0)" (click)="addToCart(item)">
+                <div class="card card-product">
+                  <div class="card-img-top">
+                    <img src="{{item.image_url}}" class="img-fluid" alt="...">
+                  </div>
+                  <div class="card-body">
+                    <h5 class="card-title text-start mb-2">{{item.name}}</h5>
+                    <h4 class="card-merchant text-start mb-2">{{item.brand.name}}</h4>
+                    <h6 class="card-category text-start mb-2">{{item.categories[0].name}}</h6>
+                    <div class="card-price mb-0">
+                      <p class="mb-0 discount">Rp.{{item.price_display | number:'1.2-5'}}
+                        <span *ngIf="item.price_display != item.price">Rp.{{item.price | number:'1.2-5'}}</span>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </a>
+            </li>
+          </ul>
+
+          <div class="clearfix box-pagination">
+            <div class="pull-right">
+              <p class="pull-left">Items per pages</p>
+              <select class="form-control" name="selectItem" (change)="setPage($event)">
+                <option value="5">5</option>
+                <option value="10">10</option>
+                <option value="20">20</option>
+                <option value="30">30</option>
+                <option value="40">40</option>
+                <option value="50">50</option>
+              </select>
+              <pagination-template #pNew="paginationApi" [id]="configNew.id"
+                      (pageChange)="changePage($event)">
+                <ul class="pagination pagination-large">
+                    <li [class.disabled]="pNew.isFirstPage()" class="prev">
+                        <a *ngIf="!pNew.isFirstPage()" (click)="pNew.previous()" class="prev">
+                            <i class="fa fa-caret-left" aria-hidden="true">
+                            </i>
+                        </a>
+                    </li>
+                    <li *ngFor="let page of pNew.pages" [class.current]="pNew.getCurrent() === page.value">
+                        <a (click)="pNew.setCurrent(page.value)" *ngIf="pNew.getCurrent() !== page.value">
+                            <span>{{ page.label }}</span>
+                        </a>
+                        <a *ngIf="pNew.getCurrent() == page.value">
+                            <span>{{ page.label }}</span>
+                        </a>
+                    </li>
+                    <li [class.disabled]="pNew.isLastPage()"><a *ngIf="!pNew.isLastPage()" (click)="pNew.next()" class="next"><i class="fa fa-caret-right" aria-hidden="true"></i></a></li>
+                </ul>
+              </pagination-template>
+            </div>
+          </div>
+
+
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="right-box-shadow no-margin">
+          <div class="row">
+            <div class="col-md-6"><a href="javascript:void(0)" (click)="resetCart()" class="black-btn">BUAT PESANAN BARU</a></div>
+            <div class="col-md-6"><a href="javascript:void(0)" (click)="dialogUnPaid()"  class="black-btn">BELUM BAYAR ({{unpaid}})</a></div>
+          </div>
+          <div class="shopping-table">
+            <h2 class="title">KERANJANG BELANJA</h2>
+            <div class="table-responsive">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th width="45%">Nama Produk</th>
+                    <th>Qty</th>
+                    <th>Price</th>
+                    <th>Total</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngIf="countCart == 0 && !loaderCart">
+                    <td colspan="4">
+                      <div class="empty">
+                        <img src="assets/img/box.png">
+                        Belum ADA PRODUK YANG DIMASUKKAN
+                      </div>
+                    </td>
+                  </tr>
+                  <tr *ngIf="loaderCart">
+                    <td colspan="4">
+                      <div class="loader"></div>
+                    </td>
+                  </tr>
+                  <ng-container *ngIf="!loaderCart">
+                    <tr *ngFor="let cart of productCart">
+                      <td>{{cart.product_name}}</td>
+                      <td>
+                        <div class="qty" id="field1">
+                          <button type="button" (click)="removeCart(cart)" id="sub" class="sub"><img src="assets/img/minus.svg"></button>
+                          <input type="text" id="{{cart.id}}" readonly value="{{cart.quantity}}" min="1" max="100" class="form-control" />
+                          <button type="button" (click)="addCart(cart)" id="add" class="add"><img src="assets/img/plus.svg"></button>
+                        </div>
+                      </td>
+                      <td>Rp.{{cart.price | number:'1.2-5'}}</td>
+                      <td>Rp.{{cart.total | number:'1.2-5'}}</td>
+                    </tr>
+                  </ng-container>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <ul class="btn-choice">
+            <li><button [disabled]="countCart == 0" class="btn"><img src="assets/img/printer-outline.svg"><span>PRINT</span></button></li>
+            <li><button [disabled]="countCart == 0" (click)="addVoucher()" class="btn"><img src="assets/img/wallet-giftcard.svg"><span>REEDEM VOUCHER</span></button></li>
+            <li><button [disabled]="countCart == 0" class="btn"><img src="assets/img/percent-outline.svg"><span>TAMBAH DISKON</span></button></li>
+            <li><button [disabled]="countCart == 0" (click)="cancelOrder()" class="btn"><img src="assets/img/close.svg"><span class="text-red">BATALKAN ORDER</span></button></li>
+          </ul>
+          <div class="row">
+            <div class="col-md-5"><a href="javascript:void(0)" (click)="save()" class="black-btn">SIMPAN BILL</a></div>
+            <div class="col-md-7">
+              <button [disabled]="countCart == 0" (click)="dialogPayment()" class="gold-btn w-100">
+                <span class="cart">
+                  <span class="total-cart">{{countCart}}</span>
+                  <img src="assets/img/cart-outline.svg">
+                </span>
+                BAYAR Rp.{{totalCart | number:'1.2-5'}}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+</div>
+
+<template #templateRef let-dialogRef="dialogRef" let-ctx="dialogRef.context">
+  <div class="verification-modal payment" id="payment-method">
+    <div class="box-dialog">
+      <div class="box-content">
+        <div class="box-header">
+          <h4>BELUM BAYAR</h4>
+          <button type="button" class="btn-close" (click)="dialogRef.close(true)" ><img src="assets/img/close.png"></button>
+        </div>
+        <div class="box-body table-responsive summary-order seller-products-table td-without-border">
+          <table class="table">
+            <thead>
+              <tr>
+                <th width="40%">Total</th>
+                <th width="40%">Num of Items</th>
+                <th width="20%">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngIf="unpaidLists.length == 0">
+                <td colspan="3" class="text-center" >No Data Found</td>
+              </tr>
+              <tr *ngFor="let item of unpaidLists">
+                <td>
+                  Rp.{{item.sub_total | number:'1.2-5'}}
+                </td>
+                <td>
+                  {{item.num_of_item}}
+                </td>
+                <td>
+                  <button class="btn btn-default btn-sm" (click)="dialogRef.close(true); showDetail(item.id)" type="button"><i class="fa fa-search" aria-hidden="true"></i></button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<template #paymentRef let-dialogRef="dialogRef" let-ctx="dialogRef.context">
+  <div class="verification-modal payment" id="payment-method">
+      <div class="box-dialog">
+        <div class="box-content">
+          <div class="box-header">
+            <h4>PILIH METODE PEMBAYARAN</h4>
+            <button type="button" class="btn-close" (click)="dialogRef.close(true); resetAmountPayment()" ><img src="assets/img/close.png"></button>
+          </div>
+          <form class="box-body pb-0">
+            <div class="row">
+              <div class="col-md-6">
+                <div class="total">
+                  <label>TOTAL BAYAR</label>
+                  <p class="mb-0">Rp.{{totalCart | number:'1.2-5'}}</p>
+                </div>
+                <div class="total bg-white">
+                  <label>UANG CASH</label>
+                  <p class="mb-0">Rp.{{amountPayment | number:'1.0-3'}}</p>
+                </div>
+                <ul class="keyboard row">
+                  <li class="col-md-4">
+                    <button class="btn" (click)="setAmount('7')">7</button>
+                  </li>
+                  <li class="col-md-4">
+                    <button class="btn" (click)="setAmount('8')">8</button>
+                  </li>
+                  <li class="col-md-4">
+                    <button class="btn" (click)="setAmount('9')">9</button>
+                  </li>
+                  <li class="col-md-4">
+                    <button class="btn" (click)="setAmount('4')">4</button>
+                  </li>
+                  <li class="col-md-4">
+                    <button class="btn" (click)="setAmount('5')">5</button>
+                  </li>
+                  <li class="col-md-4">
+                    <button class="btn" (click)="setAmount('6')">6</button>
+                  </li>
+                  <li class="col-md-4">
+                    <button class="btn" (click)="setAmount('1')">1</button>
+                  </li>
+                  <li class="col-md-4">
+                    <button class="btn" (click)="setAmount('2')">2</button>
+                  </li>
+                  <li class="col-md-4">
+                    <button class="btn" (click)="setAmount('3')">3</button>
+                  </li>
+                  <li class="col-md-4">
+                    <button class="btn" (click)="setAmount('000')">000</button>
+                  </li>
+                  <li class="col-md-4">
+                    <button class="btn" (click)="setAmount('0')">0</button>
+                  </li>
+                  <li class="col-md-4">
+                    <button class="btn" (click)="removeLastAmount()"><img src="assets/img/backspace.svg"></button>
+                  </li>
+                </ul>
+              </div>
+              <div class="col-md-6">
+                <ul class="list-payment-method">
+                  <li class="choose-business">
+                    <div class="radio">
+                      <input id="payment-1" name="payment" type="radio" value="cash" [checked]="paymentMethod == 'cash'" (change)="onChangePaymentMethod($event.target.value)">
+                      <label for="payment-1">
+                        <img src="assets/img/cash.svg">
+                        <span>BAYAR CASH</span>
+                      </label>
+                    </div>
+                  </li>
+                  <li class="choose-business">
+                    <div class="radio">
+                      <input id="payment-2" name="payment" type="radio" value="edc" [checked]="paymentMethod == 'edc'" (change)="onChangePaymentMethod($event.target.value)">
+                      <label for="payment-2">
+                        <img src="assets/img/ewallet.svg">
+                        <span>BAYAR VIA EDC</span>
+                      </label>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="col-md-12">
+                <button class="btn-process" (click)="payment(dialogRef)">PROSES PEMBAYARAN</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+</template>
+
+
+<template #paymentSuccessRef let-dialogRef="dialogRef" let-ctx="dialogRef.context">
+  <div class="verification-modal payment payment-success" id="successful-payment" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="box-dialog">
+      <div class="box-content">
+        <div class="box-header">
+          <button type="button" class="btn-close" (click)="dialogRef.close(true);"><img src="assets/img/close.png"></button>
+        </div>
+        <div class="box-body">
+          <div class="row">
+            <div class="col-md-6">
+              <h2>
+                <img src="assets/img/check.svg">
+                Pembayaran Berhasil
+              </h2>
+              <div class="total">
+                <label>TOTAL BELANJA</label>
+                <p class="mb-0">Rp.{{paymentObj.sub_total | number:'1.2-5'}}</p>
+              </div>
+              <div class="total">
+                <label>BAYAR</label>
+                <p class="mb-0">Rp.{{paymentObj.amount | number:'1.2-5'}}</p>
+              </div>
+              <div class="total">
+                <label>KEMBALIAN</label>
+                <p class="mb-0">Rp.{{paymentObj.change | number:'1.2-5'}}</p>
+              </div>
+              <div>
+                <button class="btn yellow-btn log-btn m-0" type="submit"><img src="assets/img/printer-outline-white.svg"> PRINT STRUK</button>
+              </div>
+            </div>
+            <div class="col-md-6 bg-grey">
+              <div class="text-center">
+                <img src="assets/img/logo-payment.png">
+                <h3 class="title text-center f-18 text-capitalize">Terima Kasih</h3>
+                <p class="mb-5">No Pembayaran : {{paymentObj.payment_code}}</p>
+                <p class="row">
+                  <label class="col-md-5">Kasir</label>
+                  <label class="col-md-7">: {{paymentObj.cashier}}</label>
+                </p>
+                <div class="table-responsive table-modal-product">
+                  <table class="table">
+                    <tbody>
+                      <tr *ngFor="let prod of paymentObj.items">
+                        <td>{{prod.quantity}}</td>
+                        <td>{{prod.product_name}}</td>
+                        <td>Rp.{{prod.sub_total | number:'1.2-5'}}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="info-payment">
+                  <label class="left">Sutotal {{paymentObj.num_of_item}} produk</label>
+                  <label class="right">Rp.{{paymentObj.total | number:'1.2-5'}}</label>
+                </div>
+                <div class="info-payment">
+                  <label class="left">Discount</label>
+                  <label class="right">Rp.{{paymentObj.discount | number:'1.2-5'}}</label>
+                </div>
+                <div class="info-payment">
+                  <label class="left">Voucher</label>
+                  <label class="right">Rp.{{paymentObj.voucher | number:'1.2-5'}}</label>
+                </div>
+                <div class="info-payment">
+                  <label class="left black">Total Harga</label>
+                  <label class="right black">Rp.{{paymentObj.sub_total | number:'1.2-5'}}</label>
+                </div>
+
+                <div class="info-payment mt-5">
+                  <label class="left">Cash</label>
+                  <label class="right">Rp.{{paymentObj.amount | number:'1.2-5'}}</label>
+                </div>
+                <div class="info-payment">
+                  <label class="left">Total Bayar</label>
+                  <label class="right">Rp.{{paymentObj.amount | number:'1.2-5'}}</label>
+                </div>
+
+                <div class="info-payment mt-5">
+                  <label class="left">Kembalian</label>
+                  <label class="right">Rp.{{paymentObj.sub_total | number:'1.2-5'}}</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>

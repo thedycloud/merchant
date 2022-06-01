@@ -25,6 +25,7 @@ import { TncComponent } from './tnc/tnc.component';
 import { TestComponent } from './test/test.component';
 import { LoadingPortListComponent } from './order/loadingPort/list.component';
 import { ManageProductVarianceComponent, AddProductVarianceComponent, EditProductVarianceComponent } from './product-variance';
+import { PosComponent } from './pos/pos.component';
 
 export const routes = [
   { path: '', component: ContentComponent, children: [
@@ -56,6 +57,7 @@ export const routes = [
     { path: 'my-profile', component: ProfileComponent},
     { path: 'add-documents', component: AddDocumentsComponent},
     { path: 'term-and-condition', component: TncComponent},
-    { path: 'test', component: TestComponent}
+    { path: 'test', component: TestComponent},
+    { path: 'pos', component: PosComponent},
   ]},
 ];
