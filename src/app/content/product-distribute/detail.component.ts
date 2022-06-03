@@ -17,7 +17,7 @@ declare var require: (any);
     template: require('./detail.view.html')
 })
 export class DetailDistributeProductComponent implements OnInit, OnDestroy {
-
+    
     private toasterService: ToasterService;
     private content: any[];
     public saveItemDistributeForm: FormGroup = new FormGroup({});
@@ -41,11 +41,11 @@ export class DetailDistributeProductComponent implements OnInit, OnDestroy {
         merchant_name: '',
         merchant_provider: ''
     };
-
+    
     public subscription: Subscription;
     public sub: any;
     public token: string = '';
-
+    
     private id: any;
 
     constructor(
@@ -53,6 +53,7 @@ export class DetailDistributeProductComponent implements OnInit, OnDestroy {
         private route: ActivatedRoute,
         private router: Router,
         private cookieServices: CookieService,
+        toasterService: ToasterService,
         private au: AuthService) {
             this.subscription = this.au.auth().subscribe(message => {
                 if (message) {
@@ -74,7 +75,7 @@ export class DetailDistributeProductComponent implements OnInit, OnDestroy {
                 }
 
             });
-
+            this.toasterService = toasterService;
     }
 
     public ngOnInit() {
