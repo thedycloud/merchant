@@ -44,9 +44,9 @@
           <div class="col-md-7">
             <input type="password" formControlName="password" placeholder="Leave blank to keep the current password" class="form-control">
             <span class="text-red" *ngIf="profileForm.controls['password'].invalid && profileForm.controls['password'].touched">
-              <p *ngIf="profileForm.controls['password'].errors.pattern">Password not valid (atleast
-                contains 1
-                letter, 1 number, and 1 special character)</p>
+              <p *ngIf="profileForm.controls['password'].errors.pattern">
+                Password not valid (Password must be at least 8 character, atleast contains 1 letter, 1 number, and 1 special character)
+              </p>
               <p *ngIf="profileForm.controls['password'].hasError('minlength')">Password too short atleast contains 6 or more character</p>
             </span>
           </div>
@@ -85,7 +85,13 @@
       </table>
         <div class="row box-inputs">
           <div class="col-md-2"><label>Name *</label></div>
-          <div class="col-md-7"><input type="text" formControlName="name" placeholder="Name" class="form-control" required></div>
+          <div class="col-md-7">
+            <input type="text" formControlName="name" placeholder="Name" class="form-control">
+            <span class="text-red" *ngIf="profileForm.controls['name'].invalid && profileForm.controls['name'].touched">
+              <p *ngIf="profileForm.controls['name'].errors.required">Name cannot be empty</p>
+              <p *ngIf="profileForm.controls['name'].errors.pattern">Are you sure that's your name? Make sure your name doesn't have numbers or symbols</p>
+            </span>
+          </div>
         </div>
 
         <!-- <div class="row box-inputs">
@@ -113,7 +119,7 @@
             <input type="text" formControlName="full_name" name="full_name" id="full_name" placeholder="Full Name" class="form-control">
             <span class="text-red" *ngIf="profileForm.controls['full_name'].invalid && profileForm.controls['full_name'].touched">
               <p *ngIf="profileForm.controls['full_name'].errors.required">Name cannot be empty</p>
-              <p *ngIf="profileForm.controls['full_name'].errors.pattern">Are you sure that is your name?</p>
+              <p *ngIf="profileForm.controls['full_name'].errors.pattern">Are you sure that's your name? Make sure your name doesn't have numbers or symbols</p>
             </span>
           </div>
         </div>
