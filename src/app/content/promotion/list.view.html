@@ -244,7 +244,8 @@
                                           <td>{{d.number_of_approved}}</td>
                                           <td>{{d.number_of_rejected}}</td>
                                           <td>
-                                            <button class="promo-status {{d.request_status}}">{{d.request_status}}</button>
+                                            {{d.request_status}}
+                                            <!-- <button class="promo-status {{d.request_status}}">{{d.request_status}}</button> -->
                                           </td>
                                           <td>
                                             <div *ngIf="d.request_status != 'expired'" class="box-right no-padding pull-left">

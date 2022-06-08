@@ -238,6 +238,7 @@ export class PosComponent implements OnInit, OnDestroy {
 
     dialogUnPaid(){
         this.modal.open(this.templateRef, overlayConfigFactory({ isBlocking: true }, BSModalContext))
+        this.get_unpaid()
     }
 
     dialogPayment(){
@@ -326,6 +327,7 @@ export class PosComponent implements OnInit, OnDestroy {
                 if (p != null){
                     this.configNew['itemsPerPage'] = p.target.value;
                 }
+                console.log('Produk : ', d.data);
             }
         });
     }
@@ -347,7 +349,33 @@ export class PosComponent implements OnInit, OnDestroy {
         });
     }
 
+    printDiv(){  
+    //    var divContents = document.getElementById("printdivcontent").innerHTML;  
+       var divContents = document.getElementById("pagePrint").innerHTML;  
+    //    var printWindow = window.open('http://localhost:3000/pos', '', '');
+    //    var pagePrint = '<html>' + ''
+    //    <body><table width="100%" border="1"><tr><td width="100%">coba</td></tr></table></body></html>';
+    
+    window.document.write('<html><head>');
+    // window.document.write('<link rel="stylesheet" href="assets/css/all.css" />');
+    // window.document.write('<link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" integrity="sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN" crossorigin="anonymous" />');
+    // window.document.write('<link rel="stylesheet" href="assets/css/wynettes-merchant.css" />');
+    window.document.write('<title>WYNETTES GROUP</title>');
+    window.document.write('</head><body >');
+    // window.document.write('<div class="col-md-6" style="width: 100vw; display: flex; justify-content: center; align-items: center; padding-top: 20px;">');
+    // window.document.write('<div class="bg-grey text-center" style="flex: 1; padding: 14px;">');
+    window.document.write(divContents);
+    // window.document.write('</div>');
+    // window.document.write('</div>');
+    window.document.write('</body></html>');
+       
+    //    window.document.close();
+        // window.document.write(pagePrint);
+        // if (divContents.)
 
+
+       return false;
+    }  
 
     ngOnDestroy() {
           // unsubscribe to ensure no memory leaks
