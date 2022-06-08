@@ -15,6 +15,7 @@ export class HttpClient {
       //headers.append('Authorization', 'Basic aG9rZWJhOmhva2ViYVdHUzEwNA==' );
       //headers.append('Authorization', 'Basic ' + btoa('hokeba:hokebaWGS104'));
       headers.append('Content-Type','application/json');
+      headers.append('app_type', 'MERCHANT');
       // console.log('getToken',this.token)
       if (this.token.length>0){
           headers.append('token',this.token);
