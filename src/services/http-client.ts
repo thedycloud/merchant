@@ -15,7 +15,9 @@ export class HttpClient {
       //headers.append('Authorization', 'Basic aG9rZWJhOmhva2ViYVdHUzEwNA==' );
       //headers.append('Authorization', 'Basic ' + btoa('hokeba:hokebaWGS104'));
       headers.append('Content-Type','application/json');
+
       headers.append('app_type', 'MERCHANT');
+
       // console.log('getToken',this.token)
       if (this.token.length>0){
           headers.append('token',this.token);
@@ -27,9 +29,12 @@ export class HttpClient {
     headers.append('api_key', 'Basic 15cb7ebf9-3dcc-h28s-b056-2522c1eed03e');
     
     headers.append('Content-Type','multipart/form-data');
+
+    headers.append('app_type', 'MERCHANT');
+
     if (this.token.length>0){
       headers.append('token',this.token);
-  }
+    }
     
   }
 
@@ -39,11 +44,14 @@ export class HttpClient {
     // headers.append('Content-Type','application/json');
     // headers.append('Content-Disposition','attachment; filename=people-export.xlsx');
     // headers.append('responseType','blob');
+
+    headers.append('app_type', 'MERCHANT');
+
     if (this.token.length>0){
         headers.append('token',this.token);
     }
 
-}
+  }
 
   get(url) {
     let headers = new Headers();
