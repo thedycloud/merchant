@@ -169,9 +169,11 @@ export class PosComponent implements OnInit, OnDestroy {
     }
 
     addToCart(product: any){
-        let prod = this.productCart.find(x => x.product_detail_id == product.product_details[0].id);
-        let quantity = prod ? prod.quantity + 1 : 1;
-        this.updateQuantityCart(product.product_details[0].id, quantity);
+        if (product.stock != 0) {
+            let prod = this.productCart.find(x => x.product_detail_id == product.product_details[0].id);
+            let quantity = prod ? prod.quantity + 1 : 1;
+            this.updateQuantityCart(product.product_details[0].id, quantity);
+        }
     }
 
     showDetail(id){
@@ -237,8 +239,8 @@ export class PosComponent implements OnInit, OnDestroy {
     }
 
     dialogUnPaid(){
+        this.get_unpaid();
         this.modal.open(this.templateRef, overlayConfigFactory({ isBlocking: true }, BSModalContext))
-        this.get_unpaid()
     }
 
     dialogPayment(){
@@ -347,19 +349,25 @@ export class PosComponent implements OnInit, OnDestroy {
                 var d = JSON.parse(result['_body'])
                 this.unpaid = d.meta.total;
                 this.unpaidLists = d.data;
+
+                console.log('Belanjaan Belum di bayar : ', this.unpaidLists);
             }
         });
     }
 
     printDiv(){
-        var divContents = document.getElementById("pagePrint").innerHTML;
-        window.document.write('<html><head>');
-        window.document.write('<title>WYNETTES GROUP</title>');
-        window.document.write('</head><body >');
-        window.document.write(divContents);
-        window.document.write('</body></html>');
+        var print = window.open('http://localhost:3000/pos', '', '');
 
-        window.print();
+        var divContents = document.getElementById("pagePrint").innerHTML;
+        print.document.write('<html><head>');
+        print.document.write('<title>WYNETTES GROUP</title>');
+        print.document.write('</head><body >');
+        print.document.write(divContents);
+        print.document.write('</body></html>');
+
+        print.print();
+
+        print.close();
 
         return false;
     }  

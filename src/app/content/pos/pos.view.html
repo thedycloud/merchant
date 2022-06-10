@@ -15,31 +15,39 @@
         </form>
 
         <div class="mt-5">
-          <div *ngIf="loader">
-            <div style="width: 100%">
-              <div class="loader"></div>
-            </div>
-          </div>
 
-          <div *ngIf="products.length == 0" class="empty-product text-center">
-            <img src="assets/img/empty-product.png">
-            <p>
-              No products were found matching your selection.
-            </p>
-          </div>
+          <ul *ngIf="products.length == 0" class="list-product row" style="display: grid;">
+
+            <div *ngIf="loader">
+              <div style="width: 100%">
+                <div class="loader"></div>
+              </div>
+            </div>
+
+            <div *ngIf="!loader" class="empty-product text-center">
+              <img src="assets/img/empty-product.png">
+              <p>
+                No products were found matching your selection.
+              </p>
+            </div>
+
+          </ul>
 
           <ul *ngIf="products.length > 0" class="list-product row">
+
             <li class="col-md-4" *ngFor="let item of products | paginate: configNew">
 
               <a style="text-decoration:none;" href="javascript:void(0)" (click)="addToCart(item)">
                 <div class="card card-product">
+
+                  <span *ngIf="item.stock == '0'" class="badge-sold-out position-relative me-2" style="background-color: black; padding: 4px; font-size: 8px; color: white; border-radius: 25px;">Sold Out</span>
 
                   <div class="card-img-top">
                     <img src="{{item.image_url}}" class="img-fluid" alt="...">
                   </div>
 
                   <div class="card-body">
-                    <h5 class="card-title text-start mb-2"><span *ngIf="item.stock == 0" class="badge-sold-out position-relative me-2">Sold Out</span>{{item.name}}</h5>
+                    <h5 class="card-title text-start mb-2">{{item.name}}</h5>
                     <h4 class="card-merchant text-start mb-2">{{item.brand.name}}</h4>
                     <h6 class="card-category text-start mb-2">{{item.categories[0].name}}</h6>
                     <div class="card-price mb-0">
@@ -53,6 +61,7 @@
               </a>
 
             </li>
+
           </ul>
 
           <div class="clearfix box-pagination">
@@ -413,7 +422,8 @@
                 
                 <div class="info-payment mt-5">
                   <label class="left">Kembalian</label>
-                  <label class="right">Rp.{{paymentObj.sub_total | number:'1.2-5'}}</label>
+                  <!-- <label class="right">Rp.{{paymentObj.sub_total | number:'1.2-5'}}</label> -->
+                  <label class="right">Rp.{{paymentObj.change | number:'1.2-5'}}</label>
                 </div>
 
               </div>
@@ -421,24 +431,27 @@
 
             <div id="pagePrint" style="display: none;">
               <div style="border: 2px solid; text-align: center; padding: 14px;">
-                <img src="assets/img/logo-payment.png">
+                <img src="http://localhost:3000/assets/img/logo-payment.png">
                 
                 <h3 style="font-size: 24px; text-transform: capitalize; font-weight: bold;">Terima Kasih</h3>
                 
-                <!-- <p style="font-size: 12px;">No Pembayaran : {{paymentObj.payment_code}}</p> -->
-                <p style="font-size: 20px;">No Pembayaran : 000111222333444555</p>
+                <p style="font-size: 12px;">No Pembayaran : {{paymentObj.payment_code}}</p>
+                <!-- <p style="font-size: 20px;">No Pembayaran : 000111222333444555</p> -->
                 
                 <p style="font-size: 20px; display: flex; justify-content: space-between; align-items: center;">
                   <label>Kasir</label>
-                  <!-- <label class="col-md-7">: {{paymentObj.cashier}}</label> -->
-                  <label>: Adiiy</label>
+                  <label class="col-md-7">: {{paymentObj.cashier}}</label>
+                  <!-- <label>: Adiiy</label> -->
                 </p>
                 
                 <div style="font-size: 20px; padding: 4px; text-align: center;">
-                  <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 50px;">
-                    <span style="font-weight: bold;">1</span>
+                  <div *ngFor="let prod of paymentObj.items" style="display: flex; justify-content: space-between; align-items: center; padding: 14px 50px;">
+                    <span style="font-weight: bold;">{{prod.quantity}}</span>
+                    <span style="font-weight: bolder;">{{prod.product_name}}</span>
+                    <span style="font-weight: bolder;">Rp.{{prod.sub_total | number:'1.2-5'}}</span>
+                    <!-- <span style="font-weight: bold;">1</span>
                     <span style="font-weight: bolder;">Nasi Goreng</span>
-                    <span style="font-weight: bolder;">Rp.{{15000 | number:'1.2-5'}}</span>
+                    <span style="font-weight: bolder;">Rp.{{15000 | number:'1.2-5'}}</span> -->
                   </div>
 
                   <!-- <table>
@@ -458,52 +471,53 @@
                 </div>
                 
                 <div style="font-size: 20px; display: flex; justify-content: space-between; align-items: center;">
-                  <!-- <label>Sutotal {{paymentObj.num_of_item}} produk</label>
-                  <label>Rp.{{paymentObj.total | number:'1.2-5'}}</label> -->
-                  <label>Sutotal 1 produk</label>
-                  <label style="font-weight: bold; color: gray;">Rp.{{15000 | number:'1.2-5'}}</label>
+                  <label>Sutotal {{paymentObj.num_of_item}} produk</label>
+                  <label style="font-weight: bold; color: gray;">Rp.{{paymentObj.total | number:'1.2-5'}}</label>
+                  <!-- <label>Sutotal 1 produk</label>
+                  <label style="font-weight: bold; color: gray;">Rp.{{15000 | number:'1.2-5'}}</label> -->
                 </div>
                 
                 <div style="font-size: 20px; display: flex; justify-content: space-between; align-items: center;">
-                  <!-- <label>Discount</label>
-                  <label style="font-weight: bold; color: gray;">Rp.{{paymentObj.discount | number:'1.2-5'}}</label> -->
                   <label>Discount</label>
-                  <label style="font-weight: bold; color: gray;">Rp.{{13000 | number:'1.2-5'}}</label>
+                  <label style="font-weight: bold; color: gray;">Rp.{{paymentObj.discount | number:'1.2-5'}}</label>
+                  <!-- <label>Discount</label>
+                  <label style="font-weight: bold; color: gray;">Rp.{{13000 | number:'1.2-5'}}</label> -->
                 </div>
                 
                 <div style="font-size: 20px; display: flex; justify-content: space-between; align-items: center;">
-                  <!-- <label>Voucher</label>
-                  <label style="font-weight: bold; color: gray;">Rp.{{paymentObj.voucher | number:'1.2-5'}}</label> -->
                   <label>Voucher</label>
-                  <label style="font-weight: bold; color: gray;">Rp.{{0 | number:'1.2-5'}}</label>
+                  <label style="font-weight: bold; color: gray;">Rp.{{paymentObj.voucher | number:'1.2-5'}}</label>
+                  <!-- <label>Voucher</label>
+                  <label style="font-weight: bold; color: gray;">Rp.{{0 | number:'1.2-5'}}</label> -->
                 </div>
                 
                 <div style="font-size: 20px; display: flex; justify-content: space-between; align-items: center;">
-                  <!-- <label>Total Harga</label>
-                  <label style="font-weight: bold; color: gray;">Rp.{{paymentObj.sub_total | number:'1.2-5'}}</label> -->
                   <label style="font-weight: bold; color: black;">Total Harga</label>
-                  <label style="font-weight: bold; color: black;">Rp.{{15000 | number:'1.2-5'}}</label>
+                  <label style="font-weight: bold; color: black;">Rp.{{paymentObj.sub_total | number:'1.2-5'}}</label>
+                  <!-- <label style="font-weight: bold; color: black;">Total Harga</label>
+                  <label style="font-weight: bold; color: black;">Rp.{{15000 | number:'1.2-5'}}</label> -->
                 </div>
                 
                 <div style="font-size: 20px; display: flex; justify-content: space-between; align-items: center;">
-                  <!-- <label>Cash</label>
-                  <label style="font-weight: bold; color: gray;">Rp.{{paymentObj.amount | number:'1.2-5'}}</label> -->
                   <label>Cash</label>
-                  <label style="font-weight: bold; color: gray;">Rp.{{1 | number:'1.2-5'}}</label>
+                  <label style="font-weight: bold; color: gray;">Rp.{{paymentObj.amount | number:'1.2-5'}}</label>
+                  <!-- <label>Cash</label>
+                  <label style="font-weight: bold; color: gray;">Rp.{{1 | number:'1.2-5'}}</label> -->
                 </div>
                 
                 <div style="font-size: 20px; display: flex; justify-content: space-between; align-items: center;">
-                  <!-- <label>Total Bayar</label>
-                  <label style="font-weight: bold; color: gray;">Rp.{{paymentObj.amount | number:'1.2-5'}}</label> -->
                   <label>Total Bayar</label>
-                  <label style="font-weight: bold; color: gray;">Rp.{{1 | number:'1.2-5'}}</label>
+                  <label style="font-weight: bold; color: gray;">Rp.{{paymentObj.amount | number:'1.2-5'}}</label>
+                  <!-- <label>Total Bayar</label>
+                  <label style="font-weight: bold; color: gray;">Rp.{{1 | number:'1.2-5'}}</label> -->
                 </div>
                 
                 <div style="font-size: 20px; display: flex; justify-content: space-between; align-items: center;">
-                  <!-- <label>Kembalian</label>
-                  <label style="font-weight: bold; color: gray;">Rp.{{paymentObj.sub_total | number:'1.2-5'}}</label> -->
                   <label>Kembalian</label>
-                  <label style="font-weight: bold; color: gray;">Rp.{{0 | number:'1.2-5'}}</label>
+                  <!-- <label style="font-weight: bold; color: gray;">Rp.{{paymentObj.sub_total | number:'1.2-5'}}</label> -->
+                  <label style="font-weight: bold; color: gray;">Rp.{{paymentObj.change | number:'1.2-5'}}</label>
+                  <!-- <label>Kembalian</label>
+                  <label style="font-weight: bold; color: gray;">Rp.{{0 | number:'1.2-5'}}</label> -->
                 </div>
 
               </div>

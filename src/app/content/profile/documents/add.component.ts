@@ -169,21 +169,25 @@ export class AddDocumentsComponent implements OnInit, OnDestroy {
             }
         });
     }
+    
     requireOneControl() {
-  return addDocumentsForm => {
-    if (addDocumentsForm.get('ktp').value === '' 
-    && addDocumentsForm.get('npwp').value === '' 
-    && addDocumentsForm.get('nib').value === '' 
-    && addDocumentsForm.get('siup').value === '' 
-    && addDocumentsForm.get('halalStatement').value === '' 
-    && addDocumentsForm.get('halalMui').value === '' 
-    && addDocumentsForm.get('companyProfile').value === ''
-    ) {
-      return {required: 'at least one of the items is required'}
+        return addDocumentsForm => {
+            if (
+                addDocumentsForm.get('ktp').value === '' 
+                && addDocumentsForm.get('npwp').value === '' 
+                && addDocumentsForm.get('nib').value === '' 
+                && addDocumentsForm.get('siup').value === ''
+                /**
+                && addDocumentsForm.get('halalStatement').value === '' 
+                && addDocumentsForm.get('halalMui').value === '' 
+                && addDocumentsForm.get('companyProfile').value === ''
+                */
+            ) {
+                return {required: 'Insert at least 1 document before submit'}
+            }
+            return null;
+        } 
     }
-    return null;
-  } 
-}
 
     public popToast(type:string,title:string,content:string) {
         this.toasterService.pop(type, title, content);
@@ -200,7 +204,7 @@ export class AddDocumentsComponent implements OnInit, OnDestroy {
         }
 
         if(fieldname == 'npwp'){
-        this.selectedNpwp = <File>event.target.files[0];
+            this.selectedNpwp = <File>event.target.files[0];
         }
         
         if(fieldname == 'siup'){
@@ -226,58 +230,71 @@ export class AddDocumentsComponent implements OnInit, OnDestroy {
 
     private add_documents(a,submit_type){
         this.buttonLoader = true;
+
         if(this.addDocumentsForm.errors){
-            this.popToast('error','Update Documents','Insert at least 1 document before submit');
-        this.buttonLoader = false;
-        }
-        else{
-        const fd = new FormData();
-        if(this.selectedKtp){
-            fd.append('ktp_doc', this.selectedKtp, this.selectedKtp.name)
-        }
-        if(this.selectedNpwp){
-            fd.append('npwp_doc', this.selectedNpwp, this.selectedNpwp.name)
-        }
-        if(this.selectedNib){
-            fd.append('nib_doc', this.selectedNib, this.selectedNib.name)
-        }
-        if(this.selectedSiup){
-            fd.append('siup_doc', this.selectedSiup, this.selectedSiup.name)
-        }
-        if(this.selectedHalalStatement){
-            fd.append('halal_statement_doc', this.selectedHalalStatement, this.selectedHalalStatement.name)
-        }
-        if(this.selectedHalalMui){
-            fd.append('halal_mui_doc', this.selectedHalalMui, this.selectedHalalMui.name)
-        }
-        if(this.selectedCompanyProfile){
-            fd.append('company_profile_doc', this.selectedCompanyProfile, this.selectedCompanyProfile.name)
-        }
-        this.http.setToken(this.token);
-        
-                this.http.postBlob(apiDescriptor.url+'merchants/session/updatedoc', fd).subscribe(result => {
-                    if (result.status === 200) {
+            this.popToast('error', 'Update Documents', this.addDocumentsForm.errors.required);
+            this.buttonLoader = false;
+            console.log('Errors : ', this.addDocumentsForm.errors);
+        } else {
+
+            const fd = new FormData();
+
+            if(this.selectedKtp){
+                if (this.selectedKtp.size <= 10000) {
+                    fd.append('ktp_doc', this.selectedKtp, this.selectedKtp.name)
+                } else {
+                    this.popToast('error', 'Update Documents', 'Document KTP maximum 10 MegaByte');
+                }
+            }
+            if(this.selectedNpwp){
+                if (this.selectedNpwp.size <= 10000) {
+                    fd.append('npwp_doc', this.selectedNpwp, this.selectedNpwp.name)
+                } else {
+                    this.popToast('error', 'Update Documents', 'Document NPWP maximum 10 MegaByte');
+                }
+            }
+            if(this.selectedNib){
+                fd.append('nib_doc', this.selectedNib, this.selectedNib.name)
+            }
+            if(this.selectedSiup){
+                fd.append('siup_doc', this.selectedSiup, this.selectedSiup.name)
+            }
+            if(this.selectedHalalStatement){
+                fd.append('halal_statement_doc', this.selectedHalalStatement, this.selectedHalalStatement.name)
+            }
+            if(this.selectedHalalMui){
+                fd.append('halal_mui_doc', this.selectedHalalMui, this.selectedHalalMui.name)
+            }
+            if(this.selectedCompanyProfile){
+                fd.append('company_profile_doc', this.selectedCompanyProfile, this.selectedCompanyProfile.name)
+            }
+
+            this.http.setToken(this.token);
+
+            this.http.postBlob(apiDescriptor.url+'merchants/session/updatedoc', fd).subscribe(result => {
+                if (result.status === 200) {
                     this.popToast('success','Update Documents','Document Updated');
-                              this.get_profile();
-                      
-                var d = JSON.parse(result['_body']);
-                console.log("data", d.data);
+                    this.get_profile();
+                    var d = JSON.parse(result['_body']);
+
+                    // console.log("data", d.data);
+
+                    this.buttonLoader = false;
+                } else {
+                    var d = JSON.parse(result['_body']);
+                    this.popToast('error','Add product',d.message);
+                    this.buttonLoader = false;
+                }
+            }, error => {
+                // console.log(error);
+                var d = JSON.parse(error['_body']);
+                this.popToast('error','Add Documents','An error occured. ' + d.message);
+                $('#save').prop('disabled', false);
                 this.buttonLoader = false;
-                    }
-                      else{
-                          var d = JSON.parse(result['_body']);
-                          this.popToast('error','Add product',d.message);
-                          this.buttonLoader = false;
-                      }
-                  },
-                  error => {
-                      console.log(error);
-                      var d = JSON.parse(error['_body']);
-                      this.popToast('error','Add Documents','An error occured. ' + d.message);
-                      $('#save').prop('disabled', false);
-                      this.buttonLoader = false;
-                  });
-    }
+            });
+
+            
+        }
         
     }
 
