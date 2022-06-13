@@ -232,7 +232,7 @@ export class AddDocumentsComponent implements OnInit, OnDestroy {
         this.buttonLoader = true;
 
         if(this.addDocumentsForm.errors){
-            this.popToast('error', 'Update Documents', this.addDocumentsForm.errors.required);
+            this.popToast('error', 'Update Documents', 'Insert at least 1 document before submit');
             this.buttonLoader = false;
         } else {
 

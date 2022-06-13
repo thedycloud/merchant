@@ -156,16 +156,37 @@
               </table>
             </div>
           </div>
-          <ul class="btn-choice">
-            <li><button [disabled]="countCart == 0" class="btn"><img
-                  src="assets/img/printer-outline.svg"><span>PRINT</span></button></li>
-            <li><button [disabled]="countCart == 0" (click)="addVoucher()" class="btn"><img
-                  src="assets/img/wallet-giftcard.svg"><span>REEDEM VOUCHER</span></button></li>
-            <li><button [disabled]="countCart == 0" class="btn"><img src="assets/img/percent-outline.svg"><span>TAMBAH
-                  DISKON</span></button></li>
-            <li><button [disabled]="countCart == 0" (click)="cancelOrder()" class="btn"><img
-                  src="assets/img/close.svg"><span class="text-red">BATALKAN ORDER</span></button></li>
+
+          <ul class="btn-choice" style="display: flex;">
+            <!-- <li style="flex: 1;">
+              <button [disabled]="countCart == 0" class="btn">
+                <img src="assets/img/printer-outline.svg"/>
+                <span>PRINT</span>
+              </button>
+            </li> -->
+
+            <li style="flex: 1;">
+              <button [disabled]="countCart == 0" (click)="addVoucher()" class="btn">
+                <img src="assets/img/wallet-giftcard.svg"/>
+                <span>REEDEM VOUCHER</span>
+              </button>
+            </li>
+
+            <li style="flex: 1;">
+              <button [disabled]="countCart == 0" class="btn">
+                <img src="assets/img/percent-outline.svg"/>
+                <span>TAMBAH DISKON</span>
+              </button>
+            </li>
+
+            <li style="flex: 1;">
+              <button [disabled]="countCart == 0" (click)="cancelOrder()" class="btn">
+                <img src="assets/img/close.svg"/>
+                <span class="text-red">BATALKAN ORDER</span>
+              </button>
+            </li>
           </ul>
+
           <div class="row">
             <div class="col-md-5"><a href="javascript:void(0)" (click)="save()" class="black-btn">SIMPAN BILL</a></div>
             <div class="col-md-7">
