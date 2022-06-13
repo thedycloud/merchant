@@ -234,23 +234,31 @@ export class AddDocumentsComponent implements OnInit, OnDestroy {
         if(this.addDocumentsForm.errors){
             this.popToast('error', 'Update Documents', this.addDocumentsForm.errors.required);
             this.buttonLoader = false;
-            console.log('Errors : ', this.addDocumentsForm.errors);
         } else {
 
             const fd = new FormData();
+            var validSize = false;
+            var validFieldKTP = '';
+            var validFieldNPWP = '';
 
             if(this.selectedKtp){
                 if (this.selectedKtp.size <= 10000) {
                     fd.append('ktp_doc', this.selectedKtp, this.selectedKtp.name)
+                    validSize = false;
+                    validFieldKTP = '';
                 } else {
-                    this.popToast('error', 'Update Documents', 'Document KTP maximum 10 MegaByte');
+                    validSize = true;
+                    validFieldKTP = 'KTP';
                 }
             }
             if(this.selectedNpwp){
                 if (this.selectedNpwp.size <= 10000) {
                     fd.append('npwp_doc', this.selectedNpwp, this.selectedNpwp.name)
+                    validSize = false;
+                    validFieldNPWP = '';
                 } else {
-                    this.popToast('error', 'Update Documents', 'Document NPWP maximum 10 MegaByte');
+                    validSize = true;
+                    validFieldNPWP = 'NPWP';
                 }
             }
             if(this.selectedNib){
@@ -269,35 +277,45 @@ export class AddDocumentsComponent implements OnInit, OnDestroy {
                 fd.append('company_profile_doc', this.selectedCompanyProfile, this.selectedCompanyProfile.name)
             }
 
-            this.http.setToken(this.token);
-
-            this.http.postBlob(apiDescriptor.url+'merchants/session/updatedoc', fd).subscribe(result => {
-                if (result.status === 200) {
-                    this.popToast('success','Update Documents','Document Updated');
-                    this.get_profile();
-                    var d = JSON.parse(result['_body']);
-
-                    // console.log("data", d.data);
-
-                    this.buttonLoader = false;
-                } else {
-                    var d = JSON.parse(result['_body']);
-                    this.popToast('error','Add product',d.message);
+            if (validSize){
+                if (validFieldKTP != '' && validFieldKTP == 'KTP') {
+                    this.popToast('error', 'Update Documents', `Document ${validFieldKTP} maximum 10 MegaByte`);
                     this.buttonLoader = false;
                 }
-            }, error => {
-                // console.log(error);
-                var d = JSON.parse(error['_body']);
-                this.popToast('error','Add Documents','An error occured. ' + d.message);
-                $('#save').prop('disabled', false);
-                this.buttonLoader = false;
-            });
+                if (validFieldNPWP != '' && validFieldNPWP == 'NPWP') {
+                    this.popToast('error', 'Update Documents', `Document ${validFieldNPWP} maximum 10 MegaByte`);
+                    this.buttonLoader = false;
+                }
+            } else {
+                this.http.setToken(this.token);
+
+                this.http.postBlob(apiDescriptor.url+'merchants/session/updatedoc', fd).subscribe(result => {
+                    if (result.status === 200) {
+                        this.popToast('success','Update Documents','Document Updated');
+                        this.get_profile();
+                        var d = JSON.parse(result['_body']);
+
+                        // console.log("data", d.data);
+
+                        this.buttonLoader = false;
+                    } else {
+                        var d = JSON.parse(result['_body']);
+                        this.popToast('error','Add product',d.message);
+                        this.buttonLoader = false;
+                    }
+                }, error => {
+                    // console.log(error);
+                    var d = JSON.parse(error['_body']);
+                    this.popToast('error','Add Documents','An error occured. ' + d.message);
+                    $('#save').prop('disabled', false);
+                    this.buttonLoader = false;
+                });
+            }
 
             
         }
         
     }
-
 
     ru(event,type) {
 

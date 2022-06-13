@@ -360,7 +360,18 @@ export class PosComponent implements OnInit, OnDestroy {
 
         var divContents = document.getElementById("pagePrint").innerHTML;
         print.document.write('<html><head>');
-        print.document.write('<title>WYNETTES GROUP</title>');
+        print.document.write('<style>');
+        print.document.write('@media only screen and (max-width: 768px) {');
+        print.document.write('}');
+        print.document.write('@media print {');
+        print.document.write('.logo-print {');
+        print.document.write('display: list-item;');
+        print.document.write('list-style-image: url(http://localhost:3000/assets/img/logo-payment.png);');
+        print.document.write('list-style-position: inside;');
+        print.document.write('}');
+        print.document.write('}');
+        print.document.write('</style>');
+        print.document.write('<title>Wynettes - Supplier</title>');
         print.document.write('</head><body >');
         print.document.write(divContents);
         print.document.write('</body></html>');
