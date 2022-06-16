@@ -19,10 +19,12 @@ declare var $:(any);
 })
 export class PosComponent implements OnInit, OnDestroy {
     public products: any = [];
+    public member: any = null;
     public unpaidLists: any = [];
     public subscription: Subscription;
     public unpaid: any = 0;
-    private configNew: Object = {id: 'new', itemsPerPage: 12, currentPage: 1};
+    private configNew: Object = {id: 'new', itemsPerPage: 6, currentPage: 1};
+    checkMemberForm: FormGroup;
     searchForm: FormGroup;
     searchText:string = '';
     loader: boolean = false;
@@ -35,6 +37,13 @@ export class PosComponent implements OnInit, OnDestroy {
     private toasterService: ToasterService;
     private paymentObj: any = {};
     private paymentMethod: any = "cash";
+    private memberFound: boolean = null;
+    public memberSelected: any = null;
+    public productSelected: any = null;
+    public prodDetailId: any = null;
+    @ViewChild('detailProductRef') public detailProductRef: TemplateRef<any>;
+    @ViewChild('inputBarcodePelangganRef') public inputBarcodePelangganRef: TemplateRef<any>;
+    @ViewChild('klaimPoinRef') public klaimPoinRef: TemplateRef<any>;
     @ViewChild('templateRef') public templateRef: TemplateRef<any>;
     @ViewChild('paymentRef') public paymentRef: TemplateRef<any>;
     @ViewChild('paymentSuccessRef') public paymentSuccessRef: TemplateRef<any>;
@@ -56,7 +65,10 @@ export class PosComponent implements OnInit, OnDestroy {
         this.au.checkCredential();
         this.searchForm = new FormGroup({
             query: new FormControl('')
-          });
+        });
+        this.checkMemberForm = new FormGroup({
+            email: new FormControl('')
+        });
         this.get_products(0, this.configNew['itemsPerPage']);
         this.get_unpaid();
         this.getCartDetail();
@@ -67,7 +79,7 @@ export class PosComponent implements OnInit, OnDestroy {
             this.http.get(apiDescriptor.url + 'merchants/pos/cart/detail/'+this.cartId).subscribe(result => {
                 if (result.status == 200){
                     var d = JSON.parse(result['_body'])
-                    this.totalCart = d.data.total;
+                    this.totalCart = d.data.sub_total;
                     this.countCart = d.data.items.length;
                     this.productCart = d.data.items;
                 }
@@ -120,7 +132,7 @@ export class PosComponent implements OnInit, OnDestroy {
         this.http.post(apiDescriptor.url + 'merchants/pos/cart/add', param).subscribe(result => {
             if (result.status == 200){
                 var d = JSON.parse(result['_body'])
-                this.totalCart = d.data.total;
+                this.totalCart = d.data.sub_total;
                 this.countCart = d.data.items.length;
                 this.productCart = d.data.items;
                 this.cartId = d.data.id;
@@ -166,15 +178,36 @@ export class PosComponent implements OnInit, OnDestroy {
         this.cartId = null;
         this.resetAmountPayment();
         this.paymentMethod = 'cash';
+        this.member = null;
+        this.memberFound = null;
+        this.memberSelected = null;
     }
 
     addToCart(product: any){
-        if (product.stock != 0) {
+        if (product.stock != 0 && product.product_details.length > 1) {
+            this.productSelected = product;
+            this.prodDetailId = product.product_details[0].id;
+            this.detailProduct();
+        }
+
+        if (product.stock != 0 && product.product_details.length < 2) {
             let prod = this.productCart.find(x => x.product_detail_id == product.product_details[0].id);
             let quantity = prod ? prod.quantity + 1 : 1;
             this.updateQuantityCart(product.product_details[0].id, quantity);
         }
     }
+
+    submitProdDetail(){
+        let prod = this.productCart.find(x => x.product_detail_id == this.prodDetailId);
+        let quantity = prod ? prod.quantity + 1 : 1;
+        this.updateQuantityCart(this.prodDetailId, quantity);
+    }
+
+    handleChange(evt) {
+        var target = evt.target;
+        this.prodDetailId = target.value;
+    }
+
 
     showDetail(id){
         this.cartId = id;
@@ -221,21 +254,68 @@ export class PosComponent implements OnInit, OnDestroy {
         });
     }
 
-    addVoucher(){
-        this.modal.prompt()
-                    .title('Add Voucher')
-                    .size('sm')
-                    .showClose(true)
-                    .body('<div class="row">' +
-                            '<div class="col-md-12">Voucher</div>'+
-                        '</div>'
-                    )
-                .open()
-                .catch((err: any) => console.log('ERROR: ' + err))
-                .then((dialog: any) => { return dialog.result; })
-                .then((result: any) => { this.popToast('error','Error', "Invalid voucher"); })
-                .catch((err: any) => { console.log('ERROR2: ' + err); });
+    // addVoucher(){
+    //     this.modal.prompt()
+    //                 .title('Add Voucher')
+    //                 .size('sm')
+    //                 .showClose(true)
+    //                 .body('<div class="row">' +
+    //                         '<div class="col-md-12">Voucher</div>'+
+    //                     '</div>'
+    //                 )
+    //             .open()
+    //             .catch((err: any) => console.log('ERROR: ' + err))
+    //             .then((dialog: any) => { return dialog.result; })
+    //             .then((result: any) => { this.popToast('error','Error', "Invalid voucher"); })
+    //             .catch((err: any) => { console.log('ERROR2: ' + err); });
 
+    // }
+
+    klaimPoin(){
+        this.modal.open(this.klaimPoinRef, overlayConfigFactory({ isBlocking: true, size:'lg', dialogClass:'modal-dialog dialog-custom'}, BSModalContext))
+    }
+
+    inputBarCodePelanggan(dialogRef: any){
+        dialogRef.close(true);
+        this.modal.open(this.inputBarcodePelangganRef, overlayConfigFactory({ isBlocking: true }, BSModalContext))
+    }
+
+    detailProduct() {
+        this.modal.open(this.detailProductRef, overlayConfigFactory({ isBlocking: true, size:'lg', dialogClass:'modal-dialog dialog-custom'}, BSModalContext))
+        var me = this;
+        setTimeout(function(){
+            me.setCarousel();
+        },100);
+
+    }
+
+    setCarousel(){
+        var carousel = $('.slider-for');
+
+        $('.slider-for').slick({
+            slidesToShow: 1,
+            slidesToScroll: 1,
+            arrows: true,
+            fade: true,
+            adaptiveHeight: true,
+            asNavFor: '.product__slider-thmb'
+          });
+
+        $('.slider-nav').slick({
+          slidesToShow: 3,
+          slidesToScroll: 1,
+          asNavFor: '.slider-for',
+          dots: false,
+          centerMode: false,
+          arrows: false,
+          focusOnSelect: true,
+          infinite: false,
+          variableWidth: false
+        });
+
+        $(".slider-nav").slick("setPosition");
+        $(".slider-for").slick("setPosition");
+        $(".wrap-modal-slider").addClass("open");
     }
 
     dialogUnPaid(){
@@ -255,11 +335,17 @@ export class PosComponent implements OnInit, OnDestroy {
         }
     }
 
+    setMember() {
+        this.memberSelected = this.member;
+        this.member = null;
+        this.memberFound = null;
+        this.checkMemberForm.reset();
+    }
+
     callPaymentApi(dialog: any){
-        // this.modal.open(this.paymentSuccessRef, overlayConfigFactory({ isBlocking: true, size:'lg', dialogClass:'modal-dialog dialog-custom' }, BSModalContext))
-        
         let param = {
             id: this.cartId,
+            member_id: this.memberSelected != null ? this.memberSelected.id : null,
             payment_method: this.paymentMethod,
             amount:this.amountPayment
         }
@@ -331,7 +417,6 @@ export class PosComponent implements OnInit, OnDestroy {
                 if (p != null){
                     this.configNew['itemsPerPage'] = p.target.value;
                 }
-                console.log('Produk : ', d.data);
             }
         });
     }
@@ -349,10 +434,31 @@ export class PosComponent implements OnInit, OnDestroy {
                 var d = JSON.parse(result['_body'])
                 this.unpaid = d.meta.total;
                 this.unpaidLists = d.data;
-
-                console.log('Belanjaan Belum di bayar : ', this.unpaidLists);
             }
         });
+    }
+
+    public checkMember(a: any){
+
+        this.loader = true;
+        var code = a._value.email;
+
+        this.http.get(apiDescriptor.url + 'merchants/pos/member/' + code).subscribe(result => {
+            this.loader = false;
+            if (result.status == 200){
+                var d = JSON.parse(result['_body'])
+                this.member = d.data;
+                this.memberFound = true;
+            }else{
+                this.memberFound = false;
+            }
+        },
+        error =>
+        {
+            this.loader = false;
+            this.memberFound = false;
+        });
+
     }
 
     printDiv(){
@@ -381,7 +487,7 @@ export class PosComponent implements OnInit, OnDestroy {
         print.close();
 
         return false;
-    }  
+    }
 
     ngOnDestroy() {
           // unsubscribe to ensure no memory leaks
