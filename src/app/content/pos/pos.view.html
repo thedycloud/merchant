@@ -397,7 +397,7 @@
                     <div class="radio" *ngFor="let detail of productSelected.product_details; let idx = index">
                       <input id="var-{{detail.id}}" (change)="handleChange($event)" [checked]="(idx === 0)" name="variant" type="radio" value="{{detail.id}}">
                       <label for="var-{{detail.id}}">
-                        <img src="assets/img/var-01.jpg">
+                        <img src="{{productSelected.thumbnail_url}}" style="max-width: 42px; max-height:37px">
                         {{detail.attributes[0].attribute_value}}
                       </label>
                     </div>
