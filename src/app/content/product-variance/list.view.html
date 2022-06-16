@@ -35,7 +35,7 @@
                 <tr *ngFor="let m of list | paginate: config_all">
                   <td>{{m.product_name}}</td>
                   <td>
-                    <p *ngFor="let attr of m.attributes.slice(3)">{{attr.attribute_name}} : {{attr.attribute_value}}</p>
+                    <p *ngFor="let attr of m.attributes.slice(0,3)">{{attr.attribute_name}} : {{attr.attribute_value}}</p>
                   </td>
                   <td class="text-blue">{{m.total_stock}}</td>
                   <!-- <td>

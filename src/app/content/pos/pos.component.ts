@@ -37,6 +37,10 @@ export class PosComponent implements OnInit, OnDestroy {
     private toasterService: ToasterService;
     private paymentObj: any = {};
     private paymentMethod: any = "cash";
+    private memberFound: boolean = null;
+    public memberSelected: any = null;
+    public productSelected: any = null;
+    public prodDetailId: any = null;
     @ViewChild('detailProductRef') public detailProductRef: TemplateRef<any>;
     @ViewChild('inputBarcodePelangganRef') public inputBarcodePelangganRef: TemplateRef<any>;
     @ViewChild('klaimPoinRef') public klaimPoinRef: TemplateRef<any>;
@@ -75,7 +79,7 @@ export class PosComponent implements OnInit, OnDestroy {
             this.http.get(apiDescriptor.url + 'merchants/pos/cart/detail/'+this.cartId).subscribe(result => {
                 if (result.status == 200){
                     var d = JSON.parse(result['_body'])
-                    this.totalCart = d.data.total;
+                    this.totalCart = d.data.sub_total;
                     this.countCart = d.data.items.length;
                     this.productCart = d.data.items;
                 }
@@ -92,7 +96,7 @@ export class PosComponent implements OnInit, OnDestroy {
     private setPage(p){
         this.get_products(this.configNew['currentPage']-1, p.target.value, null, p);
     }
-    
+
     changePage(e: any){
         this.get_products(e-1, this.configNew['itemsPerPage'], e);
     }
@@ -128,7 +132,7 @@ export class PosComponent implements OnInit, OnDestroy {
         this.http.post(apiDescriptor.url + 'merchants/pos/cart/add', param).subscribe(result => {
             if (result.status == 200){
                 var d = JSON.parse(result['_body'])
-                this.totalCart = d.data.total;
+                this.totalCart = d.data.sub_total;
                 this.countCart = d.data.items.length;
                 this.productCart = d.data.items;
                 this.cartId = d.data.id;
@@ -174,10 +178,15 @@ export class PosComponent implements OnInit, OnDestroy {
         this.cartId = null;
         this.resetAmountPayment();
         this.paymentMethod = 'cash';
+        this.member = null;
+        this.memberFound = null;
+        this.memberSelected = null;
     }
 
     addToCart(product: any){
         if (product.stock != 0 && product.product_details.length > 1) {
+            this.productSelected = product;
+            this.prodDetailId = product.product_details[0].id;
             this.detailProduct();
         }
 
@@ -187,6 +196,18 @@ export class PosComponent implements OnInit, OnDestroy {
             this.updateQuantityCart(product.product_details[0].id, quantity);
         }
     }
+
+    submitProdDetail(){
+        let prod = this.productCart.find(x => x.product_detail_id == this.prodDetailId);
+        let quantity = prod ? prod.quantity + 1 : 1;
+        this.updateQuantityCart(this.prodDetailId, quantity);
+    }
+
+    handleChange(evt) {
+        var target = evt.target;
+        this.prodDetailId = target.value;
+    }
+
 
     showDetail(id){
         this.cartId = id;
@@ -249,18 +270,52 @@ export class PosComponent implements OnInit, OnDestroy {
     //             .catch((err: any) => { console.log('ERROR2: ' + err); });
 
     // }
-    
+
     klaimPoin(){
-        this.modal.open(this.klaimPoinRef, overlayConfigFactory({ isBlocking: true }, BSModalContext))
+        this.modal.open(this.klaimPoinRef, overlayConfigFactory({ isBlocking: true, size:'lg', dialogClass:'modal-dialog dialog-custom'}, BSModalContext))
     }
-    
+
     inputBarCodePelanggan(dialogRef: any){
         dialogRef.close(true);
         this.modal.open(this.inputBarcodePelangganRef, overlayConfigFactory({ isBlocking: true }, BSModalContext))
     }
-    
+
     detailProduct() {
-        this.modal.open(this.detailProductRef, overlayConfigFactory({ isBlocking: true }, BSModalContext))
+        this.modal.open(this.detailProductRef, overlayConfigFactory({ isBlocking: true, size:'lg', dialogClass:'modal-dialog dialog-custom'}, BSModalContext))
+        var me = this;
+        setTimeout(function(){
+            me.setCarousel();
+        },100);
+
+    }
+
+    setCarousel(){
+        var carousel = $('.slider-for');
+
+        $('.slider-for').slick({
+            slidesToShow: 1,
+            slidesToScroll: 1,
+            arrows: true,
+            fade: true,
+            adaptiveHeight: true,
+            asNavFor: '.product__slider-thmb'
+          });
+
+        $('.slider-nav').slick({
+          slidesToShow: 3,
+          slidesToScroll: 1,
+          asNavFor: '.slider-for',
+          dots: false,
+          centerMode: false,
+          arrows: false,
+          focusOnSelect: true,
+          infinite: false,
+          variableWidth: false
+        });
+
+        $(".slider-nav").slick("setPosition");
+        $(".slider-for").slick("setPosition");
+        $(".wrap-modal-slider").addClass("open");
     }
 
     dialogUnPaid(){
@@ -280,10 +335,17 @@ export class PosComponent implements OnInit, OnDestroy {
         }
     }
 
+    setMember() {
+        this.memberSelected = this.member;
+        this.member = null;
+        this.memberFound = null;
+        this.checkMemberForm.reset();
+    }
+
     callPaymentApi(dialog: any){
         let param = {
             id: this.cartId,
-            member_id: this.member != null ? this.member.id : null,
+            member_id: this.memberSelected != null ? this.memberSelected.id : null,
             payment_method: this.paymentMethod,
             amount:this.amountPayment
         }
@@ -375,7 +437,7 @@ export class PosComponent implements OnInit, OnDestroy {
             }
         });
     }
-    
+
     public checkMember(a: any){
 
         this.loader = true;
@@ -383,11 +445,18 @@ export class PosComponent implements OnInit, OnDestroy {
 
         this.http.get(apiDescriptor.url + 'merchants/pos/member/' + code).subscribe(result => {
             this.loader = false;
-
-            if (result.status == 200){    
+            if (result.status == 200){
                 var d = JSON.parse(result['_body'])
                 this.member = d.data;
+                this.memberFound = true;
+            }else{
+                this.memberFound = false;
             }
+        },
+        error =>
+        {
+            this.loader = false;
+            this.memberFound = false;
         });
 
     }
@@ -418,7 +487,7 @@ export class PosComponent implements OnInit, OnDestroy {
         print.close();
 
         return false;
-    }  
+    }
 
     ngOnDestroy() {
           // unsubscribe to ensure no memory leaks
