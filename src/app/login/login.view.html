@@ -15,7 +15,9 @@
                       <div class="left-side-login">
                         <div class="left-side-content">
 
-                          <img alt="" class="img-fluid mb-2 mt-3" src="assets/img/logo.png">
+                          <a href="javascript:void(0)" [routerLink]="['/']">
+                            <img alt="" class="img-fluid mb-2 mt-3" src="assets/img/logo.png">
+                          </a>
 
                         </div>
                       </div>
@@ -45,7 +47,7 @@
                                   <div class="form-group">
                                     <div class="input-effect">
                                       <input type="{{showPassword == true? 'text' : 'password' }}" formControlName="emailPassword" name="emailPassword" class="form-control effect" id="exampleInputEmail1" placeholder="">
-                                      <label class="floating-label">Enter Your New Password</label>
+                                      <label class="floating-label">Enter Your Password</label>
                                     </div>
                                     <button type="button" (click)="hitShowPassword()" class="see-btn"><img src="assets/img/see.svg"></button>
                                   </div>

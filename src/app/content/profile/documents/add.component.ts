@@ -87,7 +87,7 @@ export class AddDocumentsComponent implements OnInit, OnDestroy {
     croppedImage3: any = '';
     croppedImage4: any = '';
     croppedImage5: any = '';
-    
+
     selectedKtp: File = null;
     selectedNpwp: File = null;
     selectedSiup: File = null;
@@ -95,7 +95,7 @@ export class AddDocumentsComponent implements OnInit, OnDestroy {
     selectedHalalStatement: File = null;
     selectedHalalMui: File = null;
     selectedCompanyProfile = null;
-    
+
     constructor(
         private http: HttpClient,
         private route: ActivatedRoute,
@@ -130,7 +130,7 @@ export class AddDocumentsComponent implements OnInit, OnDestroy {
     public ngOnInit() {
 
         this.au.checkCredential();
-        
+
         var country = this.cookieServices.get('merchant_country_id');
         if(country == '100'){
             this.countryStatus = "local";
@@ -138,7 +138,7 @@ export class AddDocumentsComponent implements OnInit, OnDestroy {
         else{
             this.countryStatus = "international";
         }
-        
+
         this.addDocumentsForm = new FormGroup({
             ktp: new FormControl(''),
             npwp: new FormControl(''),
@@ -150,8 +150,8 @@ export class AddDocumentsComponent implements OnInit, OnDestroy {
         }, this.requireOneControl());
         this.get_profile();
     }
-    
-    
+
+
     public get_profile() {
         this.loader = true;
         this.http.setToken(this.token);
@@ -169,24 +169,24 @@ export class AddDocumentsComponent implements OnInit, OnDestroy {
             }
         });
     }
-    
+
     requireOneControl() {
         return addDocumentsForm => {
             if (
-                addDocumentsForm.get('ktp').value === '' 
-                && addDocumentsForm.get('npwp').value === '' 
-                && addDocumentsForm.get('nib').value === '' 
+                addDocumentsForm.get('ktp').value === ''
+                && addDocumentsForm.get('npwp').value === ''
+                && addDocumentsForm.get('nib').value === ''
                 && addDocumentsForm.get('siup').value === ''
                 /**
-                && addDocumentsForm.get('halalStatement').value === '' 
-                && addDocumentsForm.get('halalMui').value === '' 
+                && addDocumentsForm.get('halalStatement').value === ''
+                && addDocumentsForm.get('halalMui').value === ''
                 && addDocumentsForm.get('companyProfile').value === ''
                 */
             ) {
                 return {required: 'Insert at least 1 document before submit'}
             }
             return null;
-        } 
+        }
     }
 
     public popToast(type:string,title:string,content:string) {
@@ -197,7 +197,7 @@ export class AddDocumentsComponent implements OnInit, OnDestroy {
         this.get_profile()
     }
 
-    
+
     handleFile(event,fieldname) {
         if(fieldname == 'ktp'){
             this.selectedKtp = <File>event.target.files[0];
@@ -206,7 +206,7 @@ export class AddDocumentsComponent implements OnInit, OnDestroy {
         if(fieldname == 'npwp'){
             this.selectedNpwp = <File>event.target.files[0];
         }
-        
+
         if(fieldname == 'siup'){
             this.selectedSiup = <File>event.target.files[0];
         }
@@ -215,17 +215,17 @@ export class AddDocumentsComponent implements OnInit, OnDestroy {
             this.selectedNib = <File>event.target.files[0];
         }
 
-        if(fieldname == 'companyProfile'){
-            this.selectedCompanyProfile = <File>event.target.files[0];
-        }
+        // if(fieldname == 'companyProfile'){
+        //     this.selectedCompanyProfile = <File>event.target.files[0];
+        // }
 
-        if(fieldname == 'halalStatement'){
-            this.selectedHalalStatement = <File>event.target.files[0];
-        }
+        // if(fieldname == 'halalStatement'){
+        //     this.selectedHalalStatement = <File>event.target.files[0];
+        // }
 
-        if(fieldname == 'halalMui'){
-            this.selectedHalalMui = <File>event.target.files[0];
-        }
+        // if(fieldname == 'halalMui'){
+        //     this.selectedHalalMui = <File>event.target.files[0];
+        // }
     }
 
     private add_documents(a,submit_type){
@@ -238,27 +238,27 @@ export class AddDocumentsComponent implements OnInit, OnDestroy {
 
             const fd = new FormData();
             var validSize = false;
-            var validFieldKTP = '';
-            var validFieldNPWP = '';
+            var fieldKTP = '';
+            var fieldNPWP = '';
 
             if(this.selectedKtp){
-                if (this.selectedKtp.size <= 10000) {
+                if (this.selectedKtp.size <= 3000000) {
                     fd.append('ktp_doc', this.selectedKtp, this.selectedKtp.name)
                     validSize = false;
-                    validFieldKTP = '';
+                    fieldKTP = ''
                 } else {
                     validSize = true;
-                    validFieldKTP = 'KTP';
+                    fieldKTP = 'KTP';
                 }
             }
             if(this.selectedNpwp){
-                if (this.selectedNpwp.size <= 10000) {
+                if (this.selectedNpwp.size <= 3000000) {
                     fd.append('npwp_doc', this.selectedNpwp, this.selectedNpwp.name)
                     validSize = false;
-                    validFieldNPWP = '';
+                    fieldNPWP = ''
                 } else {
                     validSize = true;
-                    validFieldNPWP = 'NPWP';
+                    fieldNPWP = 'NPWP';
                 }
             }
             if(this.selectedNib){
@@ -267,25 +267,26 @@ export class AddDocumentsComponent implements OnInit, OnDestroy {
             if(this.selectedSiup){
                 fd.append('siup_doc', this.selectedSiup, this.selectedSiup.name)
             }
-            if(this.selectedHalalStatement){
-                fd.append('halal_statement_doc', this.selectedHalalStatement, this.selectedHalalStatement.name)
-            }
-            if(this.selectedHalalMui){
-                fd.append('halal_mui_doc', this.selectedHalalMui, this.selectedHalalMui.name)
-            }
-            if(this.selectedCompanyProfile){
-                fd.append('company_profile_doc', this.selectedCompanyProfile, this.selectedCompanyProfile.name)
-            }
+            // if(this.selectedHalalStatement){
+            //     fd.append('halal_statement_doc', this.selectedHalalStatement, this.selectedHalalStatement.name)
+            // }
+            // if(this.selectedHalalMui){
+            //     fd.append('halal_mui_doc', this.selectedHalalMui, this.selectedHalalMui.name)
+            // }
+            // if(this.selectedCompanyProfile){
+            //     fd.append('company_profile_doc', this.selectedCompanyProfile, this.selectedCompanyProfile.name)
+            // }
 
             if (validSize){
-                if (validFieldKTP != '' && validFieldKTP == 'KTP') {
-                    this.popToast('error', 'Update Documents', `Document ${validFieldKTP} maximum 10 MegaByte`);
-                    this.buttonLoader = false;
+                this.buttonLoader = false;
+
+                if (fieldKTP == 'KTP') {
+                    this.popToast('error','Update Documents', `Document ${fieldKTP} maximum 3 MegaByte Size`);
                 }
-                if (validFieldNPWP != '' && validFieldNPWP == 'NPWP') {
-                    this.popToast('error', 'Update Documents', `Document ${validFieldNPWP} maximum 10 MegaByte`);
-                    this.buttonLoader = false;
+                if (fieldNPWP == 'NPWP') {
+                    this.popToast('error','Update Documents', `Document ${fieldNPWP} maximum 3 MegaByte Size`);
                 }
+
             } else {
                 this.http.setToken(this.token);
 
@@ -294,9 +295,6 @@ export class AddDocumentsComponent implements OnInit, OnDestroy {
                         this.popToast('success','Update Documents','Document Updated');
                         this.get_profile();
                         var d = JSON.parse(result['_body']);
-
-                        // console.log("data", d.data);
-
                         this.buttonLoader = false;
                     } else {
                         var d = JSON.parse(result['_body']);
@@ -304,7 +302,6 @@ export class AddDocumentsComponent implements OnInit, OnDestroy {
                         this.buttonLoader = false;
                     }
                 }, error => {
-                    // console.log(error);
                     var d = JSON.parse(error['_body']);
                     this.popToast('error','Add Documents','An error occured. ' + d.message);
                     $('#save').prop('disabled', false);
@@ -312,9 +309,9 @@ export class AddDocumentsComponent implements OnInit, OnDestroy {
                 });
             }
 
-            
+
         }
-        
+
     }
 
     ru(event,type) {
@@ -343,11 +340,11 @@ export class AddDocumentsComponent implements OnInit, OnDestroy {
     changeListener($event) : void {
         this.readThis($event.target);
       }
-      
+
       readThis(inputValue: any): void {
         var file:File = inputValue.files[0];
         var myReader:FileReader = new FileReader();
-      
+
         myReader.onloadend = (e) => {
           this.abcd = myReader.result;
           console.log("inifoto",this.abcd);
@@ -366,7 +363,7 @@ export class AddDocumentsComponent implements OnInit, OnDestroy {
             $('#discount_valid_to').datepicker('setStartDate', new Date($(this).val()));
         });
 
-        
+
         $('#discount_valid_to').datepicker({
             startDate : start,
         // update "fromDate" defaults whenever "toDate" changes
@@ -383,35 +380,35 @@ export class AddDocumentsComponent implements OnInit, OnDestroy {
         this.setDiscountValid();
 
         // //Validate Double Click
-        // $("#save").one('click', function (event) {  
+        // $("#save").one('click', function (event) {
         //     event.preventDefault();
         //     //do something
         //     $(this).prop('disabled', true);
         // });
-        // $("#save-new").one('click', function (event) {  
+        // $("#save-new").one('click', function (event) {
         //     event.preventDefault();
         //     //do something
         //     $(this).prop('disabled', true);
         // });
-        // $("#save-duplicate").one('click', function (event) {  
+        // $("#save-duplicate").one('click', function (event) {
         //     event.preventDefault();
         //     //do something
         //     $(this).prop('disabled', true);
         // });
 
-         
-        $("textarea[maxlength]").bind('input propertychange', function() {  
-            var maxLength = $(this).attr('maxlength');  
-            if ($(this).val().length > maxLength) {  
-                $(this).val($(this).val().substring(0, maxLength));  
-            }  
-        });  
+
+        $("textarea[maxlength]").bind('input propertychange', function() {
+            var maxLength = $(this).attr('maxlength');
+            if ($(this).val().length > maxLength) {
+                $(this).val($(this).val().substring(0, maxLength));
+            }
+        });
 
       }
 
     ngOnDestroy() {
         // unsubscribe to ensure no memory leaks
         this.subscription.unsubscribe();
-    }    
+    }
 
 }
