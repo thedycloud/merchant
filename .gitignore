@@ -1,3 +1,85 @@
-ignore/
-dist/
+# ===========================
+# Dependencies
+# ===========================
 node_modules/
+bower_components/
+
+# ===========================
+# Build Output
+# ===========================
+dist/
+compiled/
+dll/
+
+# ===========================
+# Angular / TypeScript
+# ===========================
+*.js.map
+*.d.ts
+!src/typings.d.ts
+
+# ===========================
+# Logs
+# ===========================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ===========================
+# OS Files
+# ===========================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# ===========================
+# IDE / Editor
+# ===========================
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+
+# ===========================
+# Test / Coverage
+# ===========================
+coverage/
+.nyc_output/
+e2e/results/
+
+# ===========================
+# Environment / Secrets
+# ===========================
+.env
+.env.local
+.env.*.local
+
+# ===========================
+# Firebase
+# ===========================
+.firebase/
+firebase-debug.log
+
+# ===========================
+# Webpack
+# ===========================
+webpack.config.js.bak
+
+# ===========================
+# Package lock (opsional — uncomment kalau mau commit lock file)
+# ===========================
+# package-lock.json
